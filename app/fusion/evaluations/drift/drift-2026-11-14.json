@@ -1,0 +1,77 @@
+{
+ "when": "2026-11-14 13:27:13",
+ "n": 3,
+ "models": [
+  {
+   "model": "deepseek-v4-pro",
+   "probe": "ok",
+   "shape_runs": [
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 2.4
+    },
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 2.8
+    },
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 2.7
+    }
+   ],
+   "shape_pass": "3/3"
+  },
+  {
+   "model": "deepseek-flash",
+   "probe": "ok",
+   "shape_runs": [
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 1.2
+    },
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 1.4
+    },
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 1.1
+    }
+   ],
+   "shape_pass": "3/3"
+  },
+  {
+   "model": "glm-5.3-flash",
+   "probe": "fail: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：您已达到每周/每月使用上限，您的限额将在 2026-11-17 18:33:23 重",
+   "shape_runs": []
+  },
+  {
+   "model": "MiniMax-M3.1-Flash",
+   "probe": "ok",
+   "shape_runs": [
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 3.0
+    },
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 3.3
+    },
+    {
+     "pass": true,
+     "issues": [],
+     "elapsed": 3.2
+    }
+   ],
+   "shape_pass": "3/3"
+  }
+ ]
+}

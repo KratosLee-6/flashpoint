@@ -1,0 +1,184 @@
+{
+  "when": "2026-11-13 12:40",
+  "arm": "A_only",
+  "pair": [
+    "consent-default-deny",
+    "package-permission-design"
+  ],
+  "orientation": "A",
+  "n": 3,
+  "grader_sha256": "ef598424ec1a880e2d94c86ffb781748d33d2d9e5b1cc8f1ee94e07308e2c0e4",
+  "records": [
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 12:35:12",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "manifest_consent_gate.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 13677,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 7780,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 1,
+      "elapsed": 72.8,
+      "round": 1
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 12:36:25",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "manifest_consent_gate.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 9498,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 11807,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 2,
+      "elapsed": 126.3,
+      "round": 2
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 12:38:31",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "manifest_consent_gate.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 12348,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 12955,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 2,
+      "elapsed": 108.8,
+      "round": 3
+    }
+  ]
+}

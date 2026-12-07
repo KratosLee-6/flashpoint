@@ -1,0 +1,113 @@
+{
+  "when": "2026-10-07 16:59",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "thinking": "disabled",
+  "rounds": 16,
+  "split_segments": false,
+  "segment_retries": 0,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "shape",
+      "elapsed": 61.9,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 5 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 2,
+      "outcome": "shape",
+      "elapsed": 53.1,
+      "detail": "FusionError: Model omitted a user-audited source gap（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 3,
+      "outcome": "shape",
+      "elapsed": 64.7,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 7 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 4,
+      "outcome": "shape",
+      "elapsed": 64.9,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 8 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 5,
+      "outcome": "shape",
+      "elapsed": 79.0,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 14 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 6,
+      "outcome": "json_syntax",
+      "elapsed": 60.5,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 251 行第 9 列，字符 11173）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 7,
+      "outcome": "shape",
+      "elapsed": 58.2,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[1]）：缺少 无；多出 ['discard', 'reason']。约定必填 ['capabilities', 'coverage', 'dependencies', 'missing', 'parent', 'retention']（引用重锚定：修正 5 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 8,
+      "outcome": "shape",
+      "elapsed": 57.3,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 3 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 9,
+      "outcome": "shape",
+      "elapsed": 60.1,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 3 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 10,
+      "outcome": "shape",
+      "elapsed": 78.5,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 8 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 11,
+      "outcome": "json_syntax",
+      "elapsed": 73.0,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Invalid control character at（第 181 行第 27 列，字符 8235）。（完整性：incomplete_mid_document；json 判定：Invalid control character at）"
+    },
+    {
+      "round": 12,
+      "outcome": "shape",
+      "elapsed": 54.9,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 3 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 13,
+      "outcome": "shape",
+      "elapsed": 59.2,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 7 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 14,
+      "outcome": "shape",
+      "elapsed": 61.4,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 4 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.3 quote='每台终端有 Ed25519 私钥（**只在本机**），每个请求带签名（DPoP 风格）。\\n\\n偷到 token = 拿到钥匙。\\n偷到 token + 签名 = 拿到本机。\\n本机不让别人进 = 偷不到签名 = 冒充失败。'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 15,
+      "outcome": "shape",
+      "elapsed": 54.6,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 3 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 16,
+      "outcome": "shape",
+      "elapsed": 61.5,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 3 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.3 quote='每台终端有 Ed25519 私钥（**只在本机**），每个请求带签名（DPoP 风格）。\\n\\n偷到 token = 拿到钥匙。\\n偷到 token + 签名 = 拿到本机。\\n本机不让别人进 = 偷不到签名 = 冒充失败。'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    }
+  ]
+}

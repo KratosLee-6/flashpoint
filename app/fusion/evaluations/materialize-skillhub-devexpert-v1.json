@@ -1,0 +1,119 @@
+{
+  "title": "AI编码助手权限管理融合系统",
+  "orientation": "C",
+  "artifacts_planned": [
+    "permission_audit.md",
+    "permission_schema.md",
+    "permission_verifier.py"
+  ],
+  "diag": {
+    "calls": 4,
+    "retries": 0,
+    "blocks": [
+      {
+        "path": "permission_audit.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: permission_audit.md===\n# 权限审计模板（Permission Audit Template）\n\n> 本文档用于记录 AI 编码助手在执行任务过程中涉及的所有权限使用情况，配合 `permission_verifier.py` 与 `permission_schema.md` 共同构成\"默认拒绝\"授权纪律在 AI 编码场景下的落地实现。\n\n---\n\n## 1. 审计原则\n\n| 原则 | 说明 |\n|------|------|\n| **默认拒绝（Default Deny）** | 未在 `permission_schema.md` 中显式声明的权限，一律视为禁止 |\n| **最小权限（Least Privilege）** | 仅授予完成当前步骤所必需的最小权限集合 |\n| **静态先于动态（Static Before Dynamic）** | 所有权限检查优先通过 `permission_verifier.py` 进行静态扫描，再进入运行时确认 |\n| **全程留痕（Full Traceability）** | 每次权限使用都必须记录在审计日志中，包含时间、操作、依据 |\n| **SELF-AUDIT 闭环** | 在六步流程的「复盘」阶段必须执行权限合规自检 |\n\n---\n\n## 2. 审计记录格式\n\n每一条权限使用记录遵循以下结构（YAM"
+          }
+        ]
+      },
+      {
+        "path": "permission_schema.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: permission_schema.md===\n# 权限声明格式规范 (Permission Schema)\n\n## 1. 设计哲学\n\n本规范遵循\"**默认拒绝 (Deny-by-Default)**\"的授权纪律。任何 AI 编码助手在进行权限声明时，必须明确列出所有需要访问的资源、目标、副作用和验证步骤。未明确声明的能力视为**拒绝执行**。\n\n核心原则：\n- **最小权限原则**：仅申请完成任务所必需的最小权限集合\n- **显式优于隐式**：所有权限必须在声明中显式列出，不接受隐式授权\n- **可验证性**：每项权限必须配有可执行的静态验证方法\n- **可审计性**：所有权限使用必须可追溯、可复盘\n\n---\n\n## 3. 权限声明格式 (Permission Manifest)\n\n权限声明使用 YAML 格式，文件命名为 `permission.yaml`，放置于项目根目录。\n\n### 3.1 顶层结构\n\n```yaml\nmanifest_version: \"1.0.0\"\nagent_id: \"<string>\"               # 助手唯一标识\ntask_id: \"<string>\"                 # 当前任务唯一标识\ncreated_at: \"<ISO8601>\"             # 声明创建时间\nexpires_at"
+          }
+        ]
+      },
+      {
+        "path": "permission_verifier.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: permission_verifier.py===\n\"\"\"\n权限验证器 (Permission Verifier)\n\n根据【物化模式】融合方案，将默认拒绝的授权纪律应用到 AI 编码助手的操作权限上。\n\n核心原则（来自父方案B）：\n    1. 默认拒绝 (Default Deny) - 无显式声明则拒绝\n    2. 最小权限 (Least Privilege) - 仅授予必要权限\n    3. 静态验证 (Static Verification) - 操作前声明与行为一致性检查\n    4. 显式确认 (Explicit Confirmation) - 敏感操作需用户确认\n\n工作流（融合父方案A的六步闭环）：\n    1. 分析请求 -> 识别所需权限\n    2. 声明对比 -> 检查代码行为是否超出声明\n    3. 静态扫描 -> 验证权限边界\n    4. 运行时确认 -> 敏感操作前提示\n    5. 审计记录 -> 记录所有权限使用\n    6. 自检复盘 -> SELF-AUDIT 验证合规性\n\n本模块仅依赖标准库，可被同一包内其他模块使用。\n\"\"\"\n\nfrom __future__ import annotations\n\nimport ast\nimport fnmatch\nimport hashlib\nimport json\nimport os"
+          }
+        ]
+      },
+      {
+        "path": "selftest.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: selftest.py===\n\"\"\"selftest.py — exercise real code paths from permission_verifier.py.\n\nSynthetic data is created inline. Exits 0 on success, 1 with a printed\nreason on the first failure encountered.\n\"\"\"\nfrom __future__ import annotations\n\nimport os\nimport sys\nimport tempfile\nimport traceback\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nif HERE not in sys.path:\n    sys.path.insert(0, HERE)\n\nfrom permission_verifier import (\n    PermissionAction,\n    PermissionDecision,\n    Permission,\n    PermissionRequest,\n    PermissionVerdict,\n    PermissionManifest,\n    StaticCodeScanner,\n   "
+          }
+        ]
+      }
+    ],
+    "path_pinned": 0
+  },
+  "files": {
+    "permission_audit.md": 4459,
+    "permission_schema.md": 6805,
+    "permission_verifier.py": 31253,
+    "selftest.py": 15572
+  },
+  "selftest": {
+    "exit_code": 0,
+    "stdout_tail": "============\n\n[测试 1] 合法读取 ./src/main.py\n  决策: allow | 已匹配授权：read:./*.py\n\n[测试 2] 越界读取 /etc/passwd\n  决策: deny | 默认拒绝：未找到匹配的授权（Default Deny）\n\n[测试 3] 尝试删除文件\n  决策: deny | 默认拒绝：未找到匹配的授权（Default Deny）\n\n[测试 4] 静态扫描危险源码\n  deny: 静态扫描：import subprocess at line 3\n  deny: 静态扫描：os.environ 写入 at line 8\n  deny: 静态扫描：os.remove() at line 6\n  deny: 静态扫描：subprocess.run() at line 7\n  deny: 静态扫描：eval() at line 9\n\n[测试 5] SELF-AUDIT\n  合规: False\n  授权数: 3\n  检查总数: 8\n  允许: 1 | 拒绝: 7 | 待确认: 0\n  问题: ['拒绝率过高 (87.5%)，可能授权清单不足']\n\n[测试 6] 人话清单解析\n  解析后授权数: 4\n    - read: ./src/\n    - write: ./output/\n    - execute: *\n    - network: //api.example.com\n\n======================================================================\n演示完成\n======================================================================\nSELFTEST OK — 14 checks passed\n",
+    "stderr_tail": ""
+  },
+  "fix_rounds": [
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "selftest.py",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "selftest.py",
+          "changed": true
+        }
+      ]
+    }
+  ],
+  "runnable": true,
+  "package_dir": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\materialize\\materialize-skillhub-devexpert-v1",
+  "value_note": "「可运行」只回答机主的「能跑得动」判据；不声称「比父本好」——那是对照实验的事（value_verified 恒 False）",
+  "when": "2026-10-07 20:52",
+  "model": "MiniMax-M3",
+  "evidence": "fuse-skillhub-devexpert-v5.json",
+  "round": 1,
+  "stem": "materialize-skillhub-devexpert-v1"
+}

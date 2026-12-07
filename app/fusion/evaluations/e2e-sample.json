@@ -1,0 +1,77 @@
+{
+  "when": "2026-10-04",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "max_completion_tokens": 32768,
+  "with_skeleton": "on",
+  "all_fixes_in_place": [
+    "skeleton_wired",
+    "json_repair",
+    "unfence",
+    "quote_escape_prompt_invariant",
+    "relocation_mark_stripped"
+  ],
+  "note": "分类口径见本文件模块 docstring；json_syntax 与 json_strict 必须分开",
+  "rounds": 8,
+  "distribution": {
+    "json_syntax": 4,
+    "json_strict": 1,
+    "content": 2,
+    "shape": 1
+  },
+  "records": [
+    {
+      "round": 1,
+      "outcome": "json_syntax",
+      "elapsed": 164.6,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 325 行第 26 列，字符 15180）。"
+    },
+    {
+      "round": 2,
+      "outcome": "json_strict",
+      "elapsed": 190.3,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'"
+    },
+    {
+      "round": 3,
+      "outcome": "json_syntax",
+      "elapsed": 178.3,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 29816 列，字符 29815）。"
+    },
+    {
+      "round": 4,
+      "outcome": "json_syntax",
+      "elapsed": 171.5,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 14673 列，字符 14672）。"
+    },
+    {
+      "round": 5,
+      "outcome": "content",
+      "elapsed": 163.6,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 12 处，未能重锚 38 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.753 quote='def parse(code: str) -> ast.Module: return ast.parse(code)'）；A/SKILL.md（avg=0.525 quote='def scan(code: str, declared: set) -> list[Finding]: findings += regex_extract(code); findings += ast_extract(code); # d'）；A/SKILL.md（avg=0.326 quote='### ⚠️ 两引擎必须并存 - regex 看直观动作 - AST 看真实动作 - diff 阶段暴露\"regex 漏、AST 中\"的能力缺口'）……。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一"
+    },
+    {
+      "round": 6,
+      "outcome": "content",
+      "elapsed": 197.0,
+      "detail": "FusionError: Empty or oversized text at result.profiles[1].capabilities[0].evidence[1].sha256（引用重锚定：修正 29 处，未能重锚 10 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.548 quote='SINKS = {\\n    \"open\": \"fs:read\", \"Path\": \"fs:read\", \"read_text\": \"fs:read\", \"read_bytes\": \"fs:read\",\\n    \"write_text\": \"'）；B/SKILL.md（avg=0.772 quote='def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\\n    nonce = secrets.token_hex(16)\\n    payl'）；B/SKILL.md（avg=0.703 quote="
+    },
+    {
+      "round": 7,
+      "outcome": "json_syntax",
+      "elapsed": 128.5,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 18336 列，字符 18335）。"
+    },
+    {
+      "round": 8,
+      "outcome": "shape",
+      "elapsed": 205.5,
+      "detail": "FusionError: 方案结构与约定不符（result.candidates[2].ablation_checks[0]）：缺少 ['expected_loss']；多出 ['baselines', 'success_criterion']。约定必填 ['expected_loss', 'removed_parent', 'task']（引用重锚定：修正 9 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='EVIDENCE_HARD = \"硬证据\"'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。"
+    }
+  ]
+}

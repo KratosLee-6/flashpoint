@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-07 15:15",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "outline-writer",
+  "b": "device-key-attestation",
+  "goal": "",
+  "rounds": 1,
+  "segment_retries": 2,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 27.2,
+      "detail": "AttributeError: 'str' object has no attribute 'get'"
+    }
+  ]
+}

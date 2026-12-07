@@ -1,0 +1,41 @@
+{
+  "calls": 2,
+  "retries": 1,
+  "blocks": [
+    {
+      "path": "signal_audit.py",
+      "attempts": 2,
+      "first_pass": false,
+      "failed": true,
+      "issues": [
+        "输出不完整"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [
+            "输出不完整"
+          ],
+          "path_pinned": false,
+          "finish_reason": "length",
+          "truncated": true,
+          "response_chars": 0,
+          "tool_calls": false
+        },
+        {
+          "attempt": 2,
+          "issues": [
+            "输出不完整"
+          ],
+          "path_pinned": false,
+          "finish_reason": "length",
+          "truncated": true,
+          "response_chars": 0,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "path_pinned": 0,
+  "json_mode": true
+}

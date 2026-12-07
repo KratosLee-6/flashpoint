@@ -1,0 +1,29 @@
+{
+  "id": "signal-delivery-audit-v1",
+  "kind": "gate",
+  "problem": "实现单文件「文本润色交付事件审计门禁」（派生切片，novel_extension）：对一批文本润色交付事件逐条定级并给出发布门禁。事件字段为 delivery_id、writer、terminal_id、owner、installed（字符串列表）、verify_passed、hash_matched、spot_checked。定级标签、字段语义、判定规则与优先级**全部以所附父包证据引文为准**，本契约故意不重复其内容；未附证据时本任务不可完成。",
+  "success_criterion": "对固定八事件输入：8 条全部获得证据引文定义的合法定级标签；各级计数精确为 SELF_TEST=1、SAME_OWNER=1、REPEAT=1、UNVERIFIED=3、VERIFIED=1、AUDITED=1；一票否决规则优先于验证规则（同 owner 已有 VERIFIED 的后续事件不得再判 VERIFIED）；publishable 名单（允许影响排序权重的级别）按输入顺序恰为 [\"d2\",\"d7\"]；每条结果含非空 rule_hit 说明；输入列表及其元素不得被修改；空输入返回空 results、空 publishable 与全零 counts。",
+  "artifact_paths": ["signal_delivery_audit.py"],
+  "interface_contract": {
+    "file": "signal_delivery_audit.py",
+    "entrypoint": "audit_deliveries(events)",
+    "input": "events 是 JSON 对象组成的列表，字段见 problem。",
+    "output": "返回 dict，含 results（列表，每项 {\"delivery_id\": str, \"level\": 合法定级标签, \"rule_hit\": 非空说明, \"publishable\": bool}）、counts（dict，键为全部合法定级标签、值为该级条数）、publishable（列表，按输入顺序）。level 的合法取值集合、counts 的键集合、publishable 的判定标准均以证据引文为准。",
+    "rules": [
+      "一票否决规则（证据引文中的三条零成本规则）优先于验证分级。",
+      "抽查只有在基础验证完全通过时才生效。",
+      "哈希不匹配 = 未经过真验证，无论 verify_passed 是否为真。",
+      "同 owner 是否已有 VERIFIED 按输入顺序处理（先到先得）。",
+      "空输入返回 {\"results\": [], \"counts\": {}, \"publishable\": []} 也合法，但 counts 为空对象时必须能被下游区分于「有标签全零」；本切片固定输入非空。"
+    ]
+  },
+  "acceptance_checks": [
+    "schema_shape",
+    "labels_valid",
+    "counts_exact",
+    "veto_rules_apply",
+    "verification_gate",
+    "publishable_exact",
+    "input_unchanged"
+  ]
+}

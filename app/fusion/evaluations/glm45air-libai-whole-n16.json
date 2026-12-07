@@ -1,0 +1,113 @@
+{
+  "when": "2026-10-09 23:11",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "thinking": "disabled",
+  "rounds": 16,
+  "split_segments": false,
+  "segment_retries": 0,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "shape",
+      "elapsed": 74.1,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 2 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 2,
+      "outcome": "shape",
+      "elapsed": 125.4,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 9 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 3,
+      "outcome": "shape",
+      "elapsed": 78.3,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 5 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 4,
+      "outcome": "shape",
+      "elapsed": 76.1,
+      "detail": "FusionError: 方案结构与约定不符（result.candidates[0]）：缺少 ['title']；多出 无。约定必填 ['ablation_checks', 'artifacts', 'blockers', 'contribution_a', 'contribution_b', 'direction_id', 'disposition', 'evaluation', 'expected_outcome', 'gaps_to_fill', 'new_mechanism', 'orientation', 'problem', 'rationale', 'title', 'workflow']（引用重锚定：修正 2 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 5,
+      "outcome": "shape",
+      "elapsed": 87.9,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 6 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 6,
+      "outcome": "shape",
+      "elapsed": 66.2,
+      "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 6 处，未能重锚 8 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.343 quote='六类信号分级：`SELF_TEST`（同一台机器自己跑通）、`SAME_OWNER`（同一个人多台机器跑通）、`REPEAT`（这台机器已经装过）、`UNVERIFIED`（跑了但没经过真验证）、`VERIFIED`（真装到机器 + ver'）；B/SKILL.md（avg=0.322 quote='权重涌现算法：`def _sat(n): return math.log1p(max(0.0, n))`（边际递减，刷1000个赞只会得到~7分）`def score(verified, like, save, comment, share'）；B/SKILL.md（avg=0.303 quote='三条零成本规则（防自己人刷）：规则①本终端自己跑自己（不算信号，权重0）"
+    },
+    {
+      "round": 7,
+      "outcome": "shape",
+      "elapsed": 77.6,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 1 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.081 quote='| D1 | 连接词密度 | 统计\"此外/然而/因此/综上所述/值得注意的是/总而言之/首先/其次/最后\" | >3 次/千字 → `[!]` |\\n| D2 | 句式同质化 | 连续 3 句以上完整\"主谓宾\"或\"不仅…而且…\"对称句 | 连'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 8,
+      "outcome": "shape",
+      "elapsed": 120.2,
+      "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 9 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.713 quote='强度 | 匹配场景 | 特征 | 人味浓度\\n---|---|---|---\\n**保守** | 学术论文、技术文档、法律文书、政务文件 | 仅删 AI 连接词与模板套话，不改句式结构、不注入口语 | 30-50%\\n**标准**（默认） | 自'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 9,
+      "outcome": "shape",
+      "elapsed": 85.9,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[1]）：缺少 无；多出 ['discard', 'reason']。约定必填 ['capabilities', 'coverage', 'dependencies', 'missing', 'parent', 'retention']（引用重锚定：修正 2 处，未能重锚 2 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.075 quote='李白.Skill:润色专家 检测并消除中文文本中的AI生成痕迹，将生硬的机器输出转化为自然流畅的人类文笔。'）；A/SKILL.md（avg=0.075 quote='李白.Skill:润色专家 检测并消除中文文本中的AI生成痕迹，将生硬的机器输出转化为自然流畅的人类文笔。'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 10,
+      "outcome": "shape",
+      "elapsed": 83.2,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 10 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 11,
+      "outcome": "shape",
+      "elapsed": 71.5,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 4 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 12,
+      "outcome": "shape",
+      "elapsed": 82.6,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 3 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 13,
+      "outcome": "shape",
+      "elapsed": 103.3,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 6 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 14,
+      "outcome": "shape",
+      "elapsed": 61.2,
+      "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 2 处，未能重锚 4 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.825 quote='三条零成本规则（防自己人刷）\\n| 规则 | 触发条件 | 一票否决 |\\n|---|---|---|\\n| **规则①** 本终端自己跑自己 | `terminal_id == owner == 这次执行` | 不算信号（权重 0）|\\n| **'）；B/SKILL.md（avg=0.765 quote='六类信号分级\\n| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\\n|---|---|---|---|\\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|'）；A/SKILL.md（avg=0.079 quote='| D1 | 连接词密度 | 统计\"此外/然而/因此/综上所述/值得注意的是/总而言之/首先/其次"
+    },
+    {
+      "round": 15,
+      "outcome": "shape",
+      "elapsed": 115.5,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 7 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 16,
+      "outcome": "shape",
+      "elapsed": 77.5,
+      "detail": "FusionError: A candidate with blockers must be blocked or not_recommended（引用重锚定：修正 3 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    }
+  ]
+}

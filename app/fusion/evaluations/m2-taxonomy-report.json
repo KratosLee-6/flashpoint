@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-30",
+  "taxonomy": {
+    "1": "比 A 好",
+    "2": "比 B 好",
+    "3": "与 A、B 都无关，但可用",
+    "4": "比 A 和 B 都好",
+    "5": "不可用，有缺失，需要 AI 补足"
+  },
+  "supersedes": "36 号文 M2-3 的「融合 ≥7/10 题占优 × ≥2 对成立」门槛——它只计第 1/2/4 类",
+  "thresholds": {
+    "tie_margin": 0.3,
+    "unusable_margin": 0.3
+  },
+  "caveat": "数值来自 glm-4.7 自评，存在同源偏差；正式判定仍需机主/领域人审（E6）。",
+  "pairs": {
+    "defense-pair": {
+      "tasks": 10,
+      "scores": {
+        "A_only": 5.8,
+        "B_only": 5.9,
+        "mechanical_concatenation": 5.6,
+        "model_only": 5.3,
+        "fusion": 5.8,
+        "fusion_without_A": 6.1,
+        "fusion_without_B": 6
+      },
+      "wins": {
+        "B_only": 4,
+        "A_only": 5,
+        "fusion": 1
+      },
+      "categories": [
+        3
+      ],
+      "fusion_wins": 1,
+      "ablations": {
+        "fusion_without_A": 6.1,
+        "fusion_without_B": 6
+      },
+      "ablation_beats_both": [
+        "fusion_without_A",
+        "fusion_without_B"
+      ],
+      "verdict": "融合无总分优势；单臂各有所长（A 拿 5 题、B 拿 4 题最高），融合臂均衡但少顶尖"
+    },
+    "sandbox-pair": {
+      "tasks": 10,
+      "scores": {
+        "A_only": 5.7,
+        "B_only": 5.9,
+        "mechanical_concatenation": 5.7,
+        "model_only": 5.7,
+        "fusion": 5,
+        "fusion_without_A": 5.9,
+        "fusion_without_B": 5
+      },
+      "wins": {
+        "A_only": 8,
+        "B_only": 2
+      },
+      "categories": [
+        5
+      ],
+      "fusion_wins": 0,
+      "ablations": {
+        "fusion_without_A": 5.9,
+        "fusion_without_B": 5
+      },
+      "ablation_beats_both": [],
+      "verdict": "融合臂低于单臂（-0.9）——本对上融合无增益甚至有害；消融臂同样低，方案描述质量本身不足"
+    },
+    "huayu-retest": {
+      "tasks": 10,
+      "scores": {
+        "A_only": 7.1,
+        "B_only": 7.8,
+        "mechanical_concatenation": 7.7,
+        "model_only": 7.1,
+        "fusion": 7.8,
+        "fusion_without_A": 7.6,
+        "fusion_without_B": 6.8
+      },
+      "wins": {
+        "A_only": 4,
+        "B_only": 4,
+        "mechanical_concatenation": 1,
+        "fusion_without_A": 1
+      },
+      "categories": [
+        1
+      ],
+      "fusion_wins": 0,
+      "ablations": {
+        "fusion_without_A": 7.6,
+        "fusion_without_B": 6.8
+      },
+      "ablation_beats_both": [],
+      "verdict": "融合=最强单臂（built_skill 形态），比第一轮 4/6 vs 5/6 的差距消失；但未超越"
+    }
+  }
+}

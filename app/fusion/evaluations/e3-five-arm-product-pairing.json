@@ -1,0 +1,281 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 3,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "records": [
+    {
+      "arm": "pairing",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "cross_platform_io_hardening",
+          "purpose": "解决跨平台环境下的IO误报与权限控制失效问题，确保路径/编码识别精准且系统权限降级如实告知用户"
+        },
+        "directions": [
+          {
+            "title": "io_parameter_disambiguation",
+            "new_mechanism": "采用 ast.literal_eval 或 inspect 解析 open(image_path, \"rb\") 与 read_text(encoding=\"utf-8\") 的调用签名，结合 if platform.system() == \"Windows\": 分支精准分离路径参数与模式/编码参数，消除误报",
+            "from_a": "Regex 模式：「open(image_path, \"rb\")」把 \"rb\" 当路径误报；把编码名 \"utf-8\" 当路径误报",
+            "from_b": "if platform.system() == \"Windows\":",
+            "steps": [
+              "替换针对 open/read_text 的纯 Regex 匹配为 AST 树解析，提取第2个位置参数或 encoding 关键字参数",
+              "在 AST 节点校验时，注入 platform.system() 判断，将模式('rb')与编码('utf-8')加入对应平台的白名单过滤",
+              "仅对未被白名单过滤的变量参数进行路径存在性(if pem_path.exists())校验"
+            ],
+            "artifacts": [
+              {
+                "path": "io_param_disambiguator.py",
+                "purpose": "提供基于AST的IO参数精准提取与过滤机制，消除模式/编码参数被误判为路径的误报"
+              }
+            ]
+          },
+          {
+            "title": "permission_downgrade_transparency",
+            "new_mechanism": "在执行 chmod(0o600) 前通过 if platform.system() == \"Windows\": 检测系统，若为Windows则调用 icacls 并触发降级通道如实告知用户，否则正常执行 chmod",
+            "from_a": "requests.get([api_url]) args 是 List 不应按字符串处理（引申为：API 参数类型必须与底层系统能力对齐，不可假装支持）",
+            "from_b": "降级通道必须如实告知用户；必须用 icacls；if platform.system() == \"Windows\":",
+            "steps": [
+              "封装 set_strict_permission(file_path) 函数，内含 if platform.system() == \"Windows\": 分支",
+              "Windows 分支内调用 icacls 命令赋权，并返回降级标识 downgrade_triggered=True",
+              "若 downgrade_triggered 为 True，必须通过显式日志或 UI 抛出警告：降级通道必须如实告知用户，不能假装有保护",
+              "非 Windows 分支正常调用 chmod(0o600)"
+            ],
+            "artifacts": [
+              {
+                "path": "permission_downgrade_handler.py",
+                "purpose": "封装跨平台严格权限设置逻辑，保证Windows下调用icacls并强制向用户透明告知降级状态"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "io_parameter_disambiguation",
+            "new_ratio": 0.182,
+            "parent_ratio": 0.818,
+            "markers": 11,
+            "specificity": 8.63,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "inspect",
+              "literal_eval"
+            ]
+          },
+          {
+            "title": "permission_downgrade_transparency",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 5,
+            "specificity": 8.25,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.091,
+        "mean_parent_ratio": 0.909,
+        "mean_specificity": 8.44,
+        "artifacts_ok_rate": 1.0,
+        "name": "cross_platform_io_hardening"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 21.8
+    },
+    {
+      "arm": "pairing",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "ctx_aware_path_constraint_resolver",
+          "purpose": "解决静态分析中因混淆上下文（如将模式字符串或编码误认为路径）导致的误报，以及跨平台环境下约束失效或不一致的问题"
+        },
+        "directions": [
+          {
+            "title": "参数上下文注入与条件过滤",
+            "new_mechanism": "结合 A 的 `open(image_path, \"rb\")` / `read_text(encoding=\"utf-8\")` 的参数位置证据与 B 的 `if platform.system() == \"Windows\":` / `if pem_path.exists():` 条件检查，建立 `ctx_filter` 函数：在 AST 解析阶段识别函数签名的非路径参数（如 mode 或 encoding），并在命中时注入 B 的前置条件检查（如 exists() 或平台判断）作为过滤条件",
+            "from_a": "A的Regex模式误报机制：把 'rb' 当路径 / 把 'utf-8' 当路径",
+            "from_b": "B的条件机制：if platform.system() == 'Windows': / if pem_path.exists():",
+            "steps": [
+              "提取 A 中 `open` 和 `read_text` 的完整函数签名，标记第 2 个及关键字参数为非路径上下文",
+              "在 AST 访问器中，若正则匹配到非路径上下文的字符串（如 'rb', 'utf-8'），降级其作为路径的置信度",
+              "在路径推断分支前，强制插入 B 的条件检查（如 `pem_path.exists()`）作为执行守卫",
+              "对受平台约束的路径操作，包裹 `if platform.system() == 'Windows':` 条件块以消除跨平台误报"
+            ],
+            "artifacts": [
+              {
+                "path": "ctx_aware_path_filter.py",
+                "purpose": "实现基于参数签名上下文过滤与前置条件注入的扫描逻辑，消除模式字符串误判为路径的误报"
+              }
+            ]
+          },
+          {
+            "title": "跨平台约束降级与修正",
+            "new_mechanism": "利用 B 的 `icacls` 约束机制修正 A 中 `requests.get([api_url])` 的类型约束错位，并将 B 的 `降级通道必须如实告知用户` 转化为针对 `chmod(0o600)` 在 Windows 平台失效的硬性替换规则（`apply_win_acl`），确保约束在不同平台下不假装生效",
+            "from_a": "A的类型约束机制：requests.get([api_url]) args 是 List 不应按字符串处理",
+            "from_b": "B的约束机制：必须用 icacls / 降级通道必须如实告知用户",
+            "steps": [
+              "识别 A 中 List 被误作 String 处理的约束错位，阻断基于字符串的路径推断",
+              "拦截 POSIX 语义的权限约束（如 `chmod(0o600)`），当运行环境命中 `platform.system() == 'Windows'` 时，自动替换为 B 的 `icacls` 调用",
+              "若 icacls 执行失败或环境不支持，触发 B 的降级通道机制，向 stderr 显式输出警告：'降级通道：文件权限未实际收窄，当前仍为 -rw-r--r--'",
+              "确保 A 的两引擎并存时，约束引擎的优先级高于纯模式匹配引擎"
+            ],
+            "artifacts": [
+              {
+                "path": "cross_platform_acl_fallback.py",
+                "purpose": "处理跨平台约束失效，实现 icacls 替代 chmod 逻辑及诚实的降级通知机制"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "参数上下文注入与条件过滤",
+            "new_ratio": 0.077,
+            "parent_ratio": 0.923,
+            "markers": 13,
+            "specificity": 6.85,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "ctx_filter"
+            ]
+          },
+          {
+            "title": "跨平台约束降级与修正",
+            "new_ratio": 0.143,
+            "parent_ratio": 0.857,
+            "markers": 7,
+            "specificity": 5.63,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "apply_win_acl"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.11,
+        "mean_parent_ratio": 0.89,
+        "mean_specificity": 6.24,
+        "artifacts_ok_rate": 0.5,
+        "name": "ctx_aware_path_constraint_resolver"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 25.5
+    },
+    {
+      "arm": "pairing",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "regex_context_constraint_resolver",
+          "purpose": "解决正则表达式静态扫描中因忽略上下文条件与系统约束而导致的误报问题，通过结合运行时条件判断与系统特定约束来修正扫描逻辑"
+        },
+        "directions": [
+          {
+            "title": "context_aware_regex_filter",
+            "new_mechanism": "validate_open_args(pattern, context_condition)：在匹配「open(image_path, \"rb\")」或「read_text(encoding=\"utf-8\")」后，附加 `if platform.system() == \"Windows\":` 或 `if pem_path.exists():` 作为前置条件判断，过滤掉不符合上下文的误报",
+            "from_a": "Regex 模式：「open(image_path, \"rb\")」与把编码名 \"utf-8\" 当路径的误报",
+            "from_b": "if platform.system() == \"Windows\": 与 if pem_path.exists():",
+            "steps": [
+              "提取A中误报的正则匹配项（如把rb或utf-8当路径的节点）",
+              "在AST中向上查找该匹配项是否被B中的条件机制（如platform检查或path.exists检查）所包裹",
+              "若未包裹且参数位置明显属于模式或编码（如第二参数为rb/utf-8），则标记为误报并剔除"
+            ],
+            "artifacts": [
+              {
+                "path": "context_aware_filter.py",
+                "purpose": "实现结合条件表达式的上下文感知正则扫描与误报过滤逻辑"
+              }
+            ]
+          },
+          {
+            "title": "constraint_based_api_correction",
+            "new_mechanism": "enforce_os_constraints(api_call, os_rule)：当检测到requests.get传入List或chmod调用时，根据约束机制降级或替换API，如强制替换为icacls并如实发出降级通知",
+            "from_a": "requests.get([api_url]) args是List不应按字符串处理，以及模块函数必须排在对象方法之前",
+            "from_b": "降级通道必须如实告知用户，以及Windows上必须用icacls",
+            "steps": [
+              "扫描代码定位A中的违规API调用（如requests.get传List或使用chmod/os.path.exists）",
+              "应用B中的约束：将chmod替换为icacls，将os.path.exists重构为p.exists，并在降级通道注入如实告知用户的告警逻辑",
+              "对于类型约束错误（如List当字符串），插入类型校验断言或转换逻辑"
+            ],
+            "artifacts": [
+              {
+                "path": "constraint_enforcer.py",
+                "purpose": "根据系统约束与API规范自动修正违规调用并注入降级通知逻辑"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "context_aware_regex_filter",
+            "new_ratio": 0.231,
+            "parent_ratio": 0.769,
+            "markers": 13,
+            "specificity": 7.1,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "context_condition",
+              "pattern",
+              "validate_open_args"
+            ]
+          },
+          {
+            "title": "constraint_based_api_correction",
+            "new_ratio": 1.0,
+            "parent_ratio": 0.0,
+            "markers": 3,
+            "specificity": 8.26,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "api_call",
+              "enforce_os_constraints",
+              "os_rule"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.616,
+        "mean_parent_ratio": 0.385,
+        "mean_specificity": 7.68,
+        "artifacts_ok_rate": 0.5,
+        "name": "regex_context_constraint_resolver"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 21.7
+    }
+  ],
+  "material_fingerprint": "093249adf214a257102dd7d8108d40caffcc3974e5edf82c79146bb2bffa4586"
+}

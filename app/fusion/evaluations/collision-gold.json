@@ -1,0 +1,266 @@
+{
+  "package_count": 9,
+  "pair_count": 36,
+  "candidate_total": 168,
+  "usable_candidates": 147,
+  "pairs_without_usable": 6,
+  "anchored_share": 0.875,
+  "degenerate_share": 0.9048,
+  "signature_collisions": 0,
+  "frontmatter_side_rate": 0.0,
+  "frontmatter_candidate_count": 0,
+  "pairs": [
+    {
+      "a": "evidence-collector",
+      "b": "outline-writer",
+      "candidates": 2,
+      "unanchored": 0,
+      "degenerate": 2
+    },
+    {
+      "a": "evidence-collector",
+      "b": "anti-cheat-scoring",
+      "candidates": 3,
+      "unanchored": 1,
+      "degenerate": 4
+    },
+    {
+      "a": "evidence-collector",
+      "b": "ast-static-scan-arch",
+      "candidates": 2,
+      "unanchored": 0,
+      "degenerate": 2
+    },
+    {
+      "a": "evidence-collector",
+      "b": "consent-default-deny",
+      "candidates": 8,
+      "unanchored": 0,
+      "degenerate": 8
+    },
+    {
+      "a": "evidence-collector",
+      "b": "device-key-attestation",
+      "candidates": 5,
+      "unanchored": 2,
+      "degenerate": 6
+    },
+    {
+      "a": "evidence-collector",
+      "b": "flashpoint-defense-suite",
+      "candidates": 7,
+      "unanchored": 1,
+      "degenerate": 8
+    },
+    {
+      "a": "evidence-collector",
+      "b": "package-permission-design",
+      "candidates": 6,
+      "unanchored": 0,
+      "degenerate": 6
+    },
+    {
+      "a": "evidence-collector",
+      "b": "sandbox-design-discipline",
+      "candidates": 6,
+      "unanchored": 1,
+      "degenerate": 6
+    },
+    {
+      "a": "outline-writer",
+      "b": "anti-cheat-scoring",
+      "candidates": 0,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "ast-static-scan-arch",
+      "candidates": 0,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "consent-default-deny",
+      "candidates": 0,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "device-key-attestation",
+      "candidates": 0,
+      "unanchored": 1,
+      "degenerate": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "flashpoint-defense-suite",
+      "candidates": 0,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "package-permission-design",
+      "candidates": 0,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "sandbox-design-discipline",
+      "candidates": 1,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "ast-static-scan-arch",
+      "candidates": 2,
+      "unanchored": 0,
+      "degenerate": 2
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "consent-default-deny",
+      "candidates": 8,
+      "unanchored": 0,
+      "degenerate": 8
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "device-key-attestation",
+      "candidates": 4,
+      "unanchored": 3,
+      "degenerate": 6
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "flashpoint-defense-suite",
+      "candidates": 6,
+      "unanchored": 2,
+      "degenerate": 8
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "package-permission-design",
+      "candidates": 6,
+      "unanchored": 0,
+      "degenerate": 6
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "sandbox-design-discipline",
+      "candidates": 6,
+      "unanchored": 1,
+      "degenerate": 6
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "consent-default-deny",
+      "candidates": 8,
+      "unanchored": 0,
+      "degenerate": 8
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "device-key-attestation",
+      "candidates": 1,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "flashpoint-defense-suite",
+      "candidates": 8,
+      "unanchored": 0,
+      "degenerate": 8
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "package-permission-design",
+      "candidates": 6,
+      "unanchored": 0,
+      "degenerate": 6
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "sandbox-design-discipline",
+      "candidates": 1,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "device-key-attestation",
+      "candidates": 5,
+      "unanchored": 2,
+      "degenerate": 6
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "flashpoint-defense-suite",
+      "candidates": 7,
+      "unanchored": 1,
+      "degenerate": 8
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "package-permission-design",
+      "candidates": 6,
+      "unanchored": 0,
+      "degenerate": 6
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "sandbox-design-discipline",
+      "candidates": 6,
+      "unanchored": 1,
+      "degenerate": 6
+    },
+    {
+      "a": "device-key-attestation",
+      "b": "flashpoint-defense-suite",
+      "candidates": 7,
+      "unanchored": 2,
+      "degenerate": 8
+    },
+    {
+      "a": "device-key-attestation",
+      "b": "package-permission-design",
+      "candidates": 6,
+      "unanchored": 1,
+      "degenerate": 6
+    },
+    {
+      "a": "device-key-attestation",
+      "b": "sandbox-design-discipline",
+      "candidates": 6,
+      "unanchored": 2,
+      "degenerate": 6
+    },
+    {
+      "a": "flashpoint-defense-suite",
+      "b": "package-permission-design",
+      "candidates": 6,
+      "unanchored": 0,
+      "degenerate": 6
+    },
+    {
+      "a": "flashpoint-defense-suite",
+      "b": "sandbox-design-discipline",
+      "candidates": 1,
+      "unanchored": 0,
+      "degenerate": 0
+    },
+    {
+      "a": "package-permission-design",
+      "b": "sandbox-design-discipline",
+      "candidates": 1,
+      "unanchored": 0,
+      "degenerate": 0
+    }
+  ]
+}

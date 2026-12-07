@@ -1,0 +1,15 @@
+{
+ "id": "constraint-consent-bridge",
+ "kind": "gate",
+ "problem": "实现单文件「约束预检 + 负面断言门」（派生切片）：输入包权限声明 manifest 与静态扫描结果 scan，先按一组约束规则预检 permissions（不合法的字段形态产生明确错误），再依据扫描结果生成负面断言的展示行与最终安装决策。约束规则的具体内容（哪些 glob 形态非法、双星通配符的边界要求）、critical 扫描结果下的决策结构（含是否允许覆盖）、负面断言行的逐字标注格式，全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+ "success_criterion": "对冻结判分器内的固定输入：裸点、点对点与裸分隔符形态的路径字段被列入错误；双星通配符不满足边界要求的形态被列入错误而满足要求的形态不报错；扫描含 critical 项时最终决策为拒绝且带不可覆盖标记；负面断言中已核验与未核验的呈现为两种不同的逐字标注；输入对象不得被修改。",
+ "artifact_paths": ["constraint_consent_bridge.py"],
+ "interface_contract": {
+  "file": "constraint_consent_bridge.py",
+  "entrypoint": "bridge_consent(manifest, scan)",
+  "input": "manifest 是 dict（含 permissions、claims_neg 等键）；scan 是 dict（含 critical、verified_neg 等键）或 None。",
+  "output": "返回 dict，含 errors（列表）、lines（字符串列表）、status（字符串）、以及与覆盖许可相关的字段。各字段取值与判定条件只以证据引文为准。"
+ },
+ "falsifiability": "对空骨架实现判分器必须全项 FAIL；跳过约束预检、或 critical 时允许覆盖的骨架实现必须至少两项 FAIL。",
+ "note": "v2 切片（48号文 V2 批次，包对 flashpoint-defense-suite × consent-default-deny，碰撞 collide-fds-cdp-20261113 B 向 novel_extension）。"
+}

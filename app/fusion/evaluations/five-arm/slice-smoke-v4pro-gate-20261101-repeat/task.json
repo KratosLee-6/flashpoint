@@ -1,0 +1,14 @@
+{
+  "when": "2026-11-01 23:42:20",
+  "arm": "independent_C",
+  "relationship": "independent_new_skill",
+  "slice_id": "version-gate-v1",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "max_tokens": 32768,
+  "json_mode": true,
+  "grader_sha256": "86e3baeb9da9f37a8f8076e44afa6ea17e7c8b1e1b9bad6062e7ff112abfa6f4",
+  "manifest_sha256": "f3e9bfce4360f3ee7e8b5a424bba824816069560d50143221804eff62d550eee",
+  "parent_roots_passed": true,
+  "note": "a_root/b_root 传入真实父包根，验证独立 C 不注入父包白名单"
+}

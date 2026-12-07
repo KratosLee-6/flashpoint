@@ -1,0 +1,819 @@
+{
+  "when": "2026-10-07 19:08",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "libai",
+  "b": "anti-cheat-scoring",
+  "goal": "把防刷信号计分的阈值与申诉纪律，用到中文润色质量的门禁上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "accepted",
+      "elapsed": 183.685,
+      "segments": {
+        "mode": "split_segments",
+        "segment_retries": 3,
+        "measure_all": true,
+        "blocks": [
+          {
+            "tag": "profiles:A",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "profiles:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "direction_reviews:all",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false
+          },
+          {
+            "tag": "candidates:A",
+            "attempts": 4,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:C",
+            "attempts": 2,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 1,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 0
+          }
+        ],
+        "calls": 10,
+        "retries": 4
+      },
+      "reanchor": {
+        "applied": true,
+        "fixed": 0,
+        "relocation_marks_removed": 0,
+        "rejected": []
+      },
+      "spark": {
+        "version": "spark-read-v2",
+        "classes": {
+          "beats_A": "比 A 好",
+          "beats_B": "比 B 好",
+          "independent_usable": "与 A、B 无关但可用",
+          "beats_both": "比 A 和 B 都好",
+          "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+        },
+        "claimed_classes": [
+          "needs_ai_fill"
+        ],
+        "claimed_class_labels": [
+          "不可用，有缺失，需要 AI 补足"
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "title": "防刷信号驱动的文本质量门禁系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "融合防刷信号计分与中文润质量门禁，创建可量化的文本质量评估系统",
+            "gaps_to_fill": [
+              "需要建立防刷信号与文本质量维度的映射关系",
+              "需要设计权重涌现机制来平衡不同信号类型",
+              "需要开发验证流程确保改写结果的真实性"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 4,
+              "marker_count": 6,
+              "min_denominator": 8,
+              "novelty_raw": 0.667,
+              "note": "标识符只有 6 个（门槛 8）——新颖比率不可测，但确有 4 个新标识符、2 个来自母包（绝对计数不受分母影响）"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.416,
+              "a": {
+                "checkable": 6,
+                "hits": 5,
+                "ratio": 0.833,
+                "note": ""
+              },
+              "b": {
+                "checkable": 3,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "audience",
+                  "checks",
+                  "deliverables"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          },
+          {
+            "orientation": "B",
+            "title": "防刷信号驱动的文本质量门禁系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "需要将B的防刷信号计分与阈值机制适配到A的文本质量门禁系统中，但现有材料不足以完成完整融合",
+            "gaps_to_fill": [
+              "需要将B的六类信号分级（SELF_TEST/SAME_OWNER/REPEAT/UNVERIFIED/VERIFIED/AUDITED）映射到A的文本质量评估体系中",
+              "需要设计权重涌现机制如何应用于文本质量评分，而非社交信号",
+              "需要将B的三条零成本规则（本终端自己跑自己、同owner多台机器、这台机器已经装过）适配到文本质量场景",
+              "需要定义文本质量的'真装到机器上跑起来'的等效行为"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.2,
+              "a": {
+                "checkable": 5,
+                "hits": 2,
+                "ratio": 0.4,
+                "note": ""
+              },
+              "b": {
+                "checkable": 3,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "deliverables"
+                ],
+                "shared_axes": [],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          },
+          {
+            "orientation": "C",
+            "title": "信号驱动的文本质量评估系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "结合防刷信号计分机制与中文润质量门控系统，创建新的质量评估框架",
+            "gaps_to_fill": [
+              "需要定义防刷信号如何映射到文本质量指标",
+              "需要建立信号权重与文本质量分数的转换算法",
+              "需要开发信号验证与文本质量关联的验证机制"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.357,
+              "a": {
+                "checkable": 7,
+                "hits": 5,
+                "ratio": 0.714,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "deliverables"
+                ],
+                "shared_axes": [],
+                "unattested_evidence": 1
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          }
+        ],
+        "needs_ai_fill": [
+          "防刷信号驱动的文本质量门禁系统",
+          "防刷信号驱动的文本质量门禁系统",
+          "信号驱动的文本质量评估系统"
+        ],
+        "candidates_with_risks": 0,
+        "capability_linkage": {
+          "checked": true,
+          "shared_axes": [
+            "checks",
+            "conditions",
+            "constraints",
+            "evidence_refs"
+          ],
+          "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+        "verified": false,
+        "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+      },
+      "result": {
+        "profiles": [
+          {
+            "parent": "A",
+            "capabilities": [
+              {
+                "claim": "AI痕迹检测与诊断能力",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 257,
+                    "end_line": 259,
+                    "quote": "- **第一步 脚本取证**：执行 `python scripts/detect.py <文件路径> --json`（省略路径则从 stdin 读），解析 `categories`（16 类词/句式计数）、`punctuation`（4 项标点）、`word_count`、`ai_probability`、`ai_level`。\n\n- **第二步 七维定论**：脚本只给词/句式计数，测不出结构与内容维度；D1–D7 必须逐项定论（**禁止仅给综合评分**），表与「脚本 ↔ 维度映射」见 `resources/diagnosis.md`。输出格式 `D{n}: [x]/[!] — 证据：xxx`，附风险定级（低/中/高）与改写方向。",
+                    "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+                  },
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 259,
+                    "end_line": 260,
+                    "quote": "- **第二步 七维定论**：脚本只给词/句式计数，测不出结构与内容维度；D1–D7 必须逐项定论（**禁止仅给综合评分**），表与「脚本 ↔ 维度映射」见 `resources/diagnosis.md`。输出格式 `D{n}: [x]/[!] — 证据：xxx`，附风险定级（低/中/高）与改写方向。",
+                    "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+                  }
+                ]
+              },
+              {
+                "claim": "分层改写与质量闭环控制",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "README.md",
+                    "start_line": 17,
+                    "end_line": 17,
+                    "quote": "- **四步质控闭环**：检测诊断→执行改写→自检验收→交付结果，每步可追溯验收",
+                    "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+                  },
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 287,
+                    "end_line": 302,
+                    "quote": "**2.1 改写入口——四步排雷法（必须执行）**：\n\n\n\n| 步骤 | 操作 | 方法 |\n\n|---|---|---|\n\n| **1 搜黑话** | 全局搜索 | 找「赋能/闭环/底层逻辑/深刻/交织/画卷/交响乐/总而言之/综上所述」；搜到一个，用具体名词/动词替换一个 |\n\n| **2 切长句** | 拆定语 | 「的」字超长定语（3 个以上）从「的」处切断；删「在……的过程中」「进行了……的讨论」等翻译腔框架 |\n\n| **3 加泥土** | 注入具象 | 最干瘪处加入具体物品（「一杯冷掉的咖啡」）或微小动作（「叹了口气」），每 500 字至少 1 处 |\n\n| **4 保血肉** | 止血检查 | 通读：口语、孩子气口吻、动作描写、场景细节、语气词——一个不丢；只砍「虚」的，不碰「实」的 |\n",
+                    "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+                  }
+                ]
+              },
+              {
+                "claim": "文体智能适配与润色强度控制",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "README.md",
+                    "start_line": 25,
+                    "end_line": 25,
+                    "quote": "- **文体智能适配**：三档强度（保守/标准/激进）× 文体浓度对照（网文/社交 100% → 学术/政务 30%），口径见 `SKILL.md` 的「1.2 润色强度自动匹配」",
+                    "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+                  },
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 233,
+                    "end_line": 241,
+                    "quote": "| 强度 | 匹配场景 | 特征 | 人味浓度 |\n\n|---|---|---|---|\n\n| **保守** | 学术论文、技术文档、法律文书、政务文件 | 仅删 AI 连接词与模板套话，不改句式结构、不注入口语 | 30-50% |\n\n| **标准**（默认） | 自媒体、职场汇报、日常沟通、公关稿件 | 完整去 AI 味清单，适度口语化，保留原文核心结构 | 50-70% |\n\n| **激进** | 创意写作、小说、散文、社交媒体帖子 | 可大幅调整视角/句式/段落，注入强烈个人语气 | 100% |",
+                    "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "AI痕迹检测与诊断能力",
+                "分层改写与质量闭环控制",
+                "文体智能适配与润色强度控制"
+              ],
+              "discard": [
+                "纯LLM模式降级方案",
+                "完整规则集与示例库",
+                "A模式复盘沉淀"
+              ],
+              "reason": "保留核心检测、改写与质量控制能力；舍弃降级方案和完整规则集以简化流程，保留轻量级润色核心"
+            },
+            "dependencies": [
+              "Python ≥3.8环境",
+              "resources/diagnosis.md",
+              "resources/rewrite-playbook.md",
+              "resources/qa-delivery.md"
+            ],
+            "missing": [
+              "Context coverage A: 9 omitted text files, 0 unparsed files, 0 excluded entries.",
+              "Context references A: 3 unresolved literal references in selected files; inspect the reference inventory, do not assume dependency closure."
+            ],
+            "coverage": "partial"
+          },
+          {
+            "parent": "B",
+            "capabilities": [
+              {
+                "claim": "六类信号分级系统：SELF_TEST、SAME_OWNER、REPEAT、UNVERIFIED、VERIFIED、AUDITED",
+                "basis": "declared",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 64,
+                    "end_line": 71,
+                    "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              },
+              {
+                "claim": "权重涌现机制：通过边际递减函数防止刷量行为",
+                "basis": "declared",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 75,
+                    "end_line": 90,
+                    "quote": "python\nimport math\n\ndef _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )\n",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              },
+              {
+                "claim": "三条零成本规则：防止自己人刷的结构性防刷机制",
+                "basis": "declared",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 100,
+                    "end_line": 108,
+                    "quote": "| 规则 | 触发条件 | 一票否决 |\n|---|---|---|\n| **规则①** 本终端自己跑自己 | `terminal_id == owner == 这次执行` | 不算信号（权重 0）|\n| **规则②** 同 owner 多台机器 | 同一 owner 已有 VERIFIED | 不算\"新独立用户\" |\n| **规则③** 这台机器已经装过 | `installed[]` 里有这个包 | 不算信号 |",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "六类信号分级系统",
+                "权重涌现机制",
+                "三条零成本规则"
+              ],
+              "discard": [
+                "30个攻击场景验证",
+                "权重从数据涌现的算法实现",
+                "防刷层断言"
+              ],
+              "reason": "保留信号分级和权重涌现的核心机制，这些是防刷系统的关键组成部分；舍弃具体的攻击场景验证和算法实现细节，因为这些不是防刷系统的核心概念，且在融合方案中可能需要重新设计"
+            },
+            "dependencies": [],
+            "missing": [
+              "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+            ],
+            "coverage": "partial"
+          }
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "direction_id": "c1",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "融合防刷信号计分与中文润质量门禁，创建可量化的文本质量评估系统"
+            },
+            "gaps_to_fill": [
+              "需要建立防刷信号与文本质量维度的映射关系",
+              "需要设计权重涌现机制来平衡不同信号类型",
+              "需要开发验证流程确保改写结果的真实性"
+            ],
+            "title": "防刷信号驱动的文本质量门禁系统",
+            "problem": "将防刷信号计分的阈值与申诉纪律应用到中文润色质量门禁上，建立可量化、防刷的文本质量评估体系",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "提供四步质控闭环（检测诊断→执行改写→自检验收→交付结果）和分层改写方法",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "README.md",
+                  "start_line": 17,
+                  "end_line": 17,
+                  "quote": "- **四步质控闭环**：检测诊断→执行改写→自检验收→交付结果，每步可追溯验收",
+                  "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 169,
+                  "end_line": 169,
+                  "quote": "**执行节奏（五拍）**：①读地形（步骤0 + 1.1–1.3：先读体裁、读者、约束）②复现（1.4：先跑检测拿真实证据）③最小编辑（步骤2：只动 AI 味那几处，明确「不碰什么」）④验证（步骤3：重跑质检给数值）⑤收尾（步骤4：清临时产物 + 带诊断数值与未改断言）。",
+                  "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "提供六类信号分级算法和权重涌现机制，让数据自己回答哪种行为最能在事后预测\"真的有人装\"",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 64,
+                  "end_line": 71,
+                  "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 78,
+                  "end_line": 90,
+                  "quote": "def _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "new_mechanism": "结合A的文本质量评估维度与B的信号分级机制，创建文本质量防刷门禁系统。使用六类信号分级（SELF_TEST/SAME_OWNER/REPEAT/UNVERIFIED/VERIFIED/AUDITED）来评估文本改写过程的真实性，通过权重涌现机制确定各质量维度的权重，建立可量化的文本质量评分体系，并应用三条零成本规则防止刷分行为。",
+            "workflow": [
+              "1. 文本输入与质量诊断：使用A的七维定论表评估原文AI痕迹",
+              "2. 信号采集：记录改写过程中的各类行为信号（如编辑次数、修改类型、停留时间等）",
+              "3. 信号分级：将采集的信号按六类分级（SELF_TEST到AUDITED）",
+              "4. 权重涌现：通过历史数据训练，确定各质量维度的权重",
+              "5. 质量评分：结合信号分级和权重计算文本质量得分",
+              "6. 防刷验证：应用三条零成本规则确保评分真实性",
+              "7. 结果输出：生成包含质量评分和信号分析的报告"
+            ],
+            "artifacts": [
+              {
+                "path": "quality_gate_schema.json",
+                "purpose": "定义文本质量门禁的数据结构和评分规则"
+              },
+              {
+                "path": "signal_classifier.py",
+                "purpose": "实现六类信号分级算法"
+              },
+              {
+                "path": "weight_emergence.py",
+                "purpose": "实现权重涌现机制，从数据中学习质量维度权重"
+              },
+              {
+                "path": "quality_report.md",
+                "purpose": "生成包含质量评分和信号分析的综合报告"
+              }
+            ],
+            "blockers": [
+              "需要建立文本质量维度与防刷信号的映射关系",
+              "需要设计权重训练数据集和训练流程",
+              "需要开发防刷验证机制确保评分真实性"
+            ],
+            "rationale": "将防刷信号计分的严谨性与文本质量评估的专业性结合，创建一个既能防刷又能准确评估文本质量的系统。A提供文本质量评估的专业框架，B提供信号防刷的机制，两者融合可以解决文本质量评估中的刷分问题，使评分结果更加真实可靠。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "文本质量评估",
+                "expected_loss": "失去文本质量的专业评估框架和七维定论方法，无法准确识别AI痕迹和评估改写效果"
+              },
+              {
+                "removed_parent": "B",
+                "task": "防刷信号计分",
+                "expected_loss": "失去信号分级和权重涌现机制，无法防刷和确保评分真实性，评分结果容易被操纵"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "评估文本质量防刷门禁系统的有效性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "系统能够准确识别真实改写行为，防止刷分，同时提供可靠的文本质量评分"
+              }
+            ]
+          },
+          {
+            "orientation": "B",
+            "direction_id": "c1",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "需要将B的防刷信号计分与阈值机制适配到A的文本质量门禁系统中，但现有材料不足以完成完整融合"
+            },
+            "gaps_to_fill": [
+              "需要将B的六类信号分级（SELF_TEST/SAME_OWNER/REPEAT/UNVERIFIED/VERIFIED/AUDITED）映射到A的文本质量评估体系中",
+              "需要设计权重涌现机制如何应用于文本质量评分，而非社交信号",
+              "需要将B的三条零成本规则（本终端自己跑自己、同owner多台机器、这台机器已经装过）适配到文本质量场景",
+              "需要定义文本质量的'真装到机器上跑起来'的等效行为"
+            ],
+            "title": "防刷信号驱动的文本质量门禁系统",
+            "problem": "如何将B的防刷信号计分与阈值机制应用到A的中文文本去AI化润色质量门禁上，建立更可靠的文本质量评估体系",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "提供文本去AI化的完整流程和四步质控闭环，包括检测诊断、执行改写、自检验收和交付结果",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "README.md",
+                  "start_line": 17,
+                  "end_line": 17,
+                  "quote": "- **四步质控闭环**：检测诊断→执行改写→自检验收→交付结果，每步可追溯验收",
+                  "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 159,
+                  "end_line": 159,
+                  "quote": "检测诊断 → 执行改写 → 自检验收 → 交付结果",
+                  "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "提供六类信号分级算法和权重涌现机制，让数据自己回答哪种行为最能在事后预测'真的有人装'",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 62,
+                  "end_line": 72,
+                  "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 78,
+                  "end_line": 90,
+                  "quote": "def _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "new_mechanism": "创建文本质量防刷评分系统，将文本改写过程视为'安装验证'，把用户对改写结果的接受度、使用频率等作为'真装'信号，结合A的文本质量指标和B的防刷机制，建立更可靠的文本质量评估体系",
+            "workflow": [
+              "步骤1: 将文本改写过程视为'安装验证'，记录用户对改写结果的接受度",
+              "步骤2: 应用B的六类信号分级，将用户行为映射到文本质量评估",
+              "步骤3: 使用B的权重涌现机制，计算文本质量得分",
+              "步骤4: 应用A的四步质控闭环，确保改写质量",
+              "步骤5: 建立阈值机制，只有达到'VERIFIED'级别的文本才能通过门禁"
+            ],
+            "artifacts": [
+              {
+                "path": "text_quality_scoring.py",
+                "purpose": "实现文本质量防刷评分系统，融合A的文本质量指标和B的防刷机制"
+              },
+              {
+                "path": "signal_mapping.md",
+                "purpose": "定义文本质量场景下的信号分级映射表，将用户行为映射到六类信号"
+              },
+              {
+                "path": "quality_thresholds.json",
+                "purpose": "定义不同文本类型的质量阈值，只有达到'VERIFIED'级别的文本才能通过门禁"
+              }
+            ],
+            "blockers": [
+              "需要定义文本质量场景下的'真装到机器上跑起来'的等效行为",
+              "需要将B的社交信号权重涌现机制适配到文本质量评分场景",
+              "需要设计三条零成本规则在文本质量场景下的应用方式",
+              "需要解决A的文本质量评估与B的防刷信号之间的映射关系"
+            ],
+            "rationale": "B的防刷信号计分机制可以为A的文本质量门禁提供更可靠的评估方式，将用户对改写结果的接受度、使用频率等作为'真装'信号，结合文本质量指标建立更可靠的评估体系。然而，两个系统的领域差异较大，需要解决信号映射、权重计算和阈值设定等问题",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "文本去AI化润色和质量评估",
+                "expected_loss": "失去文本去AI化的完整流程和四步质控闭环，无法进行有效的文本质量评估"
+              },
+              {
+                "removed_parent": "B",
+                "task": "防刷信号计分和质量门禁",
+                "expected_loss": "失去防刷信号计分机制和权重涌现算法，无法建立可靠的文本质量评估体系"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "评估融合后的文本质量门禁系统在防刷和提高文本质量方面的效果",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "融合后的系统应能有效识别高质量文本，同时防止刷分行为，文本质量评分应与人工评估结果高度一致"
+              }
+            ]
+          },
+          {
+            "orientation": "C",
+            "direction_id": "independent",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "结合防刷信号计分机制与中文润质量门控系统，创建新的质量评估框架"
+            },
+            "gaps_to_fill": [
+              "需要定义防刷信号如何映射到文本质量指标",
+              "需要建立信号权重与文本质量分数的转换算法",
+              "需要开发信号验证与文本质量关联的验证机制"
+            ],
+            "title": "信号驱动的文本质量评估系统",
+            "problem": "将防刷信号计分机制与中文润质量门控系统结合，创建一个基于真实用户反馈的文本质量评估体系，解决传统文本质量评估中缺乏真实用户参与的问题。",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "提供四步质控闭环（检测诊断→执行改写→自检验收→交付结果）和七维定论表，用于评估和改进文本质量",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "README.md",
+                  "start_line": 17,
+                  "end_line": 17,
+                  "quote": "- **四步质控闭环**：检测诊断→执行改写→自检验收→交付结果，每步可追溯验收",
+                  "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+                },
+                {
+                  "parent": "A",
+                  "path": "resources/diagnosis.md",
+                  "start_line": 9,
+                  "end_line": 33,
+                  "quote": "## 七维定论表\n\n\n\n脚本只给词/句式计数，测不出结构与内容维度；以下 7 维必须逐项定论（**禁止仅给综合评分**）：\n\n\n\n| # | 维度 | 检测方法 | 阈值 |\n\n|---|---|---|---|\n\n| D1 | 连接词密度 | 统计\"此外/然而/因此/综上所述/值得注意的是/总而言之/首先/其次/最后\" | >3 次/千字 → `[!]` |\n\n| D2 | 句式同质化 | 连续 3 句以上完整\"主谓宾\"或\"不仅…而且…\"对称句 | 连续 >=3 句 → `[!]` |\n\n| D3 | 情感温度 | 是否含第一人称视角、情绪词、口语化、不确定性 | 四项全无 → `[!]` |\n\n| D4 | 结尾收束 | 末尾是否以总结/展望/呼吁/升华收尾 | 命中 → `[!]` |\n\n| D5 | 抽象词密度 | \"赋能/闭环/底层逻辑/深刻/交织/画卷/交响乐/抓手/颗粒度\" | >=3 个 → `[!]` |\n\n| D6 | 段落均质度 | 最长段/最短段比值 | < 2 → `[!]` |\n\n| D7 | 事实锚点 | 是否有具体时间/地点/数字/专名 | 无 → `[!]` |",
+                  "sha256": "6db50d70867ad58a580fbf6b718d4969e84a2036ca78ed08c3bc4af0dd7ab13a"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "提供六类信号分级算法和权重涌现机制，用于评估用户行为的真实性和可靠性",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 62,
+                  "end_line": 72,
+                  "quote": "### 六类信号分级\n\n| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 78,
+                  "end_line": 90,
+                  "quote": "def _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "new_mechanism": "创建信号驱动的文本质量评估系统，将防刷信号计分机制与中文润质量门控系统结合，通过六类信号分级算法和权重涌现机制，评估用户反馈的真实性和可靠性，并将这些信号映射到文本质量指标上，建立基于真实用户反馈的文本质量评估体系。",
+            "workflow": [
+              "收集用户反馈信号（点赞、收藏、评论、转发等）",
+              "对信号进行六类分级（SELF_TEST、SAME_OWNER、REPEAT、UNVERIFIED、VERIFIED、AUDITED）",
+              "应用权重涌现算法计算信号的可信度权重",
+              "将信号权重映射到文本质量指标上",
+              "结合四步质控闭环和七维定论表评估文本质量",
+              "根据评估结果提供文本改进建议"
+            ],
+            "artifacts": [
+              {
+                "path": "signal_quality_mapping.py",
+                "purpose": "实现信号权重与文本质量指标的映射算法"
+              },
+              {
+                "path": "quality_assessment_report.md",
+                "purpose": "生成包含信号分析和质量评估的报告"
+              },
+              {
+                "path": "feedback_integration_tool.py",
+                "purpose": "工具用于整合用户反馈信号到文本质量评估中"
+              }
+            ],
+            "blockers": [
+              "需要明确定义防刷信号如何映射到文本质量指标",
+              "需要建立信号验证与文本质量关联的验证机制",
+              "需要开发权重涌现算法与文本质量评估的整合框架"
+            ],
+            "rationale": "结合防刷信号计分机制与中文润质量门控系统，创建一个基于真实用户反馈的文本质量评估体系。通过六类信号分级算法和权重涌现机制，评估用户反馈的真实性和可靠性，并将这些信号映射到文本质量指标上，解决传统文本质量评估中缺乏真实用户参与的问题。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "文本质量评估",
+                "expected_loss": "失去四步质控闭环和七维定论表，无法进行系统性的文本质量评估和改进"
+              },
+              {
+                "removed_parent": "B",
+                "task": "信号可信度评估",
+                "expected_loss": "失去六类信号分级算法和权重涌现机制，无法评估用户反馈的真实性和可靠性"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "评估文本质量与用户反馈信号的相关性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "系统能够准确识别高质量文本，并给出基于真实用户反馈的质量评估"
+              }
+            ]
+          }
+        ],
+        "direction_reviews": [
+          {
+            "direction_id": "dir-911146e92bbac7bf",
+            "decision": "reject",
+            "reason": "该方向建议将评价结果映射到任务方的下一步修订，但A技能本身已经包含完整的四步闭环质控流程（检测诊断→执行改写→自检验收→交付结果），且已有明确的阈值判定和修复循环机制。B技能的验证信号系统与A的质控流程在目标上存在冲突：A强调人工审查和迭代改进，而B侧重于防刷和权重计算。此外，当前材料中存在未解决的引用问题，无法支持这种映射关系的建立。"
+          },
+          {
+            "direction_id": "dir-950c88ac246208b3",
+            "decision": "adapt",
+            "reason": "该方向建议用一方的生成方式和另一方的来源约束形成内容制作与校对任务，这是一个有价值的融合点。我们可以保留B技能的信号验证机制（VERIFIED/AUDITED）作为A技能的质检环节的补充，特别是在处理高风险文体或需要额外验证的场景。同时，A技能的改写规则和诊断方法可以与B的防刷机制结合，确保改写后的文本不仅自然，而且难以被自动化系统识别。这种融合不需要完全依赖未解析的引用文件，可以基于已提供的核心功能实现。"
+          }
+        ]
+      }
+    }
+  ]
+}

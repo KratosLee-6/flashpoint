@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Evidence Record for Signal-Enhanced Outline Generation",
+  "description": "数据结构定义：用于信号增强事实核查提纲生成器的输入证据。每条证据包含内容、来源、原始验证标签，并允许挂载信号分级（A的六类机制）与提纲分组（B的主题分组）的扩展字段。",
+  "type": "object",
+  "definitions": {
+    "SignalClass": {
+      "type": "string",
+      "enum": ["SELF_TEST", "SAME_OWNER", "REPEAT", "UNVERIFIED", "VERIFIED", "AUDITED"],
+      "description": "A 的六类信号分级。SELF_TEST 与 SAME_OWNER 在零成本规则下应被识别为不可独立采信；REPEAT 表示来自同一来源的重复；UNVERIFIED 为未核实；VERIFIED 为已核实；AUDITED 为经过第三方审计的可信证据。"
+    },
+    "ConfidenceScore": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "信号分级后的可信度评分，由权重涌现机制计算：VERIFIED/AUDITED 提供正向权重，SELF_TEST/SAME_OWNER/REPEAT 提供衰减或零权。"
+    },
+    "Source": {
+      "type": "object",
+      "required": ["type", "identifier", "location"],
+      "properties": {
+        "type": {"type": "string", "enum": ["document", "url", "dataset", "interview", "api", "other"]},
+        "identifier": {"type": "string", "description": "来源唯一标识（如文件名、URL、API 名）"},
+        "location": {"type": "string", "description": "来源中的具体位置（章节、行号、段落、时间戳）"},
+        "owner": {"type": "string", "description": "来源的所有者/作者，用于 SAME_OWNER 信号判定"}
+      }
+    },
+    "Theme": {
+      "type": "string",
+      "description": "B 的主题分组键：多条 evidence 可被映射到同一主题，用于构造提纲节点。"
+    }
+  },
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "description": "证据唯一标识。"
+    },
+    "claim": {
+      "type": "string",
+      "description": "该证据所支持的事实主张（一句话陈述）。"
+    },
+    "content": {
+      "type": "string",
+      "description": "证据的原始文本内容（引用、摘录或数据）。"
+    },
+    "source": {
+      "$ref": "#/definitions/Source"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["verified", "pending", "disputed", "rejected"],
+      "description": "B 的原始核实状态：已核实 / 待核实 / 有争议 / 已驳回。信号分级会进一步影响其在提纲中的可用性。"
+    },
+    "signal_class": {
+      "$ref": "#/definitions/SignalClass"
+    },
+    "confidence_score": {
+      "$ref": "#/definitions/ConfidenceScore"
+    },
+    "theme": {
+      "$ref": "#/definitions/Theme"
+    },
+    "is_self_test": {
+      "type": "boolean",
+      "description": "A 的零成本规则标记：该证据是否来自生成者自身的测试输出。"
+    },
+    "is_same_owner": {
+      "type": "boolean",
+      "description": "A 的零成本规则标记：证据来源的所有者与写作主体是否为同一人。"
+    },
+    "repeat_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "A 的重复信号：在同一来源中出现的次数。"
+    },
+    "supporting_evidence_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "支持本证据的其他 evidence_id 列表，用于交叉验证。"
+    },
+    "contradicting_evidence_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "与本证据相矛盾的其他 evidence_id 列表。"
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "audited_by": {"type": "string"},
+        "audit_timestamp": {"type": "string", "format": "date-time"},
+        "audit_method": {"type": "string"}
+      },
+      "description": "当 signal_class 为 AUDITED 时的审计元数据。"
+    },
+    "follow_up_questions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "针对未核实或低可信证据生成的补充问题清单（B 的待核实问题）。"
+    },
+    "outline_role": {
+      "type": "string",
+      "enum": ["headline", "argument", "support", "counter", "footnote"],
+      "description": "该证据在提纲中的角色。"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "claim",
+    "content",
+    "source",
+    "verification_status",
+    "signal_class",
+    "confidence_score"
+  ],
+  "examples": [
+    {
+      "evidence_id": "ev_001",
+      "claim": "2024 年全球可再生能源新增容量同比增长 15%。",
+      "content": "IRENA《2025 年可再生能源装机统计》报告第 12 页显示，2024 年全球新增 452 GW，较 2023 年的 393 GW 增长约 15%。",
+      "source": {
+        "type": "document",
+        "identifier": "IRENA_RENEWABLES_2025.pdf",
+        "location": "p.12, Table 3",
+        "owner": "IRENA"
+      },
+      "verification_status": "verified",
+      "signal_class": "AUDITED",
+      "confidence_score": 0.95,
+      "theme": "可再生能源装机趋势",
+      "is_self_test": false,
+      "is_same_owner": false,
+      "repeat_count": 0,
+      "supporting_evidence_ids": ["ev_002"],
+      "contradicting_evidence_ids": [],
+      "audit": {
+        "audited_by": "IRENA_Statistics_Team",
+        "audit_timestamp": "2025-03-15T10:00:00Z",
+        "audit_method": "cross_reference_with_member_states"
+      },
+      "follow_up_questions": [],
+      "outline_role": "argument"
+    }
+  ]
+}

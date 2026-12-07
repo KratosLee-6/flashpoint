@@ -1,0 +1,317 @@
+{
+  "when": "2026-11-13 21:34",
+  "arm": "concatenation",
+  "pair": [
+    "package-permission-design",
+    "device-key-attestation"
+  ],
+  "orientation": "B",
+  "n": 5,
+  "grader_sha256": "ecf77ada7741e0d38cc0bc0614d01186f1abd9f17da5c0bd8d34d8945ac4e8ba",
+  "records": [
+    {
+      "arm": "concatenation",
+      "when": "2026-11-13 21:14:46",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "scanner_handshake.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 12753,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 14799,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 2,
+      "elapsed": 230.1,
+      "round": 1
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-11-13 21:18:36",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "scanner_handshake.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 20238,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 8965,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 134.0,
+      "round": 2
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-11-13 21:20:50",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 3,
+      "generation_diagnostics": [
+        {
+          "path": "scanner_handshake.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 18574,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 2,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 17391,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 13037,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 348.3,
+      "round": 3
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-11-13 21:26:38",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 3,
+      "generation_diagnostics": [
+        {
+          "path": "scanner_handshake.py",
+          "attempts": 2,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "Python 语法错误：(unicode error) 'unicodeescape' codec can't decode bytes in position 143-144: truncated \\xXX escape（第 71 行）——该行是 \"'''判断是否为 Windows 盘符绝对路径（C: / C:/x / C:\\\\x）。'''\"，必须改掉"
+              ],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 20312,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 13488,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 16244,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 342.1,
+      "round": 4
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-11-13 21:32:20",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "scanner_handshake.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 7308,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 12492,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "grader_failed": 0,
+      "elapsed": 154.2,
+      "round": 5
+    }
+  ]
+}

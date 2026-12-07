@@ -1,0 +1,42 @@
+{
+  "stage": "first_round",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid array length at result.candidates（引用重锚定：修正 10 处，未能重锚 3 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.868 quote='class ReplayCache:\\n    def __init__(self, ttl_sec=60):\\n        self.seen = defaultdict(set)\\n        self.ttl = ttl_sec\\n '）；B/SKILL.md（range_i",
+      "elapsed": 96.7
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 190.9
+    },
+    {
+      "round": 3,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 167.7
+    },
+    {
+      "round": 4,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 214.6
+    },
+    {
+      "round": 5,
+      "outcome": "rejected",
+      "error": "FusionError: 方案结构与约定不符（result.candidates[0].contribution_a.evidence[2]）：缺少 无；多出 ['line_range_relocated']。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（引用重锚定：修正 2 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='import ast\\nfrom pathlib impo",
+      "elapsed": 135.4
+    },
+    {
+      "round": 6,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 207.0
+    }
+  ],
+  "note": "六次全部被契约拒绝——这是真实结果，如实留档。"
+}

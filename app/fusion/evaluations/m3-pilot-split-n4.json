@@ -1,0 +1,41 @@
+{
+  "when": "2026-10-12 22:05",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "rounds": 4,
+  "split_segments": true,
+  "segment_retries": 1,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "segment_rejected",
+      "elapsed": 219.1,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：profiles:B(2 次)：profiles[profiles:B].capabilities[0].evidence[0]：缺少必填字段 ['end_line', 'sha256']；profiles[profiles:B].capabilities[0].evidence[1]：缺少必填字段 ['end_line', 'sha256']；profiles[profiles:B].capabilities[0].evidence[2]：缺少必填字段 ['end_line', 'sha256'] | candidates:A(2 次)：candidates[candidates:A].artifacts[3]：Proposed artifact path must stay inside th | candidates:B(2 次)：Invalid or ambiguous JSON, and the defect is not one this product repairs (only  | candidates:C(2 "
+    },
+    {
+      "round": 2,
+      "outcome": "segment_rejected",
+      "elapsed": 189.9,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：profiles:A(2 次)：profiles[profiles:A].capabilities[5].evidence[0]：缺少必填字段 ['sha256']；profiles[profiles:A].capabilities[5].evidence[0]：quote 不是该行号区间内的逐字原文（重锚定也修不动）——必 | candidates:B(2 次)：candidates[candidates:B]：缺少必填字段 ['ablation_checks', 'artifacts', 'blockers', 'co；candidates[candidates:B].contribution_b.evidence[0]：缺少必填字段 ['sha256', 'start_lin；candidates[candidates:B].contribution_b.evidence[1]：缺少必填字段 ['sha256', 'start_lin | candidates:C(2 次)：Invalid or ambiguous JSON"
+    },
+    {
+      "round": 3,
+      "outcome": "segment_rejected",
+      "elapsed": 240.6,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：profiles:A(2 次)：profiles[profiles:A].capabilities[0].evidence[0]：缺少必填字段 ['sha256']；profiles[profiles:A].capabilities[0].evidence[0]：quote 不是该行号区间内的逐字原文（重锚定也修不动）——必 | profiles:B(2 次)：profiles[profiles:B].capabilities[0].evidence[0]：缺少必填字段 ['sha256', 'start_line']；profiles[profiles:B].capabilities[0].evidence[1]：缺少必填字段 ['sha256', 'start_line']；profiles[profiles:B].capabilities[0].evidence[2]：缺少必填字段 ['sha256', 'start_line'] | candidates:A(2 次)：Invalid or ambiguous JSON, "
+    },
+    {
+      "round": 4,
+      "outcome": "segment_rejected",
+      "elapsed": 250.0,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：profiles:B(2 次)：Invalid or ambiguous JSON, and the defect is not one this product repairs (only  | candidates:A(2 次)：Invalid or ambiguous JSON, and the defect is not one this product repairs (only  | candidates:C(2 次)：Invalid or ambiguous JSON, and the defect is not one this product repairs (only "
+    }
+  ]
+}

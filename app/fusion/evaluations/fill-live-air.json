@@ -1,0 +1,42 @@
+{
+  "stage": "first_round",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 1 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）",
+      "elapsed": 70.0
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 1 处，未能重锚 2 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.693 quote='三类证据：硬 / 软 / 模糊\\n\\npython\\nEVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\\nEVIDENCE_AMBI'）；A/SKILL.md（avg=0.693",
+      "elapsed": 78.8
+    },
+    {
+      "round": 3,
+      "outcome": "rejected",
+      "error": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 7 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）",
+      "elapsed": 66.7
+    },
+    {
+      "round": 4,
+      "outcome": "rejected",
+      "error": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 1 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）",
+      "elapsed": 70.4
+    },
+    {
+      "round": 5,
+      "outcome": "rejected",
+      "error": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 5 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）",
+      "elapsed": 78.1
+    },
+    {
+      "round": 6,
+      "outcome": "rejected",
+      "error": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 4 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）",
+      "elapsed": 86.5
+    }
+  ],
+  "note": "六次全部被契约拒绝——这是真实结果，如实留档。"
+}

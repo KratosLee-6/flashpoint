@@ -1,0 +1,13 @@
+{
+ "a": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\flashpoint-defense-suite",
+ "b": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\sandbox-design-discipline",
+ "goal": "把沙箱纪律的等级量化与环境净化实测用于防护体系的沙箱防线设计",
+ "endpoint": "https://api.deepseek.com/v1/chat/completions",
+ "model": "deepseek-v4-pro",
+ "thinking": "disabled",
+ "budget": 30000,
+ "packet_sha256": "3daba9e70f65e9763f1fc23a8ee0280cda43251039ffe2ece39b4c6f1b647f7a",
+ "job": "338a4ec829da938546318d6bf638abbd",
+ "elapsed_seconds": 103.3,
+ "when": "2026-11-12 20:45:20"
+}

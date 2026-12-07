@@ -1,0 +1,33 @@
+========================================================================================
+离线回放：「漏抄本地 gap」是不是唯一阻塞项
+样本：deep-cb-r*.full.txt（12 份）
+========================================================================================
+
+deep-cb-r01.full.txt         跳过：合同形状不全
+deep-cb-r02.full.txt         跳过：合同形状不全
+deep-cb-r03.full.txt        
+    原样      : JSON repaired but then rejected by the strict checks: Duplicate JSON k
+    本地补 gap: JSON repaired but then rejected by the strict checks: Duplicate JSON k
+deep-cb-r04.full.txt        
+    原样      : Model omitted a user-audited source gap
+    本地补 gap: Evidence line range or exact quotation is invalid
+deep-cb-r05.full.txt         跳过：合同形状不全
+deep-cb-r06.full.txt        
+    原样      : JSON repaired but then rejected by the strict checks: Duplicate JSON k
+    本地补 gap: JSON repaired but then rejected by the strict checks: Duplicate JSON k
+deep-cb-r07.full.txt         跳过：合同形状不全
+deep-cb-r08.full.txt         跳过：合同形状不全
+deep-cb-r09.full.txt         跳过：合同形状不全
+deep-cb-r10.full.txt        
+    原样      : Model omitted a user-audited source gap
+    本地补 gap: Evidence line range or exact quotation is invalid
+deep-cb-r11.full.txt         跳过：合同形状不全
+deep-cb-r12.full.txt         跳过：合同形状不全
+
+----------------------------------------------------------------------------------------
+进入回放的样本 4 份
+原样通过 0 份
+本地补 gap 后通过 0 份
+
+**假设不成立**（或样本不足）。补上 gap 之后并没有多通过。
+**不要据此改契约**——本文件的存在就是为了拦住这种改动。

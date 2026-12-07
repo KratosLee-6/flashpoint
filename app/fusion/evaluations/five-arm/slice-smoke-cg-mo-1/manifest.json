@@ -1,0 +1,41 @@
+{
+  "schema": "skill-slice-manifest-v1",
+  "slice": {
+    "id": "install-consent-gate-v1",
+    "kind": "gate",
+    "problem": "实现单文件「插件安装请求门禁」（派生切片，包对 dev-expert × consent-default-deny）：对一批插件安装请求逐条给出处置结果。请求字段为 req_id、plugin、scan_critical（字符串列表）、auto_yes、has_tty、consented_before、consented_hash、current_hash。合法状态集合、每个状态的判定条件、终态优先级、无人值守规则、以及「既往同意何时有效」的全部规则只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+    "success_criterion": "对固定八请求输入：每条请求获得恰好一个合法状态（合法集合只以证据引文为准）；各状态计数与冻结判分器期望一致；不可绕过的拒绝规则按证据引文生效（含自动通过场景）；无人值守规则按证据引文生效；既往同意的有效性判定按证据引文生效；允许安装名单与冻结判分器期望一致（按输入顺序）；每条结果含非空 reason；输入不得被修改。",
+    "artifact_paths": [
+      "install_consent_gate.py"
+    ],
+    "interface_contract": {
+      "file": "install_consent_gate.py",
+      "entrypoint": "gate_install_requests(requests)",
+      "input": "requests 是 JSON 对象组成的列表，字段见 problem。",
+      "output": "返回 dict，含 results（列表，每项 {\"req_id\": str, \"status\": 合法状态, \"reason\": 非空说明} 外加一个布尔标志字段——字段名与置位条件均以证据引文为准）、counts（dict，键为全部合法状态、值为计数）、installable（列表，按输入顺序）。",
+      "rules": [
+        "状态集合、判定条件、优先级与布尔标志字段的名与置位条件全部以证据引文为准；本契约不提供任何映射。",
+        "reason 为非空字符串，说明该条命中的规则。",
+        "installable 的判定标准以证据引文为准。",
+        "不得修改输入列表及其任何元素。"
+      ]
+    },
+    "acceptance_checks": [
+      "schema_shape",
+      "status_valid",
+      "counts_exact",
+      "critical_immunity",
+      "unattended_rule",
+      "prior_consent_rule",
+      "installable_exact",
+      "input_unchanged"
+    ]
+  },
+  "selected_files": [],
+  "parent_evidence": [],
+  "symbol_whitelist": [],
+  "fixture_names": [
+    "slice-install-consent-gate-input.json"
+  ],
+  "manifest_sha256": "93d23fbeefa7a59fd4ef9ad5347bb08064e92e6883d64df691176c65b52a11ab"
+}

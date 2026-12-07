@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-07 15:11",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "outline-writer",
+  "b": "device-key-attestation",
+  "goal": "",
+  "rounds": 1,
+  "segment_retries": 2,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 654.6,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：profiles:A(3 次)：profiles[profiles:A].capabilities[0]：多出未约定的字段 ['value_evidence']；profiles[profiles:A].capabilities[1]：多出未约定的字段 ['value_evidence']；profiles[profiles:A].capabilities[2]：多出未约定的字段 ['value_evidence'] | profiles:B(3 次)：profiles[profiles:B].capabilities[0].evidence[2]：缺少必填字段 ['sha256']；profiles[profiles:B].capabilities[0].evidence[2]：quote 不是该行号区间内的逐字原文（重锚定也修不动）——必 | candidates:A(3 次)：candidates[candidates:A]：缺少必填字段 ['orientation']；candidates[candidates:A]：列了 blockers 却自称 hypothesis——有阻塞就必须 blocked 或 not_recomm | candidates:B(3 次)：Invalid or ambiguous JSON, and the defect is not one this product repairs (only  | candidates:C(3 次)：candidates[candidates:C].contribution_b.evidence[3]：缺少必填字段 ['sha256']；candidates[candidates:C].contribution_b.evidence[3]：行号区间 (159, 158) 越界（该文件共 303 ；candidates[candidates:C]：列了 blockers 却自称 hypothesis——有阻塞就必须 blocked 或 not_recomm"
+    }
+  ]
+}

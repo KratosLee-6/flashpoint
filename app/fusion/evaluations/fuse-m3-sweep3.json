@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-10 21:07",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "ima-skills",
+  "b": "sandbox-design-discipline",
+  "goal": "把知识库读写边界，用到沙箱最小权限设计上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 365.9,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：candidates:A(4 次)：candidates[candidates:A].blockers[0]：类型应为 string；candidates[candidates:A]：列了 blockers 却自称 hypothesis——二选一：① 方案确实受阻 → disposition "
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "when": "2026-11-03 21:12:18",
+  "arm": "model_only",
+  "relationship": "legacy_unclassified",
+  "slice_id": "signal-delivery-audit-v1",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "max_tokens": 32768,
+  "json_mode": true,
+  "grader_sha256": "5261d1285f6b154e4b158994425329e1b53d958cbef166d250ecf7b642c68b38",
+  "manifest_sha256": "dfc3df0f3e7d8c3ceb7bebbb03f42398e0d3c3b17da29885af40ba156eafd17e",
+  "parent_evidence_count": 0,
+  "parent_roots_passed": true,
+  "note": "a_root/b_root 传入真实父包根；derived_NE 的唯一材料差异是 plan 内证据引文"
+}

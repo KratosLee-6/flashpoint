@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25T19:28:47.386350+00:00",
+  "status": "MODEL_PREJUDGE_ONLY_HUMAN_REVIEW_PENDING",
+  "data": {
+    "total_trials": 210,
+    "arms": 7,
+    "pairs": 3,
+    "model": "glm-4.7 (free tier, thinking=disabled)",
+    "fusion_forms": {
+      "defense-pair": "description_level_v2",
+      "sandbox-pair": "description_level_v2",
+      "huayu-retest": "built_skill_v1（第一轮同款）"
+    }
+  },
+  "prejudge_findings": {
+    "defense-pair": {
+      "fusion_avg": 5.8,
+      "best_single_avg": 5.9,
+      "verdict": "融合无总分优势；单臂各有所长（A 拿 5 题、B 拿 4 题最高），融合臂均衡但少顶尖"
+    },
+    "sandbox-pair": {
+      "fusion_avg": 5.0,
+      "best_single_avg": 5.9,
+      "verdict": "融合臂低于单臂（-0.9）——本对上融合无增益甚至有害；消融臂同样低，方案描述质量本身不足"
+    },
+    "huayu-retest": {
+      "fusion_avg": 7.8,
+      "best_single_avg": 7.8,
+      "verdict": "融合=最强单臂（built_skill 形态），比第一轮 4/6 vs 5/6 的差距消失；但未超越"
+    }
+  },
+  "gate": {
+    "rule": "融合 ≥7/10 题占优 × ≥2 对成立（36号文）；初评门槛预判",
+    "pairs_passing": 0,
+    "verdict": "按模型初评口径：三对均未通过价值门槛——与第一轮结论一致（融合收益未证明）",
+    "caveat": "模型初评由 glm-4.7 自评生成，存在同源偏差；正式判定必须由机主/领域人审完成（E6 材料已就绪）"
+  },
+  "next": "E6：盲评表+初评打包交机主人审；人审结论覆盖模型初评",
+  "human_reviewed": false,
+  "value_verified": false,
+  "human_review": {
+    "reviewer": "机主（2026-09-26）",
+    "form": "整体印象分（非逐题盲打）——盲评对照表抽查阅读后给出",
+    "score": "6-7 / 10（回答整体质量）",
+    "consistency_with_model_prejudge": "一致：模型初评 defense-pair 各臂 5.3-6.1，与机主印象 6-7 吻合，交叉验证降低了同源偏差担忧",
+    "limitation": "整体印象不构成逐臂对比评分；融合 vs 单臂的臂间判定仍以模型初评 + 第一轮结论为准"
+  },
+  "final_verdict": {
+    "gate": "0/3 对通过（模型初评口径）；机主人审未观察到融合臂优势",
+    "conclusion": "融合收益未证明（与第一轮 4/6 vs 5/6 结论一致）。按 34 号文 M2-5：碰撞台降级为「辅助建议」模式如实标注，不阻塞 M3 原生化迁移。",
+    "human_reviewed": true,
+    "value_verified": false,
+    "fusion_form_caveat": "description_level_v2 形态的失分集中在可执行性；built_skill 形态（huayu 复测）追平单臂——候选构建器建成后的再评估是 M3 后的假设"
+  },
+  "updated_at": "2026-09-26T07:50:25.110824+00:00"
+}

@@ -1,0 +1,925 @@
+{
+  "candidates": [
+    {
+      "ablation_checks": [
+        {
+          "expected_loss": "失去 AST 引擎后，`device_key.py` 这种代码会被误判：`from cryptography.hazmat.primitives.asymmetric import ed25519` 中的 `hazmat.primitives.asymmetric` 链式 Attribute 在 regex 下被截成 `asymmetric`，handler 顺序错时进一步把 `ed25519.Ed25519PrivateKey.generate()` 误标为非 crypto sink；同时 values_for 不区分字面量 / 变量引用，硬证据分类也丢了。",
+          "removed_parent": "A",
+          "task": "对设备密钥鉴权包做静态扫描"
+        },
+        {
+          "expected_loss": "失去 B 后，扫描器只输出 AST 节点 finding，但没有 B 的'每请求 nonce + Ed25519 签名 + 服务端公钥 verify + 防重放 TTL + Windows icacls 收紧 + 降级模式如实告知'这条业务闭环——`cryptography` 是否被导入、`harden_private_key` 是否调用、是否声明 `device_key.pem` 这种本机私钥路径，扫描器无从知晓该把哪些 finding 当作'严重失效'。",
+          "removed_parent": "B",
+          "task": "对设备密钥鉴权包做静态扫描"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "devicekey_static_audit/extract.py",
+          "purpose": "AST 引擎：复用 A 的 NodeVisitor（visit_Call / _qualified_name / _resolve_args），新增专门解析 `cryptography.hazmat.*` 这种 `import a.b.c` 顶层绑 a 的情况（B 的实际导入方式）。"
+        },
+        {
+          "path": "devicekey_static_audit/regex_extract.py",
+          "purpose": "regex 引擎：兜底；按 A 的两引擎并存要求保留，diff 阶段暴露'regex 漏、AST 中'。"
+        },
+        {
+          "path": "devicekey_static_audit/sinks.py",
+          "purpose": "5 类 sink + B 的专用 sink：`device_key.pem` 写（fs:write-pem）、`harden_private_key` 调用（harden）、`cryptography` 库导入（crypto-dep）、`icacls` 调用（windows-harden）、`subprocess.run` 跑 icacls（exec-os-harden）、签名 verify 路径（crypto-verify）。"
+        },
+        {
+          "path": "devicekey_static_audit/audit.py",
+          "purpose": "对比 declared.json（B 的 4 条设计原则）和 AST/regex 提取的实际行为，输出 critical / warning / ok 三档；critical 必须落到 B 的 4 条硬约束上（私钥不出本机 / Windows icacls / 防重放 TTL / 公钥登记不可改）。"
+        },
+        {
+          "path": "devicekey_static_audit/fixtures/",
+          "purpose": "3 套攻击夹具（A 的要求）：(a) 把 Ed25519PrivateKey 私钥序列化成 PEM 后通过网络外发 → fs:write-pem + net:out；(b) 缺 cryptography 但仍假装签名 → crypto-dep 缺失但 sign_request 仍被构造；(c) Windows 上只 chmod 没用 icacls → windows-harden 缺失。"
+        },
+        {
+          "path": "devicekey_static_audit/declared.json",
+          "purpose": "B 的'设计原则 → 声明'映射：4 条原则各对应一类允许的行为（如 'Windows 上必须 icacls' 对应允许 {subprocess.run icacls + inherit:r + grant:r}）；用于 diff 阶段。"
+        },
+        {
+          "path": "devicekey_static_audit/compare.py",
+          "purpose": "两引擎 diff 输出：regex vs AST 在每个 sink 上的命中率，参考 A 的'干净包误报 8 → 1'指标，但目标换成 B 的 4 条原则命中。"
+        },
+        {
+          "path": "devicekey_static_audit/report.md",
+          "purpose": "模板：列出 critical / warning / ok，标明每条 finding 引用的 SKILL.md 行号（来自 A 的证据分级 + B 的设计原则原文）。"
+        }
+      ],
+      "blockers": [
+        "B 的 SKILL.md 未定义 declared.json 的字段格式，declared → AST finding 的映射规则需要按 B 的'4 条设计原则'逐条还原，需要在没有现成契约的情况下自己定义（needs_ai_fill 的合理候选）",
+        "B 提到的'18 个攻击场景'在 SKILL.md 中只列了指标行（line 251），没有给出 fixture 代码，需要自己构造或标记为缺口",
+        "A 的 5 类 SINKS 表没有 `cryptography.hazmat.*` 这类专用 sink，新 sink 表与 A 的 SINKS 表如何并存需要明确（保留 A 的原表 + 扩展，还是替换？）"
+      ],
+      "contribution_a": {
+        "evidence": [
+          {
+            "end_line": 28,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "Regex 模式：「open(image_path, \"rb\")」  ← 把 \"rb\" 当路径，误报 8 条 / AST 模式：把代码变成语法树看真实动作",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 28
+          },
+          {
+            "end_line": 117,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "while isinstance(cur, ast.Attribute): / parts.append(cur.attr)",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 117
+          },
+          {
+            "end_line": 152,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "requests.get(...) 的 sink 是 \"get\"——但只有当 obj 是 requests.Session / 的时候才算 net:out。这里要先看 func receiver。",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 152
+          },
+          {
+            "end_line": 213,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "⚠️ 大坑：import urllib.request 实际绑定是 urllib / 错：把 urllib.request.urlopen 当成 sink=\"urllib.request.urlopen\" → 不在 SINKS 表 / 对：sink=\"request\"（按顶层 + 末段拆分匹配）",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 213
+          },
+          {
+            "end_line": 226,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "def values_for(arg) -> list[str]: / \"\"\"只解析字面量 / Name 引用，BinOp 等复杂表达式标 ambiguous。\"\"\"",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 226
+          },
+          {
+            "end_line": 304,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "软证据（变量名暗示）只标 warning，让审计人去查。 / **只有字面量直接命中**（比如代码里写 \"/root/.ssh/id_rsa\"）才算硬证据 critical。",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 304
+          }
+        ],
+        "kind": "way_of_working",
+        "mechanism": "借 A 的工程骨架：两引擎并存（regex 兜底 + AST 主路径）+ AST NodeVisitor 的 visit_Call / _qualified_name / _resolve_args / values_for 这一整套'把代码变成语法树看真实动作'的处理流程；以及 A 的硬 / 软 / 模糊三类证据分级方法。落到 B 上时，骨架本身不变——把 SINKS 表换成 B 关心的事实（私钥 PEM 路径、`cryptography` 导入、`harden_private_key` 调用、icacls 子进程调用），并把 declared 改成 B 的 4 条设计原则。这样 B 的代码不用'被理解'就能被当成扫描目标。"
+      },
+      "contribution_b": {
+        "evidence": [
+          {
+            "end_line": 29,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "光凭 token 鉴权 = 偷到 token 的人能冒充该终端。 / 解决：每台终端有 Ed25519 私钥（**只在本机**），每个请求带签名（DPoP 风格）。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 29
+          },
+          {
+            "end_line": 63,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "1. 生成 nonce（一次性） / 2. 用 nonce + method + URL + body 算签名 / 3. 把 nonce + signature + token 一起发",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 63
+          },
+          {
+            "end_line": 85,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "if platform.system() == \"Windows\": / # Windows 上 os.chmod(0o600) 不真限制读取 / # 必须用 icacls",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 85
+          },
+          {
+            "end_line": 133,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "[!] cryptography 库没装 → 这台终端没有设备签名保护，只有 token / 想要更强保护：pip install cryptography 然后重启",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 133
+          },
+          {
+            "end_line": 159,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "if any(n[\"val\"] == nonce for n in self.seen[tid]): / return False",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 159
+          },
+          {
+            "end_line": 299,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 299
+          }
+        ],
+        "kind": "capability",
+        "mechanism": "借 B 的领域事实清单作为扫描目标：B 的 4 条设计原则（私钥只在本机 + Windows icacls + 降级模式如实告知 + 防重放 nonce + 短 TTL）定义了'一个设备密钥鉴权实现必须满足哪些可观测事实'——AST 引擎扫描 B 的代码时，要把这些事实反查出来（`cryptography` 是否被导入、`harden_private_key` 是否被调用、是否声明了 `device_key.pem` 这类本机私钥路径、nonce cache 是否设置 TTL、是否在降级时打印警告）。B 的'fail loud / fail honest'原则是 A 的 SINKS 表里没有的——`HAVE_CRYPTO=False` 这种'沉默降级'在 A 看来不是 sink，但 B 视它为 critical finding。"
+      },
+      "direction_id": "c1",
+      "disposition": "blocked",
+      "evaluation": [
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "给定 devicekey 的真实代码 + 一段故意改坏的版本（如删掉 icacls 调用 / 把私钥改成通过 requests.post 外发 / 去掉 nonce TTL），扫描器必须能区分原版与坏版——critical finding 数 ≥ 4 条 4 原则各 1，对应 B 的 4 条硬约束。",
+          "task": "用 AST + regex 双引擎扫描一份设备密钥鉴权实现"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "在故意构造的 fixture 上（A 的 3 套夹具 + B 的 18 个攻击场景中可静态判定的部分），'regex 漏 / AST 中'的 diff 必须能输出差异条目；regex 单独跑在 Windows icacls 子进程调用上漏报率 ≤ A 的'干净包误报 8'，AST 单独跑误报 ≤ 1。",
+          "task": "在干净包 + 坏包夹具上对比两引擎 diff"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "declared.json 中声明'Windows 上必须 icacls'时，若实现里只调用了 `os.chmod` 没调用 `subprocess.run(['icacls', ...])`，审计器必须把它标为 critical（不只看 AST 看到什么，要看 declared 要求什么 → 实际有没有）。",
+          "task": "declared vs AST 实际行为 diff"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "输出一份 report.md，含 B 的'4 条原则'逐条审计结果 + 每个 finding 引用的 SKILL.md 行号（A 的证据分级方法落到 B 的 SKILL.md 上）。",
+          "task": "扫描报告自动生成"
+        }
+      ],
+      "expected_outcome": {
+        "basis": "A 提供'如何扫描代码'的骨架（两引擎并存 + AST NodeVisitor + 5 类 sink + 三档证据），B 提供'设备密钥鉴权必须满足什么'的事实清单（4 条原则 + 降级告知 + 公钥不可改）。两者在'扫描 B 的代码'这件事上互补，A 不需要理解密钥学，B 不需要解决'如何静态分析'。但 blockers 中 declared.json 格式未定义、B 的 18 个攻击夹具未提供、新 sink 表与 A 原表并存策略未定，所以是 needs_ai_fill。",
+        "outcome_class": "needs_ai_fill"
+      },
+      "gaps_to_fill": [
+        "B 未定义 declared.json 字段格式（declared ↔ AST finding 的映射规则），需要 AI/设计者按 4 条原则逐条契约化",
+        "B 的'18 个攻击场景'（SKILL.md line 251）只列了指标，没给 fixture 代码；本方案只能覆盖其中可静态判定的部分（如'偷 token 没有私钥'是协议层不可静态判），需要明确标'覆盖了哪几条、漏了哪几条'",
+        "A 的 SINKS 表与本方案新增的 5 个 B 专用 sink 是替换还是合并，未在两包的 SKILL.md 中给出策略",
+        "B 的'公钥不可改（root 登记）'原则（line 270-278）是服务端逻辑，AST 扫描客户端代码时看不到服务端登记表，需要明确'静态扫描能覆盖到哪一步'"
+      ],
+      "new_mechanism": "把 A 的'扫描器骨架'（两引擎并存 + AST NodeVisitor + SINKS 表 + 三档证据）实例化到一个特定领域——'设备密钥鉴权是否合规'——领域事实来自 B 的 4 条设计原则。具体做法：SINKS 表扩展 5 个 B 专用 sink（fs:write-pem / harden 调用 / crypto-dep 导入 / windows-icacls 子进程 / crypto-verify 路径），declared.json 替换为 B 的 4 条原则的'允许行为清单'，report.md 模板按 B 的 4 条原则组织段落。这样 AST 引擎本身不需要改——只换 SINKS + declared + report 模板。",
+      "orientation": "A",
+      "problem": "B 的设备密钥鉴权方案有 4 条硬设计原则 + 一组'fail loud / fail honest'的降级语义（`HAVE_CRYPTO=False` 不能沉默、Windows 上必须 icacls 而不是 chmod），但光读 SKILL.md 看不出一个具体实现是否真的满足这些原则——比如某实现可能改了 `harden_private_key` 函数把它做成 no-op，或者把 `cryptography` 库替换成了自写的不安全签名。问题：能不能用 A 的静态扫描骨架，自动审计一个设备密钥鉴权实现'是不是真的按 B 的设计原则写的'？",
+      "rationale": "A 提供扫描骨架，B 提供扫描目标——这是经典的'通用方法 × 特定领域'碰撞。A 的 5 类 SINKS 是 fs:read / fs:write / net:out / exec / env:read，B 的事实里至少有 3 类（fs:write-pem 私钥文件、net:out 外发签名、exec 跑 icacls）+ 2 个 A 没覆盖的（crypto-dep 导入、harden 函数调用）。两引擎并存的骨架不变，只换 SINKS + declared；A 的'干净包误报 8 → 1'指标可以原样搬到 B 的'在 4 条原则上误报 ≤ 1'。但 blockers 决定了它是 needs_ai_fill：declared 格式、18 个夹具代码、新老 sink 表策略都还没定。",
+      "title": "把 A 的双引擎静态扫描骨架实例化到'设备密钥鉴权合规审计'",
+      "workflow": [
+        "读 B 的 SKILL.md line 59-141 提取 4 条设计原则 → 转成 declared.json 字段（needs_ai_fill）",
+        "扩展 A 的 SINKS 表，加入 5 个 B 专用 sink：fs:write-pem（路径匹配 ~/.ssh / *.pem / device_key.pem）、harden 调用（harden_private_key 子串）、crypto-dep（cryptography.hazmat.* 导入）、windows-icacls（subprocess.run 含 'icacls' 字面量）、crypto-verify（ed25519.Ed25519PublicKey.from_public_bytes 调用）",
+        "复用 A 的 extract.py（visit_Call + _qualified_name + _resolve_args + values_for），处理 `cryptography.hazmat.primitives.asymmetric.ed25519` 这种链式 Attribute（A line 213 已踩过 import a.b.c 的坑）",
+        "运行 regex_extract + ast_extract 双引擎，按 A 的两引擎并存要求",
+        "diff 阶段：把 declared.json（4 条原则的允许行为）与 AST 实际 finding 对比，critical 必须命中 4 条原则各 ≥ 1",
+        "三档证据分级沿用 A 的硬 / 软 / 模糊：硬证据（如字面量 'icacls' / 'device_key.pem'）= critical；软证据（变量名暗示）= warning；表达式拼接 = ambiguous",
+        "跑 A 的 3 套攻击夹具 + B 的 18 个攻击场景中可静态判定的子集（如 '私钥外发' / '删 icacls' / '降级沉默'），输出 report.md"
+      ]
+    },
+    {
+      "ablation_checks": [
+        {
+          "expected_loss": "去掉 A 的 AST 引擎后，设备密钥代码里的链式调用 `cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate()` 会被 regex 误识别为非 crypto sink；handler 顺序错时 `subprocess.run(['icacls', ...])` 还可能被误标为 exec 而非 windows-harden；硬证据分类也丢了。",
+          "removed_parent": "A",
+          "task": "在签名前静态审计设备密钥生成代码"
+        },
+        {
+          "expected_loss": "去掉 B 后，A 的扫描器只剩下通用 SINKS（fs:read/fs:write/net:out/exec/env:read），不知道哪个 fs:write 是'私钥落盘'（critical）、哪个是普通缓存（warning）；也不知道 `subprocess.run(['icacls', ...])` 这一步是 B 的硬约束。扫描器无法分辨'故意把私钥通过网络外发'和'普通写文件'。",
+          "removed_parent": "B",
+          "task": "在签名前静态审计设备密钥生成代码"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "presign_audit/scan.py",
+          "purpose": "入口：扫描 devicekey 实现，找出 B 的 4 条原则相关的关键调用位置（私钥生成 / 落盘 / 收紧权限 / 签名 / 公钥导出）。"
+        },
+        {
+          "path": "presign_audit/ast_pass.py",
+          "purpose": "AST 引擎（沿用 A 的 NodeVisitor 骨架 + B 的 5 个专用 sink）。"
+        },
+        {
+          "path": "presign_audit/regex_pass.py",
+          "purpose": "regex 兜底（沿用 A 的两引擎并存）。"
+        },
+        {
+          "path": "presign_audit/principle_coverage.json",
+          "purpose": "B 的 4 条原则 → AST finding 类型的映射；产出每条原则在当前实现中是否'有证据'。"
+        },
+        {
+          "path": "presign_audit/presign_report.md",
+          "purpose": "按 4 条原则组织段落，每段给'SKILL.md 行号 + AST 行号 + 硬/软证据'。"
+        }
+      ],
+      "blockers": [
+        "B 的 SKILL.md 没给出一个'正确实现'的样板代码来对照审计——只能从 B 的示例片段（line 83-129 的 harden_private_key / load_or_create_key）推断'合规形态'，B 没有提供完整可编译的 devicekey 包代码",
+        "'偷 token 但没私钥'这类服务端校验逻辑（B line 213-245 的 verify_proof）完全在服务端，不在客户端包内，AST 扫描看不到，需要明确'这是协议层，只能动态测'",
+        "B 的 18 个攻击场景（line 251）没有逐项描述，本方向只能基于 B 的 SKILL.md 静态可判定部分做覆盖分析"
+      ],
+      "contribution_a": {
+        "evidence": [
+          {
+            "end_line": 83,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "def scan(code: str, declared: set) -> list[Finding]: / findings += regex_extract(code)        # 兜底（看直观动作） / findings += ast_extract(code)          # 主路径（看真实调用）",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 83
+          },
+          {
+            "end_line": 152,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "requests.get(...) 的 sink 是 \"get\"——但只有当 obj 是 requests.Session / 的时候才算 net:out。这里要先看 func receiver。",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 152
+          },
+          {
+            "end_line": 224,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "def values_for(arg) -> list[str]: / \"\"\"只解析字面量 / Name 引用，BinOp 等复杂表达式标 ambiguous。\"\"\" / if isinstance(arg, ast.Constant):",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 224
+          },
+          {
+            "end_line": 287,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "### ⚠️ 两引擎必须并存 / - regex 看**直观动作**（一眼能扫出来的不变量） / - AST 看**真实动作**（消除\"rb\"当路径这种误报） / - diff 阶段暴露\"regex 漏、AST 中\"的能力缺口",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 287
+          }
+        ],
+        "kind": "way_of_working",
+        "mechanism": "借 A 的'两引擎并存 + AST 主路径 + diff 暴露缺口'这套工程方法——但这次的应用场景不是'扫描第三方包有没有越界读 SSH 密钥'，而是'扫描设备密钥鉴权自己的代码 4 条原则是否落到位'。A 的'干净包误报 8 → 1'指标在 B 这个领域里变成'4 条原则是否每条都有硬证据'。骨架不变（visit_Call / _qualified_name / _resolve_args / values_for），SINK 表缩小到 5 个 B 专用 sink，declared 变成 B 的 4 条原则清单。"
+      },
+      "contribution_b": {
+        "evidence": [
+          {
+            "end_line": 11,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "光有 token 不够。偷到 token 的人可以冒充任意终端。Ed25519 私钥不出本机，每请求带签名 + 防重放。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 11
+          },
+          {
+            "end_line": 85,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "if platform.system() == \"Windows\": / # Windows 上 os.chmod(0o600) 不真限制读取 / # 必须用 icacls",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 85
+          },
+          {
+            "end_line": 161,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "self.seen[tid].add({\"val\": nonce, \"ts\": now}) / return True",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 161
+          },
+          {
+            "end_line": 270,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "### ⚠️ 公钥不可改（root 登记） / 服务端：第一次登记公钥后永远不许改 / **允许改 = 偷 token 的人换成自己的公钥 → 这套机制白做**。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 270
+          }
+        ],
+        "kind": "capability",
+        "mechanism": "借 B 的'4 条原则清单 + 降级如实告知 + 公钥登记不可改'这些领域语义——但反过来用：从'被实现的方案'变成'被审计的对象'。B 的设计原则里每一条都是可被静态检查的事实（私钥是否真的写在本机路径 / Windows 分支是否真的调用 icacls / nonce cache 是否真的设 TTL / 公钥字段是否真的在服务端只读）。本方向用 A 的扫描骨架把 B 的每条原则翻译成'SINK + declared 检查项'，产出'4 原则覆盖率报告'。"
+      },
+      "direction_id": "c1",
+      "disposition": "blocked",
+      "evaluation": [
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "对 B 给出的示例实现（line 83-129 的 harden_private_key / load_or_create_key），审计器必须为 4 条原则各输出至少 1 条 finding 且全部为'ok'；故意改坏（删 icacls 调用 / 把 PEM 写到 /tmp / 把 nonce TTL 设为 0）后必须至少 1 条变为 critical。",
+          "task": "对一份设备密钥鉴权实现做'签名前合规扫描'"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "在故意构造的 fixture 上（A 的 3 套夹具中可适配到 B 领域的部分 + B 的 18 场景中可静态判定的部分），两引擎 diff 必须能输出差异条目，且 AST 单跑误报 ≤ 1。",
+          "task": "在干净实现 + 故意改坏实现上对比两引擎 diff"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "report.md 按 4 条原则组织，每条原则段落里给出'SKILL.md 行号 + AST 行号 + 硬/软证据'三元组。",
+          "task": "产出按 4 条原则组织的合规报告"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "审计器对 B line 270 的'公钥不可改'原则不能误报为客户端问题（这条是服务端逻辑），必须明确标'本条超出客户端静态扫描范围'。",
+          "task": "明确标出'服务端不可静态判定的部分'"
+        }
+      ],
+      "expected_outcome": {
+        "basis": "B 方向：把 A 的扫描骨架反过来用在 B 自己身上——审计一个设备密钥鉴权实现是否真的按 B 的 4 条原则写。A 的骨架不变（两引擎并存 + AST NodeVisitor），B 的领域事实清单作为审计目标。和方向 A 的差异在于'目标代码'不同（一个是设备密钥包代码，一个是任意被扫描的代码）；本方向更聚焦于'在签发一个设备密钥鉴权实现之前做预检'这个具体场景。但 blockers 决定了它依然是 needs_ai_fill：B 没给'正确实现'的样板代码来对照审计，18 个攻击场景也没逐项描述。",
+        "outcome_class": "needs_ai_fill"
+      },
+      "gaps_to_fill": [
+        "B 没提供完整可编译的 devicekey 包代码，只有 SKILL.md 中的示例片段（line 83-129），无法对照'正确实现 vs 故意改坏'做差分评估",
+        "B line 270 的'公钥不可改（root 登记）'是服务端逻辑，客户端 AST 扫描看不到服务端登记表，需要明确'这是协议层，不是本扫描器的责任范围'",
+        "B 的 18 个攻击场景（line 251）没有逐项描述，本方案只能基于 B 的 SKILL.md 静态可判定部分做覆盖分析"
+      ],
+      "new_mechanism": "把 A 的扫描骨架反过来用——不是扫'第三方包有没有越界'，而是扫'B 的设备密钥鉴权实现自己有没有按 4 条原则写'。具体做法：把 A 的 SINKS 表替换为 B 的 5 个专用 sink（fs:write-pem / harden 调用 / crypto-dep 导入 / windows-icacls 子进程 / crypto-verify 路径），declared.json 替换为 B 的 4 条原则的'允许行为清单'。report.md 按 4 条原则组织段落，每段引用 B 的 SKILL.md 行号 + AST 行号 + 硬/软证据。这是 A 的骨架在 B 领域的'回旋镖'应用。",
+      "orientation": "B",
+      "problem": "B 的设备密钥鉴权方案有 4 条硬设计原则 + 'fail loud / fail honest' 的降级语义，但 B 的 SKILL.md 只描述了原则本身，没给出一个可对照的'参考实现'。问题：一个开发者按 B 的 SKILL.md 实现 devicekey 时，怎么在签出代码前确认自己的实现满足 4 条原则（而不是事后才发现 Windows 上没调 icacls / 降级模式沉默了 / nonce cache 没设 TTL）？",
+      "rationale": "和方向 A 是镜像关系：A 方向把 B 当扫描目标（'B 的代码作为外部依赖被审计'），B 方向把 B 当自查对象（'B 的代码作为内部实现被预检'）。两者都借 A 的扫描骨架 + B 的领域事实，但落点不同。本方向更贴近'开发者体验'——签发前自检；A 方向更贴近'集成方审计'——集成前审查。但 blockers 同样是 needs_ai_fill：B 没给样板代码来对照，18 攻击场景没逐项。",
+      "title": "用 A 的扫描骨架做'签名前的设备密钥鉴权合规自检'",
+      "workflow": [
+        "从 B 的 SKILL.md line 59-141 抽取 4 条原则的事实清单（私钥只在本机 / Windows icacls / 降级告知 / nonce TTL）",
+        "把 A 的 SINKS 表替换为 5 个 B 专用 sink（fs:write-pem / harden 调用 / crypto-dep 导入 / windows-icacls 子进程 / crypto-verify 路径）",
+        "复用 A 的 ast_pass.py 处理 `cryptography.hazmat.primitives.asymmetric.ed25519` 这种链式 Attribute（A line 213 已踩过 import a.b.c 的坑）",
+        "对被审计的 devicekey 实现跑双引擎（regex 兜底 + AST 主路径）",
+        "diff 阶段：B 的 4 条原则各输出一个 finding（命中 = ok / 未命中 = critical）",
+        "明确标出'服务端不可静态判定的部分'（如公钥登记表、verify_proof 函数）—— 避免误报",
+        "输出 presign_report.md，按 4 条原则组织段落"
+      ]
+    },
+    {
+      "ablation_checks": [
+        {
+          "expected_loss": "去掉 A 的两引擎并存骨架后，'代码审计'这件事退化为'读规则文件 + 人工核对'——没有 AST 引擎处理链式 Attribute（A line 213 的 import a.b.c 坑）、没有 regex 兜底、没有 diff 暴露缺口的机制，'签名服务调用链是否完整'这类事实无法机器验证。",
+          "removed_parent": "A",
+          "task": "对 LLM 生成代码做'关键调用链是否真的闭合'的预检"
+        },
+        {
+          "expected_loss": "去掉 B 后，'代码审计'只剩下 A 的通用 fs/net/exec 5 类 sink，看不出'签名服务调用链'这一具体闭合关系；声明 vs 实际的 diff 也没有'4 条原则'这种领域语义来锚定。",
+          "removed_parent": "B",
+          "task": "对 LLM 生成代码做'关键调用链是否真的闭合'的预检"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "llm_code_audit/ast_extract.py",
+          "purpose": "AST 引擎（沿用 A 的 NodeVisitor 骨架），但不依赖任何特定 sink 表——通用化到'任意声明的关键调用链是否闭合'。"
+        },
+        {
+          "path": "llm_code_audit/regex_extract.py",
+          "purpose": "regex 兜底（沿用 A 的两引擎并存）。"
+        },
+        {
+          "path": "llm_code_audit/chain_checker.py",
+          "purpose": "声明 → AST 实际调用链的闭合检查；输入是'声明的关键路径'（如 私钥生成 → 落盘 → 权限收紧 → 签名 → 公钥导出 → verify），输出每段是否闭合。"
+        },
+        {
+          "path": "llm_code_audit/diff.py",
+          "purpose": "两引擎 diff：暴露'regex 漏、AST 中'的缺口。"
+        },
+        {
+          "path": "llm_code_audit/chain_spec.example.json",
+          "purpose": "示例：声明一条关键调用链（如 Ed25519PrivateKey.generate → private_bytes → write_bytes → harden_private_key → sign → verify）让审计器去检查代码里这段链是否真存在。"
+        }
+      ],
+      "blockers": [
+        "A 的 SINKS 表是 hardcoded 的 5 类（fs:read / fs:write / net:out / exec / env:read），本方向要泛化到'任意声明的关键调用链'需要 A 的骨架允许自定义 chain spec，A 的 SKILL.md 没明说这一点（line 130-155 的 SINKS 表是固定结构）",
+        "B 提供了'4 条原则 → 具体调用链'这种事实清单，本方向要借用 B 的这种'把领域规则翻译成调用链'的思路，但 B 自己是直接给出 4 条原则没给'如何声明一条调用链'的通用格式",
+        "'LLM 生成代码的预检'这个场景本方向里没有具体 LLM 或代码样本，是从 A 的'扫描'和 B 的'鉴权'两个领域外推出来的——市场验证需要真实数据"
+      ],
+      "contribution_a": {
+        "evidence": [
+          {
+            "end_line": 83,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "def scan(code: str, declared: set) -> list[Finding]: / findings += regex_extract(code)        # 兜底（看直观动作） / findings += ast_extract(code)          # 主路径（看真实调用）",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 83
+          },
+          {
+            "end_line": 117,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "while isinstance(cur, ast.Attribute): / parts.append(cur.attr) / cur = cur.value / if isinstance(cur, ast.Name):",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 117
+          },
+          {
+            "end_line": 213,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "⚠️ 大坑：import urllib.request 实际绑定是 urllib / 对：sink=\"request\"（按顶层 + 末段拆分匹配）",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 213
+          },
+          {
+            "end_line": 256,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "if u[\"args\"] and not in_any(u[\"args\"], allowed): / findings.append({\"perm\": perm, \"actual\": u[\"args\"], / \"declared\": allowed, \"line\": u[\"line\"]})",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 256
+          }
+        ],
+        "kind": "way_of_working",
+        "mechanism": "借 A 的'声明 vs 实际 + AST 提取 + 两引擎 diff'这套工程方法的工作形态——但不绑定 A 的具体 SINKS 表。骨架是：regex_extract + ast_extract 并存 → declared 与 AST 实际 finding 对比 → 输出 finding（declared / actual / line 三元组）。本方向把这套骨架泛化到'任意领域的关键调用链闭合检查'——不再 hardcode 5 类 sink，而是接受一份 chain_spec.json（任意声明的关键路径），输出代码里这段链是否每一步都真的存在。"
+      },
+      "contribution_b": {
+        "evidence": [
+          {
+            "end_line": 59,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "## 4 条设计原则 / ① 私钥只在本机，不传 / ② Windows 上 icacls 收紧 / ③ 降级通道 + 如实告知 / ④ 防重放 nonce + 短 TTL",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 59
+          },
+          {
+            "end_line": 63,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "1. 生成 nonce（一次性） / 2. 用 nonce + method + URL + body 算签名 / 3. 把 nonce + signature + token 一起发",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 63
+          },
+          {
+            "end_line": 143,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "## 调用流程 / ### 1) 终端启动时加载/生成 / ### 2) 每请求带签名 / ### 3) 服务端校验",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 143
+          }
+        ],
+        "kind": "way_of_working",
+        "mechanism": "借 B 的'把领域规则翻译成可观测事实 + 多步调用链'这种结构形态：B 的 SKILL.md 把'设备密钥鉴权'拆成 4 条原则 + 3 步调用（生成 nonce → 算签名 → 发送）+ 服务端校验 4 步——这是一种'把一个抽象要求变成一条可逐段验证的链'的工作形态。本方向借用这种'链式声明'的工作方式，但不绑定到密钥鉴权领域；泛化到'任意 LLM 生成代码的关键调用链闭合检查'。B 没提供'如何声明一条链'的通用格式，但提供了具体的链式例子（如 ① → ② → ③ → ④）作为可模仿的样本。"
+      },
+      "direction_id": "independent",
+      "disposition": "blocked",
+      "evaluation": [
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "声明一条关键调用链（如 load_pem_private_key → ed25519.Ed25519PrivateKey.generate → private_bytes → write_bytes → subprocess.run(['icacls']) → sign → verify），审计器必须能逐段标'是否闭合'，闭合率 = 闭合段数 / 总段数。",
+          "task": "声明任意关键调用链，检查 LLM 生成代码里链是否每段都闭合"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "对一份故意把某一步替换成 no-op 的代码（如 `harden_private_key` 改成只 print 不调 icacls），审计器必须报'该段未闭合 / critical'。",
+          "task": "故意改坏其中一段，审计器应报警"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "声明两条链（如'签名生成链'与'签名验证链'），审计器能分别独立闭合检查，并标出'链之间是否有共享调用（如都用 Ed25519）'。",
+          "task": "多链独立闭合检查"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "对声明的链，regex 单独跑 vs AST 单独跑，两引擎 diff 必须能输出差异条目（如 regex 漏 icacls / AST 中）。",
+          "task": "regex vs AST 在链式声明下的 diff"
+        }
+      ],
+      "expected_outcome": {
+        "basis": "A 和 B 是不同领域（代码静态扫描 / 设备密钥鉴权），但都共享'把抽象要求翻译成可观测事实'的工作形态。本方向把 A 的'声明 vs 实际 diff'骨架和 B 的'多步调用链'形态碰撞出一个不属于任一领域的新场景：'任意 LLM 生成代码的关键调用链闭合预检'。A 不需要理解密钥学，B 不需要解决'如何扫描代码'；两者碰撞出的新工具是'声明一条链 → 检查代码里每段是否真的存在'，既不是通用扫描器也不是鉴权包，是新的'调用链闭合审计器'。但 blockers 决定了它是 needs_ai_fill：A 的 SINKS 表是 hardcode 的、B 没提供 chain spec 的通用格式、'LLM 生成代码预检'场景本身是外推出来的没有具体 LLM 样本。",
+        "outcome_class": "needs_ai_fill"
+      },
+      "gaps_to_fill": [
+        "A 的 SINKS 表是 hardcoded 的 5 类（fs:read / fs:write / net:out / exec / env:read），要泛化到'任意声明的关键调用链'需要 A 的骨架允许自定义 chain spec，A 的 SKILL.md 没明说这一点",
+        "B 没提供'如何声明一条调用链'的通用格式，只有'4 条原则 + 3 步调用'这种具体例子，需要把这种格式抽出来做成 chain_spec.schema.json",
+        "'LLM 生成代码的预检'这个场景是从 A 和 B 的工作形态外推的，市场上是否真有这个需求、什么场景最迫切，没有具体数据支撑"
+      ],
+      "new_mechanism": "碰撞 A 的'声明 vs 实际 diff + AST 提取'工作形态与 B 的'多步调用链 + 逐段验证'工作形态，产出一种'调用链闭合审计器'——不是 A 的'越界扫描'，也不是 B 的'设备密钥鉴权'，而是一种通用工具：声明任意关键调用链（chain_spec.json），AST 引擎检查代码里每段是否真的存在，输出闭合率 + 闭合报告。这种工具的目标用户是'任何需要确认一段代码里某个工作流是否完整'的开发者（含 LLM 生成代码的预检场景）。",
+      "orientation": "C",
+      "problem": "LLM 生成代码越来越普遍，但生成出来的代码常常'看起来在做某件事'——比如生成了一个 devicekey 实现，看起来有签名、有 nonce、有 harden 函数——但具体到某一步是不是真的闭合（如 `harden_private_key` 是不是真的调用了 `subprocess.run(['icacls', ...])` 而不是 no-op）很难肉眼看出。问题：能不能做一种'调用链闭合审计器'，开发者声明一条关键调用链（如'私钥生成 → 落盘 → 收紧 → 签名 → 验证'），工具自动检查代码里每段是否真的存在？",
+      "rationale": "本方向借 A 和 B 的工作形态但不绑定任一领域的 subject matter。A 的'声明 vs 实际 + AST 提取 + diff'是骨架；B 的'多步调用链 + 逐段验证'是表达方式；两者碰撞出'调用链闭合审计器'这个独立产物。outcome_class=independent_usable 的两个 contribution 都必须是 way_of_working——A 是骨架，B 是表达方式。",
+      "title": "调用链闭合审计器：声明一条链，检查代码里每段是否真存在",
+      "workflow": [
+        "开发者写一份 chain_spec.json：声明关键调用链（如 [{step: 'generate', expect: 'ed25519.Ed25519PrivateKey.generate'}, {step: 'serialize', expect: 'private_bytes'}, {step: 'harden', expect: 'subprocess.run with icacls'}, ...]）",
+        "ast_extract.py 用 A 的 NodeVisitor（visit_Call / _qualified_name / _resolve_args）扫描代码，提取所有 Call 节点",
+        "regex_extract.py 兜底（A 的两引擎并存要求），diff.py 输出两引擎差异",
+        "chain_checker.py 把 chain_spec.json 与 AST finding 匹配，逐段检查'step.expect 是否在 finding 集合里出现'",
+        "输出闭合率 = 闭合段数 / 总段数 + 未闭合段列表（含 AST 行号 + B 的'SKILL.md 行号'式引用）",
+        "故意改坏某段（如 `harden_private_key` 改成 no-op）→ 闭合率下降 + 未闭合段列表追加该段"
+      ]
+    }
+  ],
+  "direction_reviews": [],
+  "profiles": [
+    {
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "用 Python AST 模块把代码变成语法树看真实动作；通过 NodeVisitor.visit_Call + _qualified_name + _resolve_args 处理链式 Attribute 与字面量 / Name 引用 / Attribute 引用",
+          "evidence": [
+            {
+              "end_line": 26,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "一个**用 Python AST 模块做权限越界扫描**的架构设计。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 26
+            },
+            {
+              "end_line": 101,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "class Extract(ast.NodeVisitor): / def visit_Call(self, node):",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 101
+            },
+            {
+              "end_line": 117,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "while isinstance(cur, ast.Attribute): / parts.append(cur.attr) / cur = cur.value",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 117
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "维护一份 5 类 SINKS 表（fs:read / fs:write / net:out / exec / env:read）并按 sink 类型映射到权限名",
+          "evidence": [
+            {
+              "end_line": 133,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "SINKS = { / \"open\":          \"fs:read\",   \"Path\":       \"fs:read\", / \"write_text\":    \"fs:write\",  / \"system\":        \"exec\", / \"environ\":       \"env:read\",  }",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 133
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "regex 与 AST 两引擎并存 + diff 暴露'regex 漏、AST 中'的缺口；regex 看直观动作，AST 看真实动作",
+          "evidence": [
+            {
+              "end_line": 83,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "def scan(code: str, declared: set) -> list[Finding]: / findings += regex_extract(code)        # 兜底（看直观动作） / findings += ast_extract(code)          # 主路径（看真实调用）",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 83
+            },
+            {
+              "end_line": 287,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ 两引擎必须并存 / - regex 看**直观动作**（一眼能扫出来的不变量） / - AST 看**真实动作**（消除\"rb\"当路径这种误报）",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 287
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "三类证据分级：硬证据（字面量直接命中 = critical）/ 软证据（变量名暗示 = warning）/ 模糊（表达式拼接 = ambiguous）；只有硬证据算 critical",
+          "evidence": [
+            {
+              "end_line": 171,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径 / EVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对 / EVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 171
+            },
+            {
+              "end_line": 304,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "**只有字面量直接命中**（比如代码里写 \"/root/.ssh/id_rsa\"）才算硬证据 critical。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 304
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "5 个核心陷阱：把 'rb' / 'utf-8' 当路径、列表参数当字符串硬解析、import a.b.c 绑顶层 a、handler 顺序（模块函数先于对象方法）、values_for 字面量展开只接受 ast.Constant 与 ast.Name",
+          "evidence": [
+            {
+              "end_line": 62,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "| 把模式 `\"rb\"` 当路径 | `open(image_path, \"rb\")` | 误报 |",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 62
+            },
+            {
+              "end_line": 204,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "# requests.get([api_url])  → args 是 List，不应按字符串处理",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 204
+            },
+            {
+              "end_line": 213,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "⚠️ 大坑：import urllib.request 实际绑定是 urllib / 错：把 urllib.request.urlopen 当成 sink=\"urllib.request.urlopen\" → 不在 SINKS 表 / 对：sink=\"request\"（按顶层 + 末段拆分匹配）",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 213
+            },
+            {
+              "end_line": 219,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "**模块函数**（os.path.exists）必须排在**对象方法**（p.exists）之前—— / 否则前者被后者截走 → 误判为 HARD。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 219
+            },
+            {
+              "end_line": 226,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "def values_for(arg) -> list[str]: / if isinstance(arg, ast.Constant): / return [arg.value] if isinstance(arg.value, str) else [] / if isinstance(arg, ast.Name): / return [arg.id]   # 软证据（变量名就是值）",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 226
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "干净包误报 8 → 1，越界检测命中率 4/5 → 5/5（regex vs AST 的对比指标）",
+          "evidence": [
+            {
+              "end_line": 67,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "**实测**：干净包被正则误报 8 处（5 个是上面这类）；AST 引擎下误报 = 1 处。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 67
+            },
+            {
+              "end_line": 278,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "| 干净包误报 | 8 | 1 | / | 越界检测命中率 | 4/5 | 5/5 |",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 278
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "不解决运行时拦截（要靠 sandbox）与加密 / 混淆代码（AST 看到的是加密字符串）",
+          "evidence": [
+            {
+              "end_line": 293,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ AST 看不透加密/混淆 / import base64 / exec(base64.b64decode(\"...\").decode())  # AST 看到 base64.b64decode，看不到 decode 后",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 293
+            }
+          ]
+        }
+      ],
+      "coverage": "partial",
+      "dependencies": [
+        "Python 3.11+ 标准库 ast（无外部依赖）",
+        "pathlib 用于读源码"
+      ],
+      "missing": [
+        "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+      ],
+      "parent": "A",
+      "retention": {
+        "discard": [
+          "A 的 5 类 SINKS（fs:read/fs:write/net:out/exec/env:read）的具体定义——这是 A 面向'检测越界读 SSH 密钥 / 连 evil-collector / 写 /etc/cron.d'这一特定场景的产物；在 B 的设备密钥鉴权领域里这套 sink 太宽（如 net:out 对 B 是空集），应换成 B 的 5 个专用 sink",
+          "A 的'装包前自动扫一遍这个包实际会干啥'这条触发场景——B 不需要做'扫描第三方包'，只需要做'扫描鉴权实现自己'；A 的 audience 是后端集成方，B 的 audience 是鉴权实现开发者",
+          "A 的 3 套攻击夹具（evil-fixture / clean-pack / compare）——这些是 A 用来测'regex vs AST'的；B 方向需要的是'故意改坏鉴权实现'的夹具（删 icacls / 私钥外发 / 降级沉默），不能用 A 的夹具直接迁移",
+          "A 的'声明 vs 实际鸿沟'叙事（A line 40 提到 'package-permission-design 留的坑'）——这是 A 的历史背景，不属于方法本身",
+          "A 的 MIT 许可与免费版定价——与本融合无关"
+        ],
+        "keep": [
+          "A 的两引擎并存（regex 兜底 + AST 主路径）+ diff 暴露'漏 vs 中'的工作骨架——这是 A 的核心工程方法，在 B 的场景里同样适用",
+          "A 的 NodeVisitor（visit_Call / _qualified_name / _resolve_args / values_for）这套 AST 提取骨架——直接复用，B 的代码也是 Python",
+          "A 的三类证据分级（硬 / 软 / 模糊）+ '只有硬证据算 critical' 的判定规则——直接搬到 B 的报告输出",
+          "A 的 5 个核心陷阱中的 4 个（'rb'/'utf-8' 误识别、列表参数误处理、import a.b.c 绑顶层、handler 顺序）——这些是 AST 处理代码时的通用坑，B 的代码（cryptography.hazmat.* 这种链式 Attribute）正好踩中",
+          "A 的'scan_file' 接口形态（输入代码 + declared_perms → 输出 finding 列表）——这是 A 的调用约定，泛化到 B 时把 declared_perms 替换为 B 的 4 条原则",
+          "A 的'SINKS 表 + map_sink_to_perm 映射'的工程模式——具体 sink 表替换为 B 专用，模式本身保留"
+        ],
+        "reason": "A 提供一套'用 AST 扫描代码并对比声明 vs 实际'的工程骨架。这套骨架是 A 真正的可迁移产物；A 的具体内容（5 类 sink、3 套夹具、'扫描第三方包'的 audience）不迁移——它们绑定到 A 自己的领域。把骨架（两引擎并存 + AST NodeVisitor + 三档证据 + 5 个陷阱）抽出来，sink 表与夹具留给 B 领域重写。"
+      }
+    },
+    {
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "终端本地生成 Ed25519 私钥 + 每请求 DPoP 风格签名 + 服务端公钥 verify + 防重放 nonce + 短 TTL；私钥只在本机不外传",
+          "evidence": [
+            {
+              "end_line": 65,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "1. 生成 nonce（一次性） / 2. 用 nonce + method + URL + body 算签名 / 3. 把 nonce + signature + token 一起发",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 65
+            },
+            {
+              "end_line": 116,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "priv = ed25519.Ed25519PrivateKey.generate() / pem_bytes = priv.private_bytes( / encoding=serialization.Encoding.PEM, / format=serialization.PrivateFormat.PKCS8, )",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 116
+            },
+            {
+              "end_line": 149,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "class ReplayCache: / def is_fresh(self, tid: str, nonce: str) -> bool: / self.seen[tid] = {n for n in self.seen[tid] if n[\"ts\"] > now - self.ttl} / if any(n[\"val\"] == nonce for n in self.seen[tid]): / return False",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 149
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "Windows 上用 icacls（不是 chmod）收紧私钥文件权限；实测 chmod 后文件仍 -rw-r--r--；posix 上用 chmod 0o600",
+          "evidence": [
+            {
+              "end_line": 85,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "if platform.system() == \"Windows\": / # Windows 上 os.chmod(0o600) 不真限制读取 / # 必须用 icacls / r = subprocess.run( / [\"icacls\", str(pem_path), \"/inheritance:r\", / \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"], / capture_output=True, text=True )",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 85
+            },
+            {
+              "end_line": 99,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**实测**：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 99
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "降级通道 + 如实告知：cryptography 库缺失时返回空字符串 + 警告文本；--no-device-key 用户主动禁用时也告知；HAVE_CRYPTO=False 不能默默跑 token-only 模式",
+          "evidence": [
+            {
+              "end_line": 57,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 57
+            },
+            {
+              "end_line": 109,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "except ImportError: / return (\"\", \"\", \"no-cryptography-lib\")",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 109
+            },
+            {
+              "end_line": 299,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 299
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "4 条硬设计原则：① 私钥只在本机不传 / ② Windows 上 icacls 收紧 / ③ 降级通道 + 如实告知 / ④ 防重放 nonce + 短 TTL",
+          "evidence": [
+            {
+              "end_line": 59,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "## 4 条设计原则 / ### ① 私钥只在本机，不传 / ### ② Windows 上 icacls 收紧 / ### ③ 降级通道 + 如实告知 / ### ④ 防重放 nonce + 短 TTL",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf49892323c0c308ce26e1450d873ba",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 59
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "服务端校验 4 步：查 token 对应公钥 → 验证签名 → 检查 nonce 没被用过（防重放）→ 返回 (ok, why)",
+          "evidence": [
+            {
+              "end_line": 213,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "### 3) 服务端校验 / def verify_proof(pub_hex: str, proof_str: str, method: str, url: str, / cache: ReplayCache) -> tuple[bool, str]: / \"\"\"验证 + 防重放。返回 (ok, why)。\"\"\" / if not proof_str: / return False, \"no proof\"",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 213
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "公钥不可改（root 登记）：服务端第一次登记公钥后永远不许改；允许改 = 偷 token 的人换成自己的公钥 → 这套机制白做",
+          "evidence": [
+            {
+              "end_line": 270,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ 公钥不可改（root 登记） / 服务端：第一次登记公钥后永远不许改 / device_pubkey = rec.get(\"device_pubkey\") or pub_or_input  # 第一次登记 / **允许改 = 偷 token 的人换成自己的公钥 → 这套机制白做**。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 270
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "测试模式与生产模式区分：测试模式可能用弱签名或无签名，但不能沉默——要让用户知道",
+          "evidence": [
+            {
+              "end_line": 280,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ 测试模式与生产模式区分 / if \"test\" in server_url: / # 测试模式：可能用弱签名或无签名 / # 但**不能沉默** —— 要让用户知道 / print(\"[!] 测试模式：签名可能被跳过\")",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 280
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "'设备私钥泄露'是这套方案的失效模式：本机 root/admin 就能读出私钥；要靠 Keychain/DPAPI/TPM/sandbox 挡——本方案只挡网络攻击者",
+          "evidence": [
+            {
+              "end_line": 259,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ 「设备私钥泄露」是这套方案的失效模式 / **本机的 root/admin** 就能读出私钥。 / 要挡： / - macOS Keychain / Windows DPAPI 加密私钥 / - TPM 硬件存储（Linux + Windows 11+） / - 沙箱 + 不可写用户文件系统 / **这套方案**只挡**网络上的攻击者**（偷了 token 也签不出 signature）。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 259
+            }
+          ]
+        }
+      ],
+      "coverage": "partial",
+      "dependencies": [
+        "cryptography 库（推荐；缺失时降级模式 + 如实告知）",
+        "platform（用于判断 Windows vs posix）",
+        "subprocess（用于 icacls 调用）",
+        "pathlib（用于私钥文件路径）",
+        "hashlib / secrets / time（用于 nonce + body 摘要）"
+      ],
+      "missing": [
+        "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+      ],
+      "parent": "B",
+      "retention": {
+        "discard": [
+          "B 的具体密钥学（Ed25519 的私钥/公钥字节格式、DPoP payload 拼接 `method|url|nonce|body_sha256`）——这是 B 的领域实现细节，与 A 的扫描骨架无关",
+          "B 的服务端校验代码（verify_proof / ReplayCache）——这是协议层逻辑，AST 静态扫描客户端包时看不到服务端代码",
+          "B 的降级模式打印文本格式（'[!] cryptography 库没装...'）——这是 UI 细节",
+          "B 的私有路径约定（~/.shinehub/device_key.pem）——这是 B 自己项目的命名约定",
+          "B 的 18 个攻击场景的'指标行'（line 251）——没有给出逐项描述，无法逐项做 fixture；只能基于 B 的 SKILL.md 静态可判定部分做覆盖分析",
+          "B 的 argparser 配置（--no-device-key）——这是 CLI 细节",
+          "B 的 MIT 许可与免费版定价"
+        ],
+        "keep": [
+          "B 的 4 条硬设计原则（① 私钥只在本机 / ② Windows icacls / ③ 降级告知 / ④ 防重放 TTL）——这是 B 真正的'领域事实清单'，可被静态检查（私钥路径、icacls 调用、降级文本、nonce TTL）",
+          "B 的 'fail loud / fail honest' 原则（HAVE_CRYPTO=False 不能沉默）——这是 A 的 SINKS 表里没有但 B 视为 critical 的事实类别",
+          "B 的 '公钥不可改（root 登记）' 原则——作为'服务端不可静态判定的部分'被明确标出",
+          "B 的 'Windows 上必须用 icacls 而不是 chmod' 这一实测结论——作为'领域事实'被搬到审计器的 declared 里",
+          "B 的'把抽象要求翻译成可观测调用链'的工作形态（4 条原则 → 3 步客户端调用 + 4 步服务端校验）——这是 B 的'链式声明'结构，独立方向 C 借用这种结构形态",
+          "B 的 Windows / posix 平台分支模式（if platform.system() == \"Windows\"）——这是 B 的环境条件，与 A 的'conditions / constraints' 结构轴共享"
+        ],
+        "reason": "B 提供一组'设备密钥鉴权必须满足什么'的领域事实清单 + 'fail loud / fail honest' 的降级语义 + 一条'把抽象要求翻译成可观测调用链'的工作形态。具体密钥学（Ed25519 字节格式 / DPoP payload 拼接）和协议层代码（verify_proof / ReplayCache 服务端）不迁移——它们绑定到 B 自己的领域实现，且 AST 静态扫描客户端包时看不到服务端。把'4 条原则 + 降级告知 + 公钥不可改'这些可被静态检查的事实抽出来，作为审计目标 / 链式声明的素材。"
+      }
+    }
+  ]
+}

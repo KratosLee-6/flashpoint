@@ -1,0 +1,349 @@
+{
+  "profiles": [
+    {
+      "parent": "A",
+      "coverage": "partial",
+      "capabilities": [
+        {
+          "claim": "用 Python ast 模块把代码变成语法树，遍历 Call 节点提取函数名与参数，作为静态扫描器的主路径（区别于正则兜底）",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "import ast\n\ndef parse(code: str) -> ast.Module:\n    return ast.parse(code)",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 73,
+              "end_line": 78
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "findings += ast_extract(code)          # 主路径（看真实调用）",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 86,
+              "end_line": 86
+            }
+          ]
+        },
+        {
+          "claim": "通过 _qualified_name 处理 import a.b.c 实际绑定到顶层 a 的链式调用名解析，从而正确识别 sink",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "def _qualified_name(self, node) -> str:\n    # `import urllib.request` 绑顶层名 `urllib`，不是 `urllib.request`\n    # 这里要小心：import a.b.c 实际绑定是 a（顶层）\n    parts = []\n    cur = node\n    while isinstance(cur, ast.Attribute):\n        parts.append(cur.attr)\n        cur = cur.value\n    if isinstance(cur, ast.Name):\n        parts.append(cur.id)\n    return \".\".join(reversed(parts))",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 112,
+              "end_line": 122
+            }
+          ]
+        },
+        {
+          "claim": "按 sink 类型把 5 类动作（fs:read / fs:write / net:out / exec / env:read）映射到权限类别，便于比对声明与实际行为",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "SINKS = {\n    # fs:read\n    \"open\":          \"fs:read\",   \"Path\":       \"fs:read\",\n    \"read_text\":     \"fs:read\",   \"read_bytes\": \"fs:read\",\n    # fs:write\n    \"write_text\":    \"fs:write\",  \"write_bytes\":\"fs:write\",\n    \"mkdir\":         \"fs:write\",  \"unlink\":     \"fs:write\",\n    # net:out\n    \"urlopen\":       \"net:out\",   \"urlretrieve\":\"net:out\",\n    \"request\":       \"net:out\",   \"get\":        \"net:out\",  # 配合 requests\n    \"urlretrieve\":   \"net:out\",\n    # exec\n    \"system\":        \"exec\",      \"Popen\":      \"exec\",\n    \"run\":           \"exec\",      \"call\":       \"exec\",\n    # env:read\n    \"environ\":       \"env:read\",  \"getenv\":     \"env:read\",\n}",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 133,
+              "end_line": 149
+            }
+          ]
+        },
+        {
+          "claim": "用 SAFE_MODE / SAFE_ENC 排除字面量 \"rb\"、\"utf-8\" 这类被误判为路径的字符串，避免误报",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "SAFE_MODE = {\"r\",\"w\",\"rb\",\"wb\",\"a\",\"ab\",\"r+\",\"w+\",\"a+\"}\nSAFE_ENC = {\"utf-8\",\"utf-16\",\"ascii\",\"latin-1\",\"gbk\",\"gb2312\",\"gb18030\"}",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 185,
+              "end_line": 186
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "# open(image_path, \"rb\") → mode=\"rb\" → is_path_like(\"rb\") = False ✓",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 198,
+              "end_line": 198
+            }
+          ]
+        },
+        {
+          "claim": "三类证据分级（硬/软/模糊）：字面量命中算硬证据 critical，变量名提示只算软证据 warning，表达式拼接标 ambiguous",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 171,
+              "end_line": 173
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 176,
+              "end_line": 176
+            }
+          ]
+        },
+        {
+          "claim": "声明 vs 实际比对：scan_file 拿 extracted usage 与 declared_perms 比对，输出 finding 列表（实际动作/声明/行号）",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "def scan_file(path: str, declared_perms: dict) -> list[dict]:\n    code = Path(path).read_text(encoding=\"utf-8\")\n    tree = ast.parse(code)\n    ex = Extract()\n    ex.visit(tree)\n\n    findings = []\n    for u in ex.usages:\n        perm = map_sink_to_perm(u[\"sink\"])\n        if not perm:\n            continue\n        # 看是否在 declared 里\n        category = perm.split(\":\")[1]   # \"read\"/\"write\"/...\n        allowed = declared_perms.get(perm, [])\n        if u[\"args\"] and not in_any(u[\"args\"], allowed):\n            findings.append({\"perm\": perm, \"actual\": u[\"args\"],\n                              \"declared\": allowed, \"line\": u[\"line\"]})\n    return findings",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 242,
+              "end_line": 260
+            }
+          ]
+        },
+        {
+          "claim": "handler 顺序硬性约束：模块函数（如 os.path.exists）必须排在对象方法（如 p.exists）之前，否则前者会被后者截走",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "**模块函数**（os.path.exists）必须排在**对象方法**（p.exists）之前——\n否则前者被后者截走 → 误判为 HARD。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 219,
+              "end_line": 220
+            }
+          ]
+        },
+        {
+          "claim": "两引擎并存 + diff 兜底：regex 看直观动作、AST 看真实动作，diff 阶段暴露\"regex 漏、AST 中\"的能力缺口",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "findings += regex_extract(code)        # 兜底（看直观动作）\nfindings += ast_extract(code)          # 主路径（看真实调用）\n# diff 阶段：同一段代码两引擎结果不同 = 一方漏判",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 85,
+              "end_line": 87
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ 两引擎必须并存",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 287,
+              "end_line": 287
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        "Python 3.11+ 标准库 ast（仅依赖声明，无外部网络调用）",
+        "icon.svg（仅资源文件，非运行时依赖）"
+      ],
+      "missing": [
+        "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+        "在 B 的场景下未援引规则：B 的环境场景词 Windows（SKILL.md line 85）在 A 的硬性约束里一次都未被提及，A 在该场景下无可援引规则",
+        "icon.png 未解析：图片资源无法直接读取，仅可看到存在性"
+      ],
+      "retention": {
+        "keep": [
+          "AST 引擎的两条核心机制：ast.parse → Extract.visit_Call 解析链式调用名 + 提取参数",
+          "5 类 sink（fs:read / fs:write / net:out / exec / env:read）的权限分类，作为'什么算越界'的清单",
+          "三类证据分级（硬/软/模糊）：只有字面量命中算硬证据 critical",
+          "声明 vs 实际比对流程（declared_perms + actual usage → findings）",
+          "两引擎并存 + diff 的结构：regex 看直观动作、AST 看真实动作、diff 暴露缺口",
+          "handler 顺序硬性约束（模块函数在对象方法前匹配）",
+          "4 类结构性误报的对策清单（rb/utf-8 当路径、列表参数、import 顶层绑定、handler 顺序）"
+        ],
+        "discard": [
+          "针对 regex 引擎的 4 类误报细节（rb/utf-8/参数名/嵌套拼接）—— 这是为了与 regex 对照产生的修正，融合产物以 AST 为主路径时这些防御属于目标域外围",
+          "3 套攻击夹具（evil-fixture）的具体内容——只声明存在，未提供可加载内容",
+          "package-permission-design 的鸿沟描述——属于另一个 Skill 的产出，不在 A 的实现范围内",
+          "AST 看不透加密/混淆这一限制声明——属于边界陈述而非能力本身，融合到 B 的设备密钥证明场景时该限制重新定义",
+          "Python 后端的具体部署上下文（sandbox 拦截运行时动作的建议）——超出静态扫描本身的边界"
+        ],
+        "reason": "A 的核心是「把代码变成语法树后识别真实动作」的证据链方法。要保留的是 sink 分类、证据分级、声明比对流程和 handler 顺序这些结构性骨架；丢弃 regex 对照场景下的具体反模式修正（融合产物里 regex 不再是对照对象），以及与攻击夹具/Python 后端部署强绑定的内容。丢弃 B 的 Windows 场景在 A 中无援引规则这一事实保留为缺失项，避免假装覆盖。"
+      }
+    },
+    {
+      "parent": "B",
+      "coverage": "partial",
+      "capabilities": [
+        {
+          "claim": "终端本地生成 Ed25519 私钥、序列化 PEM 写到 ~/.shinehub/device_key.pem，私钥永不传出本机",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "def load_or_create_key(pem_path: Path) -> tuple[str, str, str]:\n    \"\"\"返回 (私钥, 公钥, 收紧方式)。如失败，给 None + 警告。\"\"\"\n    try:\n        from cryptography.hazmat.primitives.asymmetric import ed25519\n        from cryptography.hazmat.primitives import serialization\n    except ImportError:\n        return (\"\", \"\", \"no-cryptography-lib\")\n\n    if pem_path.exists():\n        pem_bytes = pem_path.read_bytes()\n        priv = serialization.load_pem_private_key(pem_bytes, password=None)\n    else:\n        priv = ed25519.Ed25519PrivateKey.generate()\n        pem_bytes = priv.private_bytes(\n            encoding=serialization.Encoding.PEM,\n            format=serialization.PrivateFormat.PKCS8,\n            encryption_algorithm=serialization.NoEncryption(),\n        )\n        pem_path.write_bytes(pem_bytes)",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 104,
+              "end_line": 122
+            }
+          ]
+        },
+        {
+          "claim": "用 icacls（Windows）/ chmod 0o600（POSIX）收紧私钥文件权限；实测 Windows 上 chmod 不真限制读取，必须 icacls",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "def harden_private_key(pem_path: Path) -> dict:\n    \"\"\"收紧私钥文件权限 —— 谁都读得到 = 全部白做。\"\"\"\n    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls\n        r = subprocess.run(\n            [\"icacls\", str(pem_path), \"/inheritance:r\",\n             \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"],\n            capture_output=True, text=True\n        )\n        return {\"method\": \"windows-icacls\", \"ok\": r.returncode == 0}\n    else:\n        os.chmod(pem_path, 0o600)\n        return {\"method\": \"posix-600\", \"ok\": True}",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 83,
+              "end_line": 96
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**实测**：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 99,
+              "end_line": 99
+            }
+          ]
+        },
+        {
+          "claim": "DPoP 风格签名：每请求生成 nonce、payload = method|url|nonce|body_sha256、Ed25519 私钥签名后随 token 发送",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\n    \"\"\"DPoP 风格签名。\"\"\"\n    from cryptography.hazmat.primitives.asymmetric import ed25519\n    from cryptography.hazmat.primitives import serialization\n\n    if not pem:\n        return {}\n\n    nonce = secrets.token_hex(16)\n    payload = f\"{method}|{url}|{nonce}|{hashlib.sha256(body).hexdigest()}\"\n    priv = serialization.load_pem_private_key(pem.encode(), password=None)\n    sig = priv.sign(payload.encode(\"ascii\"))\n    return {\n        \"nonce\": nonce,\n        \"sig\": sig.hex(),\n        \"ts\": int(time.time()),\n    }",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 194,
+              "end_line": 210
+            }
+          ]
+        },
+        {
+          "claim": "服务端校验：查公钥 → 验签 → 防重放；ReplayCache 用 TTL=60s 的 nonce 去重缓存（生产建议 Redis）",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "class ReplayCache:\n    \"\"\"简单的 nonce 去重缓存（生产用 Redis）。\"\"\"\n    def __init__(self, ttl_sec=60):\n        self.seen = defaultdict(set)   # terminal_id -> set(nonce)\n        self.ttl = ttl_sec\n\n    def is_fresh(self, tid: str, nonce: str) -> bool:\n        now = time.time()\n        # 清掉过期的\n        self.seen[tid] = {n for n in self.seen[tid] if n[\"ts\"] > now - self.ttl}\n        if any(n[\"val\"] == nonce for n in self.seen[tid]):\n            return False\n        self.seen[tid].add({\"val\": nonce, \"ts\": now})\n        return True",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 149,
+              "end_line": 162
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "def verify_proof(pub_hex: str, proof_str: str, method: str, url: str,\n                 cache: ReplayCache) -> tuple[bool, str]:\n    \"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"\n    if not proof_str:\n        return False, \"no proof\"\n\n    # 1. 解析 proof（JSON / DPoP）\n    try:\n        proof = json.loads(proof_str)\n    except: return False, \"bad proof json\"\n\n    # 2. 查公钥\n    pub_bytes = bytes.fromhex(pub_hex)\n    from cryptography.hazmat.primitives.asymmetric import ed25519\n    pub = ed25519.Ed25519PublicKey.from_public_bytes(pub_bytes)\n\n    # 3. 重算签名\n    nonce = proof.get(\"nonce\")\n    sig = bytes.fromhex(proof.get(\"sig\", \"\"))\n    payload = f\"{method}|{url}|{nonce}|{proof.get('body_sha256','')}\"\n    try:\n        pub.verify(sig, payload.encode(\"ascii\"))\n    except: return False, \"signature invalid\"\n\n    # 4. 防重放\n    if not cache.is_fresh(tid, nonce):\n        return False, \"nonce reused\"\n\n    return True, \"ok\"",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 216,
+              "end_line": 244
+            }
+          ]
+        },
+        {
+          "claim": "降级通道必须如实告知用户：cryptography 缺失、--no-device-key、Windows chmod 不真限制读取三种情况下都要 print 警告",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 57,
+              "end_line": 57
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "if not pem and not args.no_device_key:\n    print(\"[!] 没装 cryptography：这台终端**没有设备签名**保护，只带 token\")\nif args.no_device_key:\n    print(\"[!] --no-device-key:这台终端只带 token，不受设备签名保护\")\nelse:\n    print(f\"[✓] 设备密钥就绪 Ed25519 公钥 {pub[:16]}…\")\n    print(f\"    私钥权限：{harden}\")  # windows-icacls / posix-600 / 没收紧",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 180,
+              "end_line": 186
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 299,
+              "end_line": 299
+            }
+          ]
+        },
+        {
+          "claim": "公钥不可改原则：服务端首次登记 device_pubkey 后，后续注册请求里该字段被忽略；允许改等于允许偷 token 的人替换公钥",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ 公钥不可改（root 登记）\n\n```python\n# 服务端：第一次登记公钥后永远不许改\ndevice_pubkey = rec.get(\"device_pubkey\") or pub_or_input  # 第一次登记\n# ... 后面的注册请求里 device_pubkey 字段被忽略\n```\n\n**允许改 = 偷 token 的人换成自己的公钥 → 这套机制白做**。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 270,
+              "end_line": 278
+            }
+          ]
+        },
+        {
+          "claim": "4 步设计原则：① 私钥只在本机不传、② Windows icacls 收紧、③ 降级通道如实告知、④ 防重放 nonce + 短 TTL",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "## 4 条设计原则\n\n### ① 私钥只在本机，不传\n\n```\n每次请求：\n    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发\n\n服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）\n```\n\n**私钥永远不出机器**。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 59,
+              "end_line": 75
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        "cryptography 库（推荐安装；缺失时走 token-only 降级通道）",
+        "Windows 系统下需要 icacls（POSIX 用 chmod 0o600 即可）",
+        "icon.svg（仅资源文件，非运行时依赖）"
+      ],
+      "missing": [
+        "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+        "icon.png 未解析：图片资源无法直接读取，仅可看到存在性",
+        "18 个攻击场景的具体列表只声明存在（'含重放 / 换密钥 / 篡改 / 偷 token / 超上限 / 退役'），未提供可加载的夹具内容",
+        "生产环境的 Redis 防重放缓存实现仅有'生产用 Redis'提示，无具体接口或客户端配置"
+      ],
+      "retention": {
+        "keep": [
+          "4 条设计原则（私钥不出本机 / 文件权限收紧 / 降级如实告知 / 防重放 nonce+TTL）作为方案的硬性约束骨架",
+          "DPoP 风格签名 payload = method|url|nonce|body_sha256 的拼装格式",
+          "降级通道的 3 种触发场景与对应 print 文案（cryptography 缺失 / --no-device-key / Windows chmod 不真限制读取）",
+          "公钥不可改的服务端登记逻辑（首次登记后忽略后续 device_pubkey）",
+          "服务端校验 4 步链（解析 proof → 查公钥 → 验签 → 防重放）",
+          "ReplayCache 的 TTL=60s 与结构骨架（terminal_id → set(nonce) + ts）",
+          "4 条设计原则之间的优先级（文件权限 > 降级告知 > 防重放，因为文件权限失败则全部白做）"
+        ],
+        "discard": [
+          "Ed25519 算法的具体密钥生成代码（ed25519.Ed25519PrivateKey.generate + PKCS8 序列化）——融合产物复用 cryptography 库即可，不需要重写示例",
+          "具体攻击夹具 18 个场景的列举——只声明存在，未提供夹具内容",
+          "服务端 verify_proof 的具体 try/except 文案（no proof / bad proof json / signature invalid / nonce reused）——属于实现细节",
+          "subprocess.run(['icacls', ...]) 的具体命令行字符串——属于平台特定实现细节",
+          "DPoP 协议字面名——融合产物自创签名 payload 格式即可，不需要沿用 DPoP 名号",
+          "服务端 URL 里包含 'test' 时输出警告的实现方式——属于边界情形的实现细节"
+        ],
+        "reason": "B 的核心是「每台终端本地持私钥 + 每请求签名 + 防重放 + 降级如实告知」的鉴权方案骨架。要保留的是 4 条设计原则这种结构性约束（尤其是文件权限失败 → 全部白做的优先级关系），以及降级告知/公钥不可改/防重放 TTL 这些硬性边界。丢弃具体 Ed25519 生成代码、攻击夹具清单、DPoP 字面协议名等实现级细节，融合产物只需复用 cryptography 库而不重新发明密钥生成。"
+      }
+    }
+  ]
+}

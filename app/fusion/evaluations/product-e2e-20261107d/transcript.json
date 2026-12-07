@@ -1,0 +1,67 @@
+{
+  "when": "2026-11-07 18:53:01",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "a": "C:\\Users\\Admin\\AppData\\Local\\flashpoint\\skillhub-packs\\libai",
+  "b": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\anti-cheat-scoring",
+  "goal": "面向文本润色交付场景的防刷与审计能力",
+  "orientation": "C",
+  "steps": [
+    {
+      "step": "inventory",
+      "payload": {
+        "inventory_sha256": "1d8a59fff4af4b266122dea3afb2b5ec8a13f966213412ea3e1bd68d8182f7ec",
+        "request_characters": 99285
+      }
+    },
+    {
+      "step": "run",
+      "payload": {
+        "elapsed": 170.3,
+        "split_probe": {
+          "ok": true,
+          "segment": "profiles:A",
+          "issues": [],
+          "reanchor_fixed": 0,
+          "reanchor_unfixed": 0,
+          "elapsed_seconds": 12.1
+        },
+        "candidates": {
+          "A": "润色交付的防刷验证分层",
+          "B": "信号防刷的过程可审计改写",
+          "C": "发布说明的诚实性审查"
+        }
+      }
+    },
+    {
+      "step": "materialize",
+      "payload": {
+        "status": "completed",
+        "error": null,
+        "runnable": true,
+        "integrity_ok": true,
+        "selftest_exit": 0,
+        "files": {
+          "claim_checklist.md": 2091,
+          "release_claim_review.md": 2538,
+          "selftest.py": 2963
+        }
+      }
+    },
+    {
+      "step": "stage",
+      "payload": {
+        "id": "fusion-c-6ad0c2fc",
+        "title": "发布说明的诚实性审查",
+        "status": "experimental_unverified",
+        "integrity_checked": true,
+        "value_verified": false,
+        "behavior_passed": false
+      }
+    },
+    {
+      "step": "deliverables_list",
+      "payload": []
+    }
+  ]
+}

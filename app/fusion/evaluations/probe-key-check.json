@@ -1,0 +1,38 @@
+{
+  "when": "2026-10-04",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "max_completion_tokens": 32768,
+  "with_skeleton": "on",
+  "all_fixes_in_place": [
+    "skeleton_wired",
+    "json_repair",
+    "unfence",
+    "quote_escape_prompt_invariant",
+    "relocation_mark_stripped"
+  ],
+  "note": "分类口径见本文件模块 docstring；json_syntax 与 json_strict 必须分开",
+  "rounds": 1,
+  "distribution": {
+    "json_syntax": 1
+  },
+  "records": [
+    {
+      "round": 1,
+      "outcome": "json_syntax",
+      "elapsed": 156.9,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Extra data（第 2 行第 1 列，字符 39760）。"
+    }
+  ],
+  "provenance": {
+    "generated_at": "2026-10-05T12:48:46+00:00",
+    "git_commit": "b6ff39d",
+    "git_dirty": true,
+    "algorithm_fingerprint": "810f9ec49087b60f"
+  }
+}

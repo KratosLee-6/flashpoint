@@ -1,0 +1,1379 @@
+{
+ "schema_version": 2,
+ "status": "proposal_needs_review",
+ "executed": false,
+ "value_verified": false,
+ "packet_sha256": "e725d7bd7cccd8c537915e3f12ed57aa28bc42e4a23153de4782b22e1453f861",
+ "intent_mode": "focused",
+ "goal": "把安装确认的人话清单与默认拒绝决策用到防护体系的安装防线上（引用双方的代码证据）",
+ "model": "deepseek-v4-pro",
+ "endpoint": "https://api.deepseek.com/v1/chat/completions",
+ "thinking": "disabled",
+ "reanchor": {
+  "applied": true,
+  "fixed": 0,
+  "relocation_marks_removed": 0,
+  "rejected": []
+ },
+ "artifact_names": {
+  "applied": false,
+  "inferred": [],
+  "unresolved": []
+ },
+ "assembly": {
+  "model_shape": {
+   "direction_reviews": 0,
+   "profiles": 2,
+   "candidates": 3
+  },
+  "truncated": [],
+  "disagreements": [],
+  "pinned": [
+   "profiles[0].parent",
+   "profiles[1].parent",
+   "candidates[0].orientation",
+   "candidates[0].direction_id",
+   "candidates[1].orientation",
+   "candidates[1].direction_id",
+   "candidates[2].orientation",
+   "candidates[2].direction_id"
+  ],
+  "evidence_hashes_filled": 22
+ },
+ "json_repairs": [],
+ "completeness": {
+  "verdict": "complete",
+  "parsed": true,
+  "reason": "必需项数量齐全",
+  "from_end": null,
+  "missing": [],
+  "short": []
+ },
+ "segments": {
+  "mode": "split_segments",
+  "segment_retries": 3,
+  "measure_all": false,
+  "blocks": [
+   {
+    "tag": "profiles:A",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 2,
+    "reanchor_unfixed": 0
+   },
+   {
+    "tag": "profiles:B",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0
+   },
+   {
+    "tag": "candidates:A",
+    "attempts": 2,
+    "first_pass": false,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "artifact_extension_inferred": 0
+   },
+   {
+    "tag": "candidates:B",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "artifact_extension_inferred": 0
+   },
+   {
+    "tag": "candidates:C",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "artifact_extension_inferred": 0
+   }
+  ],
+  "calls": 6,
+  "retries": 1
+ },
+ "elapsed_seconds": 110.013,
+ "coverage_gaps": [
+  "A:assets/01-package-permission-design.png:unparsed",
+  "A:assets/02-ast-static-scan-arch.png:unparsed",
+  "A:assets/03-consent-default-deny.png:unparsed",
+  "A:assets/04-sandbox-design-discipline.png:unparsed",
+  "A:assets/05-device-key-attestation.png:unparsed",
+  "A:assets/06-anti-cheat-scoring.png:unparsed",
+  "A:icon.png:unparsed",
+  "A:icon.svg:unparsed",
+  "B:icon.png:unparsed",
+  "Context coverage A: 3 omitted text files, 8 unparsed files, 0 excluded entries.",
+  "Context coverage B: 1 omitted text files, 1 unparsed files, 0 excluded entries."
+ ],
+ "context_selection": {
+  "A": [
+   {
+    "path": "SKILL.md",
+    "include": true,
+    "role": "entry",
+    "classification_reason": "Skill 入口文件 / Skill entry",
+    "reason": "入口文件必留"
+   },
+   {
+    "path": "scripts/probe.mjs",
+    "include": true,
+    "role": "implementation",
+    "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+    "reason": "快速模式：预算内保留正文"
+   },
+   {
+    "path": "references/06-anti-cheat-scoring.md",
+    "include": true,
+    "role": "knowledge",
+    "classification_reason": "知识或说明资料路径 / Knowledge or documentation path",
+    "reason": "快速模式：预算内保留正文"
+   },
+   {
+    "path": "references/01-package-permission-design.md",
+    "include": true,
+    "role": "knowledge",
+    "classification_reason": "知识或说明资料路径 / Knowledge or documentation path",
+    "reason": "快速模式：预算内保留正文"
+   },
+   {
+    "path": "references/03-consent-default-deny.md",
+    "include": true,
+    "role": "knowledge",
+    "classification_reason": "知识或说明资料路径 / Knowledge or documentation path",
+    "reason": "快速模式：预算内保留正文"
+   },
+   {
+    "path": "references/04-sandbox-design-discipline.md",
+    "include": false,
+    "role": "knowledge",
+    "classification_reason": "知识或说明资料路径 / Knowledge or documentation path",
+    "reason": "快速模式：超预算省略，未读取不得声称已读"
+   },
+   {
+    "path": "references/05-device-key-attestation.md",
+    "include": false,
+    "role": "knowledge",
+    "classification_reason": "知识或说明资料路径 / Knowledge or documentation path",
+    "reason": "快速模式：超预算省略，未读取不得声称已读"
+   },
+   {
+    "path": "references/02-ast-static-scan-arch.md",
+    "include": false,
+    "role": "knowledge",
+    "classification_reason": "知识或说明资料路径 / Knowledge or documentation path",
+    "reason": "快速模式：超预算省略，未读取不得声称已读"
+   }
+  ],
+  "B": [
+   {
+    "path": "SKILL.md",
+    "include": true,
+    "role": "entry",
+    "classification_reason": "Skill 入口文件 / Skill entry",
+    "reason": "入口文件必留"
+   },
+   {
+    "path": "icon.svg",
+    "include": false,
+    "role": "template",
+    "classification_reason": "模板或素材路径 / Template or asset path",
+    "reason": "快速模式：超预算省略，未读取不得声称已读"
+   }
+  ]
+ },
+ "context_coverage": {
+  "A": {
+   "sha256": "874e68f9daa1dfd64e50c520ff4cb107d2166ecec86a6f013fa92a0642fabdd9",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 4308,
+     "sha256": "0a7cd530f8662d4f31d13dcff55bf20ea2d29f89c8ccef1c3bca689e5f0568bf",
+     "status": "text",
+     "text_sha256": "071de393bf4a6ac893d68bc2326aa08b5c70ae600aaf93e23470e461c814ea2d",
+     "lines": 118,
+     "role": "entry",
+     "classification_basis": "Skill 入口文件 / Skill entry",
+     "delivery": "selected",
+     "reason": "入口文件必留",
+     "characters": 2580,
+     "body_characters": 3204,
+     "sent_body_characters": 3204,
+     "inventory_characters": 234
+    },
+    {
+     "path": "assets/01-package-permission-design.png",
+     "bytes": 46464,
+     "sha256": "621793d07c0da8629f8b6c68d3eddc5095d119d0b9a69f34a3b6c67dc77d837e",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 160
+    },
+    {
+     "path": "assets/02-ast-static-scan-arch.png",
+     "bytes": 39442,
+     "sha256": "00abf11bcb912916f3b6c0861feba4abed15f59e21f566200a08b355e5680de6",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 155
+    },
+    {
+     "path": "assets/03-consent-default-deny.png",
+     "bytes": 46440,
+     "sha256": "f489a184760f9e568dbd52948f758852f6dd970ffac9ddfe852c6da262bb80ea",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 155
+    },
+    {
+     "path": "assets/04-sandbox-design-discipline.png",
+     "bytes": 45424,
+     "sha256": "9b9724c34a6b01ad3175376dcdb111e04a41506737bf31ef8b8a2ba918f5f4c2",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 160
+    },
+    {
+     "path": "assets/05-device-key-attestation.png",
+     "bytes": 59953,
+     "sha256": "8e29087ca954d7efb37686259f16786e916aa570929179428d3e2346560270b4",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 157
+    },
+    {
+     "path": "assets/06-anti-cheat-scoring.png",
+     "bytes": 43575,
+     "sha256": "b21b7bd9d2e7aa0e94c0f8b6a40cf54a7512e01dab32d5ab0f1d7cb069bd2df8",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 153
+    },
+    {
+     "path": "icon.png",
+     "bytes": 43575,
+     "sha256": "b21b7bd9d2e7aa0e94c0f8b6a40cf54a7512e01dab32d5ab0f1d7cb069bd2df8",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 129
+    },
+    {
+     "path": "icon.svg",
+     "bytes": 43575,
+     "sha256": "b21b7bd9d2e7aa0e94c0f8b6a40cf54a7512e01dab32d5ab0f1d7cb069bd2df8",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 129
+    },
+    {
+     "path": "references/01-package-permission-design.md",
+     "bytes": 8499,
+     "sha256": "86f06d3a420be97b8111862dfb1de2bd41c948808b4dcc772669b5bab9f9e9c8",
+     "status": "text",
+     "text_sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994",
+     "lines": 255,
+     "role": "knowledge",
+     "classification_basis": "知识或说明资料路径 / Knowledge or documentation path",
+     "delivery": "selected",
+     "reason": "快速模式：预算内保留正文",
+     "characters": 5745,
+     "body_characters": 7434,
+     "sent_body_characters": 7434,
+     "inventory_characters": 268
+    },
+    {
+     "path": "references/02-ast-static-scan-arch.md",
+     "bytes": 9893,
+     "sha256": "fe220f039f90fae7bc30d505860a13c2d077cff01b635bac8c9f8cb41f058c00",
+     "status": "text",
+     "text_sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+     "lines": 310,
+     "role": "knowledge",
+     "classification_basis": "知识或说明资料路径 / Knowledge or documentation path",
+     "delivery": "omitted",
+     "reason": "快速模式：超预算省略，未读取不得声称已读",
+     "characters": 7192,
+     "body_characters": 9198,
+     "sent_body_characters": 0,
+     "inventory_characters": 264
+    },
+    {
+     "path": "references/03-consent-default-deny.md",
+     "bytes": 8799,
+     "sha256": "04eea55217fe0d0521607e5c6be5b7e9ce927d7ac976a8f949d036a767c8e9f7",
+     "status": "text",
+     "text_sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+     "lines": 273,
+     "role": "knowledge",
+     "classification_basis": "知识或说明资料路径 / Knowledge or documentation path",
+     "delivery": "selected",
+     "reason": "快速模式：预算内保留正文",
+     "characters": 5973,
+     "body_characters": 7648,
+     "sent_body_characters": 7648,
+     "inventory_characters": 263
+    },
+    {
+     "path": "references/04-sandbox-design-discipline.md",
+     "bytes": 9401,
+     "sha256": "7c4ce14be91c1bf6efa9cfef1fe4c4059babb6e44f1ab5f394f75c0b73d6b191",
+     "status": "text",
+     "text_sha256": "7c4ce14be91c1bf6efa9cfef1fe4c4059babb6e44f1ab5f394f75c0b73d6b191",
+     "lines": 284,
+     "role": "knowledge",
+     "classification_basis": "知识或说明资料路径 / Knowledge or documentation path",
+     "delivery": "omitted",
+     "reason": "快速模式：超预算省略，未读取不得声称已读",
+     "characters": 6457,
+     "body_characters": 8213,
+     "sent_body_characters": 0,
+     "inventory_characters": 269
+    },
+    {
+     "path": "references/05-device-key-attestation.md",
+     "bytes": 9438,
+     "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+     "status": "text",
+     "text_sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+     "lines": 303,
+     "role": "knowledge",
+     "classification_basis": "知识或说明资料路径 / Knowledge or documentation path",
+     "delivery": "omitted",
+     "reason": "快速模式：超预算省略，未读取不得声称已读",
+     "characters": 7156,
+     "body_characters": 9013,
+     "sent_body_characters": 0,
+     "inventory_characters": 266
+    },
+    {
+     "path": "references/06-anti-cheat-scoring.md",
+     "bytes": 6833,
+     "sha256": "9ec1f768463328cf2681a1e73e3d6629100b57e885b78286ff5461efaf273cc4",
+     "status": "text",
+     "text_sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+     "lines": 191,
+     "role": "knowledge",
+     "classification_basis": "知识或说明资料路径 / Knowledge or documentation path",
+     "delivery": "selected",
+     "reason": "快速模式：预算内保留正文",
+     "characters": 4044,
+     "body_characters": 5226,
+     "sent_body_characters": 5226,
+     "inventory_characters": 261
+    },
+    {
+     "path": "scripts/probe.mjs",
+     "bytes": 4495,
+     "sha256": "f9c312563bc8ac828995dc4316e058f1eb969a60eaab00d386e0dacd91baf8e3",
+     "status": "text",
+     "text_sha256": "f9c312563bc8ac828995dc4316e058f1eb969a60eaab00d386e0dacd91baf8e3",
+     "lines": 99,
+     "role": "implementation",
+     "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+     "delivery": "selected",
+     "reason": "快速模式：预算内保留正文",
+     "characters": 4097,
+     "body_characters": 4607,
+     "sent_body_characters": 4607,
+     "inventory_characters": 242
+    }
+   ],
+   "references": [
+    {
+     "file": "SKILL.md",
+     "line": 30,
+     "target": "references/01-package-permission-design.md",
+     "status": "present",
+     "resolved_path": "references/01-package-permission-design.md",
+     "context_status": "selected"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 31,
+     "target": "references/02-ast-static-scan-arch.md",
+     "status": "present",
+     "resolved_path": "references/02-ast-static-scan-arch.md",
+     "context_status": "omitted"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 32,
+     "target": "references/03-consent-default-deny.md",
+     "status": "present",
+     "resolved_path": "references/03-consent-default-deny.md",
+     "context_status": "selected"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 33,
+     "target": "references/04-sandbox-design-discipline.md",
+     "status": "present",
+     "resolved_path": "references/04-sandbox-design-discipline.md",
+     "context_status": "omitted"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 34,
+     "target": "references/05-device-key-attestation.md",
+     "status": "present",
+     "resolved_path": "references/05-device-key-attestation.md",
+     "context_status": "omitted"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 35,
+     "target": "references/06-anti-cheat-scoring.md",
+     "status": "present",
+     "resolved_path": "references/06-anti-cheat-scoring.md",
+     "context_status": "selected"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 43,
+     "target": "scripts/probe.mjs",
+     "status": "present",
+     "resolved_path": "scripts/probe.mjs",
+     "context_status": "selected"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 63,
+     "target": "references/01-package-permission-design.md",
+     "status": "present",
+     "resolved_path": "references/01-package-permission-design.md",
+     "context_status": "selected"
+    },
+    {
+     "file": "SKILL.md",
+     "line": 64,
+     "target": "references/01-package-permission-design.md",
+     "status": "present",
+     "resolved_path": "references/01-package-permission-design.md",
+     "context_status": "selected"
+    }
+   ],
+   "selected_body_characters": 28119,
+   "roles": {
+    "dependency": 0,
+    "entry": 1,
+    "example_test": 0,
+    "implementation": 1,
+    "knowledge": 6,
+    "other": 0,
+    "template": 8,
+    "third_party": 0
+   },
+   "summary": {
+    "selected": 5,
+    "omitted": 3,
+    "unparsed": 8,
+    "excluded": 0
+   }
+  },
+  "B": {
+   "sha256": "4e85bf3c6624ac8d1f4e0f015e933777fa0924273a5854d29b728fed1be1c54f",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 8527,
+     "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+     "status": "text",
+     "text_sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+     "lines": 273,
+     "role": "entry",
+     "classification_basis": "Skill 入口文件 / Skill entry",
+     "delivery": "selected",
+     "reason": "入口文件必留",
+     "characters": 5973,
+     "body_characters": 7648,
+     "sent_body_characters": 7648,
+     "inventory_characters": 234
+    },
+    {
+     "path": "icon.png",
+     "bytes": 46440,
+     "sha256": "f489a184760f9e568dbd52948f758852f6dd970ffac9ddfe852c6da262bb80ea",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 129
+    },
+    {
+     "path": "icon.svg",
+     "bytes": 2397,
+     "sha256": "73e4ab53e42b499a0b5d8636609e60f885b3d62eb335022b8b960a72111f0a02",
+     "status": "text",
+     "text_sha256": "73e4ab53e42b499a0b5d8636609e60f885b3d62eb335022b8b960a72111f0a02",
+     "lines": 39,
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "omitted",
+     "reason": "快速模式：超预算省略，未读取不得声称已读",
+     "characters": 2288,
+     "body_characters": 2710,
+     "sent_body_characters": 0,
+     "inventory_characters": 234
+    }
+   ],
+   "references": [],
+   "selected_body_characters": 7648,
+   "roles": {
+    "dependency": 0,
+    "entry": 1,
+    "example_test": 0,
+    "implementation": 0,
+    "knowledge": 0,
+    "other": 0,
+    "template": 2,
+    "third_party": 0
+   },
+   "summary": {
+    "selected": 1,
+    "omitted": 1,
+    "unparsed": 1,
+    "excluded": 0
+   }
+  }
+ },
+ "direction_policy_sha256": "d14ef3aef6bfc9cbfe2b531c2e919065e58b0383fb693b04bb723310beddf8f9",
+ "spark": {
+  "version": "spark-read-v2",
+  "classes": {
+   "beats_A": "比 A 好",
+   "beats_B": "比 B 好",
+   "independent_usable": "与 A、B 无关但可用",
+   "beats_both": "比 A 和 B 都好",
+   "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+  },
+  "claimed_classes": [
+   "independent_usable",
+   "needs_ai_fill"
+  ],
+  "claimed_class_labels": [
+   "与 A、B 无关但可用",
+   "不可用，有缺失，需要 AI 补足"
+  ],
+  "candidates": [
+   {
+    "orientation": "A",
+    "title": "安装确认中的第三方认证与信任动态化",
+    "disposition": "blocked",
+    "claimed_class": "needs_ai_fill",
+    "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+    "claimed_basis": "提案引入了不在两个源包中的第三方认证与动态信任组件，无法仅凭现有证据写成，但方向在结构上可支持。",
+    "gaps_to_fill": [
+     "缺少一个独立于 pack_id 的终端身份源（如设备密钥或账号绑定）及其验证方式；A/B 两包只假设存在 owner/terminal_id，未给出实现。",
+     "缺少第三方认证通过时可选的自动通过路径及其与 default deny 的优先级规则；两包现有代码均未覆盖。"
+    ],
+    "novelty": {
+     "measurable": false,
+     "ratio": null,
+     "new_marker_count": 0,
+     "marker_count": 2,
+     "min_denominator": 8,
+     "novelty_raw": 0.0,
+     "note": "标识符只有 2 个（门槛 8）——新颖比率不可测，但确有 0 个新标识符、2 个来自母包（绝对计数不受分母影响）"
+    },
+    "borrow_verification": {
+     "checked": true,
+     "ratio": 0.271,
+     "a": {
+      "checkable": 8,
+      "hits": 3,
+      "ratio": 0.375,
+      "note": ""
+     },
+     "b": {
+      "checkable": 6,
+      "hits": 1,
+      "ratio": 0.167,
+      "note": ""
+     }
+    },
+    "borrowed": {
+     "A": {
+      "kind": "way_of_working",
+      "attested_axes": [],
+      "shared_axes": [],
+      "unattested_evidence": 1
+     },
+     "B": {
+      "kind": "way_of_working",
+      "attested_axes": [
+       "conditions"
+      ],
+      "shared_axes": [
+       "conditions"
+      ],
+      "unattested_evidence": 0
+     }
+    },
+    "risks": [
+     {
+      "code": "way_of_working_evidence_unattested_a",
+      "detail": "声明「借了 A 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+     }
+    ],
+    "risk_count": 1
+   },
+   {
+    "orientation": "B",
+    "title": "安装确认中的约束感知负面断言生成",
+    "disposition": "blocked",
+    "claimed_class": "needs_ai_fill",
+    "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+    "claimed_basis": "候选以 B（consent-default-deny）为主线，引入 A 的清单校验约束（白名单字段、glob 边界、exec 已知程序）来生成安装确认里可自动勾选的负面断言。但 B 的静态扫描环节在本包中只有调用假设（static_scan 未实现），A 提供的校验规则也只能对 manifest 字段做语法检查，无法证明'不读 .ssh'等负面声明。因此该方向只能作为待补全的衍生扩展，不能声称超过 B 单独使用。",
+    "gaps_to_fill": [
+     "B 中 static_scan 的具体实现与 5 类越界定义未提供，负面断言自动勾选无法落地。",
+     "A 的校验规则仅检查声明字段合法性，不能替代针对代码行为的 AST 扫描；需要补充静态扫描模块。",
+     "缺少从 A 的 5 条清单校验规则到 B 的 verified_neg 映射关系的定义，需要额外设计。"
+    ],
+    "novelty": {
+     "measurable": false,
+     "ratio": null,
+     "new_marker_count": 2,
+     "marker_count": 7,
+     "min_denominator": 8,
+     "novelty_raw": 0.286,
+     "note": "标识符只有 7 个（门槛 8）——新颖比率不可测，但确有 2 个新标识符、5 个来自母包（绝对计数不受分母影响）"
+    },
+    "borrow_verification": {
+     "checked": true,
+     "ratio": 0.169,
+     "a": {
+      "checkable": 14,
+      "hits": 3,
+      "ratio": 0.214,
+      "note": ""
+     },
+     "b": {
+      "checkable": 16,
+      "hits": 2,
+      "ratio": 0.125,
+      "note": ""
+     }
+    },
+    "borrowed": {
+     "A": {
+      "kind": "way_of_working",
+      "attested_axes": [
+       "conditions"
+      ],
+      "shared_axes": [
+       "conditions"
+      ],
+      "unattested_evidence": 0
+     },
+     "B": {
+      "kind": "capability",
+      "attested_axes": [
+       "checks",
+       "conditions"
+      ],
+      "shared_axes": [
+       "checks",
+       "conditions"
+      ],
+      "unattested_evidence": 0
+     }
+    },
+    "risks": [],
+    "risk_count": 0
+   },
+   {
+    "orientation": "C",
+    "title": "居家适老化巡检清单生成器",
+    "disposition": "hypothesis",
+    "claimed_class": "independent_usable",
+    "claimed_class_label": "与 A、B 无关但可用",
+    "claimed_basis": "两个母包都以声明、校验、条件分支、约束、交付物为核心结构；本候选只借用这种有序验证与证据绑定方法，不借用任何安全或安装确认主题。领域是居家适老化巡检清单，原包均未覆盖，因此独立可用。",
+    "gaps_to_fill": [],
+    "novelty": {
+     "measurable": false,
+     "ratio": null,
+     "new_marker_count": 0,
+     "marker_count": 0,
+     "min_denominator": 8,
+     "novelty_raw": null,
+     "note": "一个标识符都没有——这段话不可核对"
+    },
+    "borrow_verification": {
+     "checked": true,
+     "ratio": 0.0,
+     "a": {
+      "checkable": 3,
+      "hits": 0,
+      "ratio": 0.0,
+      "note": ""
+     },
+     "b": {
+      "checkable": 3,
+      "hits": 0,
+      "ratio": 0.0,
+      "note": ""
+     }
+    },
+    "borrowed": {
+     "A": {
+      "kind": "not_used",
+      "attested_axes": [],
+      "shared_axes": [],
+      "unattested_evidence": 0
+     },
+     "B": {
+      "kind": "not_used",
+      "attested_axes": [],
+      "shared_axes": [],
+      "unattested_evidence": 0
+     }
+    },
+    "risks": [
+     {
+      "code": "missing_baselines",
+      "detail": "对照臂缺 A_only、B_only、concatenation、fusion、model_only：没有对照就说不清比谁好"
+     },
+     {
+      "code": "missing_ablation",
+      "detail": "缺少分别去掉 A / B 的消融检查"
+     },
+     {
+      "code": "claimed_borrow_unverified",
+      "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+     }
+    ],
+    "risk_count": 3
+   }
+  ],
+  "needs_ai_fill": [
+   "安装确认中的第三方认证与信任动态化",
+   "安装确认中的约束感知负面断言生成"
+  ],
+  "candidates_with_risks": 2,
+  "capability_linkage": {
+   "checked": true,
+   "shared_axes": [
+    "checks",
+    "conditions",
+    "constraints",
+    "deliverables",
+    "evidence_refs",
+    "steps"
+   ],
+   "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+  },
+  "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+  "verified": false,
+  "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+ },
+ "result": {
+  "profiles": [
+   {
+    "parent": "A",
+    "capabilities": [
+     {
+      "claim": "提供 12 字段声明式权限清单及 5 条校验规则（默认拒绝、glob、exec 白名单、凭据默认空、能力清单）",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "references/01-package-permission-design.md",
+        "start_line": 111,
+        "end_line": 127,
+        "quote": "## 校验规则（5 条）\n\n### ① 默认拒绝（Default Deny）\n\n```python\nALLOWED_KEYS = {\"fs:read\",\"fs:write\",\"net:out\",\"exec\",\"env:read\",\"env:write\",\n                \"cred:read\",\"cred:write\",\"paths\",\"signals\",\"capabilities\",\"ui:show\"}\n\ndef validate(perms: dict) -> list[str]:\n    errs = []\n    for k in perms:\n        if k not in ALLOWED_KEYS:\n            errs.append(f\"未知字段：{k}\")\n    return errs\n```\n\n**任何不在白名单的字段都拒**。**`net:out: [\"*\"]` 也拒**（不允许通配）。",
+        "sha256": "86f06d3a420be97b8111862dfb1de2bd41c948808b4dcc772669b5bab9f9e9c8"
+       },
+       {
+        "parent": "A",
+        "path": "references/01-package-permission-design.md",
+        "start_line": 140,
+        "end_line": 151,
+        "quote": "### ③ exec 必须是已知程序（防止「exec: [\"./anything\"]」逃逸）\n\n```python\nKNOWN_EXECS = {\"python\", \"python3\", \"node\", \"ffmpeg\", \"convert\",\n               \"git\", \"curl\"}  # 名单按需扩\n\ndef validate_exec(execs):\n    for e in execs:\n        if e.startswith(\"./\") or \"/\" in e or \"\\\\\" in e:\n            yield f\"exec 必须是已知程序名，不允许路径：{e}\"\n        if e not in KNOWN_EXECS:\n            yield f\"未知程序：{e}（需先在 KNOWN_EXECS 注册）\"",
+        "sha256": "86f06d3a420be97b8111862dfb1de2bd41c948808b4dcc772669b5bab9f9e9c8"
+       }
+      ]
+     },
+     {
+      "claim": "提供安装确认 UX：人话权限清单、正面/负面分栏、默认拒绝、critical 越界不可绕过",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "references/03-consent-default-deny.md",
+        "start_line": 89,
+        "end_line": 110,
+        "quote": "### ③ 默认拒绝（Default Deny）\n\n```python\ndef on_install_request(pack_id: str, auto_yes: bool = False):\n    # 1. 跑扫描\n    scan = static_scan(pack_id)  # → 5 类越界\n    # 2. 任何 critical 越界 = 拒绝（auto_yes 都不能绕过）\n    if scan[\"critical\"]:\n        return {\"status\": \"DENIED\",\n                \"why\": \"scan found \" + scan[\"critical\"][0][\"desc\"],\n                \"no_override\": True}\n    # 3. 没有越界，等用户同意\n    if not auto_yes:\n        return {\"status\": \"WAITING_USER\",\n                \"prompt\": render_consent(pack_id, scan)}\n    # 4. 用户同意过（同意记录在 consents.json）\n    if user_already_consented(pack_id, pack_hash()):\n        return {\"status\": \"OK\"}\n    return {\"status\": \"WAITING_USER\"}\n```\n\n**没有 `--force` 参数**。**有 `--yes` 参数**（自动通过所有未越界检查），**但有 critical 越界时一律拒，不接受绕过**。",
+        "sha256": "04eea55217fe0d0521607e5c6be5b7e9ce927d7ac976a8f949d036a767c8e9f7"
+       },
+       {
+        "parent": "A",
+        "path": "references/03-consent-default-deny.md",
+        "start_line": 161,
+        "end_line": 181,
+        "quote": "### 1) 渲染人话权限清单\n\n```python\ndef render_consent(pack_id: str, scan: dict) -> str:\n    man = load_manifest(pack_id)\n    out = [f\"I want to install {man['name']} {man['version']}.\\n\"]\n    out.append(\"This package will:\\n\")\n\n    # 正面（声明 → 人话）\n    for k, v in man[\"permissions\"].items():\n        if not v: continue\n        out.append(f\"  [✓] {perm_to_human(k)}: {v}\")\n\n    # 负面（声明里写\"不读\" → 静态扫描验证）\n    for claim in man.get(\"claims_neg\", []):\n        if scan[\"verified_neg\"].get(claim):\n            out.append(f\"  [✗] NOT {claim_to_human(claim)} (verified by static scan)\")\n        else:\n            out.append(f\"  [!] NOT {claim_to_human(claim)} (UNVERIFIED — your call)\")\n\n    return \"\\n\".join(out)",
+        "sha256": "04eea55217fe0d0521607e5c6be5b7e9ce927d7ac976a8f949d036a767c8e9f7"
+       }
+      ]
+     },
+     {
+      "claim": "实施内容哈希绑定的同意记录：版本变更必须重新同意",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "references/03-consent-default-deny.md",
+        "start_line": 112,
+        "end_line": 128,
+        "quote": "### ④ 同意绑内容哈希，不绑包名\n\n```\n❌ 错：用户同意了 pack_id=\"your-app\" → 装新版（带后门的\"升级版\"）→ 不再问\n✅ 对：同意记录存的是用户同意时的 manifest 内容哈希 + 包名\n       装新版时哈希变了 → 重新确认\n```\n\n```python\ndef user_already_consented(pack_id: str, current_hash: str) -> bool:\n    record = load_consent(pack_id)\n    if not record:\n        return False\n    return record[\"digest\"] == current_hash\n```\n\n**否则就是「同意一次就永远信任」 → 攻击者发个 1.0.1 偷数据**。",
+        "sha256": "04eea55217fe0d0521607e5c6be5b7e9ce927d7ac976a8f949d036a767c8e9f7"
+       }
+      ]
+     },
+     {
+      "claim": "提供安装完整性检查脚本，验证主入口、参考文档和图标文件的存在与大小",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "scripts/probe.mjs",
+        "start_line": 21,
+        "end_line": 39,
+        "quote": "const checks = [\n    // 必备文件\n    { name: '主入口 SKILL.md',          file: 'SKILL.md',                 min: 1000 },\n    { name: '主 icon.png',               file: 'icon.png',                 min: 5000 },\n    // 6 篇深度文档\n    { name: 'ref 01 包权限清单',        file: 'references/01-package-permission-design.md',  min: 5000 },\n    { name: 'ref 02 AST 静态扫描',      file: 'references/02-ast-static-scan-arch.md',        min: 5000 },\n    { name: 'ref 03 安装确认',          file: 'references/03-consent-default-deny.md',        min: 5000 },\n    { name: 'ref 04 沙箱纪律',          file: 'references/04-sandbox-design-discipline.md',   min: 5000 },\n    { name: 'ref 05 设备密钥鉴权',      file: 'references/05-device-key-attestation.md',      min: 5000 },\n    { name: 'ref 06 信号防刷',          file: 'references/06-anti-cheat-scoring.md',          min: 5000 },\n    // 6 个 icon\n    { name: 'asset 01 icon',             file: 'assets/01-package-permission-design.png',     min: 5000 },\n    { name: 'asset 02 icon',             file: 'assets/02-ast-static-scan-arch.png',           min: 5000 },\n    { name: 'asset 03 icon',             file: 'assets/03-consent-default-deny.png',           min: 5000 },\n    { name: 'asset 04 icon',             file: 'assets/04-sandbox-design-discipline.png',      min: 5000 },\n    { name: 'asset 05 icon',             file: 'assets/05-device-key-attestation.png',         min: 5000 },\n    { name: 'asset 06 icon',             file: 'assets/06-anti-cheat-scoring.png',             min: 5000 },\n];",
+        "sha256": "f9c312563bc8ac828995dc4316e058f1eb969a60eaab00d386e0dacd91baf8e3"
+       }
+      ]
+     },
+     {
+      "claim": "将负面断言与静态检测分离：声明不能背书'未做 X'，必须由扫描器确认",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "references/03-consent-default-deny.md",
+        "start_line": 143,
+        "end_line": 157,
+        "quote": "### ⑥ 负面断言不能由声明背书\n\n```\n✅ 正确流程：\n   1. manifest 声明 \"I claim: not read .ssh\"\n   2. 静态扫描代码：没找到 Path.home()/\".ssh\" 访问\n   3. \"没读\"复选框**自动勾选**\n   4. 用户看到「没读 .ssh 已被静态扫描确认」\n\n❌ 错：\n   1. manifest 声明 \"I claim: not read .ssh\"\n   2. 没扫描\n   3. \"没读\"复选框按声明勾上\n   4. 用户以为「没读」是真，被骗\n```",
+        "sha256": "04eea55217fe0d0521607e5c6be5b7e9ce927d7ac976a8f949d036a767c8e9f7"
+       }
+      ]
+     }
+    ],
+    "retention": {
+     "keep": [
+      "12 字段声明式权限清单及其 5 条校验规则，作为安装防线的声明层"
+     ],
+     "discard": [
+      "SKILL.md 中关于支付、订阅、销售和许可的商业文案，不构成本融合的功能核心"
+     ],
+     "reason": "保留可执行的声明与校验机制，因为它们提供安装确认所需的结构化权限数据；丢弃纯商业宣传内容，因为它不提供可复用的技术工作方式。"
+    },
+    "dependencies": [
+     "Python 3.11+ 及 jsonschema"
+    ],
+    "missing": [
+     "Context coverage A: 3 omitted text files, 8 unparsed files, 0 excluded entries.",
+     "references/02-ast-static-scan-arch.md 等 3 个引用文件未提供正文，无法验证 AST 静态扫描的具体实现",
+     "7 个 PNG 图片和 icon.svg 未解析，无法评估视觉资产生成内容"
+    ],
+    "coverage": "partial"
+   },
+   {
+    "parent": "B",
+    "capabilities": [
+     {
+      "claim": "提供安装确认 UX 设计、内容哈希校验、人话权限清单、默认拒绝、越界自动拒绝、无交互默认拒绝，并坚持负面断言必须由静态检测背书。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 7,
+        "end_line": 7,
+        "quote": "description: 面向独立开发者与产品设计师。提供安装确认 UX 设计、内容哈希校验、人话权限清单、默认拒绝、越界自动拒绝、无交互默认拒绝、负面断言必须由静态检测背书（不能由声明背书）。代码示例以 Python + JSON Schema 实现。",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       }
+      ]
+     },
+     {
+      "claim": "用正面（manifest 声明）、负面（静态扫描结果）、数据流向（声明 + 扫描）三类清单让用户在安装前 5 秒做出有意义的决策。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 74,
+        "end_line": 78,
+        "quote": "| 类型 | 来源 | 谁来保证 |\n|---|---|---|\n| **正面**（\"我会读 X\"）| manifest.json 声明 | 作者自己 |\n| **负面**（\"我不会读 X\"）| **静态扫描结果** | 平台 |\n| **数据流向**（\"会连 X.com\"）| manifest 声明 + 静态扫描 | 作者 + 平台 |",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       }
+      ]
+     },
+     {
+      "claim": "默认拒绝流程：扫描发现 critical 越界时一律拒绝，且 auto_yes 不能绕过；无 TTY 时默认拒绝。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 96,
+        "end_line": 99,
+        "quote": "if scan[\"critical\"]:\n        return {\"status\": \"DENIED\",\n                \"why\": \"scan found \" + scan[\"critical\"][0][\"desc\"],\n                \"no_override\": True}",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       },
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 137,
+        "end_line": 138,
+        "quote": "if not sys.stdin.isatty() and not auto_yes:\n    return {\"status\": \"DENIED\", \"why\": \"no TTY, default deny\"}",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       }
+      ]
+     },
+     {
+      "claim": "同意记录绑定内容哈希，而不绑包名；内容变化会触发重新确认，防止升级版偷数据。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 116,
+        "end_line": 117,
+        "quote": "✅ 对：同意记录存的是用户同意时的 manifest 内容哈希 + 包名\n       装新版时哈希变了 → 重新确认",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       },
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 125,
+        "end_line": 125,
+        "quote": "return record[\"digest\"] == current_hash",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       }
+      ]
+     },
+     {
+      "claim": "明确没有 --force 参数，只有 --yes 参数；critical 越界时不能绕过。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 110,
+        "end_line": 110,
+        "quote": "**没有 `--force` 参数**。**有 `--yes` 参数**（自动通过所有未越界检查），**但有 critical 越界时一律拒，不接受绕过**。",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       }
+      ]
+     },
+     {
+      "claim": "负面断言不能由声明背书，必须由静态扫描验证；否则用户会被骗。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 147,
+        "end_line": 150,
+        "quote": "1. manifest 声明 \"I claim: not read .ssh\"\n   2. 静态扫描代码：没找到 Path.home()/\".ssh\" 访问\n   3. \"没读\"复选框**自动勾选**\n   4. 用户看到「没读 .ssh 已被静态扫描确认」",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       },
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 80,
+        "end_line": 80,
+        "quote": "**核心**：**负面断言必须由静态检测背书**。",
+        "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+       }
+      ]
+     }
+    ],
+    "retention": {
+     "keep": [
+      "人话清单 + 默认拒绝 + 越界自动拒的 UX 设计原则",
+      "正面/负面/数据流向三类清单及负面断言必须由静态扫描背书",
+      "同意记录绑定内容哈希的机制",
+      "无交互默认拒绝"
+     ],
+     "discard": [
+      "Python 代码示例和具体实现细节（作为融合素材只提取设计模式）",
+      "对包作者撒谎的静态扫描背书假设（A 包已有更完整的权限设计）"
+     ],
+     "reason": "保留 B 的核心用户体验设计：人话清单、默认拒绝、越界自动拒、同意绑定哈希和无交互拒绝，这些可直接作为安装防线的用户侧设计；丢弃具体 Python 实现和依赖 A 包已有能力的重复部分，避免整体融合时与 A 组合并造成内容稀释。"
+    },
+    "dependencies": [],
+    "missing": [
+     "Context coverage B: 1 omitted text files, 1 unparsed files, 0 excluded entries."
+    ],
+    "coverage": "partial"
+   }
+  ],
+  "candidates": [
+   {
+    "orientation": "A",
+    "direction_id": "c1",
+    "relationship": "derived_from_parents",
+    "disposition": "blocked",
+    "expected_outcome": {
+     "outcome_class": "needs_ai_fill",
+     "basis": "提案引入了不在两个源包中的第三方认证与动态信任组件，无法仅凭现有证据写成，但方向在结构上可支持。"
+    },
+    "gaps_to_fill": [
+     "缺少一个独立于 pack_id 的终端身份源（如设备密钥或账号绑定）及其验证方式；A/B 两包只假设存在 owner/terminal_id，未给出实现。",
+     "缺少第三方认证通过时可选的自动通过路径及其与 default deny 的优先级规则；两包现有代码均未覆盖。"
+    ],
+    "title": "安装确认中的第三方认证与信任动态化",
+    "problem": "在安装确认流程中，用户对包作者的信任仍然是静态的：A 包把作者声明当作正面权限来源，B 包则依赖静态扫描拒绝 critical 越界。没有机制在扫描之外引入可复核的第三方认证信息，导致流程无法随外部信任变化调整。",
+    "contribution_a": {
+     "kind": "way_of_working",
+     "mechanism": "采用 A 包的声明式权限清单与校验规则的工作方式：任何信任输入必须写入 manifest 且经过白名单、glob、exec 等校验后，才能进入安装确认流程。",
+     "evidence": [
+      {
+       "parent": "A",
+       "path": "references/01-package-permission-design.md",
+       "start_line": 57,
+       "end_line": 70,
+       "quote": "| 字段 | 含义 | 示例 |\n|---|---|---|\n| `fs:read` | 允许读取的文件/目录 glob | `[\"$HOME/.config/myapp/**\"]` |\n| `fs:write` | 允许写入的文件/目录 glob | `[\"$INSTALL_DIR/**\"]` |\n| `net:out` | 允许的网络出站域名/IP | `[\"api.example.com\", \"*.cdn.com\"]` |\n| `exec` | 允许起的可执行文件名（**只留子进程继承的边界**）| `[\"python\", \"ffmpeg\"]` |\n| `env:read` | 允许读的环境变量名 | `[\"MYAPP_API_KEY\"]` |\n| `env:write` | 允许写的环境变量名（极少）| `[]` |\n| `cred:read` | 允许读凭据文件（**极敏感**）| `[]`（默认全空） |\n| `cred:write` | 允许写凭据（**几乎不该有**）| `[]` |\n| `paths` | 安装后可被列入 PATH 的目录 | `[\"$INSTALL_DIR/bin\"]` |\n| `signals` | 允许上报哪些信号类别 | `[\"install\", \"verify\"]` |\n| `capabilities` | 声明需要哪些 AI 能力 | `[\"vision\"]` |\n| `ui:show` | 允许弹哪些 UI（极少）| `[]` |",
+       "sha256": "86f06d3a420be97b8111862dfb1de2bd41c948808b4dcc772669b5bab9f9e9c8"
+      }
+     ]
+    },
+    "contribution_b": {
+     "kind": "way_of_working",
+     "mechanism": "采用 B 包默认拒绝与 critical 越界不可绕过的决定机制：即使存在第三方认证，只要静态扫描发现 critical 越界，仍必须拒绝。",
+     "evidence": [
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 96,
+       "end_line": 99,
+       "quote": "if scan[\"critical\"]:\n        return {\"status\": \"DENIED\",\n                \"why\": \"scan found \" + scan[\"critical\"][0][\"desc\"],\n                \"no_override\": True}",
+       "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+      }
+     ]
+    },
+    "new_mechanism": "在 manifest 中新增信任元数据（例如认证提供者与断言），安装确认流程先执行 A 风格的清单校验，再执行 B 风格的静态扫描；只有无 critical 越界时才允许第三方认证把某些之前需要用户逐项确认的条目标记为已复核，但仍保留用户最终否决权。",
+    "workflow": [
+     "读取包的 manifest 及新增信任元数据，沿用 A 字段白名单与 glob/exec 校验。",
+     "执行静态扫描，若存在 critical 越界直接拒绝，不允许任何认证绕过。",
+     "若无 critical 越界，根据第三方认证结果将部分正面权限标记为已复核，并渲染给人话确认界面。",
+     "用户确认时，记录同意所绑定的是 manifest 内容哈希与第三方认证断言哈希的组合。"
+    ],
+    "artifacts": [
+     {
+      "path": "consent_trust_schema.json",
+      "purpose": "定义第三方认证断言在 manifest 中的结构及其校验规则。"
+     },
+     {
+      "path": "consent_flow.md",
+      "purpose": "说明第三方认证与默认拒绝、静态扫描之间的决策顺序及人话展示格式。"
+     }
+    ],
+    "blockers": [
+     "A/B 两包均没有实现可复核的第三方认证流程，该组件需要全新设计或接入外部服务。",
+     "无静态扫描实现细节：A 包仅链接到未读文件 references/02-ast-static-scan-arch.md，B 包则引用未明确提供的 static_scan 实现。",
+     "当前材料未提供可运行测试，所有代码均未被执行验证。"
+    ],
+    "rationale": "方向 c1 落在 A 的声明约束与 B 的安装确认步骤上，适合在安装阶段引入经过校验的第三方信任信息。采用 A 的清单工作方式保住输入结构化，采用 B 的 critical 不可绕过保住安全底线，形成新的动态信任决策。由于新组件没有源证据支撑，该方向当前不可直接实现，标记为 needs_ai_fill。",
+    "ablation_checks": [
+     {
+      "removed_parent": "A",
+      "task": "尝试向安装确认流程添加任意形式的第三方信任输入。",
+      "expected_loss": "失去 manifest 字段白名单、glob 与 exec 校验工作方式，信任元数据无法结构化，流程退化为自由文本拼装。"
+     },
+     {
+      "removed_parent": "B",
+      "task": "将第三方认证接入安装确认流程。",
+      "expected_loss": "失去 critical 越界绝对拒绝与默认拒绝机制，认证结果可能覆盖静态扫描结论并允许高风险安装。"
+     }
+    ],
+    "evaluation": [
+     {
+      "task": "给定一个声明了正面权限且无 critical 越界的包，观察安装确认是否只把第三方认证覆盖的条目标记为已复核，并仍然显示完整人话清单。",
+      "baselines": [
+       "A_only",
+       "B_only",
+       "concatenation",
+       "fusion",
+       "model_only"
+      ],
+      "success_criterion": "确认界面准确展示哪些条目由第三方认证背书，其余条目仍等待用户同意；A_only（只有清单校验）或 B_only（只有拒绝判断）都无法产生该信息。"
+     },
+     {
+      "task": "给定一个存在 critical 越界的包，无论第三方认证内容如何，安装流程都应拒绝。",
+      "baselines": [
+       "A_only",
+       "B_only",
+       "concatenation",
+       "fusion",
+       "model_only"
+      ],
+      "success_criterion": "全部基线中只有完整流程保证 critical 越界永远不可绕过；丢失 A 的校验或 B 的扫描决策都会导致拒绝顺序无效。"
+     },
+     {
+      "task": "给定同一包在第三方认证前后变化，检查同意记录是否会因认证断言哈希变化而要求重新确认。",
+      "baselines": [
+       "A_only",
+       "B_only",
+       "concatenation",
+       "fusion",
+       "model_only"
+      ],
+      "success_criterion": "只有完整流程将认证断言纳入同意绑定，变化能被检测；单独使用任一侧或者机械拼接都无法将认证信息纳入哈希绑定。"
+     }
+    ]
+   },
+   {
+    "orientation": "B",
+    "direction_id": "c1",
+    "relationship": "novel_extension",
+    "disposition": "blocked",
+    "expected_outcome": {
+     "outcome_class": "needs_ai_fill",
+     "basis": "候选以 B（consent-default-deny）为主线，引入 A 的清单校验约束（白名单字段、glob 边界、exec 已知程序）来生成安装确认里可自动勾选的负面断言。但 B 的静态扫描环节在本包中只有调用假设（static_scan 未实现），A 提供的校验规则也只能对 manifest 字段做语法检查，无法证明'不读 .ssh'等负面声明。因此该方向只能作为待补全的衍生扩展，不能声称超过 B 单独使用。"
+    },
+    "gaps_to_fill": [
+     "B 中 static_scan 的具体实现与 5 类越界定义未提供，负面断言自动勾选无法落地。",
+     "A 的校验规则仅检查声明字段合法性，不能替代针对代码行为的 AST 扫描；需要补充静态扫描模块。",
+     "缺少从 A 的 5 条清单校验规则到 B 的 verified_neg 映射关系的定义，需要额外设计。"
+    ],
+    "title": "安装确认中的约束感知负面断言生成",
+    "problem": "B 的安装确认 UX 依赖'负面断言必须由静态检测背书'，但其自身没有给出静态扫描实现，A 提供的清单校验规则也只覆盖 manifest 字段，无法验证代码是否真的不访问敏感路径。如何把 A 的声明约束转成 B 可用的、针对负面断言的自动勾选依据？",
+    "contribution_a": {
+     "kind": "way_of_working",
+     "mechanism": "借用 A 的'清单字段约束'工作方式：对每条权限字段做白名单、glob 边界、exec 已知程序、凭据默认空、capabilities 清单等五项检查，产生结构化错误信息。这些校验不是能力本身，而是可复用的'规则→校验→产出错误'流程，用来给 B 的认证清单增加约束感。",
+     "evidence": [
+      {
+       "parent": "A",
+       "path": "references/01-package-permission-design.md",
+       "start_line": 122,
+       "end_line": 124,
+       "quote": "if k not in ALLOWED_KEYS:\n            errs.append(f\"未知字段：{k}\")",
+       "sha256": "86f06d3a420be97b8111862dfb1de2bd41c948808b4dcc772669b5bab9f9e9c8"
+      },
+      {
+       "parent": "A",
+       "path": "references/01-package-permission-design.md",
+       "start_line": 134,
+       "end_line": 137,
+       "quote": "if not g or g in [\".\", \"..\", \"/\"]:\n            yield f\"非法 glob：{g!r}\"\n        if \"**\" in g and not g.endswith(\"/**\") and not g.endswith(\"/**/*\"):\n            yield f\"双星必须配 / 目录边界：{g}\"",
+       "sha256": "86f06d3a420be97b8111862dfb1de2bd41c948808b4dcc772669b5bab9f9e9c8"
+      }
+     ]
+    },
+    "contribution_b": {
+     "kind": "capability",
+     "mechanism": "直接采用 B 的安装确认 rendering 与自动拒绝能力：render_consent 会遍历负面声明并用 scan['verified_neg'] 勾选，on_install_request 在 critical 越界时返回 DENIED 且 no_override=True。这是 B 的实际功能，不是方法形状。",
+     "evidence": [
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 96,
+       "end_line": 99,
+       "quote": "if scan[\"critical\"]:\n        return {\"status\": \"DENIED\",\n                \"why\": \"scan found \" + scan[\"critical\"][0][\"desc\"],\n                \"no_override\": True}",
+       "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+      },
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 174,
+       "end_line": 179,
+       "quote": "# 负面（声明里写\"不读\" → 静态扫描验证）\n    for claim in man.get(\"claims_neg\", []):\n        if scan[\"verified_neg\"].get(claim):\n            out.append(f\"  [✗] NOT {claim_to_human(claim)} (verified by static scan)\")\n        else:\n            out.append(f\"  [!] NOT {claim_to_human(claim)} (UNVERIFIED — your call)\")",
+       "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141"
+      }
+     ]
+    },
+    "new_mechanism": "在 B 的 render_consent 之前插入一个由 A 校验规则驱动的 manifest 预检层：先把 manifest 的 permissions 按 5 条约束检查，任何字段不合法或 glob/exec 越界都直接生成 critical 错误，然后再把未能通过约束的负面声明标记为 UNVERIFIED，最终只勾选同时通过 manifest 约束与静态扫描的负面断言。",
+    "workflow": [
+     "读取包的 manifest.json 与 A 定义的 ALLOWED_KEYS、KNOWN_EXECS。",
+     "对 permissions 执行 A 的五项校验：未知字段、glob 边界、exec 路径与白名单、凭据字段默认空、capabilities 从已知清单选。",
+     "把校验错误按严重度映射为 B 的 critical 或 high 级别，生成临时的约束扫描结果。",
+     "将约束结果与 B 的 static_scan 结果合并，只有两个来源都确认的负面声明才进入 verified_neg。",
+     "调用 B 的 render_consent 渲染人话清单，让未通过约束的负面断言显示为 UNVERIFIED。",
+     "在 on_install_request 中先检查合并后的 critical，存在则直接 DENIED；否则进入用户确认。"
+    ],
+    "artifacts": [
+     {
+      "path": "constraint_consent_bridge.py",
+      "purpose": "实现 A 校验规则与 B 安装确认流程之间的映射函数。"
+     },
+     {
+      "path": "manifest_constraint_consent_schema.json",
+      "purpose": "定义合并后的临界级别与负面断言验证结果的 JSON 结构。"
+     }
+    ],
+    "blockers": [
+     "B 包中 static_scan 函数仅有调用，没有实现文件或定义，合并结果中的静态检测部分无法执行。",
+     "A 的校验规则主要针对 manifest 字段，对代码行为（如 Path.home()/.ssh 访问）不生效，需要额外的 AST 扫描能力。"
+    ],
+    "rationale": "选定 c1 是本地计算给出的规则×动作碰撞点：A 的约束规则落在 B 的 manifest 声明步骤上。这里 B 恰好缺少对应约束，适合把 A 的字段级校验作为预检层接进去。不是独立方向，因为问题域和产物都围绕 B 的安装确认 UX，A 只贡献约束工作方式。",
+    "ablation_checks": [
+     {
+      "removed_parent": "A",
+      "task": "仅保留 B 的 render_consent 和 on_install_request，但 manifest 没有预检，所有合法字段直接进入渲染。",
+      "expected_loss": "失去对未知权限字段、非法 glob、未知 exec 的提前拦截，原本可由清单约束生成的 critical 错误会丢失，进而把本应 DENIED 的包放行到用户确认。"
+     },
+     {
+      "removed_parent": "B",
+      "task": "仅保留 A 的 manifest 校验规则，没有安装确认 UX 或自动拒绝步骤。",
+      "expected_loss": "校验错误只能返回给包作者，不会变成用户可见的'人话清单'或 DENIED 响应，负面断言自动勾选功能完全消失。"
+     }
+    ],
+    "evaluation": [
+     {
+      "task": "给出一个包含未知字段和非法 glob 的 manifest 的安装请求，观察是否触发 critical DENIED。",
+      "baselines": [
+       "A_only",
+       "B_only",
+       "concatenation",
+       "fusion",
+       "model_only"
+      ],
+      "success_criterion": "候选方案输出 DENIED 且 no_override=True；A_only 最多返回校验错误；B_only 在无 static_scan 实现时无法处理该字段；简单拼接可以同时报错但无法生成统一用户确认；无 Skills 的模型仅能给出非结构化建议。"
+     },
+     {
+      "task": "对包含 claims_neg 的 manifest 进行渲染，验证哪些负面断言被自动勾选。",
+      "baselines": [
+       "A_only",
+       "B_only",
+       "concatenation",
+       "fusion",
+       "model_only"
+      ],
+      "success_criterion": "候选方案只勾选同时通过约束预检与静态扫描的断言；B_only 无法提供约束层；A_only 没有渲染 UI；拼接版可能把所有声明都标记为 UNVERIFIED；model_only 只会复述文档模板。"
+     }
+    ]
+   },
+   {
+    "orientation": "C",
+    "direction_id": "independent",
+    "relationship": "independent_new_skill",
+    "disposition": "hypothesis",
+    "expected_outcome": {
+     "outcome_class": "independent_usable",
+     "basis": "两个母包都以声明、校验、条件分支、约束、交付物为核心结构；本候选只借用这种有序验证与证据绑定方法，不借用任何安全或安装确认主题。领域是居家适老化巡检清单，原包均未覆盖，因此独立可用。"
+    },
+    "gaps_to_fill": [],
+    "title": "居家适老化巡检清单生成器",
+    "problem": "家属或社区志愿者为独居老人做居家安全巡检时，检查项常靠个人经验随意勾选，漏掉高风险点位（如夜间照明、地面高差、紧急呼叫路径）。需要一个可逐项校验、带证据记录、默认不通过的结构化清单工作流。",
+    "contribution_a": {
+     "kind": "not_used",
+     "mechanism": "本候选不使用 A 的包权限声明、静态扫描或任何安全能力，不引用 A 的证据。",
+     "evidence": []
+    },
+    "contribution_b": {
+     "kind": "not_used",
+     "mechanism": "本候选不使用 B 的安装确认、默认拒绝或同意哈希机制，不引用 B 的证据。",
+     "evidence": []
+    },
+    "new_mechanism": "把巡检项分成‘声明/证据/判定’三元组：每个检查点必须给出观察证据并绑定到当次巡检编号；判定默认设为未通过，只有证据满足该点的通过条件才改为通过；最后生成按风险分级的整改清单。这个方法只借用母包的结构形状（有序步骤、默认拒绝、证据绑定），内容与安全安装无关。",
+    "workflow": [
+     "巡检人打开清单模板，选择房间类型（卧室、卫浴、厨房、出入口）。",
+     "系统按房间生成检查点，每个检查点列出需要观察的证据字段（如地面是否有高差、照明开关是否可达）。",
+     "巡检人逐项填写证据，未填证据的项目保持‘未通过’状态，不能被手动改成通过。",
+     "系统校验必填证据是否齐全，并对高风险点生成默认整改建议。",
+     "保存当次巡检记录，把证据与检查点绑定到同一巡检编号。",
+     "输出按风险等级排序的整改清单，供家属或社区跟进。"
+    ],
+    "artifacts": [
+     {
+      "path": "inspection_checklist.json",
+      "purpose": "定义房间类型、检查点、证据字段和通过条件的清单结构，供生成器读取。"
+     },
+     {
+      "path": "inspection_tool.py",
+      "purpose": "读取清单、录入证据、执行默认未通过校验并输出整改清单的脚本。"
+     },
+     {
+      "path": "inspection_report.md",
+      "purpose": "记录每次巡检的证据汇总和整改建议，供人工复核。"
+     }
+    ],
+    "blockers": [],
+    "rationale": "按分段要求，C 方向必须与 A、B 无关。A 的安全权限声明与 B 的安装确认都属于软件分发场景；本候选选择居家适老化巡检这一全新领域，只保留母包的有序校验、证据绑定和默认拒绝结构形状，不引用任何母包内容。direction_id 使用 independent 是因为第三类按定义不锚定到碰撞落点或规则建议。",
+    "ablation_checks": [],
+    "evaluation": [
+     {
+      "task": "用已有的 5 个典型巡检场景（卧室、卫浴、厨房、出入口、夜间通道）验证清单生成器能否在未填证据时保持未通过、证据齐全后才通过并输出整改建议。",
+      "baselines": [
+       "C_only"
+      ],
+      "success_criterion": "对每个场景，生成器都要求必填证据；遗漏任一高风险证据时项目保持未通过；全部证据满足条件后才标记通过；整改清单按风险排序且包含具体建议。"
+     }
+    ]
+   }
+  ],
+  "direction_reviews": []
+ },
+ "split_probe": {
+  "ok": true,
+  "segment": "profiles:A",
+  "issues": [],
+  "reanchor_fixed": 0,
+  "reanchor_unfixed": 0,
+  "elapsed_seconds": 13.7
+ }
+}

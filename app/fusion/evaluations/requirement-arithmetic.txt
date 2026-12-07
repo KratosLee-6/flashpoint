@@ -1,0 +1,66 @@
+====================================================================================
+契约要求的合取算术：accepted=0 可能不是「模型不行」
+====================================================================================
+
+模型必须**同时**做对的要求数：65
+
+合取概率 = 每项成功率 ^ 要求数：
+
+  每项         全部做对
+  ----------------------------------------
+  99.9%      93.7%
+  99.5%      72.2%
+  99.0%      52.0%
+  98.0%      26.9%
+  95.0%      3.6%
+  90.0%      0.1%
+
+------------------------------------------------------------------------------------
+**要让整体通过率达到 50%，每项必须 99.9%。**
+
+逐项清单（前 30 条路径）：
+  · direction_reviews.[]direction_id.
+  · direction_reviews.[]decision.
+  · direction_reviews.[]reason.
+  · profiles.[恰好 2 条]
+  · profiles.[]parent.
+  · profiles.[]capabilities.[至少 1 条]
+  · profiles.[]capabilities.[]claim.
+  · profiles.[]capabilities.[]basis.
+  · profiles.[]capabilities.[]evidence.[至少 1 条]
+  · profiles.[]capabilities.[]evidence.[]parent.
+  · profiles.[]capabilities.[]evidence.[]path.
+  · profiles.[]capabilities.[]evidence.[]sha256.
+  · profiles.[]capabilities.[]evidence.[]start_line.
+  · profiles.[]capabilities.[]evidence.[]end_line.
+  · profiles.[]capabilities.[]evidence.[]quote.
+  · profiles.[]retention.keep.[至少 1 条]
+  · profiles.[]retention.keep.[]
+  · profiles.[]retention.discard.[至少 1 条]
+  · profiles.[]retention.discard.[]
+  · profiles.[]retention.reason.
+  · profiles.[]dependencies.[]
+  · profiles.[]missing.[]
+  · profiles.[]coverage.
+  · candidates.[恰好 3 条]
+  · candidates.[]orientation.
+  · candidates.[]direction_id.
+  · candidates.[]disposition.
+  · candidates.[]expected_outcome.outcome_class.
+  · candidates.[]expected_outcome.basis.
+  · candidates.[]gaps_to_fill.[]
+  …… 还有 35 条
+
+====================================================================================
+这个数说明什么
+====================================================================================
+若要求数是几十条，那么**即使每一项都 99% 可靠，整体也只有个位数百分比**。
+在这种结构下：
+  · 调提示词 / 换承载通道 —— 只能改变每项成功率，改不动合取项数，
+    于是 accepted 几乎不动（**这正是我们观测到的**）；
+  · 真正能动的是两件事：
+      ① **降低合取项数**（分段：一次只做一条候选/一个 profile）；
+      ② **逐项独立重试**（某一项不合格就只重做那项，而不是重来整篇）。
+
+⚠️ 这**不是**「所以不必再改」的结论，而是「该改哪里」的定位：
+本项目此前五次改造全在①之外的路上（提示词、承载通道、修复）。

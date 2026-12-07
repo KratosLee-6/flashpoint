@@ -1,0 +1,26 @@
+{
+  "when": "2026-10-07 16:04",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "outline-writer",
+  "b": "device-key-attestation",
+  "goal": "把设备密钥证明里逐条核验的纪律，用到写作提纲的事实核查上",
+  "rounds": 2,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 158.6,
+      "detail": "FusionError: 服务商内部错误；服务商说明：内部服务器错误（HTTP 500，不会自动重试）"
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "elapsed": 203.9,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：candidates:A(4 次)：candidates[candidates:A]：列了 blockers 却自称 hypothesis——有阻塞就必须 blocked 或 not_recomm；candidates[candidates:A].artifacts[0]：Proposed artifact path ends with a dot, wh | candidates:B(4 次)：candidates[candidates:B].artifacts[0]：Proposed artifact path ends with a dot, wh | candidates:C(4 次)：candidates[candidates:C].artifacts[0]：Proposed artifact path ends with a dot, wh"
+    }
+  ]
+}

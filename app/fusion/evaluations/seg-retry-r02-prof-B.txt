@@ -1,0 +1,216 @@
+{
+  "profiles": [
+    {
+      "parent": "B",
+      "capabilities": [
+        {
+          "claim": "本机生成 Ed25519 设备密钥对，私钥不出机器，每请求附 DPoP-style 签名（nonce + method + URL + body）",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 13,
+              "end_line": 35,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "光有 token 不够。偷到 token 的人可以冒充任意终端。Ed25519 私钥不出本机，每请求带签名 + 防重放。"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 63,
+              "end_line": 73,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "每次请求：\n    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 192,
+              "end_line": 211,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\n    \"\"\"DPoP 风格签名。\"\"\""
+            }
+          ]
+        },
+        {
+          "claim": "服务端三段校验流程：查公钥 → 验签名 → 防重放 nonce",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 69,
+              "end_line": 73,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 213,
+              "end_line": 245,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "def verify_proof(pub_hex: str, proof_str: str, method: str, url: str,\n                 cache: ReplayCache) -> tuple[bool, str]:\n        \"\"\"验证 + 防重放。返回 (ok, why)。\"\"\""
+            }
+          ]
+        },
+        {
+          "claim": "Windows 上必须用 icacls（而非 chmod 0o600）收紧私钥文件权限",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 83,
+              "end_line": 99,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "def harden_private_key(pem_path: Path) -> dict:\n    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 99,
+              "end_line": 99,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "实测：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。"
+            }
+          ]
+        },
+        {
+          "claim": "降级通道显式告知：HAVE_CRYPTO=False 或 --no-device-key 时禁止静默跑 token-only",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 53,
+              "end_line": 57,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "pip install cryptography   # 推荐\n# 不安装也能跑（降级模式 + 如实告知）\n\n**降级通道必须如实告知用户** —— 不能假装有保护。"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 289,
+              "end_line": 299,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。"
+            }
+          ]
+        },
+        {
+          "claim": "ReplayCache 用 TTL=60s + 集合去重 nonce（生产建议 Redis）",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 145,
+              "end_line": 165,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "class ReplayCache:\n    \"\"\"简单的 nonce 去重缓存（生产用 Redis）。\"\"\"\n    def __init__(self, ttl_sec=60):\n        self.seen = defaultdict(set)   # terminal_id -> set(nonce)\n        self.ttl = ttl_sec"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 158,
+              "end_line": 159,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "self.seen[tid] = {n for n in self.seen[tid] if n[\"ts\"] > now - self.ttl}\n        if any(n[\"val\"] == nonce for n in self.seen[tid]):"
+            }
+          ]
+        },
+        {
+          "claim": "公钥一次性登记后不可改（root 端约束），防止偷 token 者换公钥绕过签名",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 270,
+              "end_line": 278,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "### ⚠️ 公钥不可改（root 登记）\n\ndevice_pubkey = rec.get(\"device_pubkey\") or pub_or_input  # 第一次登记\n# ... 后面的注册请求里 device_pubkey 字段被忽略"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 278,
+              "end_line": 278,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "**允许改 = 偷 token 的人换成自己的公钥 → 这套机制白做**。"
+            }
+          ]
+        },
+        {
+          "claim": "测试模式与生产模式要区分，且「测试模式可能跳过签名」必须显式打印",
+          "basis": "observed",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 280,
+              "end_line": 287,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "if \"test\" in server_url:\n    # 测试模式：可能用弱签名或无签名\n    # 但**不能沉默** —— 要让用户知道\n    print(\"[!] 测试模式：签名可能被跳过\")"
+            }
+          ]
+        },
+        {
+          "claim": "面向后端工程师；提供 18 个攻击场景的实测覆盖（含重放、换密钥、篡改、偷 token、超上限、退役）",
+          "basis": "declared",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 6,
+              "end_line": 7,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "summary: 偷到 token 也不能冒充 —— 本地生成 Ed25519 私钥、每请求签名、含降级通道（**并如实告诉用户没保护**）。\ndescription: 面向后端工程师。提供设备密钥对生成 + 本地保护（Windows 上 icacls 收紧权限）+ DPoP 风格签名 + 防重放 + 降级通道（无 cryptography 库时 + 主动 --no-device-key 时）+ 18 攻击场景验证。"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 249,
+              "end_line": 253,
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "quote": "| 指标 | 实测（2026-09-18 lightpack）|\n|---|---|\n| 攻击场景 | 18 个（含重放 / 换密钥 / 篡改 / 偷 token / 超上限 / 退役）|"
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "keep": [
+          "DPoP 风格签名流程（nonce + method + URL + body → signature）作为「每请求带证据」的工作骨架",
+          "服务端三段校验（查公钥 → 验签名 → 防重放）作为「证据链可信判定」步骤骨架",
+          "ReplayCache TTL=60s 的去重与过期清理逻辑，可被复刻为「证据库」的过期/去重机制",
+          "「降级通道必须如实告知」「测试模式必须显式告知」这一约束风格——任何「未能达成可信」的旁路都必须出声",
+          "Windows icacls vs chmod 的硬约束风格：执行前按 OS/场景分叉，避免一类边界被另一类静默吞掉",
+          "公钥一次性登记后不可改的不变量，作为「证据来源身份不可迁移」的制度条件"
+        ],
+        "discard": [
+          "Ed25519 / cryptography 库的具体依赖（融合设计去自硬化签名能力），只保留签名作为一个抽象步骤",
+          "device_key.pem 文件位置（背景常量方案中的具体路径）——替换为构建常量中的目标输出",
+          "argparse --no-device-key CLI 开关（背景常量方案中的具体 UI）——替换为构建常量中的入口开关",
+          "DPoP 协议里的 token 语义（背景常量方案中的鉴权语境），改为「证据 + 主体」的更一般框架",
+          "后端工程师这个狭义受众定位（融合面向的受众更可能跨域）",
+          "18 个具体攻击场景的名称（背景常量方案中的场景列表），融合后需要重新枚举"
+        ],
+        "reason": "B 包在工作结构上是「造一个不可伪造的本地身份 → 每请求带证据 → 服务端按证据链判定 → 不能静默降级」的形状。这正是融合体里最有价值的部分：硬绑定到 Ed25519/token/cryptography/DPoP 会破坏融合的跨域可塑性，丢弃它们反而让结构可移植。"
+      },
+      "dependencies": [
+        "Python 3.11+ 标准库（ast, platform, subprocess, os, pathlib, time, json, secrets, hashlib, collections）",
+        "可选 cryptography（cryptography.hazmat.primitives.asymmetric.ed25519 + serialization），缺失时走降级告知路径",
+        "可选 icacls（Windows 上收紧文件权限）"
+      ],
+      "missing": [
+        "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+        "icon.png 为二进制，未解析；不影响结构指纹",
+        "未发现 spec/测试/夹具文件——B 包的「18 个攻击场景验证」目前仅在 SKILL.md 自述中提到，没有独立测试代码可读",
+        "未发现服务端完整实现：register/verify 公钥首次登记的代码只是片段（line 274），整套鉴权服务的注册流程不在本包里"
+      ],
+      "coverage": "partial"
+    }
+  ]
+}

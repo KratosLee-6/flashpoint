@@ -1,0 +1,47 @@
+{
+  "defense-pair": {
+    "A_only": 5.8,
+    "B_only": 5.9,
+    "mechanical_concatenation": 5.6,
+    "model_only": 5.3,
+    "fusion": 5.8,
+    "fusion_without_A": 6.1,
+    "fusion_without_B": 6,
+    "_wins": {
+      "B_only": 4,
+      "A_only": 5,
+      "fusion": 1
+    },
+    "_n_tasks": 10
+  },
+  "sandbox-pair": {
+    "A_only": 5.7,
+    "B_only": 5.9,
+    "mechanical_concatenation": 5.7,
+    "model_only": 5.7,
+    "fusion": 5,
+    "fusion_without_A": 5.9,
+    "fusion_without_B": 5,
+    "_wins": {
+      "A_only": 8,
+      "B_only": 2
+    },
+    "_n_tasks": 10
+  },
+  "huayu-retest": {
+    "A_only": 7.1,
+    "B_only": 7.8,
+    "mechanical_concatenation": 7.7,
+    "model_only": 7.1,
+    "fusion": 7.8,
+    "fusion_without_A": 7.6,
+    "fusion_without_B": 6.8,
+    "_wins": {
+      "A_only": 4,
+      "B_only": 4,
+      "mechanical_concatenation": 1,
+      "fusion_without_A": 1
+    },
+    "_n_tasks": 10
+  }
+}

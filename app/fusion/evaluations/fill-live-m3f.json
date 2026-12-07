@@ -1,0 +1,42 @@
+{
+  "stage": "first_round",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 6 处，未能重锚 3 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.703 quote='def verify_proof(pub_hex: str, proof_str: str, method: str, url: str,\\n                 cache: ReplayCache) -> tuple[bool'）；B/SKILL.md（avg",
+      "elapsed": 191.3
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 169.4
+    },
+    {
+      "round": 3,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 172.1
+    },
+    {
+      "round": 4,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 169.3
+    },
+    {
+      "round": 5,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 182.2
+    },
+    {
+      "round": 6,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON; no fallback draft was created",
+      "elapsed": 134.2
+    }
+  ],
+  "note": "六次全部被契约拒绝——这是真实结果，如实留档。"
+}

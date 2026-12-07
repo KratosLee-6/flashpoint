@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "M2-2 expansion candidate freeze (36号文 §1) - vendor-independent preparation",
+  "created_at": "2026-09-25T15:30:07.548546+00:00",
+  "vendor_status": {
+    "jev_endpoint": "https://api.typesafe.ai/v1/systemone",
+    "probe_result": "401 authentication_rejected (2026-09-25T15:26Z) - key exists but rejected server-side; awaiting owner key rotation",
+    "config_ref": "app/.fusion-runs/jev-agent.local.json (key file outside repo)"
+  },
+  "candidates": [
+    {
+      "pair_id": "defense-pair",
+      "packet": "app/.fusion-runs/2026-09-25-m2-expansion/packet-defense-pair.json",
+      "packet_sha256": "2a965c596e2a6a23150fb5464e337eb7d8e6279c46fe7fb3278157563c3c090f",
+      "a": "skillhub-skill/anti-cheat-scoring (信号防刷与权重涌现)",
+      "b": "skillhub-skill/consent-default-deny (安装确认 UX 与默认拒绝)",
+      "verify_packet": "pass",
+      "parse_failed": 0
+    },
+    {
+      "pair_id": "sandbox-pair",
+      "packet": "app/.fusion-runs/2026-09-25-m2-expansion/packet-sandbox-pair.json",
+      "packet_sha256": "94ddf09ac82e761a27e931022b5bb8888f03ba26063f5f51d7b6c6c83ab0e6a7",
+      "a": "skillhub-skill/anti-cheat-scoring (信号防刷与权重涌现)",
+      "b": "skillhub-skill/sandbox-design-discipline (沙箱纪律)",
+      "verify_packet": "pass",
+      "parse_failed": 0
+    }
+  ],
+  "freeze_conditions_met": {
+    "both_packets_pass_verify_packet": true,
+    "no_parse_failures": true,
+    "skill_md_present_both_sides": true,
+    "materials_synthetic_only": true
+  },
+  "next": [
+    "E1 smoke once key works",
+    "E2 task suites (>=10 tasks per pair, scored points pre-registered)",
+    "E3 session_experiment prepare freeze",
+    "E4-E7 per doc 36"
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 3,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "records": [
+    {
+      "arm": "fusion_open",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "ast_guided_key_init",
+          "purpose": "在多平台环境下安全初始化设备密钥，利用AST静态扫描拦截本地保护逻辑中的条件分支误判与权限降级伪装"
+        },
+        "directions": [
+          {
+            "title": "ast_scanned_platform_hardening",
+            "new_mechanism": "platform_guard_ast_check()：在执行 `icacls` 权限收紧前，通过 Python 3.11+ ast 模块静态扫描项目代码，利用两引擎对照拦截把 `platform.system()` 等函数参数名当路径的Regex误报，确保 `if platform.system() == \"Windows\":` 条件分支精确命中",
+            "from_a": "Regex 模式误报检测（把函数参数名当路径的漏报修复）、两引擎并存、Python 3.11+ 标准库 ast",
+            "from_b": "if platform.system() == \"Windows\": 条件分支、必须用 icacls 收紧权限",
+            "steps": [
+              "遍历项目源码，使用 ast 模块解析抽象语法树，提取所有与 os.path.exists 或 platform.system 相关的条件分支节点",
+              "在 AST 节点上运行正则引擎与 AST 引擎双轨对照，排查是否存在把函数参数名（如 chmod 的 mode）误当文件路径处理的误报",
+              "若无误报，定位到 `if platform.system() == \"Windows\":` 分支，确认其内部调用 icacls 收紧密钥文件权限",
+              "若分支走 Linux/macOS，则执行 chmod(0o600)，并返回权限收紧结果"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_and_harden.py",
+                "purpose": "执行AST双引擎扫描清除条件分支误判后，按平台分支调用icacls或chmod完成密钥文件权限硬化的脚本"
+              }
+            ]
+          },
+          {
+            "title": "degradation_channel_truth_notice",
+            "new_mechanism": "honest_fallback_checker()：在降级通道（无 cryptography 库或主动 --no-device-key）执行防重放签名前，AST静态扫描验证代码中是否如实向用户告知缺乏保护，防止降级伪装，并检测 nonce 集合处理的类型边界",
+            "from_a": "requests.get([api_url]) args是List不应按字符串处理的约束、降级通道约束检查",
+            "from_b": "降级通道必须如实告知用户、防重放 nonce 集合 seen[tid] 及其校验逻辑",
+            "steps": [
+              "使用 ast 模块分析降级通道的实现代码，提取用户提示相关的字符串常量与日志输出节点",
+              "验证在缺少 cryptography 或启用 --no-device-key 分支内，是否包含如实告知用户保护降级的文本；若缺失则阻断并报警",
+              "对降级通道中处理 nonce 的 `self.seen[tid]` 逻辑进行扫描，确保其迭代与比较操作未被当成纯字符串处理（防范类似 requests.get 误将 List 当 String 的约束越界）",
+              "降级校验通过后，允许生成 nonce 并执行无设备密钥的 DPoP 风格签名流程"
+            ],
+            "artifacts": [
+              {
+                "path": "fallback_notice_check.py",
+                "purpose": "校验降级通道是否如实声明无保护且nonce处理未越界，通过后输出安全降级签名上下文的脚本"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "ast_scanned_platform_hardening",
+            "new_ratio": 0.143,
+            "parent_ratio": 0.857,
+            "markers": 7,
+            "specificity": 6.21,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "platform_guard_ast_check"
+            ]
+          },
+          {
+            "title": "degradation_channel_truth_notice",
+            "new_ratio": 0.2,
+            "parent_ratio": 0.8,
+            "markers": 5,
+            "specificity": 4.84,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "honest_fallback_checker"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.171,
+        "mean_parent_ratio": 0.829,
+        "mean_specificity": 5.53,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast_guided_key_init"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 27.1
+    },
+    {
+      "arm": "fusion_open",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "secure_device_auth_scanner",
+          "purpose": "为后端工程师提供设备密钥生成与签名机制的本地安全加固，并使用AST静态扫描消除权限配置及签名防重放代码中的参数误判与降级陷阱"
+        },
+        "directions": [
+          {
+            "title": "跨平台密钥权限与防重放条件加固",
+            "new_mechanism": "结合 `platform.system()` 条件分支与 `icacls` 约束收紧密钥文件权限，同时在防重放校验 `if any(n[\"val\"] == nonce for n in self.seen[tid]):` 前插入 AST 守卫，拦截将函数参数名当路径的漏报（如 `def f(name=\"~/.ssh/id_rsa\")`）",
+            "from_a": "conditions: 函数参数名当路径漏报；constraints: 模块函数排对象方法前",
+            "from_b": "conditions: `if platform.system() == \"Windows\":`；constraints: 必须用 icacls 收紧；conditions: `if any(n[\"val\"] == nonce for n in self.seen[tid]):`",
+            "steps": [
+              "生成设备密钥对并写入本地文件",
+              "通过 AST 解析代码，识别密钥路径来源是否为函数参数默认值，若命中漏报规则则强制转译为字面量路径",
+              "执行条件分支 `if platform.system() == \"Windows\":` 调用 `icacls` 收紧权限，否则使用 `chmod(0o600)`",
+              "在防重放校验处执行 AST 守卫逻辑，确保 nonce 比较未受参数名误判干扰"
+            ],
+            "artifacts": [
+              {
+                "path": "key_acl_guard.py",
+                "purpose": "执行密钥文件跨平台权限收紧，并在防重放逻辑前运行AST守卫拦截参数名当路径的漏报"
+              }
+            ]
+          },
+          {
+            "title": "降级通道真实告知与静态越界检测",
+            "new_mechanism": "在降级通道 `--no-device-key` 抛出异常时注入降级告知断言，并使用 AST 引擎（优先于 Regex）扫描 `requests.get([api_url])` 列表越界及 `\"utf-8\"` 编码名误判为路径的误报",
+            "from_a": "constraints: `requests.get([api_url])` args 是 List 不按字符串处理；conditions: 把编码名 `\"utf-8\"` 当路径误报",
+            "from_b": "constraints: 降级通道必须如实告知用户；steps: 用 nonce + method + URL + body 算签名",
+            "steps": [
+              "使用 AST 引擎扫描项目代码，检测 `requests.get` 的 List 越界及 `read_text(encoding=\"utf-8\")` 编码名当路径的误报",
+              "若检测到降级通道 `--no-device-key` 启动且未如实告知用户，触发硬性约束中断",
+              "在安全环境下降级生成 nonce 并执行 method + URL + body 签名流程",
+              "强制输出降级模式声明日志，防止假装有保护"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "以AST引擎优先扫描列表越界与编码误报，并在降级签名流程中强制落实真实告知约束"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "跨平台密钥权限与防重放条件加固",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 13,
+            "specificity": 9.21,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "降级通道真实告知与静态越界检测",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 8,
+            "specificity": 7.55,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.0,
+        "mean_parent_ratio": 1.0,
+        "mean_specificity": 8.38,
+        "artifacts_ok_rate": 1.0,
+        "name": "secure_device_auth_scanner"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 24.3
+    },
+    {
+      "arm": "fusion_open",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "cross_platform_secure_asset_scanner",
+          "purpose": "在后端工程中跨平台（含Windows权限陷阱）扫描并保护敏感资产（如设备密钥），通过AST与正则双引擎防误报识别路径，并施加平台适配的硬约束与防重放签名保护。"
+        },
+        "directions": [
+          {
+            "title": "双引擎敏感路径识别与Windows权限收紧",
+            "new_mechanism": "使用AST引擎(`ast.walk`)优先匹配对象方法`p.exists()`，再降级匹配正则`os.path.exists`，同时过滤把编码名`utf-8`当路径的误报；在识别到敏感密钥路径后，通过`platform.system()`条件分支，在Windows下强制调用`icacls`而非`chmod`收紧权限。",
+            "from_a": "AST静态扫描双引擎对照、模块函数(os.path.exists)排在对象方法(p.exists)之前的约束、编码名当路径的误报过滤",
+            "from_b": "条件分支`if platform.system() == 'Windows':`、Windows上必须用icacls收紧权限的约束",
+            "steps": [
+              "通过Python ast模块遍历代码AST，优先提取p.exists()等对象方法中的路径参数",
+              "降级使用正则提取os.path.exists中的路径，并剔除encoding='utf-8'等非路径参数误报",
+              "对识别出的敏感资产路径执行平台探测：if platform.system() == 'Windows'执行icacls收紧，否则执行chmod",
+              "若降级通道未执行icacls，必须抛出警告如实告知用户保护未生效"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "执行AST/Regex双引擎敏感路径扫描，并根据系统平台应用icacls或chmod收紧权限，未保护时发出降级警告"
+              }
+            ]
+          },
+          {
+            "title": "敏感资产防重放签名校验与参数类型约束",
+            "new_mechanism": "对扫描出的资产访问请求，生成一次性nonce并用DPoP风格签名；服务端校验时约束requests.get的args必须为List而非字符串，防止字符串解析越界绕过nonce校验。",
+            "from_a": "requests.get的args是List不应按字符串处理的约束",
+            "from_b": "生成nonce、用nonce+method+URL+body算签名、服务端检查nonce没被用过(防重放)",
+            "steps": [
+              "对扫描出的敏感资产发起API请求前，生成一次性nonce",
+              "使用nonce + method + URL + body计算DPoP风格签名，并将nonce+signature+token一并发送",
+              "服务端校验签名后，检查nonce是否已被使用（防重放攻击）",
+              "在校验逻辑中强制约束：若requests.get的api_url被解析为字符串则拒绝，必须为List类型以防越界绕过"
+            ],
+            "artifacts": [
+              {
+                "path": "sign_and_verify.py",
+                "purpose": "对敏感资产请求生成带nonce的DPoP签名，并在服务端校验重放与List类型约束"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "双引擎敏感路径识别与Windows权限收紧",
+            "new_ratio": 0.111,
+            "parent_ratio": 0.889,
+            "markers": 9,
+            "specificity": 7.55,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "walk"
+            ]
+          },
+          {
+            "title": "敏感资产防重放签名校验与参数类型约束",
+            "new_ratio": 0.0,
+            "parent_ratio": 0.0,
+            "markers": 0,
+            "specificity": 7.78,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.056,
+        "mean_parent_ratio": 0.445,
+        "mean_specificity": 7.67,
+        "artifacts_ok_rate": 1.0,
+        "name": "cross_platform_secure_asset_scanner"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 23.4
+    }
+  ],
+  "material_fingerprint": "ac6d7d67fb4a8133a3abf70b9cff15ed31348ebb1c5036186b5cc50be61e678e"
+}

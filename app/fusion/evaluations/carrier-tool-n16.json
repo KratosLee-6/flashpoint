@@ -1,0 +1,130 @@
+{
+  "when": "2026-10-04",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "max_completion_tokens": 32768,
+  "with_skeleton": "on",
+  "all_fixes_in_place": [
+    "skeleton_wired",
+    "json_repair",
+    "unfence",
+    "quote_escape_prompt_invariant",
+    "relocation_mark_stripped"
+  ],
+  "note": "分类口径见本文件模块 docstring；json_syntax 与 json_strict 必须分开",
+  "rounds": 16,
+  "distribution": {
+    "shape": 3,
+    "other": 11,
+    "timeout": 2
+  },
+  "records": [
+    {
+      "round": 1,
+      "outcome": "shape",
+      "elapsed": 160.9,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[0].retention）：缺少 ['reason']；多出 无。约定必填 ['discard', 'keep', 'reason']（引用重锚定：修正 10 处，未能重锚 20 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.39 quote=\"EVIDENCE_HARD = '硬证据'   # 字面量直接是 SSH 密钥路径 EVIDENCE_SOFT = '软证据'   # 变量名提示，但不绝对 EVIDENCE_AMBIGUOUS = '模糊'  # 表达式拼接，无法静态判定\"）；B/SKILL.md（avg=0.0 quote=\"def verify_proof(pub_hex: str, proof_str: str, method: str, url: str, cache: ReplayCache) -> tuple[bool, str]: '''验证 + 防\"）；A/SKILL.md（avg=0.167 "
+    },
+    {
+      "round": 2,
+      "outcome": "other",
+      "elapsed": 225.8,
+      "detail": "FusionError: Model returned 0 profiles but the contract requires 2; content cannot be invented locally"
+    },
+    {
+      "round": 3,
+      "outcome": "shape",
+      "elapsed": 162.7,
+      "detail": "FusionError: 方案结构与约定不符（result）：缺少 无；多出 ['rationale', 'title', 'workflow']。约定必填 ['candidates', 'direction_reviews', 'profiles']（引用重锚定：修正 13 处，未能重锚 24 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.678 quote=\"def _qualified_name(self, node) -> str: ... return '.'.join(reversed(parts))\"）；A/SKILL.md（avg=0.296 quote=\"SINKS = { 'open': 'fs:read', 'Path': 'fs:read', 'write_text': 'fs:write', 'urlopen': 'net:out', 'system': 'exec', 'envir\"）；A/SKILL.md（avg=0.537 quote='def values_for"
+    },
+    {
+      "round": 4,
+      "outcome": "other",
+      "elapsed": 220.0,
+      "detail": "FusionError: Model did not return a candidates array"
+    },
+    {
+      "round": 5,
+      "outcome": "shape",
+      "elapsed": 280.9,
+      "detail": "FusionError: 方案结构与约定不符（result）：缺少 无；多出 ['item']。约定必填 ['candidates', 'direction_reviews', 'profiles']（引用重锚定：修正 12 处，未能重锚 3 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.827 quote='SINKS = {\\n    # fs:read\\n    \"open\":          \"fs:read\",   \"Path\":       \"fs:read\",\\n    # fs:write\\n    \"write_text\":    \"'）；A/SKILL.md（avg=0.0 quote='def is_path_like(s: str) -> bool:\\n    if not s: return False\\n    if s.startswith(\"/\") or s.startswith(\"$\"):\\n        retu'）；B/SKILL.md（avg=0.565"
+    },
+    {
+      "round": 6,
+      "outcome": "timeout",
+      "elapsed": 400.5,
+      "detail": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback"
+    },
+    {
+      "round": 7,
+      "outcome": "timeout",
+      "elapsed": 400.5,
+      "detail": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback"
+    },
+    {
+      "round": 8,
+      "outcome": "other",
+      "elapsed": 280.4,
+      "detail": "FusionError: Model returned 1 profiles but the contract requires 2; content cannot be invented locally"
+    },
+    {
+      "round": 9,
+      "outcome": "other",
+      "elapsed": 245.3,
+      "detail": "FusionError: Model returned 1 candidates but the contract requires 3; content cannot be invented locally"
+    },
+    {
+      "round": 10,
+      "outcome": "other",
+      "elapsed": 153.8,
+      "detail": "FusionError: Model returned 1 candidates but the contract requires 3; content cannot be invented locally"
+    },
+    {
+      "round": 11,
+      "outcome": "other",
+      "elapsed": 136.3,
+      "detail": "FusionError: Model returned 1 candidates but the contract requires 3; content cannot be invented locally"
+    },
+    {
+      "round": 12,
+      "outcome": "other",
+      "elapsed": 174.7,
+      "detail": "FusionError: Model did not return a direction_reviews array"
+    },
+    {
+      "round": 13,
+      "outcome": "other",
+      "elapsed": 182.9,
+      "detail": "FusionError: Model returned 1 profiles but the contract requires 2; content cannot be invented locally"
+    },
+    {
+      "round": 14,
+      "outcome": "other",
+      "elapsed": 232.3,
+      "detail": "FusionError: Model returned 1 profiles but the contract requires 2; content cannot be invented locally"
+    },
+    {
+      "round": 15,
+      "outcome": "other",
+      "elapsed": 155.1,
+      "detail": "FusionError: Model returned 1 candidates but the contract requires 3; content cannot be invented locally"
+    },
+    {
+      "round": 16,
+      "outcome": "other",
+      "elapsed": 208.4,
+      "detail": "FusionError: Model returned 1 profiles but the contract requires 2; content cannot be invented locally"
+    }
+  ],
+  "provenance": {
+    "generated_at": "2026-10-05T14:37:36+00:00",
+    "git_commit": "51f8deb",
+    "git_dirty": true,
+    "algorithm_fingerprint": "c3bd95c8ed104f5f"
+  }
+}

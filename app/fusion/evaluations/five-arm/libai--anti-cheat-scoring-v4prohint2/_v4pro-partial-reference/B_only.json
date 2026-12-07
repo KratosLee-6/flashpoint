@@ -1,0 +1,285 @@
+{
+  "when": "2026-10-24 23:48",
+  "arm": "B_only",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "n": 5,
+  "grader_sha256": "73b199ac9da6700f2b6780e977bb4261a09e8131bf8fc193d3a47a49d5455cb0",
+  "records": [
+    {
+      "arm": "B_only",
+      "when": "2026-10-24 23:32:44",
+      "fix_rounds_used": 1,
+      "grader_rounds_used": 2,
+      "calls": 7,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "selftest.py"
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "grader_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - No scoring function found",
+            "[CHECK] FAIL weight_source_annotated - Weight verified lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - No ledger class for baseline/fusion simulation"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - No scoring function found",
+            "[CHECK] FAIL weight_source_annotated - Weight verified lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - Fusion scheme does not produce a pass conclusion"
+          ]
+        }
+      ],
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 4,
+      "elapsed": 163.0,
+      "round": 1
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-24 23:35:27",
+      "fix_rounds_used": 2,
+      "grader_rounds_used": 2,
+      "calls": 10,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "grader_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - SignalLedger.__init__() missing 1 required positional argument: 'path'",
+            "[CHECK] FAIL weight_source_annotated - Weight verified lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - SignalLedger.__init__() missing 1 required positional argument: 'path'",
+            "[CHECK] FAIL ledger_api_usable - SignalLedger.__init__() missing 1 required positional argument: 'path'"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - No scoring function found",
+            "[CHECK] FAIL weight_source_annotated - Weight verified lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - Fusion scheme does not produce a pass conclusion"
+          ]
+        }
+      ],
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 4,
+      "elapsed": 249.0,
+      "round": 2
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-24 23:39:36",
+      "fix_rounds_used": 2,
+      "grader_rounds_used": 2,
+      "calls": 8,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "grader_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - No scoring function found",
+            "[CHECK] FAIL weight_source_annotated - Weight VERIFIED lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - No ledger class for baseline/fusion simulation"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - No scoring function found",
+            "[CHECK] FAIL weight_source_annotated - Weight VERIFIED lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - Fusion scheme does not produce a pass conclusion"
+          ]
+        }
+      ],
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 4,
+      "elapsed": 194.8,
+      "round": 3
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-24 23:42:51",
+      "fix_rounds_used": 2,
+      "grader_rounds_used": 2,
+      "calls": 8,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "selftest.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "grader_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - No scoring function found",
+            "[CHECK] FAIL weight_source_annotated - Weight verified lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - No ledger class for baseline/fusion simulation"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - QcSignalLedger.__init__() missing 1 required positional argument: 'storage_path'",
+            "[CHECK] FAIL weight_source_annotated - Weight verified lacks source annotation in dict",
+            "[CHECK] FAIL baseline_fail_fusion_pass - QcSignalLedger.__init__() missing 1 required positional argument: 'storage_path'",
+            "[CHECK] FAIL ledger_api_usable - QcSignalLedger.__init__() missing 1 required positional argument: 'storage_path'"
+          ]
+        }
+      ],
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 4,
+      "elapsed": 215.8,
+      "round": 4
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-24 23:46:27",
+      "fix_rounds_used": 2,
+      "grader_rounds_used": 2,
+      "calls": 8,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "grader_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - SignalLedger.__init__() missing 1 required positional argument: 'path'",
+            "[CHECK] FAIL weight_source_annotated - SignalLedger.__init__() missing 1 required positional argument: 'path'",
+            "[CHECK] FAIL baseline_fail_fusion_pass - SignalLedger.__init__() missing 1 required positional argument: 'path'",
+            "[CHECK] FAIL ledger_api_usable - SignalLedger.__init__() missing 1 required positional argument: 'path'"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ],
+          "failed_before": [
+            "[CHECK] FAIL unverified_or_self_test_no_pass - No usable ledger API found; cannot perform check",
+            "[CHECK] FAIL repeated_self_test_marginal_decay - No scoring function found",
+            "[CHECK] FAIL weight_source_annotated - No weight source annotation with derived/default found",
+            "[CHECK] FAIL baseline_fail_fusion_pass - Fusion scheme does not produce a pass conclusion"
+          ]
+        }
+      ],
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 4,
+      "elapsed": 144.0,
+      "round": 5
+    }
+  ]
+}

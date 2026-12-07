@@ -1,0 +1,365 @@
+{
+  "entries": [
+    {
+      "entry_id": "task_same_owner::pack_shared::term_a",
+      "task_id": "task_same_owner",
+      "signal_level": "VERIFIED",
+      "score": 5.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": false,
+        "is_repeat": false,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 5.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared::term_b",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": false,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared::term_a",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared::term_b",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_a::term_a",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": false,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_b::term_b",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": false,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_a::term_a",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_b::term_b",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_a::term_a",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_b::term_b",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_a::term_a",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_same_owner::pack_shared_b::term_b",
+      "task_id": "task_same_owner",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 5.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_shared"
+      },
+      "reproduction_eligible": false
+    }
+  ],
+  "known_owners": [
+    "owner_shared"
+  ],
+  "installed_packs": {
+    "term_a": [
+      "pack_shared",
+      "pack_shared_a"
+    ],
+    "term_b": [
+      "pack_shared",
+      "pack_shared_b"
+    ]
+  }
+}

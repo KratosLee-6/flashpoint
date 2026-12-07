@@ -1,0 +1,57 @@
+{
+  "schema": "skill-slice-manifest-v1",
+  "slice": {
+    "id": "signal-delivery-audit-v2",
+    "kind": "gate",
+    "problem": "实现单文件「文本润色交付事件审计门禁」（派生切片 v2）：对一批文本润色交付事件逐条定级并给出发布门禁。事件字段为 delivery_id、writer、terminal_id、owner、installed（字符串列表）、verify_passed、hash_matched、spot_checked。定级标签集合、每个标签的判定条件、标签之间的优先级、以及「能否进入发布队列」的判定标准，全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+    "success_criterion": "对固定八事件输入：每条事件获得恰好一个合法定级标签（合法集合只以证据引文为准）；输出 counts 覆盖全部合法定级标签，且各键计数与冻结判分器的期望一致；一票否决规则相关的判定结果与证据引文一致；publishable 列表与冻结判分器的期望一致（按输入顺序）；每条结果含非空 rule_hit 说明；输入列表及其元素不得被修改。",
+    "artifact_paths": [
+      "signal_delivery_audit.py"
+    ],
+    "interface_contract": {
+      "file": "signal_delivery_audit.py",
+      "entrypoint": "audit_deliveries(events)",
+      "input": "events 是 JSON 对象组成的列表，字段见 problem。",
+      "output": "返回 dict，含 results（列表，每项 {\"delivery_id\": str, \"level\": 合法定级标签, \"rule_hit\": 非空说明, \"publishable\": bool}）、counts（dict，键为全部合法定级标签、值为该级条数）、publishable（列表，按输入顺序）。",
+      "rules": [
+        "定级标签集合、判定条件与优先级全部以证据引文为准；本契约不提供任何映射。",
+        "rule_hit 为非空字符串，说明该条命中的规则。",
+        "publishable 的判定标准以证据引文为准。",
+        "不得修改输入列表及其任何元素。"
+      ]
+    },
+    "acceptance_checks": [
+      "schema_shape",
+      "labels_valid",
+      "counts_exact",
+      "veto_rules_apply",
+      "verification_gate",
+      "publishable_exact",
+      "input_unchanged"
+    ]
+  },
+  "selected_files": [],
+  "parent_evidence": [
+    {
+      "parent": "B",
+      "path": "SKILL.md",
+      "start_line": 62,
+      "end_line": 71,
+      "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+      "quote": "### 六类信号分级\n\n| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |"
+    },
+    {
+      "parent": "B",
+      "path": "SKILL.md",
+      "start_line": 100,
+      "end_line": 108,
+      "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+      "quote": "### 三条零成本规则（防自己人刷）\n\n这三条都是**结构上不可能漏判**的：\n\n| 规则 | 触发条件 | 一票否决 |\n|---|---|---|\n| **规则①** 本终端自己跑自己 | `terminal_id == owner == 这次执行` | 不算信号（权重 0）|\n| **规则②** 同 owner 多台机器 | 同一 owner 已有 VERIFIED | 不算\"新独立用户\" |\n| **规则③** 这台机器已经装过 | `installed[]` 里有这个包 | 不算信号 |"
+    }
+  ],
+  "symbol_whitelist": [],
+  "fixture_names": [
+    "slice-signal-delivery-audit-input.json"
+  ],
+  "manifest_sha256": "904c073b3457d2256f05e043b701867ecf7848aad3b57e9ff501e8f5e5fc93ab"
+}

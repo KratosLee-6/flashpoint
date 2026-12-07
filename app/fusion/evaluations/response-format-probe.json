@@ -1,0 +1,121 @@
+{
+  "when": "2026-10-05",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "prompt": "用 JSON 回答：北京的常住人口大约是多少？只输出一个 JSON 对象，且只含 key \"city\"（字符串，值为 \"北京\"）和 key \"note\"（任意字符串）。不要输出别的 key。",
+  "conflicting_schema": {
+    "name": "population_only",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "population": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "population"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "cases": [
+    {
+      "case": "A_json_object",
+      "sent": {
+        "type": "json_object"
+      },
+      "why": "我们现在传的值。规范里 type 枚举没有它。"
+    },
+    {
+      "case": "B_json_schema",
+      "sent": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "population_only",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "population": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "population"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "why": "规范里的合法写法，但 schema 与提示词故意冲突。"
+    },
+    {
+      "case": "C_none",
+      "sent": null,
+      "why": "对照组：完全不传。"
+    }
+  ],
+  "records": [
+    {
+      "case": "A_json_object",
+      "sent_response_format": {
+        "type": "json_object"
+      },
+      "why": "我们现在传的值。规范里 type 枚举没有它。",
+      "outcome": "ok",
+      "elapsed": 1.7,
+      "chars": 83,
+      "finish": "stop",
+      "top_level": {
+        "city": "str",
+        "note": "str"
+      },
+      "raw_head": null
+    },
+    {
+      "case": "B_json_schema",
+      "sent_response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "population_only",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "population": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "population"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "why": "规范里的合法写法，但 schema 与提示词故意冲突。",
+      "outcome": "ok",
+      "elapsed": 2.1,
+      "chars": 65,
+      "finish": "stop",
+      "top_level": {
+        "city": "str",
+        "note": "str"
+      },
+      "raw_head": null
+    },
+    {
+      "case": "C_none",
+      "sent_response_format": null,
+      "why": "对照组：完全不传。",
+      "outcome": "ok",
+      "elapsed": 5.7,
+      "chars": 60,
+      "finish": "stop",
+      "top_level": {
+        "city": "str",
+        "note": "str"
+      },
+      "raw_head": null
+    }
+  ],
+  "verdict": "A 与 C 顶层形状一致 → **json_object 没有产生额外约束**，与规范「type 枚举无此值」相符 ｜ B 服从提示词不服从 schema → **json_schema 没有生效**"
+}

@@ -1,0 +1,342 @@
+{
+  "when": "2026-11-13 23:48",
+  "arm": "fusion",
+  "pair": [
+    "flashpoint-defense-suite",
+    "consent-default-deny"
+  ],
+  "orientation": "B",
+  "n": 5,
+  "grader_sha256": "6d8cded44dac799cec100c51063a520d3d287de0a471bdc128baaf973d4eacfa",
+  "records": [
+    {
+      "arm": "fusion",
+      "when": "2026-11-13 23:33:44",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 12461,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 6909,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 1,
+      "elapsed": 137.5,
+      "round": 1
+    },
+    {
+      "arm": "fusion",
+      "when": "2026-11-13 23:36:01",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 4,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 10445,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 3,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "缺少 \"===PATH: <路径>===\" 哨兵行——第一行必须逐字是它"
+              ],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 9039,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [
+                "Python 语法错误：invalid syntax（第 1 行）——该行是 '===PATH: selftest.py==='，必须改掉"
+              ],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 6795,
+              "tool_calls": false
+            },
+            {
+              "attempt": 3,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 7586,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 255.8,
+      "round": 2
+    },
+    {
+      "arm": "fusion",
+      "when": "2026-11-13 23:40:17",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 4,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 14000,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 3,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "缺少 \"===PATH: <路径>===\" 哨兵行——第一行必须逐字是它"
+              ],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 8943,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [
+                "Python 语法错误：invalid syntax（第 1 行）——该行是 '===PATH: selftest.py==='，必须改掉"
+              ],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 9078,
+              "tool_calls": false
+            },
+            {
+              "attempt": 3,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 11333,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 239.0,
+      "round": 3
+    },
+    {
+      "arm": "fusion",
+      "when": "2026-11-13 23:44:16",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 10177,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 4867,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 130.0,
+      "round": 4
+    },
+    {
+      "arm": "fusion",
+      "when": "2026-11-13 23:46:26",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 9240,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 11896,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 2,
+      "elapsed": 117.2,
+      "round": 5
+    }
+  ]
+}

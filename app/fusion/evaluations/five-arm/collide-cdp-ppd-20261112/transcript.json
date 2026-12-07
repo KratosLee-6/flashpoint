@@ -1,0 +1,13 @@
+{
+ "a": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\consent-default-deny",
+ "b": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\package-permission-design",
+ "goal": "把包权限的声明式清单自动翻译成安装确认的人话清单与默认拒绝决策",
+ "endpoint": "https://api.deepseek.com/v1/chat/completions",
+ "model": "deepseek-v4-pro",
+ "thinking": "disabled",
+ "budget": 30000,
+ "packet_sha256": "f23370116ae3effbbf091165e561ef2629cb1daf3ceae04619a3b527a46a0e25",
+ "job": "c8cc7b06d46085613f7080633257ab0b",
+ "elapsed_seconds": 107.1,
+ "when": "2026-11-12 20:22:37"
+}

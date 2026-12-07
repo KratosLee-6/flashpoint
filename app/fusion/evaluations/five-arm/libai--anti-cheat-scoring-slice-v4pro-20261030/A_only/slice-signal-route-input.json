@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "pack_id": "P1",
+      "terminal_id": "T1",
+      "owner": "alice",
+      "claim": "VERIFIED",
+      "evidence_source": "verify_output",
+      "payload_hash": "9709bf86dcd339e2ef68c00bc08e380b64b582bc75acb8a4fb88ec3d3589d177",
+      "payload": {}
+    },
+    {
+      "pack_id": "P2",
+      "terminal_id": "T2",
+      "owner": "bob",
+      "claim": "VERIFIED",
+      "evidence_source": "verify_output",
+      "payload_hash": null,
+      "payload": {}
+    },
+    {
+      "pack_id": "P3",
+      "terminal_id": "T3",
+      "owner": "carol",
+      "claim": "VERIFIED",
+      "evidence_source": "verify_output",
+      "payload_hash": "incorrect-hash",
+      "payload": {}
+    },
+    {
+      "pack_id": "P4",
+      "terminal_id": "T4",
+      "owner": "dave",
+      "claim": "UNVERIFIED",
+      "evidence_source": "local",
+      "payload_hash": null,
+      "payload": {}
+    }
+  ]
+}

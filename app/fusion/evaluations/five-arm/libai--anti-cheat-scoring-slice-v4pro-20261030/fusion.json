@@ -1,0 +1,66 @@
+{
+  "when": "2026-10-30 22:28",
+  "arm": "fusion",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "n": 1,
+  "grader_sha256": "326bfcaf11a3cd8c43701212c8511f8bd5d8e21038debc8f1440b6571609ce38",
+  "records": [
+    {
+      "arm": "fusion",
+      "when": "2026-10-30 22:24:59",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "signal_audit.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 4944,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 5369,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "grader_failed": 0,
+      "elapsed": 209.5,
+      "round": 1
+    }
+  ]
+}

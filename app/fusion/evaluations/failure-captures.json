@@ -1,0 +1,152 @@
+[
+  {
+    "round": 1,
+    "elapsed": 154.1,
+    "chars": 25963,
+    "finish": "stop",
+    "completion_tokens": 10883,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Extra data（第 1 行第 17555 列，字符 17554）。",
+    "error_pos": 17554,
+    "context": "1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":171},{\"end_line\":172,\"path\":\"SKILL.md\",\"quote\":\"EVIDENCE_AMBIGUOUS = \\\"模糊\\\"  # 表达式拼接，无法静态判定\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":172},{\"end_line\":302,\"path\":\"SKILL.md\",\"quote\":\"### ⚠️ 「软证据」不能算 critical\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":302}]}],\"basis\":\"observed\",\"claim\":\"regex+AST 双引擎并存 + diff 阶段暴露单引擎缺口（实测 clean-pack 误报 8→1，5 个攻击夹具命中 5/5）\",\"evidence\":[{\"end_li"
+  },
+  {
+    "round": 2,
+    "elapsed": 196.3,
+    "chars": 34374,
+    "finish": "stop",
+    "completion_tokens": 13520,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Illegal trailing comma before end of array（第 1 行第 20478 列，字符 20477）。",
+    "error_pos": 20477,
+    "context": "catenation 是 A 分级 + B 文本并列，fusion 直接走 A 分级——A 自带该能力，融合不增加\"},{\"task\":\"对 B 的 18 个攻击场景验证表中至少 3 个，融合能否在静态层给出对应 evidence\",\"baselines\":[\"A_only\",\"B_only\",\"concatenation\",\"fusion\",\"model_only\"],\"success_criterion\":\"18 个攻击场景里大部分是运行时（重放、换密钥、篡改、偷 token、超上限、退役）——这些 A 的静态扫描够不着，融合也只能覆盖其中'私钥代码本身的事实'这一小段；A_only 在静态层面能给出基础 fs/net 清单但没对应到 B 的攻击场景；B_only 用 18 场景验证但不在源码层；fusion 在源码层给证据——A 的能力被用，但攻击场景的运行时部分仍属 B 单方面\"},],\"ablation_checks\":[{\"task\":\"抽掉 A（不用 AST 静态扫描）只留 B 的工作流，能否产出'私钥代码事实报告'\",\"removed_parent\":\"A\",\"expected_loss\":\"没有 AST 提"
+  },
+  {
+    "round": 3,
+    "elapsed": 211.8,
+    "chars": 34755,
+    "finish": "stop",
+    "completion_tokens": 13538,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 7037 列，字符 7036）。",
+    "error_pos": 7036,
+    "context": "，不应按字符串处理\\nif isinstance(arg, ast.List):\\n    return [resolve(e) for e in arg.elts]\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":204}]}],\"missing\":[\"A 包只有 SKILL.md + icon.svg + icon.png；icon.png 未解析，但 A 的能力都写在 SKILL.md 内，不需要它\",\"未见到 A 的 extract.py / scan.py / evil-fixture 等模板文件实装，仅有 SKILL.md 里的代码片段 —— 不能假设实现已存在\"],\"dependencies\":[\"Python 3.11+ 标准库 ast\"]},{\"parent\":\"B\",\"coverage\":\"partial\",\"retention\":{\"keep\":[\"Ed25519 私钥只在本机的硬性约束（不出机器）\",\"Windows 上 icacls 收紧私钥文件权限 + 实测 'chm"
+  },
+  {
+    "round": 4,
+    "elapsed": 177.6,
+    "chars": 32347,
+    "finish": "stop",
+    "completion_tokens": 11793,
+    "outcome": "parsed"
+  },
+  {
+    "round": 5,
+    "elapsed": 248.1,
+    "chars": 47659,
+    "finish": "stop",
+    "completion_tokens": 16697,
+    "outcome": "parsed"
+  },
+  {
+    "round": 6,
+    "elapsed": 193.4,
+    "chars": 31348,
+    "finish": "stop",
+    "completion_tokens": 12939,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 26927 列，字符 26926）。",
+    "error_pos": 26926,
+    "context": "    return findings\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":82},{\"end_line\":171,\"parent\":\"A\",\"path\":\"SKILL.md\",\"quote\":\"EVIDENCE_HARD = \\\"硬证据\\\"     # 字面量直接是 SSH 密钥路径\\nEVIDENCE_SOFT = \\\"软证据\\\"     # 变量名提示，但不绝对\\nEVIDENCE_AMBIGUOUS = \\\"模糊\\\"  # 表达式拼接，无法静态判定\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":171}]},{\"contribution_b\":{\"kind\":\"way_of_working\",\"mechanism\":\"借 B 的'降级必须如实告知用户'形态（不是密码学本身）：输出报告含'声明了什么 + 实际跑了什么 + 两者不一致的位置'三段，"
+  },
+  {
+    "round": 7,
+    "elapsed": 145.3,
+    "chars": 34093,
+    "finish": "stop",
+    "completion_tokens": 11632,
+    "outcome": "parsed"
+  },
+  {
+    "round": 8,
+    "elapsed": 164.9,
+    "chars": 28339,
+    "finish": "stop",
+    "completion_tokens": 11428,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ':' delimiter（第 1 行第 24252 列，字符 24251）。",
+    "error_pos": 24251,
+    "context": "Windows 上走 icacls、降级模式有 print 警告\"},{\"path\":\"fixtures/review_violations.py\",\"purpose\":\"违规夹具：payload 缺 body_sha256 / TTL=0 / Windows 走 chmod / 降级模式无 print\"},{\"path\":\"review_report.md.template\",\"purpose\":\"评审报告模板：每条 finding 标 (a) 原则 ID、(b) sink、(c) 行号、(d) 硬/软/模糊档位、(e) 修复建议；(f) 「解析陷阱」独立小节列出 A 陷阱在本次评审中的命中数\"}],\"blockers\":[{\"仓库未提供 fixtures/ 攻击夹具与可执行脚本入口，A 与 B 的 SKILL.md 都只以代码片段示意工作流，评审夹具与脚本必须从零写，无法复用既有实现\"}],\"contribution_a\":{\"evidence\":[{\"end_line\":83,\"parent\":\"A\",\"path\":\"SKILL.md\",\"quote\":\"def scan(code: str, declared: se"
+  },
+  {
+    "round": 9,
+    "elapsed": 187.2,
+    "chars": 30137,
+    "finish": "stop",
+    "completion_tokens": 12420,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 11548 列，字符 11547）。",
+    "error_pos": 11547,
+    "context": "md\",\"quote\":\"SINKS = {\\n    # fs:read\\n    \\\"open\\\":          \\\"fs:read\\\",   \\\"Path\\\":       \\\"fs:read\\\",\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":133},{\"end_line\":170,\"parent\":\"A\",\"path\":\"SKILL.md\",\"quote\":\"EVIDENCE_HARD = \\\"硬证据\\\"     # 字面量直接是 SSH 密钥路径\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":170}]},{\"contribution_b\":{\"kind\":\"way_of_working\",\"mechanism\":\"把 B 的「服务端 4 步校验 + ReplayCache 防重放 + 平台分支硬约束（Windows icacls / POS"
+  },
+  {
+    "round": 10,
+    "elapsed": 175.3,
+    "chars": 27093,
+    "finish": "stop",
+    "completion_tokens": 11251,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 23986 列，字符 23985）。",
+    "error_pos": 23985,
+    "context": " defaultdict(set) 按 terminal_id 分桶，TTL=60s 清过期 nonce；任何 nonce 命中已见集合 = 重放拒绝。\",\"evidence\":[{\"end_line\":143,\"end_line\":163,\"parent\":\"B\",\"path\":\"SKILL.md\",\"quote\":\"class ReplayCache:\\n    def __init__(self, ttl_sec=60):\\n        self.seen = defaultdict(set)\\n    def is_fresh(self, tid, nonce):\\n        self.seen[tid] = {n for n in self.seen[tid] if n[\\\"ts\\\"] > now - self.ttl}\\n        if any(n[\\\"val\"] == nonce for n in self.seen[tid]): return False\",\"sha256\":\"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d"
+  },
+  {
+    "round": 11,
+    "elapsed": 146.8,
+    "chars": 31307,
+    "finish": "stop",
+    "completion_tokens": 10999,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Invalid control character at（第 329 行第 79 列，字符 15631）。",
+    "error_pos": 15631,
+    "context": "。\",\n      \"workflow\": [\n        \"收集目标项目（含 B 方案客户端 + 服务端代码）作为审查输入\",\n        \"把 B 方案的设计约束编码为 declared_rules.json：必含 sink（Ed25519PrivateKey.generate、sign、verify、ReplayCache.is_fresh、subprocess.run 含 icacls）+ 必含参数模式（payload 含 method|url|nonce|sha256）+ 平台分支硬约束（Windows 路径必含 icacls、禁用 chmod 收紧）+ 关键禁止模式（device_pubkey 字段被覆盖写入）\",\n        \"用 A 的 ast.parse 解析全部 Python 文件，逐文件跑 NodeVisitor.visit_Call，匹配 SINKS',\n        \"把命中结果按 sink 名查 declared_rules；命中且参数全 → 标 hard_ok；命中但参数缺 → 标 hard_missing（critical）；命中但违反硬约束 → critical；未声明的 si"
+  },
+  {
+    "round": 12,
+    "elapsed": 189.6,
+    "chars": 34441,
+    "finish": "stop",
+    "completion_tokens": 13108,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 16935 列，字符 16934）。",
+    "error_pos": 16934,
+    "context": "e\":170},{\"end_line\":83,\"parent\":\"A\",\"path\":\"SKILL.md\",\"quote\":\"def scan(code: str, declared: set) -> list[Finding]:\\n    findings = []\\n    findings += regex_extract(code)        # 兜底（看直观动作）\\n    findings += ast_extract(code)          # 主路径（看真实调用）\\n    # diff 阶段：同一段代码两引擎结果不同 = 一方漏判\\n    return findings\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"start_line\":83}]},{\"contribution_b\":{\"kind\":\"capability\",\"mechanism\":\"B 提供两类输入：① 待扫描的真实源码（device_key.py 中的 load_or_create_key / harden_pri"
+  },
+  {
+    "round": 13,
+    "elapsed": 157.4,
+    "chars": 33808,
+    "finish": "stop",
+    "completion_tokens": 11655,
+    "outcome": "parsed"
+  },
+  {
+    "round": 14,
+    "elapsed": 175.7,
+    "chars": 36725,
+    "finish": "stop",
+    "completion_tokens": 13104,
+    "outcome": "parsed"
+  },
+  {
+    "round": 15,
+    "elapsed": 144.8,
+    "chars": 22951,
+    "finish": "stop",
+    "completion_tokens": 9379,
+    "outcome": "syntax",
+    "message": "Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 14501 列，字符 14500）。",
+    "error_pos": 14500,
+    "context": " 命中 = 违反硬约束。这样 A 的\\\"声明 vs 实际\\\"思路被用作\\\"约束文档机器可读\\\"的格式\",\"evidence\":[{\"end_line\":82,\"parent\":\"A\",\"path\":\"SKILL.md\",\"sha256\":\"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd\",\"quote\":\"def scan(code: str, declared: set) -> list[Finding]:\\n    findings = []\\n    findings += regex_extract(code)        # 兜底（看直观动作）\\n    findings += ast_extract(code)          # 主路径（看真实调用）\",\"start_line\":82}]},{\"contribution_b\":{\"kind\":\"way_of_working\",\"mechanism\":\"借用 B 的四条设计原则（私钥只在本机 / icacls / 降级诚实告知 / 防重放 nonce）作为声明文档的轴；声明文件按"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "when": "2026-10-13 23:28",
+  "arm": "concatenation",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "C",
+  "n": 5,
+  "grader_sha256": "053a790fe773ab1b327de40e53300d38737692ca7891a79879e68f7517abb269",
+  "records": [
+    {
+      "arm": "concatenation",
+      "when": "2026-10-13 23:24:11",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 39.2,
+      "round": 1
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-10-13 23:24:50",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1026, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\five-arm\\libai--anti-cheat-scoring-deepseek\\concatenati",
+      "elapsed": 62.6,
+      "round": 2
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-10-13 23:25:53",
+      "calls": 4,
+      "selftest_exit": 0,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 56.2,
+      "round": 3
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-10-13 23:26:49",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 50.5,
+      "round": 4
+    },
+    {
+      "arm": "concatenation",
+      "when": "2026-10-13 23:27:39",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "elapsed": 49.6,
+      "round": 5
+    }
+  ]
+}

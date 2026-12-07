@@ -1,0 +1,103 @@
+{
+  "when": "2026-10-07 18:00",
+  "model": "MiniMax-M3",
+  "evidence": "fuse-glm45air-gen1.json",
+  "round": 1,
+  "pick": "C",
+  "title": "信号增强的事实核查提纲生成器",
+  "diag": {
+    "calls": 5,
+    "retries": 0,
+    "blocks": [
+      {
+        "path": "evidence_schema.json",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: evidence_schema.json===\n{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Evidence Record for Signal-Enhanced Outline Generation\",\n  \"description\": \"数据结构定义：用于信号增强事实核查提纲生成器的输入证据。每条证据包含内容、来源、原始验证标签，并允许挂载信号分级（A的六类机制）与提纲分组（B的主题分组）的扩展字段。\",\n  \"type\": \"object\",\n  \"definitions\": {\n    \"SignalClass\": {\n      \"type\": \"string\",\n      \"enum\": [\"SELF_TEST\", \"SAME_OWNER\", \"REPEAT\", \"UNVERIFIED\", \"VERIFIED\", \"AUDITED\"],\n      \"description\": \"A 的六类信号分级。SELF_TEST 与 SAME_OWNER 在零成本规则下应被识别为不可独立采信；REPEAT 表示来自同一来源的重复；UNVERIFIED 为未核实；VERIFIED 为已核实；AUDITED 为经过第三方审计的可信证据。\"\n    },\n    \"Con"
+          }
+        ]
+      },
+      {
+        "path": "outline_template.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: outline_template.md===\n# 事实核查提纲模板（信号增强版）\n\n> 本模板由 `signal_outline_generator.py` 自动生成。\n> 所有条目均附带来源标注与信号验证状态。\n\n---\n\n## 元信息\n\n- **主题**：`{{topic}}`\n- **生成时间**：`{{timestamp}}`\n- **总论点数量**：`{{outline_point_count}}`\n- **可信度均值**：`{{avg_credibility_score}} / 100`\n- **信号分布**：`{{signal_distribution}}`\n\n---\n\n## 提纲主体\n\n### 一级主题 A：`{{theme_a_title}}`\n\n#### 1.1 论点：`{{point_1_title}}`\n- **核心事实**：`{{point_1_fact}}`\n- **来源**：`{{point_1_source}}`\n- **验证状态**：**【{{point_1_signal}}】**\n- **可信度评分**：`{{point_1_score}} / 100`\n- **原文位置**：evidence. 第 `{{point_1_loc}}` 条\n\n#### 1.2 论点：`{{point_2_title}}`\n- **核心事实**：`"
+          }
+        ]
+      },
+      {
+        "path": "signal_outline_generator.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: signal_outline_generator.py===\n#!/usr/bin/env python3\n\"\"\"\nSignal-Enhanced Fact-Checking Outline Generator\n=================================================\n\nA standalone implementation that fuses:\n  - Anti-abuse signal grading (six tiers: SELF_TEST / SAME_OWNER / REPEAT /\n    UNVERIFIED / VERIFIED / AUDITED) with weighted scoring.\n  - Fact-checking outline construction (evidence schema parsing,\n    separating verified from pending claims, grouping by topic,\n    attaching source citations).\n\nPublic entry point:\n\n    generate_outline(\n        evidence_input: str | dict | list,\n        o"
+          }
+        ]
+      },
+      {
+        "path": "validation_report.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: validation_report.md===\n# 事实核查提纲 — 验证报告\n\n> 本报告由 `signal_outline_generator.py` 生成。  \n> 每条提纲条目都带有：可信度评分、来源标注、验证状态。  \n> 评分机制源自防刷信号分级（6 类信号：SELF_TEST / SAME_OWNER / REPEAT / UNVERIFIED / VERIFIED / AUDITED）。\n\n---\n\n## 0. 评分速查表\n\n| 等级 | 信号名 | 权重 | 含义 |\n|------|--------|------|------|\n| L0 | SELF_TEST | 0.0  | 自报自，零分，不进入提纲正文 |\n| L1 | SAME_OWNER | 0.0  | 同主体自证，零分，标注但不计分 |\n| L2 | REPEAT     | 0.0  | 重复来源去重后保留首次，余者丢弃 |\n| L3 | UNVERIFIED | 0.3  | 未核实，仅可入\"待核实\"清单 |\n| L4 | VERIFIED   | 0.7  | 已核实，可入提纲正文 |\n| L5 | AUDITED    | 1.0  | 审计级，最高可信，优先置顶 |\n\n**涌现规则**：同一论点若有 ≥2 条独立来源互相印证，自动升级到 L5（AUDITED）。\n\n--"
+          }
+        ]
+      },
+      {
+        "path": "selftest.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: selftest.py===\n#!/usr/bin/env python3\n\"\"\"selftest.py — exercise the real code paths of every other file in this package.\n\nImports the modules generated alongside this self-test and actually CALLS their\npublic functions with small synthetic data. Exits 0 when all checks pass, exits 1\nwith a printed reason otherwise.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport os\nimport sys\nimport tempfile\nimport traceback\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nif str(HERE) not in sys.path:\n    sys.path.insert(0, str(HERE))\n\n\n# ----------------------------------"
+          }
+        ]
+      }
+    ],
+    "path_pinned": 0
+  },
+  "files": {
+    "evidence_schema.json": 4434,
+    "outline_template.md": 1803,
+    "signal_outline_generator.py": 29092,
+    "validation_report.md": 2776,
+    "selftest.py": 13014
+  },
+  "selftest": {
+    "exit_code": 1,
+    "stdout_tail": "ise AssertionError(msg)\nAssertionError: outline_template.md missing title placeholder\n\n\n### signal_outline_generator.py\nSignalResult missing .signal\nTraceback (most recent call last):\n  File \"E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\materialize\\materialize-m3-v1\\selftest.py\", line 270, in main\n    fn()\n    ~~^^\n  File \"E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\materialize\\materialize-m3-v1\\selftest.py\", line 150, in _check_signal_outline_generator\n    _expect(hasattr(graded, \"signal\"), \"SignalResult missing .signal\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\materialize\\materialize-m3-v1\\selftest.py\", line 28, in _expect\n    raise AssertionError(msg)\nAssertionError: SignalResult missing .signal\n\n",
+    "stderr_tail": ""
+  },
+  "runnable": false
+}

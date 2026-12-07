@@ -1,0 +1,267 @@
+{
+  "stage": "fill_round",
+  "class_distribution": [
+    "beats_both",
+    "independent_usable",
+    "needs_ai_fill"
+  ],
+  "candidates_with_risks": 3,
+  "spark_candidates": [
+    {
+      "orientation": "A",
+      "title": "AST 扫描器扩展以检测密钥处理越界",
+      "disposition": "not_recommended",
+      "claimed_class": "needs_ai_fill",
+      "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+      "claimed_basis": "需要大量AI推理来填补AST静态扫描域到设备证明域的映射，且结果仍停留在A域，无新机制产生",
+      "gaps_to_fill": [
+        "如何将AST节点映射到设备密钥证明的具体安全属性",
+        "缺少设备密钥生命周期中的越界行为定义"
+      ],
+      "borrowed": {
+        "A": {
+          "kind": "capability",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        },
+        "B": {
+          "kind": "way_of_working",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        }
+      },
+      "risks": [
+        {
+          "code": "way_of_working_evidence_unattested_b",
+          "detail": "声明「借了 B 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        }
+      ],
+      "risk_count": 1
+    },
+    {
+      "orientation": "B",
+      "title": "带证据链分级与双引擎验证的设备密钥证明",
+      "disposition": "hypothesis",
+      "claimed_class": "beats_both",
+      "claimed_class_label": "比 A 和 B 都好",
+      "claimed_basis": "借用A的硬/软/模糊证据分级与双引擎验证结构来强化B的设备证明链，既不丢失B的鉴权能力，又补上了B原本缺失的证明力分级与误报防护",
+      "gaps_to_fill": [],
+      "borrowed": {
+        "A": {
+          "kind": "way_of_working",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 2
+        },
+        "B": {
+          "kind": "capability",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        }
+      },
+      "risks": [
+        {
+          "code": "way_of_working_evidence_unattested_a",
+          "detail": "声明「借了 A 的做法」，但给出的 2 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        }
+      ],
+      "risk_count": 1
+    },
+    {
+      "orientation": "C",
+      "title": "安全声明的分级证明与交叉校验框架",
+      "disposition": "hypothesis",
+      "claimed_class": "independent_usable",
+      "claimed_class_label": "与 A、B 无关但可用",
+      "claimed_basis": "碰撞产生一个独立于代码扫描和设备鉴权的新域：运行时安全属性的分级证明框架，适用于任何需要可信度分级和交叉校验的安全声明场景",
+      "gaps_to_fill": [],
+      "borrowed": {
+        "A": {
+          "kind": "way_of_working",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 2
+        },
+        "B": {
+          "kind": "way_of_working",
+          "attested_axes": [
+            "constraints"
+          ],
+          "shared_axes": [
+            "constraints"
+          ],
+          "unattested_evidence": 1
+        }
+      },
+      "risks": [
+        {
+          "code": "way_of_working_evidence_unattested_a",
+          "detail": "声明「借了 A 的做法」，但给出的 2 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        }
+      ],
+      "risk_count": 1
+    }
+  ],
+  "fill": {
+    "target": "AST 扫描器扩展以检测密钥处理越界",
+    "declared_gaps": [
+      "如何将AST节点映射到设备密钥证明的具体安全属性",
+      "缺少设备密钥生命周期中的越界行为定义"
+    ],
+    "outcome": "accepted",
+    "elapsed": 38.2,
+    "returned": {
+      "target_title": "AST 扫描器扩展以检测密钥处理越界",
+      "addressed": [
+        {
+          "gap": "如何将AST节点映射到设备密钥证明的具体安全属性",
+          "resolution": "将 A 中对 ast.Call 节点提取 sink 并映射权限的机制（map_sink_to_perm）应用于 B 中的密钥序列化与加载函数（如 serialization.load_pem_private_key, ed25519.Ed25519PrivateKey.generate），将其归类为特定的安全属性（如 crypto:read, crypto:generate），从而通过 AST 节点映射追踪密钥相关的敏感操作。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 101,
+              "end_line": 110,
+              "quote": "def visit_Call(self, node):\n        # open(...) / Path(...) / urllib... / requests.get(...) / subprocess.run(...)\n        # 1. 解析 func 名（处理 a.b.c 这种链式调用）\n        f = self._qualified_name(node.func)\n        # 2. 提取参数（按 sink 类型处理）\n        args = self._resolve_args(node.args)\n        # 3. 标记 sink\n        if self._is_sink(f):\n            self.usages.append({\"sink\": f, \"args\": args, \"line\": node.lineno})"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 107,
+              "end_line": 108,
+              "quote": "from cryptography.hazmat.primitives.asymmetric import ed25519\n        from cryptography.hazmat.primitives import serialization"
+            }
+          ]
+        },
+        {
+          "gap": "缺少设备密钥生命周期中的越界行为定义",
+          "resolution": "在 A 的 SINKS 映射表中新增设备密钥生命周期相关的越界行为定义。将 B 中的私钥文件写入（pem_path.write_bytes）、私钥加载以及权限收紧操作映射为 fs:write、crypto:read 等越界类别，从而补全密钥生命周期中的越界检测规则。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 133,
+              "end_line": 154,
+              "quote": "SINKS = {\n    # fs:read\n    \"open\":          \"fs:read\",   \"Path\":       \"fs:read\",\n    \"read_text\":     \"fs:read\",   \"read_bytes\": \"fs:read\",\n    # fs:write\n    \"write_text\":    \"fs:write\",  \"write_bytes\":\"fs:write\",\n    \"mkdir\":         \"fs:write\",  \"unlink\":     \"fs:write\",\n    # net:out\n    \"urlopen\":       \"net:out\",   \"urlretrieve\":\"net:out\",\n    \"request\":       \"net:out\",   \"get\":        \"net:out\",  # 配合 requests\n    \"urlretrieve\":   \"net:out\",\n    # exec\n    \"system\":        \"exec\",      \"Popen\":      \"exec\",\n    \"run\":           \"exec\",      \"call\":       \"exec\",\n    # env:read\n    \"environ\":       \"env:read\",  \"getenv\":     \"env:read\",\n}\n\ndef map_sink_to_perm(sink: str) -> str | None:"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 115,
+              "end_line": 123,
+              "quote": "priv = ed25519.Ed25519PrivateKey.generate()\n        pem_bytes = priv.private_bytes(\n            encoding=serialization.Encoding.PEM,\n            format=serialization.PrivateFormat.PKCS8,\n            encryption_algorithm=serialization.NoEncryption(),\n        )\n        pem_path.write_bytes(pem_bytes)"
+            }
+          ]
+        }
+      ],
+      "still_missing": [],
+      "disposition": "usable",
+      "revised": {
+        "new_mechanism": "为设备密钥相关的文件操作和序列化调用新增 SINKS 条目，并利用 AST 节点提取机制将密钥生成、加载与写入操作映射到具体的越界权限类别（如 crypto:generate, crypto:read, fs:write）",
+        "workflow": [
+          "提取 B 中的密钥生命周期关键调用（生成、序列化、写入、加载）",
+          "将提取的调用扩展到 A 的 SINKS 映射表和 map_sink_to_perm 逻辑中",
+          "使用 A 的 AST 引擎对扩展后的 sink 集合执行越界扫描",
+          "对比正则引擎与 AST 引擎在密钥操作上的检测结果以识别误报或漏报"
+        ],
+        "artifacts": [
+          {
+            "path": "SKILL.md",
+            "purpose": "合并后的 Skill 入口，包含扩展的 AST 扫描规则、设备密钥生命周期越界定义及两引擎对照逻辑"
+          },
+          {
+            "path": "icon.svg",
+            "purpose": "合并后的 Skill 图标，结合代码扫描与设备鉴权视觉元素"
+          }
+        ],
+        "retention": {
+          "keep": [
+            "A 的 AST 节点访问与提取机制 (visit_Call, _qualified_name)",
+            "A 的 SINKS 映射表及两引擎并存 diff 逻辑",
+            "B 的设备密钥生成与加载流程 (load_or_create_key, Ed25519)",
+            "B 的私钥文件权限收紧逻辑 (harden_private_key, icacls)"
+          ],
+          "discard": [
+            "A 中仅与正则引擎相关的误报示例详细描述",
+            "B 中防重放缓存的具体实现细节 (ReplayCache)"
+          ],
+          "reason": "保留 A 的核心 AST 扫描架构与 B 的密钥生命周期及权限保护关键逻辑，以满足将静态分析证据链方法应用于设备密钥证明的目标；丢弃与核心映射无关的冗长示例和次要实现细节以保持方案精简"
+        }
+      }
+    },
+    "validated": {
+      "version": "spark-fill-v1",
+      "title": "AST 扫描器扩展以检测密钥处理越界",
+      "disposition": "usable",
+      "addressed": [
+        {
+          "gap": "如何将AST节点映射到设备密钥证明的具体安全属性",
+          "resolution": "将 A 中对 ast.Call 节点提取 sink 并映射权限的机制（map_sink_to_perm）应用于 B 中的密钥序列化与加载函数（如 serialization.load_pem_private_key, ed25519.Ed25519PrivateKey.generate），将其归类为特定的安全属性（如 crypto:read, crypto:generate），从而通过 AST 节点映射追踪密钥相关的敏感操作。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 101,
+              "end_line": 110,
+              "quote": "def visit_Call(self, node):\n        # open(...) / Path(...) / urllib... / requests.get(...) / subprocess.run(...)\n        # 1. 解析 func 名（处理 a.b.c 这种链式调用）\n        f = self._qualified_name(node.func)\n        # 2. 提取参数（按 sink 类型处理）\n        args = self._resolve_args(node.args)\n        # 3. 标记 sink\n        if self._is_sink(f):\n            self.usages.append({\"sink\": f, \"args\": args, \"line\": node.lineno})"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 107,
+              "end_line": 108,
+              "quote": "from cryptography.hazmat.primitives.asymmetric import ed25519\n        from cryptography.hazmat.primitives import serialization"
+            }
+          ]
+        },
+        {
+          "gap": "缺少设备密钥生命周期中的越界行为定义",
+          "resolution": "在 A 的 SINKS 映射表中新增设备密钥生命周期相关的越界行为定义。将 B 中的私钥文件写入（pem_path.write_bytes）、私钥加载以及权限收紧操作映射为 fs:write、crypto:read 等越界类别，从而补全密钥生命周期中的越界检测规则。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 133,
+              "end_line": 154,
+              "quote": "SINKS = {\n    # fs:read\n    \"open\":          \"fs:read\",   \"Path\":       \"fs:read\",\n    \"read_text\":     \"fs:read\",   \"read_bytes\": \"fs:read\",\n    # fs:write\n    \"write_text\":    \"fs:write\",  \"write_bytes\":\"fs:write\",\n    \"mkdir\":         \"fs:write\",  \"unlink\":     \"fs:write\",\n    # net:out\n    \"urlopen\":       \"net:out\",   \"urlretrieve\":\"net:out\",\n    \"request\":       \"net:out\",   \"get\":        \"net:out\",  # 配合 requests\n    \"urlretrieve\":   \"net:out\",\n    # exec\n    \"system\":        \"exec\",      \"Popen\":      \"exec\",\n    \"run\":           \"exec\",      \"call\":       \"exec\",\n    # env:read\n    \"environ\":       \"env:read\",  \"getenv\":     \"env:read\",\n}\n\ndef map_sink_to_perm(sink: str) -> str | None:"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 115,
+              "end_line": 123,
+              "quote": "priv = ed25519.Ed25519PrivateKey.generate()\n        pem_bytes = priv.private_bytes(\n            encoding=serialization.Encoding.PEM,\n            format=serialization.PrivateFormat.PKCS8,\n            encryption_algorithm=serialization.NoEncryption(),\n        )\n        pem_path.write_bytes(pem_bytes)"
+            }
+          ]
+        }
+      ],
+      "still_missing": [],
+      "reassessment": {
+        "orientation": "A",
+        "title": "AST 扫描器扩展以检测密钥处理越界",
+        "disposition": "not_recommended",
+        "claimed_class": "beats_both",
+        "claimed_class_label": "比 A 和 B 都好",
+        "claimed_basis": "补足后复评",
+        "gaps_to_fill": [],
+        "borrowed": {},
+        "risks": [],
+        "risk_count": 0
+      },
+      "usable_claimed": true,
+      "verified": false,
+      "reason_unverified": "补足后未运行对照实验；可用性是模型认领加结构核对的结果，不是已验证的结论。"
+    }
+  }
+}

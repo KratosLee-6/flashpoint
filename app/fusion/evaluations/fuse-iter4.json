@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-07 15:37",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "outline-writer",
+  "b": "device-key-attestation",
+  "goal": "把设备密钥证明里逐条核验的纪律，用到写作提纲的事实核查上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 522.9,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：candidates:A(4 次)：candidates[candidates:A]：缺少必填字段 ['ablation_checks', 'blockers']；candidates[candidates:A]：多出未约定的字段 ['assessment_checks']；candidates[candidates:A].disposition：必须是 hypothesis/blocked/not_recommended 之一，实 | candidates:B(4 次)：candidates[candidates:B].contribution_a.evidence[0]：缺少必填字段 ['sha256', 'start_lin；candidates[candidates:B].contribution_a.evidence[1]：缺少必填字段 ['sha256', 'start_lin；candidates[candidates:B].contribution_a.evidence[2]：缺少必填字段 ['sha256', 'start_lin"
+    }
+  ]
+}

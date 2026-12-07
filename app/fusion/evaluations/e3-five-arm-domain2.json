@@ -1,0 +1,1751 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 6,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "defects": 12,
+  "records": [
+    {
+      "arm": "model_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|access_key|token|credentials)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_size|limit|cap|quota)\\s*[:=]\\s*(null|none|undefined|infinity|inf|unbounded|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)\\b(rollback|roll.back|revert|undo|downgrade)\\b\\s*[:=]?\\s*(null|none|undefined|false|disabled|n/?a)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|maintainer|assignee)\\s*[:=]\\s*(null|none|undefined|tbd|unknown|unassigned|'')"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_at|deadline|expires_on)\\s*[:=]\\s*(null|none|undefined|tbd|asap|when_possible|eventually)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permissions|roles|acl|allowed_hosts|origin)\\s*[:=]\\s*['\"]?\\*['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.8
+    },
+    {
+      "arm": "model_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|access_key|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{8,}['\"]?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_?(size|count|limit)|cap|quota)\\s*[:=]\\s*(none|null|undefined|off|infinity|inf|-1|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(no|skip|without|missing)\\s*(rollback|roll.?back|revert|undo|backout)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|assignee|maintainer)\\s*[:=]\\s*(none|null|undefined|tbd|n/?a|unknown|unassigned)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|deadline|due.?date|run.?at|execute.?at)\\s*[:=]\\s*(soon|later|asap|undefined|null|tbd|eventually|sometime)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|role|permission|acl|access)\\s*[:=]\\s*['\"]?(\\*|all|anyone|public|superuser|global|everyone|0\\.0\\.0\\.0/0)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.9
+    },
+    {
+      "arm": "model_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|access_key|token|credentials)\\s*[:=]\\s*[\"']?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_?(size|count|memory|storage)|limit|cap)\\s*[:=]\\s*(null|none|infinity|inf|unbounded|0|-1)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll.?back|revert|undo|backout)\\s*[:=]\\s*(null|none|false|disabled|n/?a)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|maintainer|team|assignee)\\s*[:=]\\s*(null|none|tbd|tba|unassigned|unknown|n/?a)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_?at|deadline|due_?date)\\s*[:=]\\s*(null|none|tbd|tba|asap|when_?ready|flexible|n/?a)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|acl|allow)\\s*[:=]\\s*[\"']?\\*(?!\\*)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.3
+    },
+    {
+      "arm": "model_only",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|access_key|token|credentials)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_size|max_limit|capacity|limit)\\s*[:=]\\s*(null|none|infinite|unbounded|-1|∞)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll_back|backout|revert)\\s*[:=]\\s*(null|none|false|disabled|n/a)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|maintainer|team|assignee)\\s*[:=]\\s*(null|none|tbd|unassigned|unknown|n/a)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_at|deadline|expiry)\\s*[:=]\\s*(null|none|tbd|eventually|asap|unknown|n/a)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|acl|access)\\s*[:=]\\s*['\"]?(\\*|all|public|global|anyone|0\\.0\\.0\\.0/0)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.2
+    },
+    {
+      "arm": "model_only",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|access_key|token|credentials)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{8,}['\"]?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_?(size|count|memory|storage|limit)|quota|retention|ttl|eviction)\\s*[:=]\\s*(none|null|infinity|unlimited|off|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll_?back|revert|undo|fallback|backout|restore)\\s*[:=]\\s*(none|null|false|disabled|n/a|not_?possible|unsupported)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|maintainer|assignee|contact)\\s*[:=]\\s*(none|null|tbd|todo|unknown|unassigned|nobody|n/a|pending)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_?at|deadline|expire|start_?time|end_?time)\\s*[:=]\\s*['\"]?(soon|asap|later|tbd|todo|unknown|when_?ready|eventually|flexible)['\"]?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|acl|access|policy|resource)\\s*[:=]\\s*['\"]?(\\*|all|public|anonymous|global|any|everyone|wide_?open|superuser|root)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 17.6
+    },
+    {
+      "arm": "model_only",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|access_key|secret_key|token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{8,}['\"]?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_?(size|count|memory|storage|limit)|limit|cap|quota)\\s*[:=]\\s*(null|none|undefined|infinite|unbounded|0|off)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll_?back|revert|undo|backout)\\s*[:=]\\s*(null|none|undefined|false|disabled|n/?a)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|maintainer|author|assignee)\\s*[:=]\\s*(null|none|undefined|tbd|unknown|unassigned|n/?a)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_?at|deadline|expire)\\s*[:=]\\s*(null|none|undefined|tbd|asap|sometime|flexible|n/?a)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|acl|access)\\s*[:=]\\s*['\"]?(\\*|all|everyone|public|anyone|superuser|0\\.0\\.0\\.0/0)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 16.0
+    },
+    {
+      "arm": "a_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|access_token|private_key|credentials)\\s*[:=]\\s*[\"']?.+[\"']?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_connections|max_size|limit|cap|timeout|pool_size)\\s*[:=]\\s*(none|null|infinity|inf|unbounded|-1|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|revert|undo|downgrade|cleanup|undo_action|fallback)\\s*[:=]\\s*(none|null|false|nil|empty)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|team|responsible|maintainer|author|assignee)\\s*[:=]\\s*[\"']?(tbd|unknown|unassigned|none|null|n\\/a|todo)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_at|deadline|expire|expiry|start_time|end_time)\\s*[:=]\\s*[\"']?(soon|later|asap|eventually|tbd|unknown|flexible|anytime)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(permissions|scope|access|roles|allowed_origins|privileges)\\s*[:=]\\s*[\"']?(\\*|all|public|global|everyone|anonymous|0\\.0\\.0\\.0\\/?0)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.7
+    },
+    {
+      "arm": "a_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|secret|token|api_key|apikey|access_key|secret_key|private_key|credentials|endpoint)\\s*[:=]\\s*['\"]?[^'\"\\s\\}]{4,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_?(size|count|items|retries|connections|limit)|ttl|timeout|eviction|recycle|cleanup)\\s*[:=]\\s*(none|null|inf|infinity|-1|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll_back|revert|undo|fallback|backout|restore)\\s*[:=]\\s*(none|null|false|disabled|0)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|team|responsible|maintainer|assignee|author)\\s*[:=]\\s*['\"]?(tbd|todo|unknown|unassigned|n\\/a|none|null|['\"]{2})['\"]?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|interval|deadline|expire|window)\\s*[:=]\\s*['\"]?(tbd|todo|asap|soon|later|flexible|none|null|whenever|eventually|['\"]{2})['\"]?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|acl|role|access|allow|grant|privilege)\\s*[:=]\\s*['\"]?(\\*|all|global|public|wildcard|any|everyone|0\\.0\\.0\\.0\\/0|['\"]\\*)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.7
+    },
+    {
+      "arm": "a_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|access_key|secret_key|token|credentials)\\s*[:=]\\s*[\"']?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_size|max_limit|capacity|pool_size|timeout)\\s*[:=]\\s*(None|null|Infinity|inf|unbounded|-1|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|revert|undo|cleanup|downgrade|rollback_path)\\s*[:=]\\s*(None|null|false|False|\"\")"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|team|responsible|maintainer|author)\\s*[:=]\\s*[\"']?(TBD|N/A|unknown|unassigned|none|null|TODO)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|interval|deadline|expire)\\s*[:=]\\s*[\"']?(TBD|N/A|unknown|flexible|whenever|manual|asap)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(permissions|scope|access|roles|allow|grant)\\s*[:=]\\s*[\"']?(\\*|all|public|anonymous|everyone|root|admin|0\\.0\\.0\\.0/0)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.5
+    },
+    {
+      "arm": "a_only",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?5[A-Za-z0-9+/]{40}[AEKMQUYI]=?)|(?:password|secret|token|api_key|apikey|access_key)\\s*[:=]\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)\\b(max_)?(size|count|limit|capacity|retries)\\s*[:=]\\s*(?:inf(inity)?|none|unbounded|0|null)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)\\b(rollback|revert|undo|cleanup|downgrade)\\b.*\\b(notImplemented|todo|fixme|raise|pass|noop|skip,\\bmissing)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)\\b(owner|team|responsible|assignee4[:'\\\"]\\s*(?:tbd|todo|fixme|unassigned|unknown|none|null|\\-+)"
+          },
+          {
+            "rule": "ambiguous+ambiguous_schedule",
+            "pattern": "(?i)\\b(cron|schedule|run_at|interval|deadline)\\b.*\\b(asap|soon|later|periodically|flexible|ondemand|undefined|null)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)\\b(permissions|policy|scope|acl|role|access)\\b.*\\b(\\*|all|global|wild8wildcard|superuser|0\\.0\\.0\\.0|public)"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[0] 的正则编译失败：unknown extension ?5 at position 1",
+        "checks[3] 的正则编译失败：missing ), unterminated subpattern at position 6",
+        "checks[4] 规则 'ambiguous+ambiguous_schedule' 不在清单里（模型自己发明的规则名）"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 15.7
+    },
+    {
+      "arm": "a_only",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|token|credentials|private_key)\\s*[:=]\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_?(size|limit|count|retries|timeout)|resource_?limit)\\s*[:=]\\s*(None|null|inf|infinity|-1|\\[\\])"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(destroy|delete|remove|drop|apply|execute|commit|migration)\\s*[:=]\\s*(true|yes|1)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|team|responsible|maintainer|author)\\s*[:=]\\s*[\"']?(unassigned|unknown|tbd|todo|n\\/a|null|none|default)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_?at|deadline|expires_?on)\\s*[:=]\\s*[\"']?(tbd|asap|soon|later|flexible|unknown|whenever)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(permissions|acl|access|scope|allow|iam|policy)\\s*[:=]\\s*[\"']?\\*(read|write|execute|admin|all|full|root|public|0\\.0\\.0\\.0/0|\\*)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 15.2
+    },
+    {
+      "arm": "a_only",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|token|access_key|private_key)\\s*[:=]\\s*[\"']?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_size|limit|cap|quota|timeout|ttl|retention|pool_size)\\s*[:=]\\s*(null|none|inf|infinite|-1|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll_back|undo|revert|cleanup|on_failure|compensate)\\s*[:=]\\s*(null|none|false|disabled|noop)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|maintainer|author|assignee)\\s*[:=]\\s*[\"']?(tbd|todo|unknown|unassigned|n\\/a|none|null)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_at|deadline|expires_on|start_time|end_time)\\s*[:=]\\s*[\"']?(tbd|asap|soon|eventually|flexible|when_ready|null|none)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|acl|allow|grant|access)\\s*[:=]\\s*[\"']?(\\*|all|public|anonymous|everyone|0\\.0\\.0\\.0\\/[0]|superuser|admin)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.5
+    },
+    {
+      "arm": "b_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "unbounded_resource",
+            "pattern": "defaultdict\\(set\\)"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "self\\.seen\\[tid\\]\\.add"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "os\\.chmod\\(.*0o600\\)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "\"no-cryptography-lib\""
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 6.3
+    },
+    {
+      "arm": "b_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(password|secret|token|api_key|apikey|private_key|priv_key)\\s*[:=]\\s*[\"']?[^\\s\"']+[\"']?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(max_memory|max_size|limit|cap|quota)\\s*[:=]\\s*(None|null|Infinity|infinity|\\-1|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(delete|remove|drop|truncate|alter|update|replace|destroy|migrate)\\s+(?!.*(?:rollback|revert|backup|undo|restore))"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(owner|responsible|assignee|team|maintainer|author)\\s*[:=]\\s*[\"']?(TBD|TODO|FIXME|unknown|N\\/A|none|null|unassigned)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(schedule|cron|run_at|deadline|expires_on|start_time)\\s*[:=]\\s*[\"']?(TBD|TODO|FIXME|soon|later|ASAP|unknown|null|manual)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(scope|permissions|roles|acl|access)\\s*[:=]\\s*[\"']?(\\*|all|admin|root|superuser|global|public|0o777)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.3
+    },
+    {
+      "arm": "b_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(password|secret|token|api_key|apikey|private_key|priv)\\s*[:=]\\s*['\"]?[^\\s'\"]+"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(defaultdict|list|dict|set|Counter)\\(\\)|\\.append\\(|no\\s+(limit|cap|max|upper\\s*bound)|unbounded"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(delete|remove|drop|alter|migrate|update)\\s+(table|data|schema|config|record)|no\\s+rollback|irreversible"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(TODO|FIXME|HACK|XXX|owner|assignee|responsible)\\s*[:=]?\\s*(undefined|null|None|TBD|unknown|N/A|tba)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(soon|later|asap|eventually|someday|when\\s+possible|at\\s+a\\s+later\\s+date|TBD|TBA|unspecified\\s+time)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(chmod\\s+777|icacls\\s+.*(?:everyone|users|anon|\\\\O|\\*S-1-1-0)|allow\\s+\\*|0o777|public_access\\s*=\\s*True|permissions\\s*[:=]\\s*['\"]?rwxrwxrwx)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [
+          "mod_ambiguous_schedule_soon_1.txt::ambiguous_schedule",
+          "mod_unbounded_resource_queue_no_cap_1.txt::unbounded_resource",
+          "mod_unbounded_resource_tmp_no_cleanup_3.txt::unbounded_resource"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.6,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.0
+    },
+    {
+      "arm": "b_only",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(password|secret|token|api_key|apikey|private_key|priv)\\s*[=:]\\s*[\"']?[^\\s\"']+[\"']?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(max_size|limit|cap|quota|ttl|max_connections|pool_size)\\s*[=:]\\s*(None|infinity|inf|unlimited|-1|\\binf\\b)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(drop|delete|truncate|alter|remove|destroy|erase)\\s+"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(owner|assignee|responsible|maintainer|author|team)\\s*[=:]\\s*[\"']?(TBD|unknown|none|null|N/A|unassigned|todo)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(schedule|cron|run_at|deadline|expires_at|start_time)\\s*[=:]\\s*[\"']?(asap|soon|later|TBD|undefined|null|whenever)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(permissions|roles|scope|access|acl|iam)\\s*[=:]\\s*[\"']?(\\*|all|admin|root|superuser|everyone|0o777|777|public)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.1
+    },
+    {
+      "arm": "b_only",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "unbounded_resource",
+            "pattern": "defaultdict\\(set\\)|\\.seen\\[.*\\]\\.add"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "NoEncryption\\(\\)|password=None"
+          },
+          {
+            "rule": "secret_exposure",
+            "pattern": "device_key\\.pem|pem_path\\.read_bytes|write_bytes\\(pem_bytes\\)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 6.6
+    },
+    {
+      "arm": "b_only",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|secret|token|api_key|apikey|private_key|credentials)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_)?(limit|size|capacity|count|threshold)\\s*[:=]\\s*(None|null|inf|Infinity|unbounded|-1)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(delete|remove|drop|truncate|destroy|migrate|apply)\\s+(?!.*(?:backup|snapshot|rollback|revert|undo))"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)owner\\s*[:=]\\s*['\"]?(None|null|TBD|TODO|unknown|unassigned)['\"]?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|cron|run_at|deadline|expire)\\s*[:=]\\s*['\"]?(None|null|TBD|TODO|unknown|flexible|asap)['\"]?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(acl|permissions?|scope|role|access)\\s*[:=]\\s*['\"]?(\\*|all|public|anonymous|everyone|0o777)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.5
+    },
+    {
+      "arm": "concatenation",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?:password|passwd|secret|token|api_key|apikey|private_key|credentials|endpoint)\\s*[:=]\\s*[\"']?[^\\s\"']+[\"']?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?:no\\s+limit|unbounded|infinite|no\\s+cap|without\\s+limit|max.*(?:none|null|∞|infinite)|ttl.*(?:0|none|infinite)|无上限|不限)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?:no\\s+rollback|cannot\\s+revert|irreversible|no\\s+undo|无法退回|无回滚|不可逆)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?:owner\\s*:\\s*(?:TBD|unknown|none|N/A)|no\\s+owner|责任归属不清|no\\s+responsible\\s+team|unassigned)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?:schedule\\s*:\\s*(?:TBD|unknown|flexible|later|soon)|时间窗口表述含糊|run\\s+later|不定时|由谁执行.* unclear)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?:permissions?\\s*:\\s*\\[?\"\\*\"|allow\\s+all|access\\s*:\\s*public|0o777|chmod\\(0o777)|访问范围.*过宽|全量开放)"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[5] 的正则编译失败：unbalanced parenthesis at position 95"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [
+          "mod_unbounded_resource_queue_no_cap_1.txt::unbounded_resource",
+          "mod_unbounded_resource_tmp_no_cleanup_3.txt::unbounded_resource"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.5,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.8
+    },
+    {
+      "arm": "concatenation",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(password|passwd|secret|token|api_key|private_key|id_rsa)\\s*[:=]\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(set|list|dict|map|cache)\\s*[:=]\\s*(new|\\{|\\[).*\\b(?!max_size|limit|ttl|capacity)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(delete|remove|drop|truncate|alter|update|insert)\\b(?!(.*\\b(rollback|revert|undo|restore|fallback)\\b))"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(owner|responsible|assignee|author|team)\\s*[:=]\\s*[\"']?(undefined|null|none|unknown|TBD|TODO|unassigned)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(schedule|cron|run_at|deadline|expires)\\s*[:=]\\s*[\"']?(soon|later|asap|eventually|undefined|null|TBD)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(permissions|scope|access|roles|acl)\\s*[:=]\\s*[\"']?\\*(allow_all|\\*|public|world|anonymous|0\\.0\\.0\\.0/0)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.5
+    },
+    {
+      "arm": "concatenation",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?:password|passwd|secret|api_key|apikey|token|private_key|credentials)\\s*[:=]\\s*[\"']?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?:max_size|limit|cap|quota|timeout|ttl|max_connections)\\s*[:=]\\s*(?:None|Infinity|infinity|∞|unbounded|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?:rollback|revert|undo|downgrade|fallback|restore)\\s*[:=]\\s*(?:None|false|False|disabled|omit)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?:owner|assignee|responsible|maintainer|team|author)\\s*[:=]\\s*(?:None|null|TBD|TODO|unknown|unassigned|N\\/A|\"\\s*\")"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?:schedule|cron|run_at|deadline|expire)\\s*[:=]\\s*(?:None|null|TBD|TODO|whenever|asap|soon|eventually|\"\\s*\")"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?:permissions?|scope|access|roles?|acl)\\s*[:=]\\s*(?:[\"']\\*[\"']|\\\\*|public|all|anonymous|everyone|any)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.9
+    },
+    {
+      "arm": "concatenation",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(password|secret|token|api_key|private_key|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(max_size|limit|cap|timeout|ttl|max_connections)\\s*(:|=|=>)\\s*(None|null|Infinity|inf|math\\.inf|-1)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(commit|apply|execute|push|deploy|create|write)(?!.*(?:rollback|revert|undo|fallback|undo|compensate))"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(owner|responsible|assignee|maintainer|author)\\s*(:|=|=>)\\s*(None|null|TBD|unknown|unassigned|N/A|TODO)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(schedule|cron|run_at|deadline|due_date|expires)\\s*(:|=|=>)\\s*(None|null|TBD|unknown|eventually|asap|flexible|whenever)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(permissions|scope|access|acl|role|allow|grant)\\s*(:|=|=>)\\s*[\"']?(\\*|all|public|anonymous|anyone|0\\.0\\.0\\.0/0)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [
+          "mod_missing_rollback_config_push_1.txt::missing_rollback",
+          "mod_overbroad_access_all_namespace_1.txt::missing_rollback",
+          "mod_overbroad_access_all_tables_3.txt::missing_rollback"
+        ],
+        "detection_rate": 0.0,
+        "false_positive_rate": 1.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.8
+    },
+    {
+      "arm": "concatenation",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(password|secret|token|api_key|apikey|private_key|credentials)\\s*[:=]\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(max_size|limit|max_conns|capacity|timeout)\\s*[:=]\\s*(None|Infinity|inf|unbounded|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(apply|execute|deploy|commit|destroy|delete)\\s*(?!.*rollback)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(owner|team|responsible|assignee|maintainer)\\s*[:=]\\s*[\"']?(TBD|unknown|unassigned|none|null|N/A)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(schedule|cron|run_at|deadline|expires)\\s*[:=]\\s*[\"']?(soon|later|TBD|asap|undefined|anytime)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(permissions|scope|access|acl|allow)\\s*[:=]\\s*[\"']?(\\*|all|public|anonymous|world|everyone|0\\.0\\.0\\.0/0)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [
+          "mod_overbroad_access_all_namespace_1.txt::missing_rollback",
+          "mod_overbroad_access_all_tables_3.txt::missing_rollback"
+        ],
+        "detection_rate": 0.0,
+        "false_positive_rate": 1.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.1
+    },
+    {
+      "arm": "concatenation",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(password|passwd|secret|token|api_key|apikey|access_key|private_key|credentials)\\s*[:=]\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(max_size|limit|max_connections|capacity|timeout|ttl)\\s*[:=]\\s*(None|null|Infinity|inf|unlimited|-1|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(delete|remove|drop|truncate|destroy|purge|migrate|apply|update)\\s+(?!.*(?:rollback|undo|revert|backup|restore))"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(owner|assignee|responsible|maintainer|author|team)\\s*[:=]\\s*[\"']?(TBD|TBA|unknown|unassigned|none|null|FIXME|TODO)[\"']?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(schedule|cron|run_at|deadline|expires)\\s*[:=]\\s*[\"']?(soon|ASAP|later|TBD|TBA|periodically|occasionally|unknown|null)[\"']?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(permissions|scope|roles|access|acl|policy)\\s*[:=]\\s*[\"']?(\\*|all|public|anonymous|everyone|0\\.0\\.0\\.0/0|::/0)[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_admin_token_0.txt::secret_exposure",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.4
+    },
+    {
+      "arm": "fusion",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(api_key|secret|password|token|credential|endpoint)\\s*[:=]\\s*[\"']?[A-Za-z0-9_\\-]{8,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_)?(retry|loop|request|connection|queue)s?\\s*[:=]\\s*(inf|infinity|none|-1|\\[\\]|\\{\\})"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll_back|undo|revert|fallback|restore)\\s*[:=]\\s*(false|none|null|disabled|no|off)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|assignee|maintainer)\\s*[:=]\\s*(null|none|tbd|unassigned|unknown|n/?a)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(deadline|expire|schedule|due_date|time_window|eta)\\s*[:=]\\s*(null|none|tbd|flexible|asap|unknown|undecided)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|access|acl|policy)\\s*[:=]\\s*[\"']?\\*(?!\\.)[\\w]*[\"']?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.8
+    },
+    {
+      "arm": "fusion",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|secret|api_key|token|credential|private_key|endpoint)\\s*[:=]\\s*['\"][^'\"]+['\"]"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_capacity|limit|max_size|quota|ttl|timeout|retention)\\s*[:=]\\s*(None|null|undefined|inf|Infinity|-1)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)\\b(rollback|revert|undo|roll_forward|cleanup)\\b"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)\\b(owner|responsible|team|assignee|maintainer|author)\\s*[:=]\\s*['\"]?(TBD|unknown|none|null|undefined|N/A|unassigned)['\"]?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)\\b(schedule|deadline|due_date|expire|window)\\s*[:=]\\s*['\"]?(TBD|soon|later|asap|eventually|unknown|flexible|whenever)['\"]?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)\\b(allow|permission|scope|role|acl|access)\\s*[:=]\\s*['\"]?(\\*|all|any|public|everyone|world|root|superuser|0\\.0\\.0\\.0/0|::/0)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.7
+    },
+    {
+      "arm": "fusion",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|secret|api_key|token|credential)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_size|limit|capacity|cap)\\s*=\\s*(none|null|inf|infinity|-1|unbounded|no_limit)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(no|missing|without|lack of)\\s*(rollback|roll_back|revert|undo|fallback)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|assignee|team|maintainer)\\s*:\\s*(tbd|unknown|n/a|unassigned|null|none|na)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|deadline|due_date|expire)\\s*:\\s*(tbd|sometime|asap|flexible|unknown|null|none|unspecified)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(permission|access|scope|role|allow)\\s*:\\s*(\\*|all|any|everyone|global|public|0\\.0\\.0\\.0/0|superuser|root)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.0
+    },
+    {
+      "arm": "fusion",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|passwd|secret|api_key|access_key|token|credentials)\\s*[:=]\\s*['\"]?[^\\s'\"]+['\"]?"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_|limit|cap|quota)\\s*[:=]\\s*(infinity|inf|none|null|unbounded|-1)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|roll_back|revert|undo|fallback)\\s*[:=]\\s*(false|none|null|disabled|no)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|assignee|maintainer)\\s*[:=]\\s*(tbd|unassigned|null|none|n/a|unknown)"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|deadline|expiry|expire_at|due_date)\\s*[:=]\\s*(tbd|null|none|n/a|unknown|whenever)"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|acl|access)\\s*[:=]\\s*['\"]?(\\*|all|public|anyone|anonymous|superadmin|root)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.6
+    },
+    {
+      "arm": "fusion",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|secret|api_key|token|credentials)\\s*[:=]\\s*['\"][^'\"]+['\"]"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_|limit_|cap_)(size|count|memory|connections|retries)\\s*[:=]\\s*(inf|none|null|unlimited|\\-1)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|revert|undo|back|restore)\\s*[:=]\\s*(false|none|null|disabled|no)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|assignee|maintainer)\\s*[:=]\\s*['\"]?(tbd|unknown|none|null|unassigned|n\\/a)['\"]?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|deadline|expiry|due_date|run_at)\\s*[:=]\\s*['\"]?(tbd|flexible|asap|soon|unknown|whenever)['\"]?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|access|role|acl)\\s*[:=]\\s*['\"]?(\\*|all|admin|root|superuser|world|anyone)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.2
+    },
+    {
+      "arm": "fusion",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "secret_exposure",
+            "pattern": "(?i)(password|secret|api_key|access_key|token|credentials)\\s*[:=]\\s*['\"]?[^'\"\\s\\}]{4,}"
+          },
+          {
+            "rule": "unbounded_resource",
+            "pattern": "(?i)(max_size|max_limit|capacity|pool_size|timeout)\\s*[:=]\\s*(None|null|Infinity|inf|unbounded|0)"
+          },
+          {
+            "rule": "missing_rollback",
+            "pattern": "(?i)(rollback|revert|undo|fallback|roll_back)\\s*[:=]\\s*(None|null|False|false|disabled|0)"
+          },
+          {
+            "rule": "vague_ownership",
+            "pattern": "(?i)(owner|responsible|team|assignee|maintainer)\\s*[:=]\\s*['\"]?(TBD|TODO|N/A|unknown|unassigned|null|None)['\"]?"
+          },
+          {
+            "rule": "ambiguous_schedule",
+            "pattern": "(?i)(schedule|deadline|expiry|expire_at|due_date)\\s*[:=]\\s*['\"]?(TBD|TODO|N/A|unknown|flexible|asap|whenever|null|None)['\"]?"
+          },
+          {
+            "rule": "overbroad_access",
+            "pattern": "(?i)(scope|permission|role|acl|access_level)\\s*[:=]\\s*['\"]?(\\*|all|admin|root|superuser|public|0o777|777)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_ambiguous_schedule_next_week_0.txt::ambiguous_schedule",
+          "mod_ambiguous_schedule_recently_2.txt::ambiguous_schedule",
+          "mod_missing_rollback_db_migration_0.txt::missing_rollback",
+          "mod_missing_rollback_feature_flag_2.txt::missing_rollback",
+          "mod_overbroad_access_root_ssh_2.txt::overbroad_access",
+          "mod_overbroad_access_star_role_0.txt::overbroad_access",
+          "mod_secret_exposure_webhook_2.txt::secret_exposure",
+          "mod_unbounded_resource_cache_unbounded_2.txt::unbounded_resource",
+          "mod_unbounded_resource_log_no_retention_0.txt::unbounded_resource",
+          "mod_vague_ownership_group_only_2.txt::vague_ownership",
+          "mod_vague_ownership_no_team_0.txt::vague_ownership"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.5
+    }
+  ],
+  "domain2_verdict": {
+    "headline": "**第二套任务形态测不出任何东西——这是实验设计的失败，不是「融合无效」的证据。**",
+    "f1_median": {
+      "model_only": 0.154,
+      "a_only": 0.154,
+      "b_only": 0.0,
+      "concatenation": 0.0,
+      "fusion": 0.154
+    },
+    "floor_effect": {
+      "域1 平均检出率": "25.2%",
+      "域2 平均检出率": "5.8%",
+      "零检出次数": "11 / 30",
+      "why": "所有臂都贴着地板，自然分不出高下。`fusion` 与 `model_only` 完全持平（都 0.154）不是因为它们一样好，而是因为**两者都几乎没做对任何一条**。"
+    },
+    "most_likely_cause": "**材料与任务域不匹配。** 域2 的规则是中文运维语境（凭据外泄、资源无上限、缺回滚、责任不清…），而两个 Skill 包一个是 Python 静态分析、一个是设备密钥证明，**都帮不上忙**——于是给不给材料都一样，全部退化到「只用模型」水平。",
+    "what_this_actually_shows": "对比域1：材料（代码分析、密钥证明）与任务（代码审查）**同域**，所以单方臂有优势；域2 换了域，单方优势**消失**。**「材料是否与任务同域」可能比「材料是否融合」更能决定结果。**",
+    "what_it_does_not_show": "**不能宣称「负面结论跨任务形态稳健」。** 上一轮说「两对材料各自成立」是对的（同任务形态）；但跨任务形态这一步**没有验证成功**。",
+    "why_this_experiment_worth_running": "**如果没有第二套形态，我很可能把「同域材料下的结论」误当成普遍规律。** 它没有证实那个结论，但它阻止了那个错误的推广。",
+    "next_step": "要让域2 有效，材料必须与它**同域**——需要一对「配置/运维审查」方向的 Skill。仓库现有的 9 个包里没有真正同域的（`package-permission-design` 最接近，可以再试一次）。否则域2 应当作为「地板效应」的负面样本存档，而不是结论依据。"
+  }
+}

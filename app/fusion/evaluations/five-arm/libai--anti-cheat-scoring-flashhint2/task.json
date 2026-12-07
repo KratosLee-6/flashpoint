@@ -1,0 +1,21 @@
+{
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "task": {
+    "title": "改写质检信号账本：分级记分让自检降权、复跑取证才可兑现",
+    "problem": "A 的四步闭环里质检与验收由执行改写的同一模型自证：四层清单裸打勾、口头「已检查」、反复自检都可能冒充质量，且验收结论本身没有可信度分级。B 识别出同构风险——自报分数不可信、封权重封不住影响力、判定与落盘不拆开会重复算分——但其能力面向安装信号，不含文本质检证据的生产。本方向要回答：如何把「质检通过」从自我声明改造成可分级、可折价、可跨任务涌现加权的信号账本。",
+    "success_criterion": "伪验证样本被记 UNVERIFIED 或 SELF_TEST 级且不产生已达标结论；重复自检累积记分低于一次带数值复跑（边际递减可观测）；权重来源字段如实标注 derived 或 default；各基线在上述任一判据上不达标而融合方案达标。",
+    "artifact_paths": [
+      "delivery_report_template.md",
+      "grade_mapping.md",
+      "qc_signal_ledger.py"
+    ]
+  },
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "stage": 0,
+  "falsifiable_stub_exit": 1
+}

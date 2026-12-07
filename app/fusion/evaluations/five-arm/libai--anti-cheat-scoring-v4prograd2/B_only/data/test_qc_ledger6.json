@@ -1,0 +1,128 @@
+{
+  "entries": [
+    {
+      "entry_id": "task_st::pack_st::term_st",
+      "task_id": "task_st",
+      "signal_level": "SELF_TEST",
+      "score": 0.06931471805599453,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": null,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": true,
+        "is_same_owner": false,
+        "is_repeat": false,
+        "score_breakdown": {
+          "self_test": 0.06931471805599453,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "term_st"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_st::pack_st::term_st",
+      "task_id": "task_st",
+      "signal_level": "SELF_TEST",
+      "score": 0.06931471805599453,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": null,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": true,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.06931471805599453,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "term_st"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_st::pack_st::term_st",
+      "task_id": "task_st",
+      "signal_level": "SELF_TEST",
+      "score": 0.06931471805599453,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": null,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": true,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.06931471805599453,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "term_st"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_st::pack_st::term_st",
+      "task_id": "task_st",
+      "signal_level": "SELF_TEST",
+      "score": 0.06931471805599453,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": null,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": true,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.06931471805599453,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "term_st"
+      },
+      "reproduction_eligible": false
+    }
+  ],
+  "known_owners": [
+    "term_st"
+  ],
+  "installed_packs": {
+    "term_st": [
+      "pack_st"
+    ]
+  }
+}

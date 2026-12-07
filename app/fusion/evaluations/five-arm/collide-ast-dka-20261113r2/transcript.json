@@ -1,0 +1,13 @@
+{
+ "a": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\ast-static-scan-arch",
+ "b": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\device-key-attestation",
+ "goal": "把静态扫描的证据链方法用到设备密钥证明的完整性核查上",
+ "endpoint": "https://api.deepseek.com/v1/chat/completions",
+ "model": "deepseek-v4-pro",
+ "thinking": "disabled",
+ "budget": 30000,
+ "packet_sha256": "0e118a7c856530d225e4340f937b82ed8e6c8b2d83c933600b65ed46b95938e2",
+ "job": "c2b321eb6589c569fdb66df142e2e35c",
+ "elapsed_seconds": 107.2,
+ "when": "2026-11-13 19:51:57"
+}

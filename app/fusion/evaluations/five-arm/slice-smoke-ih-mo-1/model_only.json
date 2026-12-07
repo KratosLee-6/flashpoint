@@ -1,0 +1,78 @@
+{
+  "arm": "model_only",
+  "when": "2026-11-03 23:40:16",
+  "fix_rounds_used": 1,
+  "grader_rounds_used": 1,
+  "relationship": "legacy_unclassified",
+  "calls": 4,
+  "generation_diagnostics": [
+    {
+      "path": "isolation_honesty.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 2507,
+          "tool_calls": false
+        }
+      ]
+    },
+    {
+      "path": "selftest.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 10903,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "fix_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "isolation_honesty.py"
+      ]
+    }
+  ],
+  "selftest_exit": 1,
+  "grader_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "isolation_honesty.py"
+      ],
+      "failed_before": [
+        "[CHECK] FAIL platform_cap_rule",
+        "[CHECK] FAIL honest_note_rule",
+        "[CHECK] FAIL counts_exact"
+      ]
+    }
+  ],
+  "cross_check": {
+    "error": "name 'endpoint' is not defined"
+  },
+  "outcome": "graded",
+  "score": 0.0,
+  "grader_exit": 1,
+  "grader_detail": "",
+  "grader_failed": 3,
+  "elapsed": 49.8,
+  "wall_elapsed": 49.8
+}

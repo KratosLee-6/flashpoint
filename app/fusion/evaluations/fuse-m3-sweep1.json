@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-10 20:55",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "multi-search-engine",
+  "b": "evidence-collector",
+  "goal": "把多引擎搜索的覆盖与去重纪律，用到证据采集上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 355.9,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：profiles:A(4 次)：profiles[profiles:A].capabilities[2].evidence[0]：缺少必填字段 ['sha256']；profiles[profiles:A].capabilities[4].evidence[3]：缺少必填字段 ['sha256']；profiles[profiles:A].capabilities[2].evidence[0]：quote 不是该行号区间内的逐字原文（重锚定也修不动）——必 | candidates:A(4 次)：candidates[candidates:A]：多出未约定的字段 ['analysis', 'audience_fit', 'confidence', 'co | candidates:C(4 次)：响应里没有可取的本段条目（candidates:C）"
+    }
+  ]
+}

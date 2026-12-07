@@ -1,0 +1,25 @@
+{
+  "when": "2026-11-07 18:57:47",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "a": "C:\\Users\\Admin\\AppData\\Local\\flashpoint\\skillhub-packs\\libai",
+  "b": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\anti-cheat-scoring",
+  "goal": "面向文本润色交付场景的防刷与审计能力",
+  "orientation": "C",
+  "steps": [
+    {
+      "step": "inventory",
+      "payload": {
+        "inventory_sha256": "1d8a59fff4af4b266122dea3afb2b5ec8a13f966213412ea3e1bd68d8182f7ec",
+        "request_characters": 99285
+      }
+    },
+    {
+      "step": "run",
+      "payload": {
+        "status": "failed",
+        "error": "independent_new_skill must claim independent_usable（完整性：complete；json 判定：必需项数量齐全）"
+      }
+    }
+  ]
+}

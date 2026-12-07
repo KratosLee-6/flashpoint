@@ -1,0 +1,13 @@
+{
+ "a": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\package-permission-design",
+ "b": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\device-key-attestation",
+ "goal": "把设备密钥证明的签名校验用到权限清单中密钥类字段的完整性核查上",
+ "endpoint": "https://api.deepseek.com/v1/chat/completions",
+ "model": "deepseek-v4-pro",
+ "thinking": "disabled",
+ "budget": 30000,
+ "packet_sha256": "8433c3603bd3e864f72c83995ab6f9258e1ee3bafe2a71260f85ad902417a177",
+ "job": "221293a0b1ad6b1056d89faacbf10ec5",
+ "elapsed_seconds": 117.4,
+ "when": "2026-11-13 20:28:32"
+}

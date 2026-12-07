@@ -1,0 +1,127 @@
+{
+  "when": "2026-10-07 18:05",
+  "model": "MiniMax-M3",
+  "evidence": "fuse-glm45air-gen1.json",
+  "round": 1,
+  "pick": "C",
+  "title": "信号增强的事实核查提纲生成器",
+  "diag": {
+    "calls": 5,
+    "retries": 0,
+    "blocks": [
+      {
+        "path": "evidence_schema.json",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: evidence_schema.json===\n{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"EvidenceSchema\",\n  \"description\": \"定义信号增强事实核查提纲生成器的输入证据数据结构。每个证据条目携带原始信息、来源指针、信号分级评估字段和验证状态字段，供提纲生成器在防刷信号计分与申诉纪律的约束下组织事实。\",\n  \"type\": \"object\",\n  \"required\": [\"schema_version\", \"inputs\"],\n  \"properties\": {\n    \"schema_version\": {\n      \"type\": \"string\",\n      \"const\": \"1.0.0\",\n      \"description\": \"证据模式版本号\"\n    },\n    \"inputs\": {\n      \"type\": \"array\",\n      \"description\": \"输入证据条目数组，每条为一个待核查的事实片段\",\n      \"items\": {\n        \"type\": \"object\",\n        \"required\": [\"id\", \"claim\", \"sources\", \"sign"
+          }
+        ]
+      },
+      {
+        "path": "outline_template.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: outline_template.md===\n# 信号增强的事实核查提纲模板\n\n> 本模板由 `signal_outline_generator.py` 生成。模板中的每一条提纲项都附带**来源标注**和**验证状态**，确保提纲内容可追溯、可核查。\n\n---\n\n## 0. 元数据区\n\n| 字段 | 值 |\n|------|----|\n| 提纲主题 | `<TOPIC>` |\n| 生成时间 | `<TIMESTAMP>` |\n| 输入证据条数 | `<EVIDENCE_COUNT>` |\n| 已核实条目数 | `<VERIFIED_COUNT>` |\n| 待核实条目数 | `<UNVERIFIED_COUNT>` |\n| 综合可信度评分 | `<OVERALL_SCORE>` |\n| 信号分级分布 | `<SIGNAL_DISTRIBUTION>` |\n\n---\n\n## 1. 总体可信度摘要\n\n**综合可信度评级**: `<OVERALL_LEVEL>`（取 6 级信号分级：`SELF_TEST / SAME_OWNER / REPEAT / UNVERIFIED / VERIFIED / AUDITED` 中的最高级作为整体评级）\n\n**关键事实可信度分布**:\n\n- AUDITED 级: `<N>` 条\n- VERIFIED 级: `<N>` 条\n- UNVE"
+          }
+        ]
+      },
+      {
+        "path": "signal_outline_generator.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: signal_outline_generator.py===\n#!/usr/bin/env python3\n\"\"\"信号增强的事实核查提纲生成器\n\n融合两个父技能的核心能力：\n- A（防刷信号验证）：六类信号分级（SELF_TEST / SAME_OWNER / REPEAT /\n  UNVERIFIED / VERIFIED / AUDITED）、权重涌现、零成本防刷规则\n- B（事实核查提纲）：evidence. 格式校验、主题分组、来源标注、提纲逐项回溯\n\n运行：\n    python3 signal_outline_generator.py evidence_schema.json\n    python3 signal_outline_generator.py --demo\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport os\nimport re\nimport sys\nfrom collections import defaultdict\nfrom datetime import datetime\nfrom typing import Any, Dict, List, Optional, Tuple\n\n# --------------------------"
+          }
+        ]
+      },
+      {
+        "path": "validation_report.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: validation_report.md===\n# 事实核查提纲验证报告\n\n> **生成器**：signal_outline_generator.py\n> **报告版本**：1.0\n> **核查原则**：信号分级 + 来源可溯 + 待核实标注\n\n---\n\n## 0. 报告说明\n\n本报告基于 `evidence_schema.json` 中定义的证据数据，按照六类信号分级机制（`SELF_TEST` / `SAME_OWNER` / `REPEAT` / `UNVERIFIED` / `VERIFIED` / `AUDITED`）进行可信度评估，并结合 `outline_template.md` 的提纲层级结构生成。每个论点必须能够回溯到原始证据条目，否则进入\"待核实\"区。\n\n---\n\n## 1. 信号分级总览\n\n| 信号等级 | 含义 | 权重（默认） | 本报告命中数 |\n| --- | --- | --- | --- |\n| `AUDITED` | 第三方独立审计或权威机构确认 | 1.00 | 0 |\n| `VERIFIED` | 多源交叉验证或原文直接引用 | 0.85 | 0 |\n| `UNVERIFIED` | 单一来源、未交叉确认 | 0.45 | 0 |\n| `REPEAT` | 重复提交但未经新证据补充 | 0.20 | 0 |\n| `SAME_"
+          }
+        ]
+      },
+      {
+        "path": "selftest.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: selftest.py===\n#!/usr/bin/env python3\n\"\"\"Self-test for the signal_outline_generator package.\n\nImports every module in this package, exercises their real functions with\nsmall synthetic data, and exits 0 only if every check passes. Exits 1 with\na printed reason on the first failure.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport os\nimport sys\nimport tempfile\nimport traceback\nfrom pathlib import Path\nfrom typing import Any, Dict, List\n\n# --- locate package files ---------------------------------------------------\n\nPKG_DIR = Path(__file__).resolve().parent\nsys.path.insert(0, "
+          }
+        ]
+      }
+    ],
+    "path_pinned": 0
+  },
+  "files": {
+    "evidence_schema.json": 4600,
+    "outline_template.md": 3372,
+    "signal_outline_generator.py": 15797,
+    "validation_report.md": 2046,
+    "selftest.py": 13755
+  },
+  "selftest": {
+    "exit_code": 1,
+    "stdout_tail": "[OK]   evidence_schema.json\n[OK]   outline_template.md exists\n[OK]   validation_report.md exists\n[OK]   load_evidence\n[FAIL] score_signal + classify_status\n[FAIL] signal penalties / bonuses\n[OK]   group_by_topic\n[FAIL] render_outline + followup: '_status'\n[FAIL] render_validation_report: '_status'\n[OK]   run + write_demo\n[FAIL] main() CLI\n",
+    "stderr_tail": "作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\materialize\\materialize-m3-v2\\signal_outline_generator.py\", line 313, in render_validation_report\n    confirmed = sum(1 for i in items if i[\"_status\"] == \"confirmed\")\n  File \"E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\materialize\\materialize-m3-v2\\signal_outline_generator.py\", line 313, in <genexpr>\n    confirmed = sum(1 for i in items if i[\"_status\"] == \"confirmed\")\n                                        ~^^^^^^^^^^^\nKeyError: '_status'\nusage: selftest.py [-h] [--demo] [--out OUT_DIR] [--out-dir OUT_DIR]\n                   [evidence]\nselftest.py: error: unrecognized arguments: --evidence\n\n5 check(s) failed: ['score_signal + classify_status', 'signal penalties / bonuses', 'render_outline + followup', 'render_validation_report', 'main() CLI']\n"
+  },
+  "fix_rounds": [
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "selftest.py",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "signal_outline_generator.py",
+          "changed": true
+        }
+      ]
+    }
+  ],
+  "runnable": false
+}

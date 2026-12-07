@@ -1,0 +1,73 @@
+{
+  "when": "2026-10-13 23:24",
+  "arm": "B_only",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "C",
+  "n": 5,
+  "grader_sha256": "053a790fe773ab1b327de40e53300d38737692ca7891a79879e68f7517abb269",
+  "records": [
+    {
+      "arm": "B_only",
+      "when": "2026-10-13 23:20:41",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 46.3,
+      "round": 1
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-13 23:21:27",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "le \"<frozen importlib._bootstrap_external>\", line 1026, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\five-arm\\libai--anti-cheat-scoring-deepseek\\B_only\\selftest.py\", line 13, in <module>\n    from ",
+      "elapsed": 44.3,
+      "round": 2
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-13 23:22:11",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 38.0,
+      "round": 3
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-13 23:22:49",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 35.8,
+      "round": 4
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-10-13 23:23:25",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 45.6,
+      "round": 5
+    }
+  ]
+}

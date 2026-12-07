@@ -1,0 +1,91 @@
+================================================================================================
+MiniMax 官方规范核验：我们从未真正开启过 JSON 模式
+================================================================================================
+
+日期    2026-10-05
+核验人  主 Agent（亲自抓取并逐字读取，非转述子 Agent 结论）
+脚本    tools/verify-minimax-spec.py（可重跑）
+
+------------------------------------------------------------------------------------------------
+一、为什么核这件事
+------------------------------------------------------------------------------------------------
+
+外部调研报告称：「MiniMax 官方 OpenAI 兼容规范的 `ChatCompletionReq` 里根本没有
+`response_format` 字段」，并据此推断我们一直传的
+`response_format={"type":"json_object"}` 可能从未生效。
+
+**这句话只对了一半。** 英文站那份规范确实没有，中文站那份有。
+如果直接采信，就会把一个错的事实写进长期规划。
+
+------------------------------------------------------------------------------------------------
+二、两份官方规范，互相矛盾（两份都属实）
+------------------------------------------------------------------------------------------------
+
+【英文站】https://platform.minimax.io/docs/api-reference/text/api/openapi-chat-openai.json
+  抓到 70793 字节。全文出现 `response_format` **0 次**、`json_object` **0 次**。
+  ChatCompletionReq.properties 共 13 个：
+    max_completion_tokens, max_tokens, messages, model, reasoning_effort,
+    reasoning_split, service_tier, stream, stream_options, temperature,
+    thinking, tools, top_p
+  → **没有 response_format**
+
+【中文站】https://platform.minimax.cn/docs/api-reference/text/api/openapi.json
+  抓到 27462 字节。`response_format` 出现 1 次，`json_schema` 出现 **7 次**。
+  ChatCompletionReq.properties 共 11 个：
+    max_completion_tokens, max_tokens, messages, model, **response_format**,
+    stream, stream_options, temperature, tool_choice, tools, top_p
+  → **有 response_format**，但定义是：
+    - `type` 的 enum **只有 `json_schema`**，没有 `json_object`
+    - 描述原文：「指定模型输出的格式，当前仅 `MiniMax-Text-01` 支持此参数」
+    - `json_schema` 必填 `name` 与 `schema`
+
+------------------------------------------------------------------------------------------------
+三、结论（比原报告更锋利）
+------------------------------------------------------------------------------------------------
+
+1. 我们传的是 `{"type": "json_object"}`。
+   在中文规范里，**`json_object` 根本不是合法取值**（enum 只有 `json_schema`）；
+   而即使是 `json_schema`，文档也写明**仅 MiniMax-Text-01 支持**——我们用的是 M3。
+
+2. 所以：**我们从未真正开启过 JSON 模式。**
+   过去两周里所有「JSON mode 会保证可解析」这类推理，前提都是不成立的。
+   模型能产出合法 JSON，靠的是提示词，不是参数。
+
+3. 与旧结论的关系：之前用判别式探针测出「三家服务商 json_schema 全部丢弃」，
+   方向与本次一致，但**理由要改写**：
+   不是「服务商不支持」，而是「**它没有给我们用**」——M3 不在支持列表里。
+
+4. 这不影响已有的任何修复措施：`json_repair.py` 做的三类零语义修复
+   （剥围栏、剥重定位标记、尾随逗号）本来就不依赖 JSON 模式。
+
+5. **待实测确认**：服务端是否静默接受并忽略我们传的 `response_format`。
+   本文件只核了「规范里怎么写」，没核「服务端实际怎么处理」。
+   要确认需要一次真实调用：传 `{"type":"json_schema","json_schema":{...}}`
+   看返回是否被约束，以及非法取值是否报错或被忽略。**尚未做。**
+
+------------------------------------------------------------------------------------------------
+四、另一条同期核到的一手事实：finish_reason 无法表达「写完了但没写完」
+------------------------------------------------------------------------------------------------
+
+MiniMax 的 `finish_reason` 枚举只有四个取值：
+    stop / length / content_filter / tool_calls
+
+`stop` 的官方语义就是自然结束。**没有任何取值表达「输出不完整」。**
+官方仅在 `length` 时建议调大 `max_completion_tokens`。
+
+推论：我们的 6 份失败样本全部是 `stop`，
+所以**「模型自愿停止」与「内容没写完」在 MiniMax 上从响应里无法区分**。
+这不是实现问题，是**文档层面无解**。
+只能靠内容侧信号反推：能否 `json.loads`、必需字段齐不齐、每个值是否闭合。
+
+（对照：Anthropic 的做法是不看 `stop_reason`，改看内容是否为空；
+  OpenAI 在 Responses 层给了 `status: incomplete` + `incomplete_details.reason`。
+  也就是说这是行业公认问题，只是各家解决程度不同。）
+
+------------------------------------------------------------------------------------------------
+五、顺带核到的 token 上限
+
+`max_completion_tokens` 的 `maximum` 字段两份规范都**未给具体数字**，
+只给描述：英文站写「对 MiniMax-M3.1-Flash-Preview 和 MiniMax-M3 推荐 131072」。
+当前配置 32768 **低于官方建议值**。
+但因为失败样本无一例是 `length`，**这不是当前失败的原因**，暂不作为行动项。

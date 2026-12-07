@@ -1,0 +1,1603 @@
+{
+  "schema_version": 2,
+  "status": "proposal_needs_review",
+  "executed": false,
+  "value_verified": false,
+  "packet_sha256": "1d8a59fff4af4b266122dea3afb2b5ec8a13f966213412ea3e1bd68d8182f7ec",
+  "intent_mode": "focused",
+  "goal": "面向文本润色交付场景的防刷与审计能力",
+  "model": "deepseek-v4-pro",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "thinking": "disabled",
+  "reanchor": {
+    "applied": true,
+    "fixed": 0,
+    "relocation_marks_removed": 0,
+    "rejected": []
+  },
+  "artifact_names": {
+    "applied": false,
+    "inferred": [],
+    "unresolved": []
+  },
+  "assembly": {
+    "model_shape": {
+      "direction_reviews": 2,
+      "profiles": 2,
+      "candidates": 3
+    },
+    "truncated": [],
+    "disagreements": [],
+    "pinned": [
+      "profiles[0].parent",
+      "profiles[1].parent",
+      "candidates[0].orientation",
+      "candidates[0].direction_id",
+      "candidates[1].orientation",
+      "candidates[1].direction_id",
+      "candidates[2].orientation",
+      "candidates[2].direction_id"
+    ],
+    "evidence_hashes_filled": 18
+  },
+  "json_repairs": [],
+  "completeness": {
+    "verdict": "complete",
+    "parsed": true,
+    "reason": "必需项数量齐全",
+    "from_end": null,
+    "missing": [],
+    "short": []
+  },
+  "segments": {
+    "mode": "split_segments",
+    "segment_retries": 3,
+    "measure_all": false,
+    "blocks": [
+      {
+        "tag": "profiles:A",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "reanchor_fixed": 0,
+        "reanchor_unfixed": 0
+      },
+      {
+        "tag": "profiles:B",
+        "attempts": 2,
+        "first_pass": false,
+        "failed": false,
+        "reanchor_fixed": 0,
+        "reanchor_unfixed": 0
+      },
+      {
+        "tag": "direction_reviews:all",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false
+      },
+      {
+        "tag": "candidates:A",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "reanchor_fixed": 3,
+        "reanchor_unfixed": 0,
+        "artifact_extension_inferred": 0
+      },
+      {
+        "tag": "candidates:B",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "reanchor_fixed": 0,
+        "reanchor_unfixed": 0,
+        "artifact_extension_inferred": 0
+      },
+      {
+        "tag": "candidates:C",
+        "attempts": 3,
+        "first_pass": false,
+        "failed": false,
+        "reanchor_fixed": 0,
+        "reanchor_unfixed": 0,
+        "artifact_extension_inferred": 0
+      }
+    ],
+    "calls": 9,
+    "retries": 3
+  },
+  "elapsed_seconds": 154.379,
+  "coverage_gaps": [
+    "A:scripts/compare.py:unresolved",
+    "A:scripts/rewrite.py:unresolved",
+    "A:scripts/transform.py:unresolved",
+    "B:icon.png:unparsed",
+    "Context coverage A: 14 omitted text files, 0 unparsed files, 0 excluded entries.",
+    "Context references A: 3 unresolved literal references in selected files; inspect the reference inventory, do not assume dependency closure.",
+    "Context coverage B: 1 omitted text files, 1 unparsed files, 0 excluded entries."
+  ],
+  "context_selection": {
+    "A": [
+      {
+        "path": "SKILL.md",
+        "include": true,
+        "role": "entry",
+        "classification_reason": "Skill 入口文件 / Skill entry",
+        "reason": "入口文件必留"
+      },
+      {
+        "path": "scripts/__init__.py",
+        "include": true,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "QUICKSTART.md",
+        "include": true,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "scripts/transform.py",
+        "include": true,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "resources/qa-delivery.md",
+        "include": true,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "resources/diagnosis.md",
+        "include": true,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "README.md",
+        "include": true,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "scripts/utils.py",
+        "include": true,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "resources/rewrite-playbook.md",
+        "include": true,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：预算内保留正文"
+      },
+      {
+        "path": "scripts/compare.py",
+        "include": false,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "scripts/cli_utils.py",
+        "include": false,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "resources/structures.md",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "scripts/detect.py",
+        "include": false,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "resources/synonyms.json",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "faq.md",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "resources/examples.md",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "scripts/rules.py",
+        "include": false,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "resources/zh_rules.json",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "scripts/analyzer.py",
+        "include": false,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "resources/banned-words.md",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "scripts/rewrite.py",
+        "include": false,
+        "role": "implementation",
+        "classification_reason": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "resources/examples-advanced.md",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      },
+      {
+        "path": "resources/zh_rules_archived.json",
+        "include": false,
+        "role": "other",
+        "classification_reason": "待人工分类 / Needs manual classification",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      }
+    ],
+    "B": [
+      {
+        "path": "SKILL.md",
+        "include": true,
+        "role": "entry",
+        "classification_reason": "Skill 入口文件 / Skill entry",
+        "reason": "入口文件必留"
+      },
+      {
+        "path": "icon.svg",
+        "include": false,
+        "role": "template",
+        "classification_reason": "模板或素材路径 / Template or asset path",
+        "reason": "快速模式：超预算省略，未读取不得声称已读"
+      }
+    ]
+  },
+  "context_coverage": {
+    "A": {
+      "sha256": "c8c366fac1519d10d5bd41c972269ce5a69ffc622158eece335caad5e743632d",
+      "files": [
+        {
+          "path": "QUICKSTART.md",
+          "bytes": 1145,
+          "sha256": "1350cfa18fb661c01338d419e630d0c63ac63cc4b3381f7d114bb627dfdd38ee",
+          "status": "text",
+          "text_sha256": "4aaae04cc2ead6ad4066f65965e0c4ee1303b0babde55bacedba2dd19e7889cf",
+          "lines": 42,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 594,
+          "body_characters": 824,
+          "sent_body_characters": 824,
+          "inventory_characters": 238
+        },
+        {
+          "path": "README.md",
+          "bytes": 3694,
+          "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58",
+          "status": "text",
+          "text_sha256": "3ef42889db687f3f35ac760d675c3419ba2f4b18c71315c7026c0e1a7e4f153c",
+          "lines": 104,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 2074,
+          "body_characters": 2609,
+          "sent_body_characters": 2609,
+          "inventory_characters": 235
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 17038,
+          "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8",
+          "status": "text",
+          "text_sha256": "a3869978be1e394e362ecf4b0918d4b243c5f99b7814a50588c3d62901584d35",
+          "lines": 444,
+          "role": "entry",
+          "classification_basis": "Skill 入口文件 / Skill entry",
+          "delivery": "selected",
+          "reason": "入口文件必留",
+          "characters": 8039,
+          "body_characters": 10618,
+          "sent_body_characters": 10618,
+          "inventory_characters": 235
+        },
+        {
+          "path": "faq.md",
+          "bytes": 8069,
+          "sha256": "e165ac5e634af7f8f8a6b6ce55572bd9d4b716fadb2dec39b5d6e0063c7ffbaf",
+          "status": "text",
+          "text_sha256": "219c23db8e493a16e7e17efe3826c2f6da554606a7337a7f2806f594176f3988",
+          "lines": 178,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 3234,
+          "body_characters": 4243,
+          "sent_body_characters": 0,
+          "inventory_characters": 233
+        },
+        {
+          "path": "resources/banned-words.md",
+          "bytes": 26995,
+          "sha256": "6879e8e1365313719453c794a2ff9bfdf1c008d558115b63b232430fc5fbbc7a",
+          "status": "text",
+          "text_sha256": "75d6838e74ff36a2d10a4f999ad5a8d1d0139fe030a4ad45cf3fbafe370f6238",
+          "lines": 866,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 12197,
+          "body_characters": 17508,
+          "sent_body_characters": 0,
+          "inventory_characters": 253
+        },
+        {
+          "path": "resources/diagnosis.md",
+          "bytes": 3278,
+          "sha256": "6db50d70867ad58a580fbf6b718d4969e84a2036ca78ed08c3bc4af0dd7ab13a",
+          "status": "text",
+          "text_sha256": "ab9e1257a6a81feb162c56499b62c7cd4d3fbf9b2b313aefe23d01bb802e84b3",
+          "lines": 86,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 1617,
+          "body_characters": 2063,
+          "sent_body_characters": 2063,
+          "inventory_characters": 247
+        },
+        {
+          "path": "resources/examples-advanced.md",
+          "bytes": 39614,
+          "sha256": "bee534ee76c1e1ef8fb1c4bbde536f5a3e81b546ae58cd15de88ff9aff2be952",
+          "status": "text",
+          "text_sha256": "0612575f03bb73787d06dcf158a5d48e02f0f0cabef99799b7e3d6e5cee6a188",
+          "lines": 1388,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 16604,
+          "body_characters": 25230,
+          "sent_body_characters": 0,
+          "inventory_characters": 259
+        },
+        {
+          "path": "resources/examples.md",
+          "bytes": 10987,
+          "sha256": "733b822a29c28c72e4aff128ec142a5cd71d4b76826393483626ccc177016592",
+          "status": "text",
+          "text_sha256": "2c7862769f6eff7c067cd1851d42095dd1bbf3ac8198d45f741e9b1aa7e63850",
+          "lines": 480,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 4453,
+          "body_characters": 7388,
+          "sent_body_characters": 0,
+          "inventory_characters": 249
+        },
+        {
+          "path": "resources/qa-delivery.md",
+          "bytes": 2893,
+          "sha256": "dd8076840d0472f800c28a6b383317aba250e8d5fcf3a43e3f42d3284b5068cb",
+          "status": "text",
+          "text_sha256": "72d2f9f8e7cbc00e291c940e83d5d22eca290d8977e5977c62de2a7cfce6855a",
+          "lines": 158,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 1510,
+          "body_characters": 2373,
+          "sent_body_characters": 2373,
+          "inventory_characters": 250
+        },
+        {
+          "path": "resources/rewrite-playbook.md",
+          "bytes": 4601,
+          "sha256": "1e032e4855c06b3a15603b9e6d8903b93af08c28ff65ae92b1e9649112d80c31",
+          "status": "text",
+          "text_sha256": "2bb42cc89a0c83a1a131a3bffbe382998b29400cda692a35bc62c29549a0fca9",
+          "lines": 136,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 2145,
+          "body_characters": 2886,
+          "sent_body_characters": 2886,
+          "inventory_characters": 255
+        },
+        {
+          "path": "resources/structures.md",
+          "bytes": 5372,
+          "sha256": "35bc557e0623d8623c2b8cd6a7d40aa895102958881b0c32e161da7d4419e544",
+          "status": "text",
+          "text_sha256": "3ba21e690a651bd8f5b88a831a4c697c40d22b125567b5589cee4672c955d5b0",
+          "lines": 295,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 2585,
+          "body_characters": 4393,
+          "sent_body_characters": 0,
+          "inventory_characters": 250
+        },
+        {
+          "path": "resources/synonyms.json",
+          "bytes": 7115,
+          "sha256": "7a7433b41fd07ad71f8fdb56900f47f272eabb9b767971cfdcded278343dcc3d",
+          "status": "text",
+          "text_sha256": "00664fe1f89b00978836cf445153752ff0b2667f634e82cdaf96556d6d4e7a48",
+          "lines": 915,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 4820,
+          "body_characters": 11100,
+          "sent_body_characters": 0,
+          "inventory_characters": 250
+        },
+        {
+          "path": "resources/zh_rules.json",
+          "bytes": 16866,
+          "sha256": "4019da944c610e940010ac6e3654e62b1a2da4be4c8c88a5c5742371fb2fa22f",
+          "status": "text",
+          "text_sha256": "8886a91c8746599a193acb5083614f489fb1c091688b5759c161924916e25913",
+          "lines": 1479,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 11061,
+          "body_characters": 21991,
+          "sent_body_characters": 0,
+          "inventory_characters": 252
+        },
+        {
+          "path": "resources/zh_rules_archived.json",
+          "bytes": 52531,
+          "sha256": "c6d2c4e648c749abe6dd6a812b46e13883fcafd8029628854522210aed10554a",
+          "status": "text",
+          "text_sha256": "4df1aa74f26bfd2a0757d254d5a852fc8c21b3b1304a47aec74357a390744265",
+          "lines": 2333,
+          "role": "other",
+          "classification_basis": "待人工分类 / Needs manual classification",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 31393,
+          "body_characters": 49215,
+          "sent_body_characters": 0,
+          "inventory_characters": 261
+        },
+        {
+          "path": "scripts/__init__.py",
+          "bytes": 65,
+          "sha256": "114da385310057c7614ee9697f73c7d1197d1d4473f97f4bea04afb47db36f2b",
+          "status": "text",
+          "text_sha256": "3ad5c94d032dde8192b6d85cc4fed1ad9f5aa968945a6acada20394da5cbbb1c",
+          "lines": 4,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 63,
+          "body_characters": 102,
+          "sent_body_characters": 102,
+          "inventory_characters": 241
+        },
+        {
+          "path": "scripts/analyzer.py",
+          "bytes": 20001,
+          "sha256": "780c734564df312fea45f2053a43ac4521e060d4ac739bb54a3cb1e1e11615e5",
+          "status": "text",
+          "text_sha256": "801749fba97cbe389c5fe810d9675e337ce6076796a22b99e3a6d320b138add8",
+          "lines": 1006,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 18486,
+          "body_characters": 24561,
+          "sent_body_characters": 0,
+          "inventory_characters": 248
+        },
+        {
+          "path": "scripts/cli_utils.py",
+          "bytes": 4807,
+          "sha256": "c236ab9c6b28fb8a345b8859a1ea4d80e89ce4ff9184092ba35581a1e5738626",
+          "status": "text",
+          "text_sha256": "3bfe8ef80fd3b28793e25dc21a5bf1f8d926ded5add0ee36efb6437443ea12bd",
+          "lines": 256,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 4111,
+          "body_characters": 5716,
+          "sent_body_characters": 0,
+          "inventory_characters": 247
+        },
+        {
+          "path": "scripts/compare.py",
+          "bytes": 4624,
+          "sha256": "38d948ab73b46247904fe46ca02eb32a38872119fdca571f7f98d5bf4188a5f4",
+          "status": "text",
+          "text_sha256": "e879e12a5dec8d4d4ec5244b18fdf6aac2c0f3ededab75f5812ad0ec62bd8f23",
+          "lines": 252,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 4250,
+          "body_characters": 5791,
+          "sent_body_characters": 0,
+          "inventory_characters": 245
+        },
+        {
+          "path": "scripts/detect.py",
+          "bytes": 5569,
+          "sha256": "e2c8e93aaec4eb22404e960ab6a713c73ce433e1fab75fa36c35ead5e8958ca3",
+          "status": "text",
+          "text_sha256": "b4a9ee9e32c44ede15703c0a76179cfeeeed3283e9eebe69da8879f66e8e38c6",
+          "lines": 294,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 5094,
+          "body_characters": 6928,
+          "sent_body_characters": 0,
+          "inventory_characters": 244
+        },
+        {
+          "path": "scripts/rewrite.py",
+          "bytes": 30634,
+          "sha256": "0f7fa80eb50b23cdf0ba4e14becaf8a64cef4143a3e947417efe4fa855375286",
+          "status": "text",
+          "text_sha256": "35eec67f2a0fe6fe315c7f4d69f861d586c672be17129e11aebc1df931760a0b",
+          "lines": 1346,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 26478,
+          "body_characters": 35081,
+          "sent_body_characters": 0,
+          "inventory_characters": 247
+        },
+        {
+          "path": "scripts/rules.py",
+          "bytes": 14496,
+          "sha256": "41426670c2f512f5f9c40db8199703180e8ca7d38bceff25cd0aba3072c94aa5",
+          "status": "text",
+          "text_sha256": "28504ad2746ca050860b9e29c4a5f76426d5dc066a984fa552f6df6a4d854049",
+          "lines": 722,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 12542,
+          "body_characters": 17286,
+          "sent_body_characters": 0,
+          "inventory_characters": 244
+        },
+        {
+          "path": "scripts/transform.py",
+          "bytes": 2230,
+          "sha256": "73329fb0ea1a2abab051df20a34f139775a5d267a8d8bd7a95715e848bd0f186",
+          "status": "text",
+          "text_sha256": "d47d6e8432e0854a0ee5282bb649c92c058b6b4a54682b1275d05dc6e91b7dc3",
+          "lines": 120,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 1884,
+          "body_characters": 2541,
+          "sent_body_characters": 2541,
+          "inventory_characters": 246
+        },
+        {
+          "path": "scripts/utils.py",
+          "bytes": 3700,
+          "sha256": "a1f96713c71ed34c709705d8b262a33863f47627566e48e32c1880a8fb826692",
+          "status": "text",
+          "text_sha256": "fc1f6119ae41b744fb6d9b7e11c0501342964742ce81c9177ed45c616bc3ad99",
+          "lines": 224,
+          "role": "implementation",
+          "classification_basis": "实现或提示词代码；仅静态读取 / Implementation or prompt code, static only",
+          "delivery": "selected",
+          "reason": "快速模式：预算内保留正文",
+          "characters": 3122,
+          "body_characters": 4468,
+          "sent_body_characters": 4468,
+          "inventory_characters": 242
+        }
+      ],
+      "references": [
+        {
+          "file": "README.md",
+          "line": 101,
+          "target": "./QUICKSTART.md",
+          "status": "present",
+          "resolved_path": "QUICKSTART.md",
+          "context_status": "selected"
+        },
+        {
+          "file": "README.md",
+          "line": 103,
+          "target": "./faq.md",
+          "status": "present",
+          "resolved_path": "faq.md",
+          "context_status": "omitted"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 205,
+          "target": "scripts/detect.py",
+          "status": "present",
+          "resolved_path": "scripts/detect.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 257,
+          "target": "scripts/detect.py",
+          "status": "present",
+          "resolved_path": "scripts/detect.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 313,
+          "target": "scripts/rewrite.py",
+          "status": "present",
+          "resolved_path": "scripts/rewrite.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 441,
+          "target": "scripts/compare.py",
+          "status": "present",
+          "resolved_path": "scripts/compare.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 441,
+          "target": "scripts/detect.py",
+          "status": "present",
+          "resolved_path": "scripts/detect.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 441,
+          "target": "scripts/rewrite.py",
+          "status": "present",
+          "resolved_path": "scripts/rewrite.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 441,
+          "target": "scripts/transform.py",
+          "status": "present",
+          "resolved_path": "scripts/transform.py",
+          "context_status": "selected"
+        },
+        {
+          "file": "faq.md",
+          "line": 71,
+          "target": "scripts/detect.py",
+          "status": "present",
+          "resolved_path": "scripts/detect.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "faq.md",
+          "line": 73,
+          "target": "scripts/rewrite.py",
+          "status": "present",
+          "resolved_path": "scripts/rewrite.py",
+          "context_status": "omitted"
+        },
+        {
+          "file": "resources/rewrite-playbook.md",
+          "line": 13,
+          "target": "scripts/compare.py",
+          "status": "unresolved",
+          "resolved_path": "resources/scripts/compare.py",
+          "context_status": "unresolved"
+        },
+        {
+          "file": "resources/rewrite-playbook.md",
+          "line": 13,
+          "target": "scripts/rewrite.py",
+          "status": "unresolved",
+          "resolved_path": "resources/scripts/rewrite.py",
+          "context_status": "unresolved"
+        },
+        {
+          "file": "resources/rewrite-playbook.md",
+          "line": 13,
+          "target": "scripts/transform.py",
+          "status": "unresolved",
+          "resolved_path": "resources/scripts/transform.py",
+          "context_status": "unresolved"
+        }
+      ],
+      "selected_body_characters": 28484,
+      "roles": {
+        "dependency": 0,
+        "entry": 1,
+        "example_test": 0,
+        "implementation": 9,
+        "knowledge": 0,
+        "other": 13,
+        "template": 0,
+        "third_party": 0
+      },
+      "summary": {
+        "selected": 9,
+        "omitted": 14,
+        "unparsed": 0,
+        "excluded": 0
+      }
+    },
+    "B": {
+      "sha256": "af93b15e928c978fca318414d90c8400e4bc1850da090e5b157fbccc2520a36e",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 6643,
+          "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+          "status": "text",
+          "text_sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+          "lines": 191,
+          "role": "entry",
+          "classification_basis": "Skill 入口文件 / Skill entry",
+          "delivery": "selected",
+          "reason": "入口文件必留",
+          "characters": 4044,
+          "body_characters": 5226,
+          "sent_body_characters": 5226,
+          "inventory_characters": 234
+        },
+        {
+          "path": "icon.png",
+          "bytes": 43575,
+          "sha256": "b21b7bd9d2e7aa0e94c0f8b6a40cf54a7512e01dab32d5ab0f1d7cb069bd2df8",
+          "status": "unparsed",
+          "role": "template",
+          "classification_basis": "模板或素材路径 / Template or asset path",
+          "delivery": "unparsed",
+          "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+          "characters": 0,
+          "body_characters": 0,
+          "sent_body_characters": 0,
+          "inventory_characters": 129
+        },
+        {
+          "path": "icon.svg",
+          "bytes": 2024,
+          "sha256": "20cd05526b3bbef488a746cb433a790ca34be475befd1bd46ef2eb89f79e0ec4",
+          "status": "text",
+          "text_sha256": "20cd05526b3bbef488a746cb433a790ca34be475befd1bd46ef2eb89f79e0ec4",
+          "lines": 35,
+          "role": "template",
+          "classification_basis": "模板或素材路径 / Template or asset path",
+          "delivery": "omitted",
+          "reason": "快速模式：超预算省略，未读取不得声称已读",
+          "characters": 1934,
+          "body_characters": 2312,
+          "sent_body_characters": 0,
+          "inventory_characters": 234
+        }
+      ],
+      "references": [],
+      "selected_body_characters": 5226,
+      "roles": {
+        "dependency": 0,
+        "entry": 1,
+        "example_test": 0,
+        "implementation": 0,
+        "knowledge": 0,
+        "other": 0,
+        "template": 2,
+        "third_party": 0
+      },
+      "summary": {
+        "selected": 1,
+        "omitted": 1,
+        "unparsed": 1,
+        "excluded": 0
+      }
+    }
+  },
+  "direction_policy_sha256": "d14ef3aef6bfc9cbfe2b531c2e919065e58b0383fb693b04bb723310beddf8f9",
+  "spark": {
+    "version": "spark-read-v2",
+    "classes": {
+      "beats_A": "比 A 好",
+      "beats_B": "比 B 好",
+      "independent_usable": "与 A、B 无关但可用",
+      "beats_both": "比 A 和 B 都好",
+      "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+    },
+    "claimed_classes": [
+      "independent_usable",
+      "needs_ai_fill"
+    ],
+    "claimed_class_labels": [
+      "与 A、B 无关但可用",
+      "不可用，有缺失，需要 AI 补足"
+    ],
+    "candidates": [
+      {
+        "orientation": "A",
+        "title": "润色交付的防刷验证分层",
+        "disposition": "blocked",
+        "claimed_class": "needs_ai_fill",
+        "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+        "claimed_basis": "A 的质控闭环与 B 的 VERIFIED 分层都要求可追溯的验证证据，但 B 缺少对文本润色场景的验证映射，缺失部分规则源与脚本无法静态确认，需要额外材料才能证明价值。",
+        "gaps_to_fill": [
+          "B 的六类信号分级（SELF_TEST/SAME_OWNER/REPEAT/UNVERIFIED/VERIFIED/AUDITED）尚未映射到 A 的诊断-改写-质检流水线中的证据类型。",
+          "A 中未读取的 14 个文件（包括 scripts/detect.py、scripts/rules.py、resources/zh_rules.json 等）可能包含与 B 验证层级兼容的证据采集细节，当前无法确认。",
+          "需要定义 VERIFIED 在润色任务中的等价物：是脚本取证加七维定论，还是需要外部审查者的抽查？"
+        ],
+        "novelty": {
+          "measurable": false,
+          "ratio": null,
+          "new_marker_count": 1,
+          "marker_count": 3,
+          "min_denominator": 8,
+          "novelty_raw": 0.333,
+          "note": "标识符只有 3 个（门槛 8）——新颖比率不可测，但确有 1 个新标识符、2 个来自母包（绝对计数不受分母影响）"
+        },
+        "borrow_verification": {
+          "checked": true,
+          "ratio": 0.167,
+          "a": {
+            "checkable": 5,
+            "hits": 0,
+            "ratio": 0.0,
+            "note": ""
+          },
+          "b": {
+            "checkable": 6,
+            "hits": 2,
+            "ratio": 0.333,
+            "note": ""
+          }
+        },
+        "borrowed": {
+          "A": {
+            "kind": "way_of_working",
+            "attested_axes": [],
+            "shared_axes": [],
+            "unattested_evidence": 2
+          },
+          "B": {
+            "kind": "capability",
+            "attested_axes": [],
+            "shared_axes": [],
+            "unattested_evidence": 1
+          }
+        },
+        "risks": [
+          {
+            "code": "way_of_working_evidence_unattested_a",
+            "detail": "声明「借了 A 的做法」，但给出的 2 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+          }
+        ],
+        "risk_count": 1
+      },
+      {
+        "orientation": "B",
+        "title": "信号防刷的过程可审计改写",
+        "disposition": "blocked",
+        "claimed_class": "needs_ai_fill",
+        "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+        "claimed_basis": "以 B 的防刷验证为核心，借用 A 的路由与证据门槛的 way_of_working 来强化信号分级的过程治理；但 B 的 SKILL.md 中 references/ 与 tests/ 目录未随包提供，且 icon.svg 未读取，无法从现有材料验证代码可运行或攻击场景真实存在。需要补写缺失的实现与测试后才能判定是否 beats_B。",
+        "gaps_to_fill": [
+          "references/ 实现代码未提供，需要补充 signal_book.py、weight_emergence.py 等的可运行实现，才能验证防刷规则与权重涌现机制真实可用。",
+          "tests/test_signals.py 未提供，30 个攻击场景的断言无法核验，需要补充测试并实际运行通过。",
+          "B 的 SKILL.md 声称 2026-09-18 lightpack 项目实测 30/30 全过，但仅有声明，缺少可复现的测试记录，需要补充证据。"
+        ],
+        "novelty": {
+          "measurable": false,
+          "ratio": null,
+          "new_marker_count": 3,
+          "marker_count": 5,
+          "min_denominator": 8,
+          "novelty_raw": 0.6,
+          "note": "标识符只有 5 个（门槛 8）——新颖比率不可测，但确有 3 个新标识符、2 个来自母包（绝对计数不受分母影响）"
+        },
+        "borrow_verification": {
+          "checked": true,
+          "ratio": 0.205,
+          "a": {
+            "checkable": 9,
+            "hits": 2,
+            "ratio": 0.222,
+            "note": ""
+          },
+          "b": {
+            "checkable": 16,
+            "hits": 3,
+            "ratio": 0.188,
+            "note": ""
+          }
+        },
+        "borrowed": {
+          "A": {
+            "kind": "way_of_working",
+            "attested_axes": [
+              "constraints"
+            ],
+            "shared_axes": [
+              "constraints"
+            ],
+            "unattested_evidence": 1
+          },
+          "B": {
+            "kind": "capability",
+            "attested_axes": [
+              "constraints"
+            ],
+            "shared_axes": [
+              "constraints"
+            ],
+            "unattested_evidence": 1
+          }
+        },
+        "risks": [],
+        "risk_count": 0
+      },
+      {
+        "orientation": "C",
+        "title": "发布说明的诚实性审查",
+        "disposition": "hypothesis",
+        "claimed_class": "independent_usable",
+        "claimed_class_label": "与 A、B 无关但可用",
+        "claimed_basis": "该候选不借用 A 或 B 的任何领域能力，只把两者共同的『证据优先』工作方式带到一个新场景：为独立开发者做变更记录的诚实性审查。它既不是文本润色，也不是信号防刷，而是一个新的、可单独使用的流程审查技能。",
+        "gaps_to_fill": [],
+        "novelty": {
+          "measurable": false,
+          "ratio": null,
+          "new_marker_count": 0,
+          "marker_count": 0,
+          "min_denominator": 8,
+          "novelty_raw": null,
+          "note": "一个标识符都没有——这段话不可核对"
+        },
+        "borrow_verification": {
+          "checked": true,
+          "ratio": 0.0,
+          "a": {
+            "checkable": 1,
+            "hits": 0,
+            "ratio": 0.0,
+            "note": ""
+          },
+          "b": {
+            "checkable": 2,
+            "hits": 0,
+            "ratio": 0.0,
+            "note": ""
+          }
+        },
+        "borrowed": {
+          "A": {
+            "kind": "not_used",
+            "attested_axes": [],
+            "shared_axes": [],
+            "unattested_evidence": 0
+          },
+          "B": {
+            "kind": "not_used",
+            "attested_axes": [],
+            "shared_axes": [],
+            "unattested_evidence": 0
+          }
+        },
+        "risks": [
+          {
+            "code": "missing_baselines",
+            "detail": "对照臂缺 A_only、B_only、concatenation、fusion、model_only：没有对照就说不清比谁好"
+          },
+          {
+            "code": "missing_ablation",
+            "detail": "缺少分别去掉 A / B 的消融检查"
+          },
+          {
+            "code": "claimed_borrow_unverified",
+            "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+          }
+        ],
+        "risk_count": 3
+      }
+    ],
+    "needs_ai_fill": [
+      "润色交付的防刷验证分层",
+      "信号防刷的过程可审计改写"
+    ],
+    "candidates_with_risks": 2,
+    "capability_linkage": {
+      "checked": true,
+      "shared_axes": [
+        "checks",
+        "conditions",
+        "constraints",
+        "evidence_refs"
+      ],
+      "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+    },
+    "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+    "verified": false,
+    "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+  },
+  "result": {
+    "profiles": [
+      {
+        "parent": "A",
+        "capabilities": [
+          {
+            "claim": "提供四步质控闭环：检测诊断→执行改写→自检验收→交付结果，每步可追溯验收。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "README.md",
+                "start_line": 17,
+                "end_line": 17,
+                "quote": "- **四步质控闭环**：检测诊断→执行改写→自检验收→交付结果，每步可追溯验收",
+                "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+              }
+            ]
+          },
+          {
+            "claim": "通过路由引擎和意识引擎确保执行步骤与细则文件对齐，未读文件视为该步未生效。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "README.md",
+                "start_line": 21,
+                "end_line": 21,
+                "quote": "- **骨架 + 双引擎**：细则下沉到 `resources/`，靠**路由引擎**（按步读哪个文件，**未读＝该步未生效**）与**意识引擎**（触发信号 → 必须想起的判据）+ 漏读自查，保证不断层",
+                "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+              }
+            ]
+          },
+          {
+            "claim": "使用脚本取证加人工七维诊断，禁止仅凭综合评分下结论。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "resources/diagnosis.md",
+                "start_line": 63,
+                "end_line": 63,
+                "quote": "> **脚本只是取证，不是结论**：把 `ai_level` 当诊断结果交出去，等于没做诊断。两层都做完，才按上面的格式出结论。",
+                "sha256": "6db50d70867ad58a580fbf6b718d4969e84a2036ca78ed08c3bc4af0dd7ab13a"
+              }
+            ]
+          },
+          {
+            "claim": "在改写和质检中执行硬性阈值，不达标必须回退修复，阈值不能放宽。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "SKILL.md",
+                "start_line": 335,
+                "end_line": 335,
+                "quote": "- **阈值是判据，不是建议**：不许为了让清单通过而放宽阈值、把不达标判成达标（「3.2 次/千字 ≈ 3」不算过）；不达标只有一条路——回步骤2 改。怀疑阈值不适用本文体时，先说明「这条对本文体不适用」再换判据，禁默默放过。",
+                "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+              }
+            ]
+          },
+          {
+            "claim": "提供三模式交付：A 完整专业版、B 轻量润色版（默认）、C 仅诊断，满足不同场景。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "README.md",
+                "start_line": 23,
+                "end_line": 23,
+                "quote": "- **三模式交付**：A 完整专业版 / B 轻量润色版（默认）/ C 仅诊断，按需选择",
+                "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+              }
+            ]
+          }
+        ],
+        "retention": {
+          "keep": [
+            "四步质控闭环的流程骨架（诊断、改写、自检、交付）",
+            "路由引擎与意识引擎的强制读取机制",
+            "证据化执行（诊断取证、最小改动、质检留痕）",
+            "硬阈值与修复循环的验收纪律",
+            "三模式交付的分层格式"
+          ],
+          "discard": [
+            "具体的中文文本改写规则与词库内容，不直接迁移到防刷审计场景",
+            "AI 味检测的领域特定脚本逻辑，与新任务无关",
+            "对医疗、法律、金融等专业内容的免责声明，非新任务核心",
+            "学术/网文等文体强度映射表，与防刷评分无关",
+            "纯 LLM 降级模式的具体实现细节，新任务不继承"
+          ],
+          "reason": "保留其将复杂流程拆解为可验证步骤、并通过强制路由与硬阈值保证执行质量的通用方法；丢弃其文本润色领域的专用规则和脚本，因为这些只是方法在特定内容上的实例。"
+        },
+        "dependencies": [
+          "Python >= 3.8 用于运行脚本",
+          "resources 下的细则文件需要按需可读"
+        ],
+        "missing": [
+          "Context coverage A: 14 omitted text files, 0 unparsed files, 0 excluded entries.",
+          "Context references A: 3 unresolved literal references in selected files; inspect the reference inventory, do not assume dependency closure."
+        ],
+        "coverage": "partial"
+      },
+      {
+        "parent": "B",
+        "capabilities": [
+          {
+            "claim": "提供6类信号分级，明确只有VERIFIED和AUDITED能影响繁殖权。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "start_line": 64,
+                "end_line": 71,
+                "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+              }
+            ]
+          },
+          {
+            "claim": "权重从数据涌现，而不是预设社交行为重要性。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "start_line": 33,
+                "end_line": 35,
+                "quote": "我们不预设哪种社交行为重要。\n让数据自己回答：哪种行为最能在事后预测\"真的有人装\"？\n谁能预测，谁就获得权重。",
+                "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+              }
+            ]
+          },
+          {
+            "claim": "用对数边际递减防止刷量行为压过真实安装。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "start_line": 78,
+                "end_line": 98,
+                "quote": "def _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))",
+                "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+              }
+            ]
+          },
+          {
+            "claim": "三条零成本规则在结构上防止自己人刷数据。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "start_line": 102,
+                "end_line": 108,
+                "quote": "这三条都是**结构上不可能漏判**的：\n\n| 规则 | 触发条件 | 一票否决 |\n|---|---|---|\n| **规则①** 本终端自己跑自己 | `terminal_id == owner == 这次执行` | 不算信号（权重 0）|\n| **规则②** 同 owner 多台机器 | 同一 owner 已有 VERIFIED | 不算\"新独立用户\" |\n| **规则③** 这台机器已经装过 | `installed[]` 里有这个包 | 不算信号 |",
+                "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+              }
+            ]
+          },
+          {
+            "claim": "明确区分“变了”和“变好了”，只有输出SCORE才能判定变好。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "start_line": 171,
+                "end_line": 173,
+                "quote": "**`新模型一定更好` 这个假设通常对，但它是个假设**。\n\n如果包没在 verify 里输出 `SCORE: x` 这样的分数，平台**只能说\"变了\"**——不能说\"变好了\"。",
+                "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+              }
+            ]
+          },
+          {
+            "claim": "明确了当前实现的已知残留，如AUDITED抽查机制未实现。",
+            "basis": "observed",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "start_line": 183,
+                "end_line": 187,
+                "quote": "### ⚠️ 已知残留\n\n- 包**自报** `SCORE:` 不可信——审核可以造高分。\n- `AUDITED` 需要抽查机制（v0.5 计划）\n- `owner` 自报值未做账号认证（这是大坑，靠修账号登录修）",
+                "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+              }
+            ]
+          }
+        ],
+        "retention": {
+          "keep": [
+            "6类信号分级表及VERIFIED/AUDITED的繁殖权判定",
+            "权重涌现机制：从数据推导权重而非预设",
+            "对数边际递减抑制刷量",
+            "三条零成本防刷规则",
+            "SCORE输出的“变了vs变好了”判定原则"
+          ],
+          "discard": [
+            "Python代码示例的具体实现细节",
+            "lightpack项目实测数据作为硬性断言",
+            "AUDITED抽查机制的未实现承诺",
+            "owner账号认证问题的具体修复方案",
+            "与文本润色无关的排行榜/社交信号场景"
+          ],
+          "reason": "保留B能提供防刷和权重验证的能力，丢弃具体实现和场景绑定内容，以便与其他技能融合或迁移到新场景。"
+        },
+        "dependencies": [],
+        "missing": [
+          "Context coverage B: 1 omitted text files, 1 unparsed files, 0 excluded entries."
+        ],
+        "coverage": "partial"
+      }
+    ],
+    "candidates": [
+      {
+        "orientation": "A",
+        "direction_id": "c1",
+        "relationship": "derived_from_parents",
+        "disposition": "blocked",
+        "expected_outcome": {
+          "outcome_class": "needs_ai_fill",
+          "basis": "A 的质控闭环与 B 的 VERIFIED 分层都要求可追溯的验证证据，但 B 缺少对文本润色场景的验证映射，缺失部分规则源与脚本无法静态确认，需要额外材料才能证明价值。"
+        },
+        "gaps_to_fill": [
+          "B 的六类信号分级（SELF_TEST/SAME_OWNER/REPEAT/UNVERIFIED/VERIFIED/AUDITED）尚未映射到 A 的诊断-改写-质检流水线中的证据类型。",
+          "A 中未读取的 14 个文件（包括 scripts/detect.py、scripts/rules.py、resources/zh_rules.json 等）可能包含与 B 验证层级兼容的证据采集细节，当前无法确认。",
+          "需要定义 VERIFIED 在润色任务中的等价物：是脚本取证加七维定论，还是需要外部审查者的抽查？"
+        ],
+        "title": "润色交付的防刷验证分层",
+        "problem": "面向文本润色交付场景的防刷与审计：在去 AI 味流程中，如何把每一次改写、每一项质检从标称结果变成可验证的证据，防止用脚本计数或形容词冒充通过？",
+        "contribution_a": {
+          "kind": "way_of_working",
+          "mechanism": "借 A 的四步质控闭环与诊断-改写一一对应的思想：先取真实证据，再做最小编辑，最后用四层清单逐项验收。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 253,
+              "end_line": 269,
+              "quote": "**1.4 AI 痕迹检测**：\n\n\n\n- **第一步 脚本取证**：执行 `python scripts/detect.py <文件路径> --json`（省略路径则从 stdin 读），解析 `categories`（16 类词/句式计数）、`punctuation`（4 项标点）、`word_count`、`ai_probability`、`ai_level`。\n\n- **第二步 七维定论**：脚本只给词/句式计数，测不出结构与内容维度；D1–D7 必须逐项定论（**禁止仅给综合评分**），表与「脚本 ↔ 维度映射」见 `resources/diagnosis.md`。输出格式 `D{n}: [x]/[!] — 证据：xxx`，附风险定级（低/中/高）与改写方向。\n\n\n\n**三条硬约束**：\n\n\n\n- **证据门槛**：本步诊断输出（脚本 JSON 或 7 维度逐项）是进入步骤2 的唯一入场券。没跑检测、或全 `[x]` 却凭「读着像 AI」就动手改，都算未取证动手，退回本步。\n\n- **诊断-改写一一对应**：终稿要能逐维回标——命中的维度改了哪里、未命中的维度一处没动；出现「诊断没报、改写里却动了」的维度，退回补诊断或撤回该处改动。",
+              "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+            },
+            {
+              "parent": "A",
+              "path": "resources/qa-delivery.md",
+              "start_line": 9,
+              "end_line": 68,
+              "quote": "## 3.1 质检清单（逐条执行，任一条 `[!]` 即回步骤2修复）\n\n\n\n**第一层：用词层（AI 词汇清零）**\n\n\n\n- [ ] 段落开头无\"然而/因此/此外/综上/值得注意的是\"\n\n- [ ] 全文无\"不仅…而且…\"\"不是…而是…\"对称关联词\n\n- [ ] 无 Markdown 加粗（专有名词除外）\n\n- [ ] 无 zh_rules.json 禁用词命中\n\n\n\n**第二层：句式层（结构去 AI 化）**\n\n\n\n- [ ] 单句 <= 35 字（超且中间无逗号 -> `[!]`）\n\n- [ ] 连续两句不以相同字词开头\n\n- [ ] 短句（<=20 字）占比 >= 30%\n\n- [ ] 连续 3 句长度不完全相同\n\n\n\n**第三层：内容层（人味注入）**\n\n\n\n- [ ] 至少 1 处第一人称视角（非模板化）\n\n- [ ] 至少 1 处主观感受或不确定表达\n\n- [ ] 至少 1 处口语化表达\n\n- [ ] 结尾无总结/升华/展望/呼吁\n\n\n\n**第四层：可量化终审**\n\n\n\n- [ ] 连接词密度 <= 3 次/千字\n\n- [ ] 抽象词命中 <= 2 个\n\n- [ ] 段落均质度（最长段/最短段）>= 2\n\n- [ ] 事实锚点 >= 1 处\n\n- [ ] 未改断言：术语/数据/品牌名/引用与原文逐字一致（改前先把这些抄成核对清单）\n",
+              "sha256": "dd8076840d0472f800c28a6b383317aba250e8d5fcf3a43e3f42d3284b5068cb"
+            }
+          ]
+        },
+        "contribution_b": {
+          "kind": "capability",
+          "mechanism": "借 B 的信号分级框架：用 UNVERIFIED/VERIFIED 把‘跑了但没真验证’与‘真装到机器上跑通’区分开，只承认通过验证的证据。",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 64,
+              "end_line": 71,
+              "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+              "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+            }
+          ]
+        },
+        "new_mechanism": "把 A 的质检项从‘勾选通过’改成 B 的三态证据状态：UNVERIFIED（仅有脚本输出或人工描述）、VERIFIED（诊断数值与未改断言可复算、可回标）、AUDITED（外部抽查）。每个质检项必须携带证据指纹，未验证的项不能计入交付完成度。",
+        "workflow": [
+          "对输入文本执行 A 的检测诊断，得到脚本 JSON 与七维定论。",
+          "将每个诊断维度与质检项映射到 B 的证据状态：仅脚本输出标 UNVERIFIED；有逐维回标与数值标 VERIFIED；抽查后标 AUDITED。",
+          "在改写与修复循环中，只有 VERIFIED 以上的证据才允许进入交付；UNVERIFIED 项必须补充人工复核。",
+          "交付前生成带证据指纹的验证报告，列出每项状态与对应文件哈希或可复算数值。"
+        ],
+        "artifacts": [
+          {
+            "path": "verification_status_mapping.md",
+            "purpose": "定义 A 的诊断维度与质检项如何映射到 B 的 UNVERIFIED/VERIFIED/AUDITED 证据状态。"
+          },
+          {
+            "path": "delivery_evidence_checklist.md",
+            "purpose": "交付前的审计清单，逐项标注证据状态，禁止 UNVERIFIED 项冒充通过。"
+          }
+        ],
+        "blockers": [
+          "A 的 14 个未读取文件可能包含与证据采集直接相关的脚本与规则，缺少它们无法确认映射是否完整。",
+          "B 的 SELF_TEST/SAME_OWNER/REPEAT 是针对安装场景的防刷规则，尚未有证据表明这些概念可无损迁移到文本润色场景。"
+        ],
+        "rationale": "采用规则建议的 c1 落点：B 的 UNVERIFIED/VERIFIED 检查轴碰上了 A 的约束与交付步骤。把 B 的验证状态作为 A 交付报告的审计框架，既不改变 A 的润色方法，也避免 B 的防刷算法被直接搬用。受缺失文件限制，当前只能提出需要补充材料的验证分层草案。",
+        "ablation_checks": [
+          {
+            "removed_parent": "A",
+            "task": "检验一个文本润色交付是否满足证据门槛。",
+            "expected_loss": "失去诊断-改写-质检的完整闭环与逐维回标要求，无法判断改写是否只动了命中的 AI 味特征，也无法进行未改断言的验收。"
+          },
+          {
+            "removed_parent": "B",
+            "task": "检验交付物是否具备可审计的证据状态。",
+            "expected_loss": "失去 UNVERIFIED/VERIFIED/AUDITED 的分层，交付报告会退化为只有勾选清单和形容词，无法区分‘跑了’与‘真验证’。"
+          }
+        ],
+        "evaluation": [
+          {
+            "task": "对给定文本执行去 AI 味流程并输出交付报告，报告须包含证据状态列。",
+            "baselines": [
+              "A_only",
+              "B_only",
+              "concatenation",
+              "fusion",
+              "model_only"
+            ],
+            "success_criterion": "交付报告中的每一项质检均有明确状态；凡标为 VERIFIED 的项必须能提供可复算证据（数值或哈希），且未改断言与原文一致；UNVERIFIED 项被明确标注为不通过。在 A_only 下报告没有证据状态列；在模型仅给出润色文本而无需验证框架时无法区分真假验证。"
+          }
+        ]
+      },
+      {
+        "orientation": "B",
+        "direction_id": "c1",
+        "relationship": "novel_extension",
+        "disposition": "blocked",
+        "expected_outcome": {
+          "outcome_class": "needs_ai_fill",
+          "basis": "以 B 的防刷验证为核心，借用 A 的路由与证据门槛的 way_of_working 来强化信号分级的过程治理；但 B 的 SKILL.md 中 references/ 与 tests/ 目录未随包提供，且 icon.svg 未读取，无法从现有材料验证代码可运行或攻击场景真实存在。需要补写缺失的实现与测试后才能判定是否 beats_B。"
+        },
+        "gaps_to_fill": [
+          "references/ 实现代码未提供，需要补充 signal_book.py、weight_emergence.py 等的可运行实现，才能验证防刷规则与权重涌现机制真实可用。",
+          "tests/test_signals.py 未提供，30 个攻击场景的断言无法核验，需要补充测试并实际运行通过。",
+          "B 的 SKILL.md 声称 2026-09-18 lightpack 项目实测 30/30 全过，但仅有声明，缺少可复现的测试记录，需要补充证据。"
+        ],
+        "title": "信号防刷的过程可审计改写",
+        "problem": "在将 B 的防刷打分机制嵌入轻量交付流程时，需要回答一个问题：如何证明一次改写交付不是“自己跑自己”或“重复刷数”，并且能追溯每一步的证据，而不是只给一个总分。B 本身只给出六类信号分级和三条零成本规则，缺少把防刷信号转换成可审计执行步骤的过程框架；A 提供了按步加载、未读即失效的治理方式，但其领域是文本润色，不能直接搬用其具体检测规则。",
+        "contribution_a": {
+          "kind": "way_of_working",
+          "mechanism": "借用 A 的“路由引擎 + 证据门槛”做法：把 B 的六类信号分级与三条零成本规则拆成按顺序执行的检查步骤，每一步必须显式读取并报告该步规则已读，未读则这一步不生效；每个步骤必须给出实际命中的证据（如终端 ID、owner、安装记录），而不是只输出一个分级标签。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "README.md",
+              "start_line": 21,
+              "end_line": 21,
+              "quote": "- **骨架 + 双引擎**：细则下沉到 `resources/`，靠**路由引擎**（按步读哪个文件，**未读＝该步未生效**）与**意识引擎**（触发信号 → 必须想起的判据）+ 漏读自查，保证不断层",
+              "sha256": "215d14956360fc83ad640a926668cff9a51246ca83825233310da84f1d6cef58"
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 267,
+              "end_line": 267,
+              "quote": "- **证据门槛**：本步诊断输出（脚本 JSON 或 7 维度逐项）是进入步骤2 的唯一入场券。没跑检测、或全 `[x]` 却凭「读着像 AI」就动手改，都算未取证动手，退回本步。",
+              "sha256": "dc9e945265b0bc41e04d8f8556557b68074ccd6f6b94e45a04d66c0bedc1ffa8"
+            }
+          ]
+        },
+        "contribution_b": {
+          "kind": "capability",
+          "mechanism": "直接采用 B 的六类信号分级（SELF_TEST / SAME_OWNER / REPEAT / UNVERIFIED / VERIFIED / AUDITED）与三条零成本规则（本终端自己跑自己、同 owner 多台机器、这台机器已经装过），以及“判定与落盘拆开”的防重复算分机制，作为被治理的对象。",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 64,
+              "end_line": 71,
+              "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+              "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 110,
+              "end_line": 110,
+              "quote": "**判定与落盘必须拆开**—— 否则重启后会重复算分（2026-09-18 真踩过）。",
+              "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+            }
+          ]
+        },
+        "new_mechanism": "把 A 的“按步读取 + 每步给证据”的治理方式嵌入 B 的信号分级流程中：新增一个可执行的核查清单，每一步都要求输出该步命中的信号证据（如 terminal_id、owner、installed 记录）以及置信状态，最后才能汇总成分级结果；如果某步缺少证据，则标记为 UNVERIFIED 并阻止进入 VERIFIED，而不是跳过。",
+        "workflow": [
+          "读取 B 的 SKILL.md，提取六类信号分级和三条零成本规则，形成核查步骤清单",
+          "借用 A 的路由引擎：定义每一步必读的规则文件（当前仅 SKILL.md），并确认已读，未读则不生效",
+          "对每一次安装记录，按顺序执行三条零成本规则：先查 terminal_id == owner，再查同 owner 已有 VERIFIED，最后查 installed[] 是否包含该包",
+          "每一步必须输出实际命中的字段和判定结果（例如：terminal_id=term_abc、owner=u_xyz、is_self_test=True），不能只给结论",
+          "判定与落盘拆开：先完成所有规则判定，再统一写入 signals.json，避免重启重复算分",
+          "汇总时生成可追溯报告：每个包的分级以及每步的判定证据",
+          "若某步缺证据或无法判定，则明确标记 UNVERIFIED 并阻止进入 VERIFIED"
+        ],
+        "artifacts": [
+          {
+            "path": "signal_audit_checklist.md",
+            "purpose": "定义按步骤执行的防刷信号核查清单，每一步包含必读规则、判定证据模板和判定状态"
+          },
+          {
+            "path": "signal_audit_report.py",
+            "purpose": "生成一份可追溯的防刷核查报告，输出每步判定证据和最终分级，而不是只给一个总分"
+          }
+        ],
+        "blockers": [
+          "B 的 SKILL.md 中引用的 references/ 目录和 tests/test_signals.py 未提供，无法验证信号分级和权重涌现的实现真实存在",
+          "icon.svg 文件未读取，可能包含额外的说明或模板，但已排除在本次分析之外",
+          "30 个攻击场景的断言仅有声明，缺少可复现的测试记录"
+        ],
+        "rationale": "direction_id=c1 是本地碰撞落点，它指向 A 的约束条目（骨架+双引擎）与 B 的 UNVERIFIED 检查之间的缺口。采用 B 的主体能力（六类信号分级与防刷规则），把 A 的治理方式作为过程框架来强化每一步的证据核验。这比机械拼接更有意义：不是把润色检查清单硬套在信号分级上，而是借用其“未读即失效”和“每步给证据”的思路来防止防刷规则被跳步。该候选是 B 导向的扩展，而不是 A、B 双领域融合；因为缺少实现代码和测试证据，无法承诺它能 beats_B。",
+        "ablation_checks": [
+          {
+            "removed_parent": "A",
+            "task": "去掉 A 之后，核查流程不会再有显式的步骤读取门槛和每步证据输出，容易出现直接凭分级标签跳过规则，导致 SELF_TEST 或 SAME_OWNER 被误判为 VERIFIED。",
+            "expected_loss": "失去按步加载与证据门槛的治理方式，防刷核查退化为直接打标签，无法追溯每一步的判定依据。"
+          },
+          {
+            "removed_parent": "B",
+            "task": "去掉 B 之后，就只剩下 A 的路由与证据门槛框架，没有六类信号分级和三条零成本规则供治理，整个信号防刷问题失去具体对象。",
+            "expected_loss": "失去防刷信号分级与零成本规则的全部能力，核查流程变得空洞，没有可执行的判定内容。"
+          }
+        ],
+        "evaluation": [
+          {
+            "task": "对一组模拟安装记录（包含自己跑自己、同 owner 多台机器、重复安装、真实验证等场景）进行分类，要求每一步都给出判定证据。",
+            "baselines": [
+              "A_only",
+              "B_only",
+              "concatenation",
+              "fusion",
+              "model_only"
+            ],
+            "success_criterion": "在 B_only 基础上，新增的可审计流程能够正确标记所有 SELF_TEST / SAME_OWNER / REPEAT 为 0 分，且每一步都输出实际判定的字段；若证据缺失则自动降级为 UNVERIFIED。与 fusion 相比，本候选应比简单把 A 的润色清单直接套在信号分级上更精准，不会把“未改断言”等无关检查混入防刷流程。"
+          }
+        ]
+      },
+      {
+        "orientation": "C",
+        "direction_id": "independent",
+        "relationship": "independent_new_skill",
+        "disposition": "hypothesis",
+        "expected_outcome": {
+          "outcome_class": "independent_usable",
+          "basis": "该候选不借用 A 或 B 的任何领域能力，只把两者共同的『证据优先』工作方式带到一个新场景：为独立开发者做变更记录的诚实性审查。它既不是文本润色，也不是信号防刷，而是一个新的、可单独使用的流程审查技能。"
+        },
+        "gaps_to_fill": [],
+        "title": "发布说明的诚实性审查",
+        "problem": "独立开发者发布产品或模型更新时，常常写下 '新版本更好' 之类的未验证声明，或描述变更时含糊其辞。这类发布说明缺少可核对的证据，读者无法判断到底是变好了还是只是变了。需要一种轻量的审查流程，帮助作者或审阅者识别未经证实的断言，并把它们改成可验证的表述。",
+        "contribution_a": {
+          "kind": "not_used",
+          "mechanism": "不借用 A 的润色、改写或 AI 痕迹检测能力。",
+          "evidence": []
+        },
+        "contribution_b": {
+          "kind": "not_used",
+          "mechanism": "不借用 B 的信号分级、权重计算或防刷能力。",
+          "evidence": []
+        },
+        "new_mechanism": "建立一个纯流程性质的审查骨架：把发布说明分解为声明清单，对每一条声明执行『是否可验证』的分诊。借鉴 A 的『判不出就说判不出』和 B 的『不假装变好』这两个工作态度，但不移植它们的领域判据。审查输出只标注每条声明属于已验证、未验证还是不可验证，不给出任何领域评分。",
+        "workflow": [
+          "读取发布说明或变更日志全文。",
+          "把文本按段落或条目分解为候选声明，例如 '性能提升 20%'、'更稳定'、'解决了偶发崩溃'。",
+          "对每条声明逐一检查是否包含可验证的具体事实：有数据、有复现步骤、有环境信息、有对比基线。",
+          "若声明是笼统结论或价值判断，例如 '更好'、'更强'、'更自然'，将其标记为未验证，并要求改成可验证表述或注明假设。",
+          "列出所有无法在当前材料中验证的项目，明确写出原因，不硬凑结论。",
+          "输出一份审查报告，包含逐条声明表格和总体说明，说明哪些已验证、哪些待验证、哪些无法验证。"
+        ],
+        "artifacts": [
+          {
+            "path": "release_claim_review.md",
+            "purpose": "面向发布说明作者和审阅者的审查指南，定义声明分诊、证据要求和失败处理。"
+          },
+          {
+            "path": "claim_checklist.md",
+            "purpose": "逐条检查清单，用于在发布前逐项核对每条声明的可验证性。"
+          }
+        ],
+        "blockers": [],
+        "rationale": "根据格式约束，orientation C 使用 direction_id 'independent'。本地规则建议仅有 A 取向的 dir-c4b7304aa0b9172c 和 C 取向的 dir-80955a1505737f7e，但本候选作为真正的独立场景不沿用任何已锚定方向，而是在两个母包共享的结构轴——checks 与 conditions——上找到一个全新的落点。它不从 A 借用润色能力，也不从 B 借用防刷算法，因此被判为 independent_new_skill，且依据规则不得引用父级 evidence。",
+        "ablation_checks": [],
+        "evaluation": [
+          {
+            "task": "向候选技能提供若干条真实发布说明，要求输出逐条声明审查结果。",
+            "baselines": [
+              "C_only"
+            ],
+            "success_criterion": "审查结果能把每一条声明正确标记为已验证、未验证或不可验证，且对未验证项给出明确的改写建议；不应出现对 '更好' 这类断言直接放行或标成已验证的情况。"
+          }
+        ]
+      }
+    ],
+    "direction_reviews": [
+      {
+        "direction_id": "dir-c4b7304aa0b9172c",
+        "decision": "adapt",
+        "reason": "建议把 B 的 verify 思想映射到 A 的文本生成修订循环，但 B 的 verify 是安装验证而非文本评价，直接映射会变成通用评分。真实可用的桥是 A 已有的证据门槛与四层质检：若方向 A 想融合，应把 B 的 VERIFIED 语义收缩为「文本修改必须留下证据值并重跑质检」，而不是引入安装态或哈希。由于证据来源只有双方 SKILL.md 且 B 的 verify 未在 A 场景运行，暂按 adapt 处理，并明确该方向为假设。"
+      },
+      {
+        "direction_id": "dir-80955a1505737f7e",
+        "decision": "adapt",
+        "reason": "跨域方式碰撞有落点：可借 A 的「证据化执行与未改断言」方式，借 B 的「判定与落盘拆开、不把未验证当结论」方式，做成一个带来源声明的内容校对与变更审计流程。这不是把 B 的能力搬进 A，而是搬它的工作结构；因此作为 C 方向可行，但需先补清来源权威性与失败处理，不能假设知识文件等于正确。"
+      }
+    ]
+  },
+  "split_probe": {
+    "ok": true,
+    "segment": "profiles:A",
+    "issues": [],
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "elapsed_seconds": 12.1
+  }
+}

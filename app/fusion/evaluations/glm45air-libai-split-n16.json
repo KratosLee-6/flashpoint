@@ -1,0 +1,374 @@
+{
+  "when": "2026-10-09 23:33",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "thinking": "disabled",
+  "rounds": 16,
+  "split_segments": true,
+  "segment_retries": 3,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "accepted",
+      "elapsed": 131.984,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 1
+        }
+      ],
+      "retries": 1
+    },
+    {
+      "round": 2,
+      "outcome": "accepted",
+      "elapsed": 172.915,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 3
+    },
+    {
+      "round": 3,
+      "outcome": "accepted",
+      "elapsed": 123.603,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 2
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 1
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 4,
+      "outcome": "accepted",
+      "elapsed": 108.741,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 1
+        }
+      ],
+      "retries": 1
+    },
+    {
+      "round": 5,
+      "outcome": "accepted",
+      "elapsed": 148.766,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 3
+    },
+    {
+      "round": 6,
+      "outcome": "accepted",
+      "elapsed": 129.408,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 7,
+      "outcome": "accepted",
+      "elapsed": 198.519,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 4
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 5
+    },
+    {
+      "round": 8,
+      "outcome": "accepted",
+      "elapsed": 163.498,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 3
+    },
+    {
+      "round": 9,
+      "outcome": "accepted",
+      "elapsed": 120.023,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 2
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "direction_reviews:all",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 10,
+      "outcome": "other",
+      "elapsed": 0.5,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：余额不足或无可用资源包,请充值。（HTTP 429，不会自动重试）"
+    },
+    {
+      "round": 11,
+      "outcome": "other",
+      "elapsed": 0.5,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：余额不足或无可用资源包,请充值。（HTTP 429，不会自动重试）"
+    },
+    {
+      "round": 12,
+      "outcome": "other",
+      "elapsed": 0.6,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：余额不足或无可用资源包,请充值。（HTTP 429，不会自动重试）"
+    },
+    {
+      "round": 13,
+      "outcome": "other",
+      "elapsed": 0.5,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：余额不足或无可用资源包,请充值。（HTTP 429，不会自动重试）"
+    },
+    {
+      "round": 14,
+      "outcome": "other",
+      "elapsed": 0.5,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：余额不足或无可用资源包,请充值。（HTTP 429，不会自动重试）"
+    },
+    {
+      "round": 15,
+      "outcome": "other",
+      "elapsed": 0.6,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：余额不足或无可用资源包,请充值。（HTTP 429，不会自动重试）"
+    },
+    {
+      "round": 16,
+      "outcome": "other",
+      "elapsed": 0.5,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：余额不足或无可用资源包,请充值。（HTTP 429，不会自动重试）"
+    }
+  ]
+}

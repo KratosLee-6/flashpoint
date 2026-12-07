@@ -1,0 +1,114 @@
+{
+  "when": "2026-10-06",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "count_brief": "on",
+  "rounds": 12,
+  "note": "存的是 unfence 之后、任何修复之前的原始正文。目的是查清 Duplicate JSON key 里两个值是否逐字节相同。",
+  "records": [
+    {
+      "round": 1,
+      "elapsed": 137.0,
+      "chars": 28272,
+      "finish": "stop",
+      "file": "deep-cb-r01.full.txt",
+      "strict_json": false,
+      "json_error": "Invalid control character at: line 1 column 17483 (char 17482)"
+    },
+    {
+      "round": 2,
+      "elapsed": 185.9,
+      "chars": 33895,
+      "finish": "stop",
+      "file": "deep-cb-r02.full.txt",
+      "strict_json": false,
+      "json_error": "Expecting property name enclosed in double quotes: line 1 column 28212 (char 28211)"
+    },
+    {
+      "round": 3,
+      "elapsed": 151.0,
+      "chars": 26273,
+      "finish": "stop",
+      "file": "deep-cb-r03.full.txt",
+      "strict_json": true
+    },
+    {
+      "round": 4,
+      "elapsed": 175.7,
+      "chars": 31106,
+      "finish": "stop",
+      "file": "deep-cb-r04.full.txt",
+      "strict_json": true
+    },
+    {
+      "round": 5,
+      "elapsed": 187.5,
+      "chars": 40621,
+      "finish": "stop",
+      "file": "deep-cb-r05.full.txt",
+      "strict_json": false,
+      "json_error": "Invalid \\escape: line 489 column 62 (char 25150)"
+    },
+    {
+      "round": 6,
+      "elapsed": 235.1,
+      "chars": 47588,
+      "finish": "stop",
+      "file": "deep-cb-r06.full.txt",
+      "strict_json": true
+    },
+    {
+      "round": 7,
+      "elapsed": 155.8,
+      "chars": 25589,
+      "finish": "stop",
+      "file": "deep-cb-r07.full.txt",
+      "strict_json": false,
+      "json_error": "Extra data: line 1 column 15751 (char 15750)"
+    },
+    {
+      "round": 8,
+      "elapsed": 192.6,
+      "chars": 30205,
+      "finish": "stop",
+      "file": "deep-cb-r08.full.txt",
+      "strict_json": false,
+      "json_error": "Expecting ',' delimiter: line 1 column 15829 (char 15828)"
+    },
+    {
+      "round": 9,
+      "elapsed": 179.1,
+      "chars": 30618,
+      "finish": "stop",
+      "file": "deep-cb-r09.full.txt",
+      "strict_json": false,
+      "json_error": "Expecting property name enclosed in double quotes: line 1 column 20848 (char 20847)"
+    },
+    {
+      "round": 10,
+      "elapsed": 159.6,
+      "chars": 26307,
+      "finish": "stop",
+      "file": "deep-cb-r10.full.txt",
+      "strict_json": true
+    },
+    {
+      "round": 11,
+      "elapsed": 232.3,
+      "chars": 39372,
+      "finish": "stop",
+      "file": "deep-cb-r11.full.txt",
+      "strict_json": false,
+      "json_error": "Extra data: line 1 column 30448 (char 30447)"
+    },
+    {
+      "round": 12,
+      "elapsed": 191.9,
+      "chars": 36725,
+      "finish": "stop",
+      "file": "deep-cb-r12.full.txt",
+      "strict_json": false,
+      "json_error": "Invalid \\escape: line 1 column 12095 (char 12094)"
+    }
+  ]
+}

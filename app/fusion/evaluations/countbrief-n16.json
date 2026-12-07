@@ -1,0 +1,131 @@
+{
+  "when": "2026-10-04",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "max_completion_tokens": 32768,
+  "with_skeleton": "on",
+  "count_brief": "on",
+  "all_fixes_in_place": [
+    "skeleton_wired",
+    "json_repair",
+    "unfence",
+    "quote_escape_prompt_invariant",
+    "relocation_mark_stripped"
+  ],
+  "note": "分类口径见本文件模块 docstring；json_syntax 与 json_strict 必须分开",
+  "rounds": 16,
+  "distribution": {
+    "json_strict": 4,
+    "json_syntax": 8,
+    "shape": 4
+  },
+  "records": [
+    {
+      "round": 1,
+      "outcome": "json_strict",
+      "elapsed": 173.1,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 2,
+      "outcome": "json_syntax",
+      "elapsed": 166.5,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 16102 列，字符 16101）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 3,
+      "outcome": "json_strict",
+      "elapsed": 156.2,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 4,
+      "outcome": "json_syntax",
+      "elapsed": 209.7,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Extra data（第 1 行第 12175 列，字符 12174）。（完整性：trailing_junk；json 判定：Extra data）"
+    },
+    {
+      "round": 5,
+      "outcome": "shape",
+      "elapsed": 140.8,
+      "detail": "FusionError: Invalid choice at result.candidates[1].expected_outcome.outcome_class（引用重锚定：修正 17 处，未能重锚 5 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='def scan(code: str, declared: set) -> list[Finding]:\\n    findings = []\\n    findings += regex_extract(code)        # 兜底（看'）；A/SKILL.md（avg=0.0 quote='### ⚠️ 两引擎必须并存\\n\\n- regex 看**直观动作**（一眼能扫出来的不变量）\\n- AST 看**真实动作**（消除\"rb\"当路径这种误报）\\n- diff 阶段暴露\"regex 漏、AST 中\"的能力缺口'）；A/SKILL.md（avg=0.0 quote='def scan(code: str, declare"
+    },
+    {
+      "round": 6,
+      "outcome": "json_strict",
+      "elapsed": 217.9,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 7,
+      "outcome": "json_syntax",
+      "elapsed": 191.7,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 26638 列，字符 26637）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 8,
+      "outcome": "json_syntax",
+      "elapsed": 182.6,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 22165 列，字符 22164）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    },
+    {
+      "round": 9,
+      "outcome": "shape",
+      "elapsed": 142.2,
+      "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 8 处，未能重锚 3 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.759 quote='class ReplayCache:\\n    def __init__(self, ttl_sec=60):\\n        self.seen = defaultdict(set)\\n        self.ttl = ttl_sec\\n\\n'）；B/SKILL.md（avg=0.793 quote='class ReplayCache:\\n    def is_fresh(self, tid: str, nonce: str) -> bool:\\n        now = time.time()\\n        self.seen[tid'）；B/SKILL.md（avg=0.51 quote='class ReplayCache:\\n    def i"
+    },
+    {
+      "round": 10,
+      "outcome": "json_syntax",
+      "elapsed": 159.0,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 10588 列，字符 10587）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    },
+    {
+      "round": 11,
+      "outcome": "json_strict",
+      "elapsed": 181.5,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 12,
+      "outcome": "shape",
+      "elapsed": 142.3,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[0].capabilities[0].evidence[0]）：缺少 ['parent']；多出 无。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 13,
+      "outcome": "json_syntax",
+      "elapsed": 154.2,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Extra data（第 1 行第 22593 列，字符 22592）。（完整性：trailing_junk；json 判定：Extra data）"
+    },
+    {
+      "round": 14,
+      "outcome": "json_syntax",
+      "elapsed": 205.3,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 19098 列，字符 19097）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 15,
+      "outcome": "shape",
+      "elapsed": 146.3,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 22 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='def scan(code: str, declared: set) -> list[Finding]:\\n    findings = []\\n    findings += regex_extract(code)        # 兜底（看'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 16,
+      "outcome": "json_syntax",
+      "elapsed": 161.8,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 9628 列，字符 9627）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    }
+  ],
+  "provenance": {
+    "generated_at": "2026-10-06T11:08:13+00:00",
+    "git_commit": "baf0e54",
+    "git_dirty": true,
+    "algorithm_fingerprint": "fc5c4ba0466369ad"
+  }
+}

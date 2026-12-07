@@ -1,0 +1,899 @@
+{
+  "when": "2026-10-07 16:14",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "outline-writer",
+  "b": "device-key-attestation",
+  "goal": "把设备密钥证明里逐条核验的纪律，用到写作提纲的事实核查上",
+  "rounds": 2,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 82.5,
+      "detail": "FusionError: A blocked source direction cannot become an unblocked candidate（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 2,
+      "outcome": "accepted",
+      "elapsed": 104.224,
+      "segments": {
+        "mode": "split_segments",
+        "segment_retries": 3,
+        "measure_all": true,
+        "blocks": [
+          {
+            "tag": "profiles:A",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "profiles:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 4,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "direction_reviews:all",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false
+          },
+          {
+            "tag": "candidates:A",
+            "attempts": 2,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 4,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 3,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:C",
+            "attempts": 2,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 3,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          }
+        ],
+        "calls": 8,
+        "retries": 2
+      },
+      "reanchor": {
+        "applied": true,
+        "fixed": 0,
+        "relocation_marks_removed": 0,
+        "rejected": []
+      },
+      "spark": {
+        "version": "spark-read-v2",
+        "classes": {
+          "beats_A": "比 A 好",
+          "beats_B": "比 B 好",
+          "independent_usable": "与 A、B 无关但可用",
+          "beats_both": "比 A 和 B 都好",
+          "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+        },
+        "claimed_classes": [
+          "needs_ai_fill"
+        ],
+        "claimed_class_labels": [
+          "不可用，有缺失，需要 AI 补足"
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "title": "证据驱动提纲验证器",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "需要AI填充来完善证据驱动提纲与设备密钥验证的融合机制，特别是如何将设备密钥验证的严格纪律应用到写作提纲的事实核查中。",
+            "gaps_to_fill": [
+              "需要设计如何将设备密钥验证中的逐条核验纪律应用到写作提纲的事实核查中",
+              "需要定义证据验证的流程和标准，确保提纲中的每个事实都有可追溯的证据来源",
+              "需要设计如何处理待核实信息与已核实信息的分离机制",
+              "需要创建提纲生成与验证的自动化流程"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 3,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "checks",
+                  "steps"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "B",
+            "title": "提纲事实验证系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "需要将设备密钥验证中的严格验证流程映射到写作提纲的事实核查上，但现有材料不足以完成这一映射",
+            "gaps_to_fill": [
+              "需要将设备密钥验证中的防重放机制转化为提纲事实核查的防重复验证机制",
+              "需要将设备密钥验证中的签名验证转化为提纲事实核查的来源验证机制",
+              "需要定义提纲事实核查中的'nonce'等价物，确保每个事实点只被验证一次"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "C",
+            "title": "事实验证系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "基于设备密钥鉴证系统中的验证机制和提纲写作中的事实核查纪律，创建一个独立的验证系统，用于确保写作内容中的每一项事实都有明确的来源和验证状态。",
+            "gaps_to_fill": [
+              "需要将设备密钥鉴证系统中的验证机制（如签名验证、防重放机制）与提纲写作中的事实核查纪律相结合",
+              "需要设计新的数据结构来存储和追踪事实的来源、验证状态和验证历史",
+              "需要实现一个验证引擎，能够对提纲中的每一项事实进行验证，并生成验证报告",
+              "需要处理验证失败的情况，并提供相应的反馈和建议"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.084,
+              "a": {
+                "checkable": 6,
+                "hits": 1,
+                "ratio": 0.167,
+                "note": ""
+              },
+              "b": {
+                "checkable": 5,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          }
+        ],
+        "needs_ai_fill": [
+          "证据驱动提纲验证器",
+          "提纲事实验证系统",
+          "事实验证系统"
+        ],
+        "candidates_with_risks": 2,
+        "capability_linkage": {
+          "checked": true,
+          "shared_axes": [
+            "checks"
+          ],
+          "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+        "verified": false,
+        "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+      },
+      "result": {
+        "profiles": [
+          {
+            "parent": "A",
+            "capabilities": [
+              {
+                "claim": "将证据记录组织成带来源标注的写作提纲",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 3,
+                    "end_line": 3,
+                    "quote": "description: 将 evidence.json 中已核实的事实组织成带来源标注的写作提纲，输出 outline.md。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  },
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 22,
+                    "end_line": 22,
+                    "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  },
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 25,
+                    "end_line": 25,
+                    "quote": "- 在每个论点后标注原始来源及位置。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "只将已核实的记录写成确定性事实",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 17,
+                    "end_line": 17,
+                    "quote": "- 只将 verification 为已核实的记录写成确定性事实。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "信息不足时保留待补充问题，不捏造证据",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 19,
+                    "end_line": 19,
+                    "quote": "- 信息不足时保留待补充问题，不捏造证据。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "将证据记录组织成提纲的能力",
+                "已核实事实与待核实信息的分离处理",
+                "来源标注的保留机制",
+                "提纲层级设计方法"
+              ],
+              "discard": [
+                "设备密钥生成与签名机制",
+                "防重放 nonce 验证",
+                "Windows 文件权限收紧方法",
+                "降级通道处理逻辑"
+              ],
+              "reason": "A 的核心能力是证据驱动的写作提纲生成，包括事实核查和来源标注；B 的核心能力是设备密钥鉴权机制，包括签名验证和防重放。两者在功能上没有直接重叠，但A的证据核查纪律可以借鉴B的严格验证流程。"
+            },
+            "dependencies": [],
+            "missing": [],
+            "coverage": "sufficient_for_proposal"
+          },
+          {
+            "parent": "B",
+            "capabilities": [
+              {
+                "claim": "提供设备密钥对生成与本地保护机制",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 6,
+                    "end_line": 6,
+                    "quote": "summary: 偷到 token 也不能冒充 —— 本地生成 Ed25519 私钥、每请求签名、含降级通道（**并如实告诉用户没保护**）。",
+                    "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                  },
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 61,
+                    "end_line": 76,
+                    "quote": "### ① 私钥只在本机，不传\n\n```\n每次请求：\n    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发\n\n服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）\n```\n\n**私钥永远不出机器**。\n",
+                    "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                  }
+                ]
+              },
+              {
+                "claim": "实现严格的签名验证与防重放机制",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 69,
+                    "end_line": 73,
+                    "quote": "服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）",
+                    "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                  },
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 213,
+                    "end_line": 244,
+                    "quote": "### 3) 服务端校验\n\n```python\ndef verify_proof(pub_hex: str, proof_str: str, method: str, url: str,\n                 cache: ReplayCache) -> tuple[bool, str]:\n    \"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"\n    if not proof_str:\n        return False, \"no proof\"\n\n    # 1. 解析 proof（JSON / DPoP）\n    try:\n        proof = json.loads(proof_str)\n    except: return False, \"bad proof json\"\n\n    # 2. 查公钥\n    pub_bytes = bytes.fromhex(pub_hex)\n    from cryptography.hazmat.primitives.asymmetric import ed25519\n    pub = ed25519.Ed25519PublicKey.from_public_bytes(pub_bytes)\n\n    # 3. 重算签名\n    nonce = proof.get(\"nonce\")\n    sig = bytes.fromhex(proof.get(\"sig\", \"\"))\n    payload = f\"{method}|{url}|{nonce}|{proof.get('body_sha256','')}\"\n    try:\n        pub.verify(sig, payload.encode(\"ascii\"))\n    except: return False, \"signature invalid\"\n\n    # 4. 防重放\n    if not cache.is_fresh(tid, nonce):\n        return False, \"nonce reused\"\n\n    return True, \"ok\"",
+                    "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                  }
+                ]
+              },
+              {
+                "claim": "提供降级通道并如实告知用户保护状态",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。",
+                    "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                  },
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 101,
+                    "end_line": 141,
+                    "quote": "### ③ 降级通道 + 如实告知\n\n```python\ndef load_or_create_key(pem_path: Path) -> tuple[str, str, str]:\n    \"\"\"返回 (私钥, 公钥, 收紧方式)。如失败，给 None + 警告。\"\"\"\n    try:\n        from cryptography.hazmat.primitives.asymmetric import ed25519\n        from cryptography.hazmat.primitives import serialization\n    except ImportError:\n        return (\"\", \"\", \"no-cryptography-lib\")\n\n    if pem_path.exists():\n        pem_bytes = pem_path.read_bytes()\n        priv = serialization.load_pem_private_key(pem_bytes, password=None)\n    else:\n        priv = ed25519.Ed25519PrivateKey.generate()\n        pem_bytes = priv.private_bytes(\n            encoding=serialization.Encoding.PEM,\n            format=serialization.PrivateFormat.PKCS8,\n            encryption_algorithm=serialization.NoEncryption(),\n        )\n        pem_path.write_bytes(pem_bytes)\n    pub = priv.public_key().public_bytes(\n        encoding=serialization.Encoding.Raw,\n        format=serialization.PublicFormat.Raw,\n    )\n    harden = harden_private_key(pem_path)\n    return (pem_bytes.decode(), pub.hex(), harden[\"method\"])\n```\n\n**降级运行时**：\n```\n[!] cryptography 库没装 → 这台终端没有设备签名保护，只有 token\n    想要更强保护：pip install cryptography 然后重启\n\n[!] --no-device-key：用户主动关的，只带 token 不受设备签名保护\n\n[!] Windows 上 chmod 不真限制读取\n    必须用 icacls 收紧\n    收紧结果：<方法名>（实际动作）/ <\"没有收紧\">（如实告知）\n```",
+                    "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                  }
+                ]
+              },
+              {
+                "claim": "实现跨平台文件权限控制",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 77,
+                    "end_line": 99,
+                    "quote": "### ② Windows 上 icacls 收紧\n\n```python\nimport subprocess, platform, os\nfrom pathlib import Path\n\ndef harden_private_key(pem_path: Path) -> dict:\n    \"\"\"收紧私钥文件权限 —— 谁都读得到 = 全部白做。\"\"\"\n    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls\n        r = subprocess.run(\n            [\"icacls\", str(pem_path), \"/inheritance:r\",\n             \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"],\n            capture_output=True, text=True\n        )\n        return {\"method\": \"windows-icacls\", \"ok\": r.returncode == 0}\n    else:\n        os.chmod(pem_path, 0o600)\n        return {\"method\": \"posix-600\", \"ok\": True}\n```\n\n**实测**：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。",
+                    "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "设备密钥对生成机制",
+                "签名验证与防重放机制",
+                "降级通道与用户告知",
+                "跨平台文件权限控制"
+              ],
+              "discard": [
+                "Ed25519 密钥对具体实现",
+                "DPoP 风格签名细节",
+                "Windows icacls 具体命令",
+                "防重放缓存实现"
+              ],
+              "reason": "保留设备密钥鉴权的核心机制和验证流程，舍弃具体实现细节，以便将这些机制适配到事实核查流程中"
+            },
+            "dependencies": [],
+            "missing": [
+              "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+            ],
+            "coverage": "partial"
+          }
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "direction_id": "independent",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "需要AI填充来完善证据驱动提纲与设备密钥验证的融合机制，特别是如何将设备密钥验证的严格纪律应用到写作提纲的事实核查中。"
+            },
+            "gaps_to_fill": [
+              "需要设计如何将设备密钥验证中的逐条核验纪律应用到写作提纲的事实核查中",
+              "需要定义证据验证的流程和标准，确保提纲中的每个事实都有可追溯的证据来源",
+              "需要设计如何处理待核实信息与已核实信息的分离机制",
+              "需要创建提纲生成与验证的自动化流程"
+            ],
+            "title": "证据驱动提纲验证器",
+            "problem": "如何将设备密钥验证中的严格核验纪律应用到写作提纲的事实核查中，确保提纲中的每个事实都有可追溯的证据来源。",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "使用A的提纲生成能力，将evidence.中的已核实事实组织成带来源标注的写作提纲",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 8,
+                  "end_line": 8,
+                  "quote": "这是一份随 App 提供的原创示例 Skill。与 evidence-collector 有同名产物衔接，但仍需检查真实 JSON 字段及核实状态。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 22,
+                  "end_line": 22,
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 32,
+                  "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "way_of_working",
+              "mechanism": "采用B的验证机制，为每个事实生成类似设备密钥验证的签名，确保事实的完整性和来源可追溯",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 65,
+                  "end_line": 67,
+                  "quote": "    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 70,
+                  "end_line": 72,
+                  "quote": "    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 218,
+                  "end_line": 218,
+                  "quote": "\"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个证据签名机制，为提纲中的每个事实生成基于证据内容的唯一签名，确保事实的完整性和来源可追溯。使用类似设备密钥验证的防重放机制，防止事实被篡改或重复使用。",
+            "workflow": [
+              "接收evidence.输入",
+              "分离已核实和待核实记录",
+              "为每个已核实事实生成基于内容+来源的唯一签名",
+              "将带签名的事实组织成提纲结构",
+              "验证提纲中每个事实的签名完整性",
+              "生成outline.md输出，包含事实、来源和签名"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_verifier.py",
+                "purpose": "实现证据验证和签名生成功能"
+              },
+              {
+                "path": "outline_generator.py",
+                "purpose": "生成带签名验证的写作提纲"
+              },
+              {
+                "path": "outline.md",
+                "purpose": "输出的带来源标注和签名的写作提纲"
+              },
+              {
+                "path": "verification_schema.json",
+                "purpose": "定义证据验证的数据结构"
+              }
+            ],
+            "blockers": [
+              "需要设计如何将事实内容转换为可签名的数据结构",
+              "需要创建事实签名的验证机制",
+              "需要处理待核实信息的特殊标记和验证流程",
+              "需要定义提纲生成与验证的完整工作流"
+            ],
+            "rationale": "这个融合方案采用A的提纲生成能力，结合B的验证机制，为每个事实生成类似设备密钥验证的签名，确保提纲中的每个事实都有可追溯的证据来源。由于需要设计新的证据签名机制和验证流程，目前仍需要AI填充来完善具体实现细节。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "生成带来源标注的写作提纲",
+                "expected_loss": "失去提纲生成能力，无法将证据组织成结构化的写作提纲"
+              },
+              {
+                "removed_parent": "B",
+                "task": "验证事实的完整性和来源可追溯",
+                "expected_loss": "失去事实验证机制，无法确保提纲中的每个事实都有可靠的证据来源和防篡改保护"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "生成带来源标注的写作提纲并验证每个事实的完整性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "提纲中的每个事实都能追溯到evidence.中的已核实记录，且每个事实都有防篡改的签名验证"
+              }
+            ]
+          },
+          {
+            "orientation": "B",
+            "direction_id": "dir-7b65e6abc5370cf5",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "需要将设备密钥验证中的严格验证流程映射到写作提纲的事实核查上，但现有材料不足以完成这一映射"
+            },
+            "gaps_to_fill": [
+              "需要将设备密钥验证中的防重放机制转化为提纲事实核查的防重复验证机制",
+              "需要将设备密钥验证中的签名验证转化为提纲事实核查的来源验证机制",
+              "需要定义提纲事实核查中的'nonce'等价物，确保每个事实点只被验证一次"
+            ],
+            "title": "提纲事实验证系统",
+            "problem": "如何将设备密钥验证中的严格验证纪律应用到写作提纲的事实核查上，确保每个事实点都被唯一验证且来源明确",
+            "contribution_a": {
+              "kind": "way_of_working",
+              "mechanism": "采用A的提纲组织方式，将事实按主题分组并保留来源标注",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 22,
+                  "end_line": 26,
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "采用B的防重放和验证机制，确保每个事实点只被验证一次且来源可靠",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 69,
+                  "end_line": 72,
+                  "quote": "服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 213,
+                  "end_line": 218,
+                  "quote": "### 3) 服务端校验\n\n```python\ndef verify_proof(pub_hex: str, proof_str: str, method: str, url: str,\n                 cache: ReplayCache) -> tuple[bool, str]:\n    \"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个事实验证系统，每个事实点分配唯一ID（类似nonce），在验证过程中记录验证状态，防止重复验证，同时确保每个事实点都有明确的来源标记",
+            "workflow": [
+              "读取evidence.文件，解析事实记录",
+              "为每个事实点生成唯一验证ID",
+              "按主题对事实点进行分组",
+              "对每个事实点进行验证，记录验证状态",
+              "生成包含已验证事实和待验证问题的提纲"
+            ],
+            "artifacts": [
+              {
+                "path": "fact_verifier.py",
+                "purpose": "实现事实验证逻辑，包含防重放机制"
+              },
+              {
+                "path": "outline_generator.py",
+                "purpose": "基于验证结果生成带来源标注的提纲"
+              },
+              {
+                "path": "verification_schema.json",
+                "purpose": "定义事实验证的数据结构"
+              }
+            ],
+            "blockers": [
+              "需要明确定义事实验证中的'nonce'等价物",
+              "需要设计事实验证的防重放机制",
+              "需要将设备密钥验证的签名验证转化为事实来源验证"
+            ],
+            "rationale": "将设备密钥验证中的严格验证纪律应用到写作提纲的事实核查上，可以大大提高提纲的可靠性。设备密钥验证通过nonce防重放和签名验证确保请求的唯一性和真实性，类似地，事实核查需要确保每个事实点只被验证一次且来源可靠。然而，现有材料中缺乏将这两种验证机制直接映射的详细方案，需要进一步开发。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "生成带来源标注的提纲",
+                "expected_loss": "失去提纲组织和来源标注能力，无法生成结构化的提纲"
+              },
+              {
+                "removed_parent": "B",
+                "task": "验证事实点的唯一性和可靠性",
+                "expected_loss": "失去防重放和验证机制，无法确保每个事实点只被验证一次且来源可靠"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "验证提纲中每个事实点的唯一性和来源可靠性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "提纲中每个事实点都有唯一验证ID和明确来源标记，且没有重复验证"
+              }
+            ]
+          },
+          {
+            "orientation": "C",
+            "direction_id": "independent",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "基于设备密钥鉴证系统中的验证机制和提纲写作中的事实核查纪律，创建一个独立的验证系统，用于确保写作内容中的每一项事实都有明确的来源和验证状态。"
+            },
+            "gaps_to_fill": [
+              "需要将设备密钥鉴证系统中的验证机制（如签名验证、防重放机制）与提纲写作中的事实核查纪律相结合",
+              "需要设计新的数据结构来存储和追踪事实的来源、验证状态和验证历史",
+              "需要实现一个验证引擎，能够对提纲中的每一项事实进行验证，并生成验证报告",
+              "需要处理验证失败的情况，并提供相应的反馈和建议"
+            ],
+            "title": "事实验证系统",
+            "problem": "在写作和内容创作过程中，确保每一项事实都有明确的来源和验证状态是一个关键挑战。现有的设备密钥鉴证系统提供了强大的验证机制，而提纲写作系统则提供了事实核查的纪律。本方案旨在将这两者结合，创建一个独立的事实验证系统，用于确保写作内容中的每一项事实都有明确的来源和验证状态。",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "提纲写作系统中的事实核查纪律，包括检查evidence.的结构、分离已核实和待核实记录、按主题分组设计提纲层级、在论点后标注来源及位置、保存提纲和待补充问题。",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 22,
+                  "end_line": 26,
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 32,
+                  "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "设备密钥鉴证系统中的验证机制，包括签名验证、防重放机制、降级通道处理、权限控制等。",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 69,
+                  "end_line": 72,
+                  "quote": "服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 218,
+                  "end_line": 218,
+                  "quote": "\"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 237,
+                  "end_line": 237,
+                  "quote": "pub.verify(sig, payload.encode(\"ascii\"))",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个独立的事实验证系统，该系统结合了提纲写作系统中的事实核查纪律和设备密钥鉴证系统中的验证机制。系统将包含以下组件：1) 事实存储模块，用于存储事实的来源、验证状态和验证历史；2) 验证引擎，用于对提纲中的每一项事实进行验证；3) 签名和防重放机制，确保验证过程的完整性和安全性；4) 降级通道处理，当验证机制不可用时提供替代方案；5) 验证报告生成器，用于输出验证结果和建议。",
+            "workflow": [
+              "接收提纲和事实数据",
+              "解析提纲中的每一项事实",
+              "为每一项事实生成唯一标识符和验证请求",
+              "使用签名机制对验证请求进行签名",
+              "发送验证请求到验证引擎",
+              "验证引擎检查事实的来源和验证状态",
+              "使用防重放机制防止重复验证",
+              "生成验证结果和建议",
+              "将验证结果和签名保存到验证报告中",
+              "返回验证报告给用户"
+            ],
+            "artifacts": [
+              {
+                "path": "fact_verifier.py",
+                "purpose": "事实验证引擎，实现事实验证、签名和防重放机制"
+              },
+              {
+                "path": "fact_storage.py",
+                "purpose": "事实存储模块，用于存储事实的来源、验证状态和验证历史"
+              },
+              {
+                "path": "verification_report.py",
+                "purpose": "验证报告生成器，用于生成验证结果和建议"
+              },
+              {
+                "path": "config.json",
+                "purpose": "系统配置文件，包含验证规则、降级通道设置等"
+              }
+            ],
+            "blockers": [
+              "需要将设备密钥鉴证系统中的验证机制与提纲写作系统中的事实核查纪律相结合",
+              "需要设计新的数据结构来存储和追踪事实的来源、验证状态和验证历史",
+              "需要实现一个验证引擎，能够对提纲中的每一项事实进行验证，并生成验证报告",
+              "需要处理验证失败的情况，并提供相应的反馈和建议"
+            ],
+            "rationale": "本方案结合了提纲写作系统中的事实核查纪律和设备密钥鉴证系统中的验证机制，创建了一个独立的事实验证系统。该系统能够确保写作内容中的每一项事实都有明确的来源和验证状态，从而提高内容的质量和可靠性。然而，由于两个系统的领域和功能差异较大，需要进一步的工作来整合两者的优势并解决潜在的问题。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "验证提纲中的事实来源和验证状态",
+                "expected_loss": "失去提纲写作系统中的事实核查纪律，无法正确解析提纲和验证事实来源"
+              },
+              {
+                "removed_parent": "B",
+                "task": "验证事实的完整性和安全性",
+                "expected_loss": "失去设备密钥鉴证系统中的验证机制，无法确保验证过程的完整性和安全性"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "验证提纲中的每一项事实都有明确的来源和验证状态",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "系统能够准确识别提纲中的每一项事实，并提供明确的来源和验证状态，验证结果的准确率达到95%以上"
+              }
+            ]
+          }
+        ],
+        "direction_reviews": [
+          {
+            "direction_id": "dir-7b65e6abc5370cf5",
+            "decision": "adopt",
+            "reason": "将证据收集和核验的纪律应用到写作提纲中，可以形成有效的反馈机制。A技能中的事实核验过程与B技能中的验证流程有相似的结构，可以借鉴B技能中的防重放和验证机制来确保提纲中的每个事实都有可靠的来源支持。"
+          },
+          {
+            "direction_id": "dir-0e5aa379177252e9",
+            "decision": "adapt",
+            "reason": "将A技能的证据约束与B技能的验证机制结合，可以创建一个带来源约束的内容制作系统。需要适应的是，B技能的验证机制是为设备鉴权设计的，需要调整以适应内容验证的需求，同时保留其严谨的验证流程和防重放机制。"
+          }
+        ]
+      }
+    }
+  ]
+}

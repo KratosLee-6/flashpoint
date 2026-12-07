@@ -1,0 +1,91 @@
+{
+  "when": "2026-10-04",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "model": "MiniMax-M3",
+  "line_under_test": "JSON string values must never contain a raw escaped quote such as \\\". When a value needs to quote source code that itself uses double quotes, use single quotes around the code instead of escaping the inner ones, or describe the construct in words. A missing escape makes the whole response unparseable and nothing is saved.",
+  "note": "两个臂唯一差别是 system 末尾那一行；产品代码未改",
+  "arms": {
+    "with_line": [
+      {
+        "elapsed": 151.9,
+        "finish": "stop",
+        "parse": "FAIL",
+        "why": "JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'",
+        "round": 1
+      },
+      {
+        "elapsed": 164.9,
+        "finish": "stop",
+        "parse": "OK",
+        "round": 2
+      },
+      {
+        "elapsed": 121.8,
+        "finish": "stop",
+        "parse": "OK",
+        "round": 3
+      },
+      {
+        "elapsed": 171.4,
+        "finish": "stop",
+        "parse": "FAIL",
+        "why": "JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'removed_parent'",
+        "round": 4
+      }
+    ],
+    "without_line": [
+      {
+        "elapsed": 121.8,
+        "finish": "stop",
+        "parse": "OK",
+        "round": 1
+      },
+      {
+        "elapsed": 108.8,
+        "finish": "stop",
+        "parse": "FAIL",
+        "why": " repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Extra data（第 1 行第 14643 列，字符 14642）。",
+        "round": 2
+      },
+      {
+        "elapsed": 62.8,
+        "finish": "stop",
+        "parse": "FAIL",
+        "why": "anges for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 19173 列，字符 19172）。",
+        "round": 3
+      },
+      {
+        "elapsed": 192.3,
+        "finish": "stop",
+        "parse": "FAIL",
+        "why": "guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 283 行第 7 列，字符 15631）。",
+        "round": 4
+      }
+    ]
+  },
+  "summary": {
+    "with_line": {
+      "rounds": 4,
+      "parse_ok": 2,
+      "parse_fail": 2,
+      "fail_reasons": [
+        "JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'",
+        "JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'removed_parent'"
+      ]
+    },
+    "without_line": {
+      "rounds": 4,
+      "parse_ok": 1,
+      "parse_fail": 3,
+      "fail_reasons": [
+        " repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Extra data（第 1 行第 14643 列，字符 14642）。",
+        "anges for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 19173 列，字符 19172）。",
+        "guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 283 行第 7 列，字符 15631）。"
+      ]
+    }
+  }
+}

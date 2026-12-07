@@ -1,0 +1,270 @@
+{
+  "stage": "fill_round",
+  "class_distribution": [
+    "beats_A",
+    "beats_B",
+    "needs_ai_fill"
+  ],
+  "candidates_with_risks": 3,
+  "spark_candidates": [
+    {
+      "orientation": "A",
+      "title": "基于 AST 的设备密钥操作证据链审查",
+      "disposition": "hypothesis",
+      "claimed_class": "beats_A",
+      "claimed_class_label": "比 A 好",
+      "claimed_basis": "将 A 的证据链方法引入 B 的鉴权域，为密钥操作生成结构化证据链，比 A 原本仅用于静态扫描更贴近运行时安全，比 A 单独使用扩大了适用域。",
+      "gaps_to_fill": [],
+      "borrowed": {
+        "A": {
+          "kind": "way_of_working",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        },
+        "B": {
+          "kind": "capability",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        }
+      },
+      "risks": [
+        {
+          "code": "way_of_working_evidence_unattested_a",
+          "detail": "声明「借了 A 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        }
+      ],
+      "risk_count": 1
+    },
+    {
+      "orientation": "B",
+      "title": "带证据分级的设备密钥证明与鉴权",
+      "disposition": "hypothesis",
+      "claimed_class": "beats_B",
+      "claimed_class_label": "比 B 好",
+      "claimed_basis": "在 B 的运行时鉴权流程中引入 A 的证据分级思维，使每个鉴权判定（签名验证、防重放、降级告知）产出结构化证据而非仅 pass/fail，比 B 原本的布尔返回提供更强审计追踪。",
+      "gaps_to_fill": [],
+      "borrowed": {
+        "A": {
+          "kind": "way_of_working",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        },
+        "B": {
+          "kind": "capability",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        }
+      },
+      "risks": [
+        {
+          "code": "way_of_working_evidence_unattested_a",
+          "detail": "声明「借了 A 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        }
+      ],
+      "risk_count": 1
+    },
+    {
+      "orientation": "C",
+      "title": "静态分析-运行时签名双层自证明代码",
+      "disposition": "not_recommended",
+      "claimed_class": "needs_ai_fill",
+      "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+      "claimed_basis": "尝试将 A 的静态扫描与 B 的运行时签名完全对等融合为一个新概念（如'自证明代码'），但两者生命周期和信任模型根本不同（静态分析无运行时状态，签名依赖 nonce 和密钥），强行融合产生概念混淆。",
+      "gaps_to_fill": [
+        "静态扫描结果（代码结构证据）与运行时签名（请求级证明）的统一信任模型未定义",
+        "AST 发现的'软证据'如何映射为运行时签名强度的规则缺失"
+      ],
+      "borrowed": {
+        "A": {
+          "kind": "way_of_working",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        },
+        "B": {
+          "kind": "way_of_working",
+          "attested_axes": [],
+          "shared_axes": [],
+          "unattested_evidence": 1
+        }
+      },
+      "risks": [
+        {
+          "code": "way_of_working_evidence_unattested_a",
+          "detail": "声明「借了 A 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        {
+          "code": "way_of_working_evidence_unattested_b",
+          "detail": "声明「借了 B 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        }
+      ],
+      "risk_count": 2
+    }
+  ],
+  "fill": {
+    "target": "静态分析-运行时签名双层自证明代码",
+    "declared_gaps": [
+      "静态扫描结果（代码结构证据）与运行时签名（请求级证明）的统一信任模型未定义",
+      "AST 发现的'软证据'如何映射为运行时签名强度的规则缺失"
+    ],
+    "outcome": "accepted",
+    "elapsed": 39.3,
+    "returned": {
+      "target_title": "静态分析-运行时签名双层自证明代码",
+      "addressed": [
+        {
+          "gap": "静态扫描结果（代码结构证据）与运行时签名（请求级证明）的统一信任模型未定义",
+          "resolution": "定义双层证明统一信任模型：将静态分析的证据作为请求级签名的信任基座。信任模型 = 代码结构安全度(静态) + 设备密钥完整度(运行时)。静态证据缺失或降级时，运行时签名无法独立证明代码逻辑安全，信任等级下调。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 170,
+              "end_line": 174,
+              "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 194,
+              "end_line": 211,
+              "quote": "def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\n    \"\"\"DPoP 风格签名。\"\"\"\n    ...\n    nonce = secrets.token_hex(16)\n    payload = f\"{method}|{url}|{nonce}|{hashlib.sha256(body).hexdigest()}\"\n    priv = serialization.load_pem_private_key(pem.encode(), password=None)\n    sig = priv.sign(payload.encode(\"ascii\"))\n    return {\n        \"nonce\": nonce,\n        \"sig\": sig.hex(),\n        \"ts\": int(time.time()),\n    }"
+            }
+          ]
+        },
+        {
+          "gap": "AST 发现的'软证据'如何映射为运行时签名强度的规则缺失",
+          "resolution": "建立软证据到签名强度的降级映射规则：当AST发现软证据（EVIDENCE_SOFT）时，运行时签名强度降级为'warning'，服务端校验需附加审计确认；当发现硬证据（EVIDENCE_HARD）时签名强度为'critical'；当存在模糊证据（EVIDENCE_AMBIGUOUS）或静态分析不可用时，拒绝赋予设备签名高级别信任。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 176,
+              "end_line": 177,
+              "quote": "**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 57,
+              "end_line": 57,
+              "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。"
+            }
+          ]
+        }
+      ],
+      "still_missing": [],
+      "disposition": "usable",
+      "revised": {
+        "new_mechanism": "将静态分析证据等级（硬证据/软证据/模糊）嵌入运行时签名 payload，使每个请求同时携带代码结构安全证据和设备身份证明。静态证据决定签名信任等级（critical/warning/rejected），运行时签名提供请求级防重放与设备绑定，降级时如实告知。",
+        "workflow": [
+          "启动时执行AST静态扫描，提取代码结构证据（硬/软/模糊）并确定静态信任等级",
+          "加载或生成设备密钥，若缺失密钥库则走降级通道并如实告知用户",
+          "每个请求生成nonce，将静态证据等级与请求参数一同构建签名payload",
+          "使用Ed25519私钥对payload进行DPoP风格签名",
+          "请求携带nonce、signature、静态证据等级和token发送至服务端",
+          "服务端验证签名、检查nonce防重放，并根据静态证据等级决定信任策略"
+        ],
+        "artifacts": [
+          {
+            "path": "SKILL.md",
+            "purpose": "合并后的技能入口文件，包含AST静态证据提取、设备密钥签名、双层信任模型及降级通道说明"
+          },
+          {
+            "path": "icon.svg",
+            "purpose": "技能图标，保留设备鉴权与代码扫描双重视觉隐喻"
+          }
+        ],
+        "retention": {
+          "keep": [
+            "A的AST两引擎对照与5类越界检测规则",
+            "A的硬/软/模糊证据三级分类",
+            "B的Ed25519设备密钥生成与本地保护",
+            "B的DPoP风格请求签名与防重放机制",
+            "B的降级通道如实告知约束"
+          ],
+          "discard": [
+            "A的正则引擎单独兜底逻辑（改为AST为主、正则仅作diff）",
+            "B的Windows icacls专属硬编码实现（保留约束原则，实现留给运行时）"
+          ],
+          "reason": "保留双方核心安全逻辑：静态分析的结构证据能力与运行时签名的设备证明能力，以建立双层信任模型；舍弃平台特定硬编码与次要兜底逻辑，避免合并后代码过度臃肿且偏离核心融合目标。"
+        }
+      }
+    },
+    "validated": {
+      "version": "spark-fill-v1",
+      "title": "静态分析-运行时签名双层自证明代码",
+      "disposition": "usable",
+      "addressed": [
+        {
+          "gap": "静态扫描结果（代码结构证据）与运行时签名（请求级证明）的统一信任模型未定义",
+          "resolution": "定义双层证明统一信任模型：将静态分析的证据作为请求级签名的信任基座。信任模型 = 代码结构安全度(静态) + 设备密钥完整度(运行时)。静态证据缺失或降级时，运行时签名无法独立证明代码逻辑安全，信任等级下调。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 170,
+              "end_line": 174,
+              "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 194,
+              "end_line": 211,
+              "quote": "def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\n    \"\"\"DPoP 风格签名。\"\"\"\n    ...\n    nonce = secrets.token_hex(16)\n    payload = f\"{method}|{url}|{nonce}|{hashlib.sha256(body).hexdigest()}\"\n    priv = serialization.load_pem_private_key(pem.encode(), password=None)\n    sig = priv.sign(payload.encode(\"ascii\"))\n    return {\n        \"nonce\": nonce,\n        \"sig\": sig.hex(),\n        \"ts\": int(time.time()),\n    }"
+            }
+          ]
+        },
+        {
+          "gap": "AST 发现的'软证据'如何映射为运行时签名强度的规则缺失",
+          "resolution": "建立软证据到签名强度的降级映射规则：当AST发现软证据（EVIDENCE_SOFT）时，运行时签名强度降级为'warning'，服务端校验需附加审计确认；当发现硬证据（EVIDENCE_HARD）时签名强度为'critical'；当存在模糊证据（EVIDENCE_AMBIGUOUS）或静态分析不可用时，拒绝赋予设备签名高级别信任。",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 176,
+              "end_line": 177,
+              "quote": "**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 57,
+              "end_line": 57,
+              "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。"
+            }
+          ]
+        }
+      ],
+      "still_missing": [],
+      "reassessment": {
+        "orientation": "C",
+        "title": "静态分析-运行时签名双层自证明代码",
+        "disposition": "not_recommended",
+        "claimed_class": "beats_both",
+        "claimed_class_label": "比 A 和 B 都好",
+        "claimed_basis": "补足后复评",
+        "gaps_to_fill": [],
+        "borrowed": {},
+        "risks": [],
+        "risk_count": 0
+      },
+      "usable_claimed": true,
+      "verified": false,
+      "reason_unverified": "补足后未运行对照实验；可用性是模型认领加结构核对的结果，不是已验证的结论。"
+    }
+  }
+}

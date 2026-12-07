@@ -1,0 +1,42 @@
+{
+  "stage": "first_round",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: 方案结构与约定不符（result.candidates[0]）：缺少 ['disposition']；多出 无。约定必填 ['ablation_checks', 'artifacts', 'blockers', 'contribution_a', 'contribution_b', 'direction_id', 'disposition', 'evaluation', 'expected_outcome', 'gaps_to_fill', 'new_mechanism', 'orientation', 'problem', 'rationale', 'title',",
+      "elapsed": 147.4
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: Model output was incomplete or requested tools; no proposal accepted",
+      "elapsed": 165.2
+    },
+    {
+      "round": 3,
+      "outcome": "rejected",
+      "error": "FusionError: Model output was incomplete or requested tools; no proposal accepted",
+      "elapsed": 172.2
+    },
+    {
+      "round": 4,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any.",
+      "elapsed": 79.4
+    },
+    {
+      "round": 5,
+      "outcome": "rejected",
+      "error": "FusionError: Model output was incomplete or requested tools; no proposal accepted",
+      "elapsed": 188.0
+    },
+    {
+      "round": 6,
+      "outcome": "rejected",
+      "error": "FusionError: 方案结构与约定不符（result.profiles[0].capabilities[1].evidence[0]）：缺少 无；多出 ['line_range_relocated']。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（引用重锚定：修正 15 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.151 quote='findings.append({\"perm\": pe",
+      "elapsed": 106.2
+    }
+  ],
+  "note": "六次全部被契约拒绝——这是真实结果，如实留档。"
+}

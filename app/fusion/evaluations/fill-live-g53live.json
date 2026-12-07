@@ -1,0 +1,42 @@
+{
+  "stage": "first_round",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback",
+      "elapsed": 600.3
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: 方案结构与约定不符（result.profiles[1].capabilities[3].evidence[0]）：缺少 无；多出 ['line_range_relocated']。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（引用重锚定：修正 15 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）",
+      "elapsed": 350.7
+    },
+    {
+      "round": 3,
+      "outcome": "rejected",
+      "error": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback",
+      "elapsed": 600.3
+    },
+    {
+      "round": 4,
+      "outcome": "rejected",
+      "error": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback",
+      "elapsed": 600.3
+    },
+    {
+      "round": 5,
+      "outcome": "rejected",
+      "error": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback",
+      "elapsed": 600.3
+    },
+    {
+      "round": 6,
+      "outcome": "rejected",
+      "error": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback",
+      "elapsed": 600.4
+    }
+  ],
+  "note": "六次全部被契约拒绝——这是真实结果，如实留档。"
+}

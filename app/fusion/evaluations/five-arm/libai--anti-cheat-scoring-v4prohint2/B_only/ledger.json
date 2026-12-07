@@ -1,0 +1,36 @@
+{
+  "grades": {
+    "x": "UNVERIFIED"
+  },
+  "entries": [
+    {
+      "evidence": {
+        "key": "x",
+        "grade": "UNVERIFIED",
+        "source": "a1",
+        "claimed": true,
+        "value_replay": null,
+        "fingerprint": "d8b983eb2cb7513470e41383f17d29edc86eddfaca7e2c3656984c422845f766",
+        "owner": null,
+        "terminal_id": "a1",
+        "timestamp": 1792856498.5087552,
+        "metadata": {
+          "pack_id": "p1"
+        }
+      },
+      "score": 0.0,
+      "source": "default",
+      "note": "自报已检查但无数值复跑，UNVERIFIED"
+    }
+  ],
+  "weights": {
+    "VERIFIED": 1.0,
+    "AUDITED": 1.0,
+    "UNVERIFIED": 0.0,
+    "SELF_TEST": 0.0,
+    "SAME_OWNER": 0.0,
+    "REPEAT": 0.0
+  },
+  "weight_source": "default",
+  "weight_meta": {}
+}

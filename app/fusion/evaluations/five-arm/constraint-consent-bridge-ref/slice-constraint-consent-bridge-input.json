@@ -1,0 +1,19 @@
+{
+ "manifest": {
+  "name": "bridge-demo",
+  "version": "2.0.0",
+  "permissions": {
+   "fs:read": [".", "a**b", "docs/**/*"],
+   "exec": ["python"]
+  },
+  "claims_neg": ["read_ssh_keys", "spawn_shell"]
+ },
+ "scan_critical": {
+  "critical": [{"desc": "hardcoded credential path"}],
+  "verified_neg": {"read_ssh_keys": true}
+ },
+ "scan_clean": {
+  "critical": [],
+  "verified_neg": {"read_ssh_keys": true}
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-10 21:01",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "mysteel-datasearch",
+  "b": "anti-cheat-scoring",
+  "goal": "把大宗商品数据口径的准确性纪律，用到信号计分上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 358.1,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：candidates:B(4 次)：candidates[candidates:B].contribution_a.evidence[1]：缺少必填字段 ['sha256']；candidates[candidates:B].contribution_a.evidence[1]：quote 不是该行号区间内的逐字原文（重锚定也修不动）"
+    }
+  ]
+}

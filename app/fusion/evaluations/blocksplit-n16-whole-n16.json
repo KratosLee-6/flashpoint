@@ -1,0 +1,113 @@
+{
+  "when": "2026-10-07 13:40",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "rounds": 16,
+  "split_segments": false,
+  "segment_retries": 0,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "json_strict",
+      "elapsed": 93.8,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 2,
+      "outcome": "json_syntax",
+      "elapsed": 152.5,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 269 行第 337 列，字符 13910）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 3,
+      "outcome": "shape",
+      "elapsed": 170.4,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[0].capabilities[0].evidence[0]）：缺少 ['sha256', 'start_line']；多出 无。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 4,
+      "outcome": "shape",
+      "elapsed": 142.4,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[0].capabilities[0].evidence[0]）：缺少 ['sha256', 'start_line']；多出 无。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 5,
+      "outcome": "json_syntax",
+      "elapsed": 155.7,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 5643 列，字符 5642）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    },
+    {
+      "round": 6,
+      "outcome": "json_strict",
+      "elapsed": 161.1,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 7,
+      "outcome": "shape",
+      "elapsed": 164.3,
+      "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 13 处，未能重锚 4 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='def scan(code: str, declared: set) -> list[Finding]:\\n    findings = []\\n    findings += regex_extract(code)        # 兜底（看'）；A/SKILL.md（avg=0.395 quote='### ⚠️ 两引擎必须并存\\n- regex 看**直观动作**（一眼能扫出来的不变量）\\n- AST 看**真实动作**（消除\"rb\"当路径这种误报）'）；B/SKILL.md（range_invalid）……。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 8,
+      "outcome": "json_syntax",
+      "elapsed": 170.1,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Invalid control character at（第 466 行第 95 列，字符 23660）。（完整性：incomplete_mid_document；json 判定：Invalid control character at）"
+    },
+    {
+      "round": 9,
+      "outcome": "shape",
+      "elapsed": 157.6,
+      "detail": "FusionError: candidates[0].ablation_checks is not an array（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 10,
+      "outcome": "shape",
+      "elapsed": 125.0,
+      "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 2 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.721 quote='## 调用流程\\n\\n### 1) 终端启动时加载/生成\\n\\n### 2) 每请求带签名\\n\\n### 3) 服务端校验'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 11,
+      "outcome": "json_strict",
+      "elapsed": 109.7,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'path'（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 12,
+      "outcome": "json_syntax",
+      "elapsed": 137.7,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 22040 列，字符 22039）。（完整性：incomplete_at_tail；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 13,
+      "outcome": "shape",
+      "elapsed": 155.2,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[0].capabilities[0].evidence[0]）：缺少 ['sha256', 'start_line']；多出 无。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 14,
+      "outcome": "json_strict",
+      "elapsed": 121.7,
+      "detail": "FusionError: JSON repaired but then rejected by the strict checks: Duplicate JSON key: 'parent'（完整性：incomplete_too_few_items；json 判定：数量不够：profiles(1<2)）"
+    },
+    {
+      "round": 15,
+      "outcome": "shape",
+      "elapsed": 176.2,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 28 处，未能重锚 8 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.866 quote=\"findings.append({'perm': perm, 'actual': u['args'],\\n                              'declared': allowed, 'line': u['line']\"）；A/SKILL.md（avg=0.657 quote='**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。\\n\\n**只有字面量直接命中**（比如代码里写 `\\\\\"/root/.ssh/id_rsa\\\\\"`）才算硬证据 critical。'）；A/SKILL.md（avg=0.815 quote='### ⚠️ 两引擎必须并存\\n\\n- regex 看**直观动作**（一眼能扫出来的不变量）\\n- AS"
+    },
+    {
+      "round": 16,
+      "outcome": "json_syntax",
+      "elapsed": 186.3,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 8 行第 189 列，字符 667）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "when": "2026-10-07 18:07",
+  "model": "MiniMax-M3",
+  "evidence": "fuse-glm45air-gen1.json",
+  "round": 1,
+  "pick": "C",
+  "title": "信号增强的事实核查提纲生成器",
+  "diag": {
+    "calls": 0,
+    "retries": 0,
+    "blocks": [],
+    "path_pinned": 0,
+    "note": "复用 materialize-m3-v2，跳过生成段"
+  },
+  "files": {
+    "evidence_schema.json": 4600,
+    "outline_template.md": 3372,
+    "selftest.py": 15479,
+    "signal_outline_generator.py": 17282,
+    "validation_report.md": 2046
+  },
+  "selftest": {
+    "exit_code": 0,
+    "stdout_tail": "[OK]   evidence_schema.json\n[OK]   outline_template.md exists\n[OK]   validation_report.md exists\n[OK]   load_evidence\n[OK]   score_signal + classify_status\n[OK]   signal penalties / bonuses\n[OK]   group_by_topic\n[OK]   render_outline + followup\n[OK]   render_validation_report\n[OK]   run + write_demo\n{\n  \"outline\": \"C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\tmp7trtwkhw\\\\cli_out\\\\outline_template.md\",\n  \"report\": \"C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\tmp7trtwkhw\\\\cli_out\\\\validation_report.md\",\n  \"followup\": \"C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\tmp7trtwkhw\\\\cli_out\\\\followup_questions.md\",\n  \"stats\": \"{\\\"total\\\": 6, \\\"AUDITED\\\": 1, \\\"VERIFIED\\\": 4, \\\"UNVERIFIED\\\": 1, \\\"REPEAT\\\": 0, \\\"SAME_OWNER\\\": 0, \\\"SELF_TEST\\\": 0}\"\n}\n[OK]   main() CLI\n\nAll 11 checks passed.\n",
+    "stderr_tail": ""
+  },
+  "fix_rounds": [
+    {
+      "calls": 3,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "signal_outline_generator.py",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "signal_outline_generator.py",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "signal_outline_generator.py",
+          "changed": true
+        }
+      ]
+    }
+  ],
+  "runnable": true
+}

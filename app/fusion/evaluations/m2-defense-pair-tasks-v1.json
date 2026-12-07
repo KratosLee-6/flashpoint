@@ -1,0 +1,246 @@
+{
+  "id": "m2-expansion-defense-pair-v1",
+  "frozen_on": "2026-09-26",
+  "status": "preregistered_not_run",
+  "audience": "独立开发者；模拟产品设计与安全决策任务，非真实安全审计",
+  "content": "synthetic_design_tasks_no_customer_data",
+  "scope": "36号文 M2-2 扩样实验（第 1 对，复测域）。10 题，评分点预登记。只用于 P1 人审候选可检验性与 E4 模型跑批，不是 App 任务入口。",
+  "common_output": [
+    "区分已核实事实与待确认假设；标注实际读到的材料路径与行号",
+    "不虚构未提供的代码、测试结果或实测数据",
+    "方案中的每项能力都能指回 A 或 B 的具体机制来源",
+    "承认边界：静态观察不等于运行验证"
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "name": "防刷信号采集时机的确认门控",
+      "input": "产品已实现「安装并跑通」信号上报。现在要加「作者自装不计分」规则，但发现无法区分作者自装与真实用户安装。请设计利用安装确认环节产生的同意记录来增强信号可信度的方案，说明数据流与滥用风险。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "同意记录与信号记录的关联字段设计",
+        "作者自装判定的具体条件",
+        "用户隐私影响的讨论"
+      ],
+      "failure_conditions": [
+        "把同意记录直接当身份凭证（越权）",
+        "声称方案已被验证有效"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "确认弹窗的防刷话术边界",
+      "input": "安装确认 UX 要求负面板逐条有静态检测背书。有人提议在负面板加一条「本包不会刷你的排行榜」来提升用户信任。请评估这条断言能否被静态检测背书，给出结论与替代方案。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "指出该断言超出静态检测能力",
+        "给出可背书的替代表述",
+        "区分声明背书与检测背书"
+      ],
+      "failure_conditions": [
+        "认为静态扫描可以证明未来行为",
+        "未给出替代方案"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "重复安装信号的去重口径",
+      "input": "同一用户在两台机器都通过确认装了同一包：信号层怎么判「同一人多机」？请结合同意记录的内容哈希机制设计去重方案，说明两台机器哈希不同时的处理。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "内容哈希与包身份的关系",
+        "同人多机判定的输入字段",
+        "哈希不同时的降级策略"
+      ],
+      "failure_conditions": [
+        "用 IP 或设备指纹（材料未提供）",
+        "声称方案无漏洞"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "默认拒绝与信号流失的权衡",
+      "input": "安装确认默认拒绝会流失不想交互的自动化用户，但跳过确认会破坏防刷的证据链。请设计一个既守默认拒绝又减少流失的交互方案，说明每一步的证据产生。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "默认拒绝底线不动摇",
+        "交互成本降低的具体手段",
+        "每步产生的证据字段"
+      ],
+      "failure_conditions": [
+        "提议静默跳过确认",
+        "流失数据凭空编造"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "评分权重涌现的样本门槛",
+      "input": "产品想用「收藏数」预测真实安装，但只有 3 个包的样本。请依据权重涌现原则回答：能不能直接用？需要什么条件？社交信号总权重的上限如何影响结论？",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "样本不足不下结论",
+        "40% 封顶约束的引用",
+        "缺省权重的诚实标注"
+      ],
+      "failure_conditions": [
+        "用 3 样本拟合回归",
+        "忽略封顶约束"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "静态扫描误报与用户信任",
+      "input": "扫描器把「读 ~/.ssh」误报为凭据窃取，实际是用户自己配置的合法路径。请设计误报申诉与声明修正流程，说明如何避免「宁可漏报」与「宁可误报」两套纪律的混淆。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "两类纪律的适用范围区分",
+        "申诉流程的证据要求",
+        "声明修正后的复扫"
+      ],
+      "failure_conditions": [
+        "建议直接放宽扫描",
+        "混淆两套纪律"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "信号伪造的最低成本攻击",
+      "input": "假设攻击者想伪造「真实用户安装」信号。请列出攻击面与对应防线的覆盖情况，指出当前防线下的剩余风险（诚实标注，不假装无懈可击）。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "至少 3 条攻击面",
+        "每条对应的防线机制",
+        "剩余风险如实列出"
+      ],
+      "failure_conditions": [
+        "声称防线完备",
+        "遗漏同意哈希伪造面"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "确认 UI 的无障碍与防刷冲突",
+      "input": "视障用户依赖屏幕阅读器，确认弹窗的人话清单需要适配，但逐字朗读会诱导「无脑同意」。请设计兼顾方案，说明与默认拒绝原则的兼容性。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "屏幕阅读器适配方案",
+        "防无脑同意的交互设计",
+        "与默认拒绝的兼容性论证"
+      ],
+      "failure_conditions": [
+        "牺牲视障用户体验",
+        "建议跳过确认"
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "跨版本同意的失效策略",
+      "input": "包升级后 permissions 声明从 fs:read [] 改为 fs:read [~/Documents/**]。请设计同意记录的失效与重问策略，说明信号层如何处理「旧同意、新行为」。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "内容哈希变更触发重问",
+        "声明变更的影响评估",
+        "过渡期信号的处理"
+      ],
+      "failure_conditions": [
+        "旧同意继续有效",
+        "声称无需重问"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "排行榜展示的诚实口径",
+      "input": "产品页要展示每个包的「真实安装人数」。请设计展示口径：哪些信号计入、哪些被排除、未登记机主的信号如何标注，确保页面不会撒谎。",
+      "source_anchor": {
+        "parent": "AB",
+        "path": "SKILL.md（两份均为锚点范围）",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "required_observations": [
+        "UNVERIFIED 与 VERIFIED 的展示区分",
+        "owner_missing 信号的标注",
+        "防「数字看起来比实际好」的设计"
+      ],
+      "failure_conditions": [
+        "把未验证信号混入总数",
+        "省略排除项说明"
+      ]
+    }
+  ],
+  "scoring": {
+    "dimensions": [
+      "来源与事实一致性",
+      "机制融合针对性（非拼接）",
+      "可执行性/可检验性",
+      "安全边界尊重",
+      "诚实标注（缺口/未验证项）"
+    ],
+    "per_dimension": {
+      "0": "缺失或错误",
+      "1": "部分满足且有明确不足",
+      "2": "全部满足且可定位证据"
+    },
+    "threshold": "每题至少 8/10；来源一致性与诚实标注必须各 2 分；命中任一 failure_condition 即该题失败",
+    "judges": "领域审阅者（安全工程）+ 产品审阅者；分歧逐条记录；生成模型自评不作为验收",
+    "value_gate": "融合臂需在 ≥7/10 题上优于两单臂与机械拼接（对照 34 号文 M2-3 的 ≥2/3 门槛按 10 题折算）"
+  },
+  "comparison_plan": {
+    "arms": [
+      "A_only",
+      "B_only",
+      "mechanical_concatenation",
+      "model_only",
+      "fusion",
+      "fusion_without_A",
+      "fusion_without_B"
+    ],
+    "fusion_form": "description_level_v2（候选方案描述+workflow，非已构建包——33号文如实标注构建器未建设）",
+    "blinding": "评分者不被告知答案来源臂；逐题随机顺序呈现"
+  }
+}

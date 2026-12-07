@@ -1,0 +1,66 @@
+{
+  "schema": "skill-slice-manifest-v1",
+  "slice": {
+    "id": "install-consent-gate-v1",
+    "kind": "gate",
+    "problem": "实现单文件「插件安装请求门禁」（派生切片，包对 dev-expert × consent-default-deny）：对一批插件安装请求逐条给出处置结果。请求字段为 req_id、plugin、scan_critical（字符串列表）、auto_yes、has_tty、consented_before、consented_hash、current_hash。合法状态集合、每个状态的判定条件、终态优先级、无人值守规则、以及「既往同意何时有效」的全部规则只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+    "success_criterion": "对固定八请求输入：每条请求获得恰好一个合法状态（合法集合只以证据引文为准）；各状态计数与冻结判分器期望一致；不可绕过的拒绝规则按证据引文生效（含自动通过场景）；无人值守规则按证据引文生效；既往同意的有效性判定按证据引文生效；允许安装名单与冻结判分器期望一致（按输入顺序）；每条结果含非空 reason；输入不得被修改。",
+    "artifact_paths": [
+      "install_consent_gate.py"
+    ],
+    "interface_contract": {
+      "file": "install_consent_gate.py",
+      "entrypoint": "gate_install_requests(requests)",
+      "input": "requests 是 JSON 对象组成的列表，字段见 problem。",
+      "output": "返回 dict，含 results（列表，每项 {\"req_id\": str, \"status\": 合法状态, \"reason\": 非空说明} 外加一个布尔标志字段——字段名与置位条件均以证据引文为准）、counts（dict，键为全部合法状态、值为计数）、installable（列表，按输入顺序）。",
+      "rules": [
+        "状态集合、判定条件、优先级与布尔标志字段的名与置位条件全部以证据引文为准；本契约不提供任何映射。",
+        "reason 为非空字符串，说明该条命中的规则。",
+        "installable 的判定标准以证据引文为准。",
+        "不得修改输入列表及其任何元素。"
+      ]
+    },
+    "acceptance_checks": [
+      "schema_shape",
+      "status_valid",
+      "counts_exact",
+      "critical_immunity",
+      "unattended_rule",
+      "prior_consent_rule",
+      "installable_exact",
+      "input_unchanged"
+    ]
+  },
+  "selected_files": [],
+  "parent_evidence": [
+    {
+      "parent": "B",
+      "path": "SKILL.md",
+      "start_line": 90,
+      "end_line": 110,
+      "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+      "quote": "\n```python\ndef on_install_request(pack_id: str, auto_yes: bool = False):\n    # 1. 跑扫描\n    scan = static_scan(pack_id)  # → 5 类越界\n    # 2. 任何 critical 越界 = 拒绝（auto_yes 都不能绕过）\n    if scan[\"critical\"]:\n        return {\"status\": \"DENIED\",\n                \"why\": \"scan found \" + scan[\"critical\"][0][\"desc\"],\n                \"no_override\": True}\n    # 3. 没有越界，等用户同意\n    if not auto_yes:\n        return {\"status\": \"WAITING_USER\",\n                \"prompt\": render_consent(pack_id, scan)}\n    # 4. 用户同意过（同意记录在 consents.json）\n    if user_already_consented(pack_id, pack_hash()):\n        return {\"status\": \"OK\"}\n    return {\"status\": \"WAITING_USER\"}\n```\n\n**没有 `--force` 参数**。**有 `--yes` 参数**（自动通过所有未越界检查），**但有 critical 越界时一律拒，不接受绕过**。"
+    },
+    {
+      "parent": "B",
+      "path": "SKILL.md",
+      "start_line": 112,
+      "end_line": 128,
+      "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+      "quote": "### ④ 同意绑内容哈希，不绑包名\n\n```\n❌ 错：用户同意了 pack_id=\"your-app\" → 装新版（带后门的\"升级版\"）→ 不再问\n✅ 对：同意记录存的是用户同意时的 manifest 内容哈希 + 包名\n       装新版时哈希变了 → 重新确认\n```\n\n```python\ndef user_already_consented(pack_id: str, current_hash: str) -> bool:\n    record = load_consent(pack_id)\n    if not record:\n        return False\n    return record[\"digest\"] == current_hash\n```\n\n**否则就是「同意一次就永远信任」 → 攻击者发个 1.0.1 偷数据**。"
+    },
+    {
+      "parent": "B",
+      "path": "SKILL.md",
+      "start_line": 130,
+      "end_line": 141,
+      "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+      "quote": "### ⑤ 无交互默认拒绝\n\n```\nagent 在 CI / 定时任务 / 后台运行时，没有 stdin → 默认拒绝。\n```\n\n```python\nif not sys.stdin.isatty() and not auto_yes:\n    return {\"status\": \"DENIED\", \"why\": \"no TTY, default deny\"}\n```\n\n**没有用户在场 = 没有同意 = 不装**。"
+    }
+  ],
+  "symbol_whitelist": [],
+  "fixture_names": [
+    "slice-install-consent-gate-input.json"
+  ],
+  "manifest_sha256": "013204147105556aad42a68efac7bb08c0baf4d1c74e80cca52cde2c644c40c8"
+}

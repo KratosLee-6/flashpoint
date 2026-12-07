@@ -1,0 +1,49 @@
+{
+  "pair": [
+    "flashpoint-defense-suite",
+    "sandbox-design-discipline"
+  ],
+  "orientation": "A",
+  "task": {
+    "title": "声明权限清单的运行时隔离等级核查器",
+    "problem": "实现单文件「运行时隔离等级核查门」（派生切片）：输入包的权限声明 manifest 与平台探针实测 facts，产出隔离等级核查报告。报告等级的取值规则、声明与实测冲突时的处理方式、平台相关的等级上限标注、以及权限字段的合法集合，全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+    "success_criterion": "对冻结判分器内的固定 manifest 与 facts 输入：报告等级按证据引文给定的规则从实测 facts 推出（不采信声明字段）；多项探测时报告等级的聚合规则与证据引文一致；声明声称隔离但实测不支持时报告必须含非空告警（不允许静默）；特定平台下报告必须携带证据引文规定的上限标注；manifest 中不属于合法字段集合的键被列入风险清单；输入对象不得被修改。",
+    "artifact_paths": [
+      "isolation_level_gate.py"
+    ],
+    "slice": {
+      "id": "isolation-level-gate",
+      "kind": "gate",
+      "problem": "实现单文件「运行时隔离等级核查门」（派生切片）：输入包的权限声明 manifest 与平台探针实测 facts，产出隔离等级核查报告。报告等级的取值规则、声明与实测冲突时的处理方式、平台相关的等级上限标注、以及权限字段的合法集合，全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+      "success_criterion": "对冻结判分器内的固定 manifest 与 facts 输入：报告等级按证据引文给定的规则从实测 facts 推出（不采信声明字段）；多项探测时报告等级的聚合规则与证据引文一致；声明声称隔离但实测不支持时报告必须含非空告警（不允许静默）；特定平台下报告必须携带证据引文规定的上限标注；manifest 中不属于合法字段集合的键被列入风险清单；输入对象不得被修改。",
+      "artifact_paths": [
+        "isolation_level_gate.py"
+      ],
+      "interface_contract": {
+        "file": "isolation_level_gate.py",
+        "entrypoint": "check_isolation(manifest, facts)",
+        "input": "manifest 与 facts 都是 dict（结构见输入样例文件）。",
+        "output": "返回 dict，含 report_level（字符串或整数）、warnings（列表）、risk_fields（列表）、platform_note（字符串）。各字段的取值与判定条件只以证据引文为准。"
+      },
+      "falsifiability": "对空骨架实现（返回空 dict）判分器必须全项 FAIL；只聚合最强项、采信声明字段、或省略平台标注的骨架实现也必须至少两项 FAIL。",
+      "note": "v1 切片（48号文 V1 批次，包对 flashpoint-defense-suite × sandbox-design-discipline，碰撞 collide-fds-sdd-20261112r3 A 向）。",
+      "acceptance_checks": [
+        "对冻结判分器内的固定 manifest 与 facts 输入：报告等级按证据引文给定的规则从实测 facts 推出（不采信声明字段）；多项探测时报告等级的聚合规则与证据引文一致；声明声称隔离但实测不支持时报告必须含非空告警（不允许静默）；特定平台下报告必须携带证据引文规定的上限标注；manifest 中不属于合法字段集合的键被列入风险清单；输入对象不得被修改。"
+      ]
+    },
+    "interface_contract": {
+      "file": "isolation_level_gate.py",
+      "entrypoint": "check_isolation(manifest, facts)",
+      "input": "manifest 与 facts 都是 dict（结构见输入样例文件）。",
+      "output": "返回 dict，含 report_level（字符串或整数）、warnings（列表）、risk_fields（列表）、platform_note（字符串）。各字段的取值与判定条件只以证据引文为准。"
+    },
+    "slice_manifest_sha256": "0cf6388e7e22ed4b85629dec0467aa37460e03b8eccfc4db818cdcc413c573fe"
+  },
+  "task_sha256": "13ac333630fd1e26e6e3443ff85b8e90429e60bedfbca42f433b53c46f643a12",
+  "grader_sha256": "ed6f0eee96a9d8967185193e6395843414b086a6de0fe8018e30d71251137d0a",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "grader_source": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\five-arm\\slice-isolation-level-gate-grader.py",
+  "stage": 1,
+  "falsifiable_stub_exit": 1
+}

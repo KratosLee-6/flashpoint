@@ -1,0 +1,12 @@
+{
+  "events": [
+    {"delivery_id": "d1", "writer": "w1", "terminal_id": "w1", "owner": "w1", "installed": [], "verify_passed": false, "hash_matched": false, "spot_checked": false},
+    {"delivery_id": "d2", "writer": "u1", "terminal_id": "t9", "owner": "u1", "installed": [], "verify_passed": true, "hash_matched": true, "spot_checked": false},
+    {"delivery_id": "d3", "writer": "u1", "terminal_id": "t3", "owner": "u1", "installed": [], "verify_passed": true, "hash_matched": true, "spot_checked": false},
+    {"delivery_id": "d4", "writer": "u2", "terminal_id": "t4", "owner": "u2", "installed": ["pkg-x"], "verify_passed": true, "hash_matched": true, "spot_checked": false},
+    {"delivery_id": "d5", "writer": "u3", "terminal_id": "t5", "owner": "u3", "installed": [], "verify_passed": true, "hash_matched": false, "spot_checked": true},
+    {"delivery_id": "d6", "writer": "u4", "terminal_id": "t6", "owner": "u4", "installed": [], "verify_passed": false, "hash_matched": false, "spot_checked": true},
+    {"delivery_id": "d7", "writer": "u5", "terminal_id": "t7", "owner": "u5", "installed": [], "verify_passed": true, "hash_matched": true, "spot_checked": true},
+    {"delivery_id": "d8", "writer": "u6", "terminal_id": "t8", "owner": "u6", "installed": [], "verify_passed": false, "hash_matched": false, "spot_checked": false}
+  ]
+}

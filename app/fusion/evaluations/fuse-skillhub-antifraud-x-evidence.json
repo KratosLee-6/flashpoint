@@ -1,0 +1,877 @@
+{
+  "when": "2026-10-07 19:10",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "anti-fraud",
+  "b": "evidence-collector",
+  "goal": "把防骗话术识别的信号清单纪律，用到证据采集的来源可信度判别上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "accepted",
+      "elapsed": 117.952,
+      "segments": {
+        "mode": "split_segments",
+        "segment_retries": 3,
+        "measure_all": true,
+        "blocks": [
+          {
+            "tag": "profiles:A",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "profiles:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 1,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "direction_reviews:all",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false
+          },
+          {
+            "tag": "candidates:A",
+            "attempts": 3,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 1,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:C",
+            "attempts": 2,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          }
+        ],
+        "calls": 9,
+        "retries": 3
+      },
+      "reanchor": {
+        "applied": true,
+        "fixed": 0,
+        "relocation_marks_removed": 0,
+        "rejected": []
+      },
+      "spark": {
+        "version": "spark-read-v2",
+        "classes": {
+          "beats_A": "比 A 好",
+          "beats_B": "比 B 好",
+          "independent_usable": "与 A、B 无关但可用",
+          "beats_both": "比 A 和 B 都好",
+          "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+        },
+        "claimed_classes": [
+          "needs_ai_fill"
+        ],
+        "claimed_class_labels": [
+          "不可用，有缺失，需要 AI 补足"
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "title": "防骗证据采集与可信度判别系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "将防骗话术识别的信号清单纪律应用到证据采集的来源可信度判别上，但由于缺少必要的参考资料和完整实现，需要进一步填充内容。",
+            "gaps_to_fill": [
+              "需要实现证据收集的自动化流程，整合防骗话术识别的信号清单纪律",
+              "需要建立来源可信度判别的标准和方法",
+              "需要实现证据与防骗话术的关联机制"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "constraints"
+                ],
+                "shared_axes": [
+                  "checks",
+                  "constraints"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "constraints",
+                  "evidence_refs"
+                ],
+                "shared_axes": [
+                  "checks",
+                  "constraints",
+                  "evidence_refs"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "B",
+            "title": "可信证据采集与评估系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "需要将防骗话术识别的信号清单纪律应用到证据采集的来源可信度判别上，但现有材料不足以完成完整实现",
+            "gaps_to_fill": [
+              "需要将A中的风险定级谓词系统（红/黄/绿）转化为证据可信度评估标准",
+              "需要建立从A的'真伪辨别链'到B的证据验证流程的映射关系",
+              "需要设计一个融合A的'五要素提取'和B的'来源追踪'的证据采集方法",
+              "需要开发证据可信度自动评估工具，将A的'主动守护者触发词'概念转化为证据可信度指标"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.333,
+              "a": {
+                "checkable": 3,
+                "hits": 1,
+                "ratio": 0.333,
+                "note": ""
+              },
+              "b": {
+                "checkable": 3,
+                "hits": 1,
+                "ratio": 0.333,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "constraints"
+                ],
+                "shared_axes": [
+                  "checks",
+                  "constraints"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "constraints",
+                  "evidence_refs"
+                ],
+                "shared_axes": [
+                  "constraints",
+                  "evidence_refs"
+                ],
+                "unattested_evidence": 1
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          },
+          {
+            "orientation": "C",
+            "title": "风险感知证据收集系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "结合防骗话术识别的信号清单纪律与证据采集的来源可信度判别，创建一个可验证的信息收集系统，既能识别风险信号又能确保信息来源可信。",
+            "gaps_to_fill": [
+              "需要整合A包的风险识别信号清单与B包的证据采集方法",
+              "需要开发新的验证机制来确保信息来源的可信度",
+              "需要设计基于风险等级的信息收集策略",
+              "需要建立跨包的证据验证流程"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 4,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 3,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "conditions",
+                  "constraints",
+                  "steps"
+                ],
+                "shared_axes": [
+                  "checks",
+                  "constraints"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "constraints",
+                  "evidence_refs"
+                ],
+                "shared_axes": [
+                  "checks",
+                  "constraints",
+                  "evidence_refs"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          }
+        ],
+        "needs_ai_fill": [
+          "防骗证据采集与可信度判别系统",
+          "可信证据采集与评估系统",
+          "风险感知证据收集系统"
+        ],
+        "candidates_with_risks": 2,
+        "capability_linkage": {
+          "checked": true,
+          "shared_axes": [
+            "checks",
+            "constraints",
+            "evidence_refs"
+          ],
+          "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+        "verified": false,
+        "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+      },
+      "result": {
+        "profiles": [
+          {
+            "parent": "A",
+            "capabilities": [
+              {
+                "claim": "识别诈骗套路、话术、判定风险等级、强制提醒高危操作、面向人群定制反诈教育",
+                "basis": "declared",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 10,
+                    "end_line": 10,
+                    "quote": "识别诈骗套路、话术、判定风险等级、强制提醒高危操作、面向人群定制反诈教育。四种能力一体：话术识别员、主动守护者、教育教练。",
+                    "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                  }
+                ]
+              },
+              {
+                "claim": "基于可观察谓词进行红/黄/绿三级风险定级",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 12,
+                    "end_line": 12,
+                    "quote": "**核心原则：先定级，再开口。** 任何疑似诈骗内容，先按可观察谓词定级（红/黄/绿），再决定输出形态——绿色正常回应，黄色给核实清单，红色必须出强提醒卡，禁止降级处理。",
+                    "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                  }
+                ]
+              },
+              {
+                "claim": "主动守护者在对话中插入风险嗅探并输出相应提醒",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 27,
+                    "end_line": 27,
+                    "quote": "**主动守护者触发词**（出现即插入风险嗅探，不打断正常回答，判定后补提醒）：转账、汇款、验证码、屏幕共享、远程控制、安全账户、保证金、解冻、刷单、投资稳赚、贷款、退款、理赔、中奖、银行卡、密码、FaceTime、屏幕录制。**输出强度与直接判定一致**：命中红色谓词必须强制出强提醒卡，命中黄色给核实清单，绿色正常回应——不得以\"只是顺带提醒\"为由弱化输出。",
+                    "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                  }
+                ]
+              },
+              {
+                "claim": "提供真伪辨别链进行外部证据核验与交叉印证",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 33,
+                    "end_line": 33,
+                    "quote": "在「判定辩证链」（正向扫描→反向证伪→交叉升红→存疑升级→证据锚定）之上，强化 **L3 外部证据核验 / L4 交叉印证 / L5 置信度标定 / L6 人工复核闸门** 四层，把\"内部命中谓词\"升级为\"可外部验证的真伪结论\"。完整规范与 rubric 见 [./references/verification-chain.md]（单一事实源，本技能三处只引用）。",
+                    "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "风险识别与定级能力",
+                "主动守护功能",
+                "真伪辨别链机制",
+                "人群定制话术能力"
+              ],
+              "discard": [
+                "反诈系统/风控模型开发能力",
+                "法律、投资、医疗等专业结论判断"
+              ],
+              "reason": "保留防骗核心功能，舍弃工程实现和专业判断，聚焦于个人防骗教育与即时劝阻"
+            },
+            "dependencies": [],
+            "missing": [
+              "Context coverage A: 5 omitted text files, 0 unparsed files, 0 excluded entries.",
+              "Context references A: 2 unresolved literal references in selected files; inspect the reference inventory, do not assume dependency closure."
+            ],
+            "coverage": "partial"
+          },
+          {
+            "parent": "B",
+            "capabilities": [
+              {
+                "claim": "从用户提供的本地资料中整理可追溯的事实，生成evidence.",
+                "basis": "declared",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 3,
+                    "end_line": 3,
+                    "quote": "description: 从用户提供的本地资料中整理可追溯的事实，生成 evidence.json，供后续写作或规划使用。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              },
+              {
+                "claim": "每条事实必须保留来源文件名和段落或行号",
+                "basis": "declared",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 18,
+                    "end_line": 18,
+                    "quote": "- 每条事实必须保留来源文件名和段落或行号。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              },
+              {
+                "claim": "人工复核来源位置是否能支持对应事实",
+                "basis": "declared",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 26,
+                    "end_line": 26,
+                    "quote": "- 人工复核来源位置是否能支持对应事实。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "从用户提供的本地资料中整理可追溯的事实",
+                "保留来源文件名和段落或行号",
+                "人工复核来源位置是否能支持对应事实"
+              ],
+              "discard": [
+                "不访问网络",
+                "无法确认的内容标记为待核实，不补写为事实"
+              ],
+              "reason": "B技能的核心是证据收集和验证，保留其来源追踪和事实核验能力，舍弃其不访问网络的限制，因为融合后需要结合A技能的外部核验能力"
+            },
+            "dependencies": [],
+            "missing": [],
+            "coverage": "sufficient_for_proposal"
+          }
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "direction_id": "c2",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "将防骗话术识别的信号清单纪律应用到证据采集的来源可信度判别上，但由于缺少必要的参考资料和完整实现，需要进一步填充内容。"
+            },
+            "gaps_to_fill": [
+              "需要实现证据收集的自动化流程，整合防骗话术识别的信号清单纪律",
+              "需要建立来源可信度判别的标准和方法",
+              "需要实现证据与防骗话术的关联机制"
+            ],
+            "title": "防骗证据采集与可信度判别系统",
+            "problem": "如何将防骗话术识别的信号清单纪律应用到证据采集的来源可信度判别上，提高证据的可信度和准确性。",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "利用防骗技能中的风险定级机制和信号识别能力，对证据来源进行可信度评估",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 12,
+                  "end_line": 12,
+                  "quote": "**核心原则：先定级，再开口。** 任何疑似诈骗内容，先按可观察谓词定级（红/黄/绿），再决定输出形态",
+                  "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 27,
+                  "end_line": 27,
+                  "quote": "**主动守护者触发词**（出现即插入风险嗅探，不打断正常回答，判定后补提醒）：转账、汇款、验证码、屏幕共享、远程控制、安全账户、保证金、解冻、刷单、投资稳赚、贷款、退款、理赔、中奖、银行卡、密码、FaceTime、屏幕录制",
+                  "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "利用证据收集技能中的来源记录和事实验证机制，确保每条证据都有明确的来源标记",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 18,
+                  "end_line": 18,
+                  "quote": "- 每条事实必须保留来源文件名和段落或行号。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 26,
+                  "end_line": 26,
+                  "quote": "- 人工复核来源位置是否能支持对应事实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                }
+              ]
+            },
+            "new_mechanism": "建立证据可信度评估机制，将防骗话术识别的信号清单纪律应用到证据采集过程中，对证据来源进行分级标记，并结合证据内容进行交叉验证，提高证据的可信度和准确性。",
+            "workflow": [
+              "收集用户提供的本地资料",
+              "提取资料中的关键事实和证据",
+              "应用防骗话术识别的信号清单对证据来源进行可信度评估",
+              "记录证据的来源信息和可信度等级",
+              "对证据进行交叉验证",
+              "生成带有可信度标记的证据报告"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence-tracker.py",
+                "purpose": "证据收集与可信度评估工具"
+              },
+              {
+                "path": "source-credibility-schema.json",
+                "purpose": "来源可信度评估标准定义"
+              },
+              {
+                "path": "evidence-report.md",
+                "purpose": "带有可信度标记的证据报告模板"
+              }
+            ],
+            "blockers": [
+              "缺少防骗话术信号清单的完整实现",
+              "缺少来源可信度评估的具体标准和方法",
+              "需要实现证据与防骗话术的关联机制"
+            ],
+            "rationale": "将防骗话术识别的信号清单纪律应用到证据采集的来源可信度判别上，可以提高证据的可信度和准确性。防骗技能中的风险定级机制和信号识别能力可以用来评估证据来源的可信度，而证据收集技能中的来源记录和事实验证机制可以确保每条证据都有明确的来源标记。这种结合可以创建一个更加可靠和可信的证据收集系统。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "证据可信度评估",
+                "expected_loss": "缺少防骗话术识别的信号清单纪律，无法对证据来源进行可信度评估，证据质量无法保证"
+              },
+              {
+                "removed_parent": "B",
+                "task": "证据收集与来源记录",
+                "expected_loss": "缺少证据收集的来源记录机制，无法确保每条证据都有明确的来源标记，证据的可追溯性降低"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "证据可信度评估准确性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "融合系统能够准确识别高可信度证据，并正确标记低可信度证据，准确率达到90%以上"
+              },
+              {
+                "task": "证据来源可追溯性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "融合系统能够为每条证据提供完整的来源信息，包括文件名、段落或行号，可追溯性达到100%"
+              }
+            ]
+          },
+          {
+            "orientation": "B",
+            "direction_id": "c2",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "需要将防骗话术识别的信号清单纪律应用到证据采集的来源可信度判别上，但现有材料不足以完成完整实现"
+            },
+            "gaps_to_fill": [
+              "需要将A中的风险定级谓词系统（红/黄/绿）转化为证据可信度评估标准",
+              "需要建立从A的'真伪辨别链'到B的证据验证流程的映射关系",
+              "需要设计一个融合A的'五要素提取'和B的'来源追踪'的证据采集方法",
+              "需要开发证据可信度自动评估工具，将A的'主动守护者触发词'概念转化为证据可信度指标"
+            ],
+            "title": "可信证据采集与评估系统",
+            "problem": "如何将防骗话术识别的信号清单纪律应用到证据采集的来源可信度判别上，提高证据收集的准确性和可靠性",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "利用A中的风险定级系统（红/黄/绿）来评估证据的可信度，将高风险特征标记为低可信度证据",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 12,
+                  "end_line": 12,
+                  "quote": "**核心原则：先定级，再开口。** 任何疑似诈骗内容，先按可观察谓词定级（红/黄/绿），再决定输出形态",
+                  "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 27,
+                  "end_line": 27,
+                  "quote": "**主动守护者触发词**（出现即插入风险嗅探，不打断正常回答，判定后补提醒）：转账、汇款、验证码、屏幕共享、远程控制、安全账户、保证金、解冻、刷单、投资稳赚、贷款、退款、理赔、中奖、银行卡、密码、FaceTime、屏幕录制",
+                  "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "采用B中的证据来源追踪方法，确保每条事实都保留来源文件名和段落或行号，提高证据的可追溯性",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 18,
+                  "end_line": 18,
+                  "quote": "- 每条事实必须保留来源文件名和段落或行号。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 25,
+                  "end_line": 25,
+                  "quote": "- 将记录保存到 evidence.json，并标记尚未核实的条目。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个证据可信度评估框架，结合A的风险定级系统和B的来源追踪方法，对收集到的证据进行多维度评估，包括来源可靠性、内容一致性和外部验证结果",
+            "workflow": [
+              "从用户提供的本地资料中提取相关事实",
+              "应用A的五要素提取方法（谁/事/钱/链/急）对事实进行分类",
+              "使用A的风险定级系统评估证据的可信度（红/黄/绿）",
+              "应用B的来源追踪方法记录每条事实的来源",
+              "使用A的真伪辨别链进行外部验证",
+              "生成包含可信度评估的证据报告"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence-tracker.py",
+                "purpose": "实现证据收集和来源追踪的工具"
+              },
+              {
+                "path": "credibility-rubric.md",
+                "purpose": "定义证据可信度评估标准，基于A的风险定级系统"
+              },
+              {
+                "path": "evidence-report.md",
+                "purpose": "输出包含可信度评估的证据报告"
+              }
+            ],
+            "blockers": [
+              "需要将A中的风险谓词系统具体化为证据可信度评估标准",
+              "需要建立A的真伪辨别链与B的证据验证流程的映射关系",
+              "需要开发自动化工具来执行证据可信度评估",
+              "需要设计证据可信度的可视化展示方法"
+            ],
+            "rationale": "这个融合方案旨在将A的防骗话术识别能力应用到证据采集领域，通过B的来源追踪方法确保证据的可追溯性，同时利用A的风险定级系统评估证据的可信度。然而，由于现有材料不足以完成完整实现，特别是缺乏具体的证据可信度评估标准和自动化工具，因此需要进一步开发才能实现这一目标。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "证据可信度评估",
+                "expected_loss": "失去风险定级系统，无法对证据进行可信度评估，只能依赖简单的来源追踪"
+              },
+              {
+                "removed_parent": "B",
+                "task": "证据来源追踪",
+                "expected_loss": "失去来源追踪方法，无法记录证据的来源信息，影响证据的可追溯性和可靠性"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "证据可信度评估准确性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "融合系统能够准确识别高风险证据并标记为低可信度，准确率高于单独使用A或B的系统"
+              },
+              {
+                "task": "证据来源追踪完整性",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "融合系统能够完整记录每条证据的来源信息，包括文件名和段落或行号"
+              },
+              {
+                "task": "证据报告生成质量",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "生成的证据报告包含可信度评估和来源信息，能够帮助用户快速判断证据的可靠性"
+              }
+            ]
+          },
+          {
+            "orientation": "C",
+            "direction_id": "independent",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "结合防骗话术识别的信号清单纪律与证据采集的来源可信度判别，创建一个可验证的信息收集系统，既能识别风险信号又能确保信息来源可信。"
+            },
+            "gaps_to_fill": [
+              "需要整合A包的风险识别信号清单与B包的证据采集方法",
+              "需要开发新的验证机制来确保信息来源的可信度",
+              "需要设计基于风险等级的信息收集策略",
+              "需要建立跨包的证据验证流程"
+            ],
+            "title": "风险感知证据收集系统",
+            "problem": "当前信息收集过程中缺乏风险识别机制，同时风险识别系统缺乏对信息来源可信度的验证能力。需要整合两个系统的优势，创建一个既能识别风险信号又能验证信息来源可信度的综合系统。",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "利用防骗大师的风险识别信号清单（红色和黄色谓词）来评估信息收集过程中的风险等级，并根据风险等级调整信息收集策略。",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 27,
+                  "end_line": 27,
+                  "quote": "**主动守护者触发词**（出现即插入风险嗅探，不打断正常回答，判定后补提醒）：转账、汇款、验证码、屏幕共享、远程控制、安全账户、保证金、解冻、刷单、投资稳赚、贷款、退款、理赔、中奖、银行卡、密码、FaceTime、屏幕录制。**输出强度与直接判定一致**：命中红色谓词必须强制出强提醒卡，命中黄色给核实清单，绿色正常回应——不得以\"只是顺带提醒\"为由弱化输出。",
+                  "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 63,
+                  "end_line": 63,
+                  "quote": "3. **风险定级** — 定级前先做**反向证伪**（非骗局假设检验：该内容是否有正常解释？有则绿色，见 risk-levels.md 定级注意第 3 条）；再输出 红 / 黄 / 绿，附命中特征清单；多命中取最高级。**升级规则**：匹配任一红色谓词直接定红；**交叉升红**：黄色谓词 ≥2 且至少一项指向资金/转账/施压即升红（组合清单见 risk-levels.md 定级注意第 4 条）；向个人/陌生账户转账（R21）、验证码、",
+                  "sha256": "cebe67ff8f8d04521bc5ac7f884faab4c015fe04e511d35475e53dbf0b3ed62b"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "采用证据采集的来源可信度判别方法，确保收集到的信息具有可验证性和来源可靠性，为风险识别提供高质量的信息基础。",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 18,
+                  "end_line": 18,
+                  "quote": "- 每条事实必须保留来源文件名和段落或行号。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 26,
+                  "end_line": 26,
+                  "quote": "- 人工复核来源位置是否能支持对应事实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个双阶段信息收集与验证机制：第一阶段使用A包的风险识别信号对信息进行初步风险评估，根据风险等级调整信息收集策略；第二阶段应用B包的证据来源验证方法，确保收集到的信息具有可验证性和来源可靠性。系统会根据风险等级和证据可信度综合评估信息质量，并提供相应的处理建议。",
+            "workflow": [
+              "1. 信息收集：从用户内容提取五要素（谁/事/钱/链/急）",
+              "2. 风险扫描：使用A包的红色和黄色谓词进行风险识别",
+              "3. 风险定级：根据谓词命中情况确定红/黄/绿风险等级",
+              "4. 证据采集：根据风险等级调整信息收集策略和深度",
+              "5. 来源验证：应用B包的方法验证信息来源的可信度",
+              "6. 综合评估：结合风险等级和证据可信度提供最终建议"
+            ],
+            "artifacts": [
+              {
+                "path": "risk_assessment_tool.py",
+                "purpose": "实现风险信号识别与定级功能"
+              },
+              {
+                "path": "evidence_collector.py",
+                "purpose": "实现信息收集与来源验证功能"
+              },
+              {
+                "path": "evidence_schema.json",
+                "purpose": "定义证据收集与存储的格式规范"
+              },
+              {
+                "path": "risk_based_collection_strategy.md",
+                "purpose": "描述基于风险等级的信息收集策略"
+              }
+            ],
+            "blockers": [
+              "需要整合A包的risk-levels.md文件，但该文件不在当前可引用清单中",
+              "需要开发新的验证机制来连接风险识别与证据验证",
+              "需要建立跨系统的数据交换格式和接口"
+            ],
+            "rationale": "这个融合方案结合了A包的风险识别能力和B包的证据验证能力，创建了一个既能识别风险信号又能验证信息来源的综合系统。通过双阶段机制，系统首先评估信息风险等级，然后根据风险等级调整信息收集策略，最后验证信息来源的可信度。这种融合解决了单独使用任一系统时的局限性，提供了更全面的信息评估能力。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "信息风险识别与定级",
+                "expected_loss": "失去风险信号识别能力，无法评估信息风险等级，系统将无法根据风险调整信息收集策略"
+              },
+              {
+                "removed_parent": "B",
+                "task": "信息来源验证",
+                "expected_loss": "失去证据来源验证能力，无法确保收集到的信息具有可验证性和来源可靠性"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "信息收集与风险评估",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "系统能够准确识别信息风险等级，并根据风险等级调整信息收集策略，同时验证信息来源的可信度"
+              }
+            ]
+          }
+        ],
+        "direction_reviews": [
+          {
+            "direction_id": "dir-1a924b6c27c186ff",
+            "decision": "adopt",
+            "reason": "该方向将防骗大师的信号识别纪律应用到证据采集的来源可信度判别上，符合用户目标'把防骗话术识别的信号清单纪律，用到证据采集的来源可信度判别上'。防骗大师有严格的信号识别和风险定级机制，而证据收集器强调来源可信度，两者结合能形成更可靠的证据评估系统。尽管存在材料缺失问题，但这一方向的核心思路可行，值得采纳。"
+          },
+          {
+            "direction_id": "dir-e0686909a651d2d6",
+            "decision": "adapt",
+            "reason": "该方向将评价结果用于下一步修订，但需要调整以更好地适应防骗领域的特点。防骗大师已有评估机制（如演练评估员），可以将其与证据收集器的反馈机制结合，形成闭环。具体调整包括：1) 将评价结果映射到防骗技能的改进点；2) 建立基于证据可信度的动态调整机制；3) 确保反馈能针对不同人群（老年人、学生等）定制化。虽然存在材料缺失问题，但这一方向经过调整后具有实用价值。"
+          }
+        ]
+      }
+    }
+  ]
+}

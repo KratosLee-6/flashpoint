@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-12 22:25",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "probe": {
+    "ok": false,
+    "segment": "profiles:A",
+    "issues": [
+      "模型输出不完整或请求了工具；本段未接受"
+    ],
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "elapsed_seconds": 72.2
+  },
+  "note": "分段适配探测（2026-10-12 机主裁定 auto+门控）：profiles:A 一轮生成→重锚定→确定性校验，决定 M3 的 B 臂是否放行"
+}

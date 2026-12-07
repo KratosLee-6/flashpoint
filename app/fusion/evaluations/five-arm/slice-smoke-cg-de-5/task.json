@@ -1,0 +1,19 @@
+{
+  "when": "2026-11-03 23:36:58",
+  "arm": "derived_NE",
+  "relationship": "novel_extension",
+  "slice_id": "install-consent-gate-v1",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "max_tokens": 32768,
+  "json_mode": true,
+  "grader_sha256": "d91c7fc7de15d4b24a679d875e368ed1e93cbd07817d534ea992eff28ad90e65",
+  "manifest_sha256": "013204147105556aad42a68efac7bb08c0baf4d1c74e80cca52cde2c644c40c8",
+  "parent_evidence_count": 3,
+  "parent_pair": [
+    "dev-expert",
+    "consent-default-deny"
+  ],
+  "parent_roots_passed": true,
+  "note": "a_root/b_root 传入真实父包根；derived_NE 的唯一材料差异是 plan 内证据引文"
+}

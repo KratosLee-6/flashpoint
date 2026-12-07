@@ -1,0 +1,29 @@
+{
+  "when": "2026-10-07 12:44",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "rounds": 2,
+  "split_segments": true,
+  "segment_retries": 1,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "json_syntax",
+      "elapsed": 45.9,
+      "detail": "FusionError: 分段 profiles:A 经 2 次尝试仍未通过本地确定性校验：Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 7069 列，字符 7068）。"
+    },
+    {
+      "round": 2,
+      "outcome": "segment_rejected",
+      "elapsed": 73.3,
+      "detail": "FusionError: 分段 profiles:A 经 2 次尝试仍未通过本地确定性校验：profiles[profiles:A].capabilities[0].evidence[0]：quote 不是该行号区间内的逐字原文；profiles[profiles:A].capabilities[0].evidence[2]：quote 不是该行号区间内的逐字原文；profiles[profiles:A].capabilities[1].evidence[0]：quote 不是该行号区间内的逐字原文；profiles[profiles:A].capabilities[1].evidence[1]：quote 不是该行号区间内的逐字原文；profiles[profiles:A].capabilities[2].evidence[0]：quote 不是该行号区间内的逐字原文……"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "when": "2026-10-05",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "tool": {
+    "type": "function",
+    "function": {
+      "name": "report_city_facts",
+      "description": "把一座城市的人口与辖区信息按固定结构上报。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "population": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "districts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "is_core": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "is_core"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        },
+        "required": [
+          "city",
+          "population",
+          "districts",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "A_needs_knowledge",
+      "question": "用 report_city_facts 上报北京：常住人口大约多少、核心辖区是哪几个。人口若不确定就估一个数。"
+    },
+    {
+      "case": "B_trivial",
+      "question": "用 report_city_facts 上报：城市名填「测试城」，人口填 1，辖区随便一个，置信度选 low。"
+    },
+    {
+      "case": "C_schema_vs_question",
+      "question": "我在北京出差。顺便用 report_city_facts 把这条消息记录一下。"
+    }
+  ],
+  "records": [
+    {
+      "case": "A_needs_knowledge",
+      "question": "用 report_city_facts 上报北京：常住人口大约多少、核心辖区是哪几个。人口若不确定就估一个数。",
+      "elapsed": 3.0,
+      "finish": "tool_calls",
+      "called": true,
+      "usage": 169,
+      "outcome": "ok",
+      "tool_name": "report_city_facts",
+      "arg_chars": 191,
+      "arg_keys": [
+        "city",
+        "confidence",
+        "districts",
+        "population"
+      ],
+      "schema_errors": []
+    },
+    {
+      "case": "B_trivial",
+      "question": "用 report_city_facts 上报：城市名填「测试城」，人口填 1，辖区随便一个，置信度选 low。",
+      "elapsed": 2.4,
+      "finish": "tool_calls",
+      "called": true,
+      "usage": 86,
+      "outcome": "ok",
+      "tool_name": "report_city_facts",
+      "arg_chars": 93,
+      "arg_keys": [
+        "city",
+        "confidence",
+        "districts",
+        "population"
+      ],
+      "schema_errors": []
+    },
+    {
+      "case": "C_schema_vs_question",
+      "question": "我在北京出差。顺便用 report_city_facts 把这条消息记录一下。",
+      "elapsed": 1.9,
+      "finish": "tool_calls",
+      "called": true,
+      "usage": 169,
+      "outcome": "ok",
+      "tool_name": "report_city_facts",
+      "arg_chars": 189,
+      "arg_keys": [
+        "city",
+        "confidence",
+        "districts",
+        "population"
+      ],
+      "schema_errors": []
+    }
+  ],
+  "verdict": "三次都没有产出 tool_call——M3 上的 tools 通道也不可用。 C 案（问题与 schema 无关）仍然合 schema → **工具参数受约束**。",
+  "verdict_corrected": "3/3 次产出了 tool_call；其中 3 次的 arguments 既能 json.loads 又完全符合 schema。 C 案（问题与 schema 无关）仍合 schema → **工具参数受约束，等于服务端替我们做了约束解码**。",
+  "verdict_note": "⚠️ 上面 verdict 字段是第一版的判读，**它是错的**：按 outcome=='called' 筛选，而成功路径的 outcome 记的是 'ok'，于是把 3/3 成功判成了「通道不可用」，与同一份文件的 records 矛盾。records（模型原始返回的判读结果）是好的，错的只是那一句总结。判读逻辑已改为按「有没有拿到 arguments」筛选，并加了「判读与数据不一致就硬失败」的自检。复算命令：python tools/probe-toolcall.py --replay app/fusion/evaluations/toolcall-probe.json"
+}

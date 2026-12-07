@@ -1,0 +1,769 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 8,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "records": [
+    {
+      "arm": "b_only",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "device-bound-dpop-guard",
+          "purpose": "防止 token 被盗后冒充终端设备，通过绑定本机不可出的 Ed25519 私钥与 DPoP 风格签名，提供降级如实告知与防重放保护"
+        },
+        "directions": [
+          {
+            "title": "跨平台私钥安全收紧与降级通道",
+            "new_mechanism": "函数 harden_private_key(pem_path) 结合 icacls 与 posix chmod 实现权限收紧，配合 HAVE_CRYPTO 标志与 --no-device-key 参数在 load_or_create_key 失败时如实告知用户降级运行（无 cryptography 库或主动关闭），绝不假装受保护",
+            "from_a": "没有",
+            "from_b": "hardened_private_key 的 icacls / posix-600 逻辑，以及 load_or_create_key 中降级返回 'no-cryptography-lib' 与 HAVE_CRYPTO=False 的如实告知机制",
+            "steps": [
+              "在终端启动时调用 load_or_create_key(base / 'device_key.pem') 加载或生成 Ed25519 私钥",
+              "判断返回的 harden method：若为 windows-icacls 或 posix-600 则权限收紧成功，否则记录未收紧警告",
+              "若返回私钥为空且未传 --no-device-key，向用户打印警告 '[!] 没装 cryptography：这台终端没有设备签名保护，只带 token'",
+              "若传了 --no-device-key，打印 '[!] --no-device-key: 这台终端只带 token，不受设备签名保护'",
+              "在每次请求前检查私钥是否存在，不存在则走无签名降级通道并附带明确告知标识位"
+            ],
+            "artifacts": [
+              {
+                "path": "keygen_with_harden_and_notice.py",
+                "purpose": "实现设备密钥生成、跨平台权限收紧（icacls/chmod）与降级模式如实告知逻辑"
+              }
+            ]
+          },
+          {
+            "title": "DPoP 风格请求签名与防重放校验",
+            "new_mechanism": "函数 sign_request(pem, method, url, body) 生成 nonce 并计算签名，verify_proof(pub_hex, proof_str, method, url, cache) 调用 ReplayCache.is_fresh(tid, nonce) 结合公钥校验与 nonce 去重实现防重放，服务端强制 device_pubkey 首次登记后不可改",
+            "from_a": "没有",
+            "from_b": "sign_request 的 DPoP 风格签名逻辑（nonce + method + url + sha256(body)），ReplayCache 的 nonce 去重与 TTL 逻辑，以及 verify_proof 中的公钥不可变登记逻辑",
+            "steps": [
+              "客户端发请求前调用 sign_request 生成 nonce、计算签名并附加 ts 等字段到请求头",
+              "服务端接收请求后提取 proof 字段，调用 verify_proof 进行校验",
+              "在 verify_proof 内从库中查询该 tid 的 device_pubkey，若为空则首次登记，若已有则忽略前端传入的公钥（防公钥替换攻击）",
+              "调用 ReplayCache.is_fresh(tid, nonce) 校验 nonce 是否在 60s TTL 内重复使用，若重复则拒签",
+              "使用公钥重算 payload 并验证签名合法性，全部通过才放行"
+            ],
+            "artifacts": [
+              {
+                "path": "dpop_sign_and_verify.py",
+                "purpose": "实现客户端请求签名生成、服务端防重放 nonce 缓存校验与公钥绑定验证逻辑"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "跨平台私钥安全收紧与降级通道",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 10,
+            "specificity": 6.67,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "DPoP 风格请求签名与防重放校验",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 14,
+            "specificity": 10.29,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.0,
+        "mean_parent_ratio": 1.0,
+        "mean_specificity": 8.48,
+        "artifacts_ok_rate": 1.0,
+        "name": "device-bound-dpop-guard"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.0
+    },
+    {
+      "arm": "b_only",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "dpop-hardware-binding",
+          "purpose": "防止设备私钥被本机恶意软件或admin提取，通过绑定平台硬件安全模块(TPM/Keychain)来增强DPoP签名的根信任"
+        },
+        "directions": [
+          {
+            "title": "硬件绑定的私钥存储",
+            "new_mechanism": "将Ed25519私钥生成与存储从明文PEM文件转移到平台原生安全模块（macOS Security.framework Keychain / Windows CNG DPAPI / Linux tpm2-tools），通过函数 create_hardware_bound_key() 替代原有的 pem_path.write_bytes()，并修改 harden_private_key() 增加硬件回退检测",
+            "from_a": "没有",
+            "from_b": "用了材料里的 harden_private_key()、load_or_create_key() 以及材料中说明部分提到的 'macOS Keychain / Windows DPAPI 加密私钥 / TPM 硬件存储' 防御思路",
+            "steps": [
+              "检测当前操作系统平台，优先选择可用的硬件安全接口（macOS测Keychain，Windows测CNG，Linux测/dev/tpm0）",
+              "若硬件可用，调用平台原生命令生成Ed25519密钥对并标记不可导出（如Windows: New-CngKey -Algorithm Ed25519 -Exportable:false）",
+              "若硬件不可用，回退到原 load_or_create_key() 的PEM文件逻辑，并强制调用 harden_private_key()",
+              "在每次 sign_request() 时，优先调用硬件模块的签名API（如 security cms -S），回退则用cryptography库内存签名"
+            ],
+            "artifacts": [
+              {
+                "path": "hw_bound_keygen.py",
+                "purpose": "封装跨平台硬件安全模块密钥生成与不可导出标记逻辑"
+              }
+            ]
+          },
+          {
+            "title": "终端可信身份度量与防替换",
+            "new_mechanism": "引入终端度量值 terminal_measurement（由 device_pubkey 指纹 + 主板/TPM序列号哈希构成），在服务端 verify_proof() 流程中强制校验此度量值，防止攻击者替换公钥",
+            "from_a": "没有",
+            "from_b": "用了材料里的 verify_proof()、ReplayCache.is_fresh() 以及材料中说明部分提到的 '公钥不可改（root 登记）：第一次登记公钥后永远不许改' 逻辑",
+            "steps": [
+              "在本地初始化时，读取平台硬件特征序列号，与 device_pubkey 拼接后做 SHA256 哈希，生成 terminal_measurement",
+              "将 terminal_measurement 作为固定头注入到每次 sign_request() 的 payload 计算中",
+              "服务端在第一次 verify_proof() 验签成功时，记录该 token 对应的 terminal_measurement 到数据库",
+              "后续请求在服务端验签时，除了原有的 nonce 防重放校验，比对请求中的 terminal_measurement 是否与库中首次登记的一致，不一致则返回 403"
+            ],
+            "artifacts": [
+              {
+                "path": "identity_measurement.py",
+                "purpose": "生成基于硬件特征和公钥的终端可信身份度量值"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "硬件绑定的私钥存储",
+            "new_ratio": 0.429,
+            "parent_ratio": 0.571,
+            "markers": 14,
+            "specificity": 8.42,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "CNG",
+              "Security",
+              "create_hardware_bound_key",
+              "framework",
+              "tools",
+              "tpm2"
+            ]
+          },
+          {
+            "title": "终端可信身份度量与防替换",
+            "new_ratio": 0.333,
+            "parent_ratio": 0.667,
+            "markers": 3,
+            "specificity": 4.04,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "terminal_measurement"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.381,
+        "mean_parent_ratio": 0.619,
+        "mean_specificity": 6.23,
+        "artifacts_ok_rate": 0.0,
+        "name": "dpop-hardware-binding"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 24.1
+    },
+    {
+      "arm": "b_only",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "hybrid-hardware-key-attestation",
+          "purpose": "解决设备私钥仅靠文件权限保护容易被本机root/admin窃取的问题，通过绑定TPM硬件与Ed25519密钥实现防窃取与防冒充的双重鉴权"
+        },
+        "directions": [
+          {
+            "title": "TPM封存私钥防本机窃取",
+            "new_mechanism": "使用函数 tpm_seal_key(pem_path, pcr_bank) 替代单纯的 harden_private_key(pem_path)，将 device_key.pem 的私钥内容用 TPM2_Seal 加密并绑定 PCR 状态，原文件仅存储加密后的密文，每次启动时通过 tpm_unseal_key() 解密出 Ed25519PrivateKey 供 sign_request() 使用",
+            "from_a": "没有",
+            "from_b": "使用了材料中的 harden_private_key(pem_path) 机制与 sign_request(pem, method, url, body) 机制",
+            "steps": [
+              "检测当前平台是否支持 TPM 2.0（如通过 tpm2-tools 的 tpm2_getrandom 测试）",
+              "若支持，读取明文的 device_key.pem，调用 tpm2_seal 将私钥绑定到指定 PCR bank（如 PCR0, PCR7）进行加密，覆盖原 pem 文件为密文",
+              "若不支持，回退至材料中的 harden_private_key(pem_path) 进行文件权限收紧",
+              "改造 load_or_create_key()，在加载私钥时优先尝试 tpm_unseal_key() 获取明文私钥对象，失败则走降级通道并如实告知",
+              "改造降级通道提示逻辑，新增 '[!] TPM不可用且文件权限未收紧 → 私钥可能被本机其他admin读出' 的如实警告"
+            ],
+            "artifacts": [
+              {
+                "path": "tpm_seal_adapter.py",
+                "purpose": "封装 TPM2_Seal 与 TPM2_Unseal 的调用逻辑，将 Ed25519 私钥与 PCR 状态绑定封存与解封"
+              }
+            ]
+          },
+          {
+            "title": "硬件绑定防公钥篡改",
+            "new_mechanism": "引入字段 device_tpm_ek_cert 并在服务端校验函数 verify_proof_with_ek() 中强制比对 EK 证书与公钥的绑定关系，替代原有的弱逻辑 device_pubkey = rec.get(\"device_pubkey\") or pub_or_input，确保登记后公钥不可被替换",
+            "from_a": "没有",
+            "from_b": "使用了材料中的 verify_proof(pub_hex, proof_str, method, url, cache) 机制与 device_pubkey = rec.get(\"device_pubkey\") or pub_or_input 登记逻辑",
+            "steps": [
+              "在终端启动阶段，除了生成/加载 Ed25519 密钥对，额外读取 TPM 的 Endorsement Key (EK) 证书",
+              "改造 sign_request()，在返回的签名字典中新增 ek_cert_fingerprint 字段（SHA256(ek_cert)）",
+              "改造服务端 verify_proof() 为 verify_proof_with_ek()，在第一步解析 proof 后提取 ek_cert_fingerprint",
+              "在服务端校验中，若 rec 中已有 device_pubkey，则必须同时比对请求中的 ek_cert_fingerprint 与库中记录是否一致，不一致直接拒绝",
+              "若 rec 为首次登记，将 pub_hex 与 ek_cert_fingerprint 双写入库，彻底杜绝偷 token 后替换 device_pubkey 的攻击路径"
+            ],
+            "artifacts": [
+              {
+                "path": "verify_proof_with_ek.py",
+                "purpose": "扩展原 verify_proof 逻辑，加入 TPM EK 证书指纹的提取、登记与强制一致性校验，防止公钥被替换"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "TPM封存私钥防本机窃取",
+            "new_ratio": 0.455,
+            "parent_ratio": 0.545,
+            "markers": 11,
+            "specificity": 6.56,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "PCR",
+              "TPM2_Seal",
+              "pcr_bank",
+              "tpm_seal_key",
+              "tpm_unseal_key"
+            ]
+          },
+          {
+            "title": "硬件绑定防公钥篡改",
+            "new_ratio": 0.333,
+            "parent_ratio": 0.667,
+            "markers": 6,
+            "specificity": 4.86,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "device_tpm_ek_cert",
+              "verify_proof_with_ek"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.394,
+        "mean_parent_ratio": 0.606,
+        "mean_specificity": 5.71,
+        "artifacts_ok_rate": 1.0,
+        "name": "hybrid-hardware-key-attestation"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.9
+    },
+    {
+      "arm": "b_only",
+      "run": 4,
+      "declared": {
+        "skill": {
+          "name": "dpop-hsm-hardening",
+          "purpose": "解决设备私钥被本机 root/admin 读出导致失效的问题，提供基于硬件安全模块（TPM/DPAPI）的私钥保护与防降级欺骗的完整方案"
+        },
+        "directions": [
+          {
+            "title": "HSM/DPAPI 私钥加密存储",
+            "new_mechanism": "使用 `encrypt_key_with_dpapi()` 将 Ed25519 私钥用 Windows DPAPI 加密后写入 `device_key.enc.pem`，替代原有直接写明文 `device_key.pem` 的机制；启动时通过 `decrypt_key_via_dpapi()` 解密入内存，配合原有的 `harden_private_key()` 的 `icacls` 收紧权限做双重防御",
+            "from_a": "没有",
+            "from_b": "使用了材料中的 `harden_private_key()` (icacls 收紧) 和 `load_or_create_key()` (生成 Ed25519 密钥对并写 PEM) 机制",
+            "steps": [
+              "在 load_or_create_key 生成 Ed25519 私钥后，调用 Windows DPAPI 的 CryptProtectData 将 PEM 字节流加密",
+              "将加密后的密文写入 device_key.enc.pem，删除明文 device_key.pem",
+              "调用原有的 harden_private_key 对 device_key.enc.pem 执行 icacls /inheritance:r 收紧权限",
+              "启动时读取 device_key.enc.pem 并调用 CryptUnprotectData 解密，仅在内存中还原私钥用于签名"
+            ],
+            "artifacts": [
+              {
+                "path": "hsm_key_store.py",
+                "purpose": "封装基于 DPAPI/TPM 的私钥加解密与安全存储逻辑，替代明文 PEM 落盘"
+              }
+            ]
+          },
+          {
+            "title": "降级模式强制阻断与审计日志",
+            "new_mechanism": "引入 `EnforceLevel` 配置键（`strict` / `permissive`），在 `HAVE_CRYPTO=False` 或 `--no-device-key` 时，若配置为 strict 则抛出 `DeviceKeyDegradedError` 直接阻断启动，而非仅 print 警告；同时在每次请求中注入 `X-Proof-Level: degraded` 请求头，确保降级状态如实地随请求链路传递至服务端记录",
+            "from_a": "没有",
+            "from_b": "使用了材料中的 HAVE_CRYPTO 检测机制、`--no-device-key` 启动参数以及原有的降级如实告知 print 逻辑",
+            "steps": [
+              "定义 EnforceLevel 枚举（STRICT, PERMISSIVE）并加入启动配置",
+              "拦截 HAVE_CRYPTO=False 或 args.no_device_key 的场景，若为 STRICT 则抛出异常终止进程，若为 PERMISSIVE 则降级并写入全局状态",
+              "在 sign_request 函数中，检查降级状态，若为降级模式则返回的字典中加入 proof_level: degraded 字段",
+              "在 HTTP 客户端封装层，将 proof_level 映射为 X-Proof-Level 请求头随请求发出，服务端依此头写入审计日志"
+            ],
+            "artifacts": [
+              {
+                "path": "enforce_proof_level.py",
+                "purpose": "实现降级模式的强制阻断逻辑与请求头注入，确保降级状态无法被沉默吞没并全链路可审计"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "HSM/DPAPI 私钥加密存储",
+            "new_ratio": 0.3,
+            "parent_ratio": 0.7,
+            "markers": 10,
+            "specificity": 6.42,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "decrypt_key_via_dpapi",
+              "enc",
+              "encrypt_key_with_dpapi"
+            ]
+          },
+          {
+            "title": "降级模式强制阻断与审计日志",
+            "new_ratio": 0.583,
+            "parent_ratio": 0.417,
+            "markers": 12,
+            "specificity": 6.57,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "DeviceKeyDegradedError",
+              "EnforceLevel",
+              "Level",
+              "Proof",
+              "degraded",
+              "permissive",
+              "strict"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.442,
+        "mean_parent_ratio": 0.558,
+        "mean_specificity": 6.5,
+        "artifacts_ok_rate": 0.5,
+        "name": "dpop-hsm-hardening"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.3
+    },
+    {
+      "arm": "b_only",
+      "run": 5,
+      "declared": {
+        "skill": {
+          "name": "device-proof-guard",
+          "purpose": "防止凭据泄露后被跨设备冒用，结合 Ed25519 设备私钥与 DPoP 风格请求签名，确保即使 token 被窃取，攻击者无本机私钥也无法伪造合法请求"
+        },
+        "directions": [
+          {
+            "title": "跨平台私钥加固与防降级欺骗",
+            "new_mechanism": "调用 harden_private_key(pem_path) 对私钥文件执行 icacls 收紧(Windows) 或 os.chmod(0o600)(POSIX)，并在 load_or_create_key 检测到 ImportError 时触发降级通道，返回 no-cryptography-lib 并强制打印警告",
+            "from_a": "没有",
+            "from_b": "使用了 harden_private_key 函数（icacls 收紧权限）、load_or_create_key 函数（降级通道与如实告知）",
+            "steps": [
+              "在终端应用启动时调用 load_or_create_key，指定 pem_path 为 ~/.app/device_key.pem",
+              "若返回的收紧方式为 no-cryptography-lib，程序必须向 stderr 输出警告：'这台终端没有设备签名保护，只有 token'",
+              "若返回 posix-600 或 windows-icacls，确认私钥已在文件系统级别拒绝其他用户读",
+              "若用户传入 --no-device-key 参数，同样强制输出主动降级警告，不执行签名逻辑"
+            ],
+            "artifacts": [
+              {
+                "path": "key_loader.py",
+                "purpose": "封装密钥加载、生成、文件权限收紧（icacls/chmod）及降级如实告知逻辑"
+              }
+            ]
+          },
+          {
+            "title": "DPoP风格签名与防重放校验闭环",
+            "new_mechanism": "使用 sign_request(pem, method, url, body) 生成包含 nonce、sig、ts 的 proof 字典，服务端通过 ReplayCache.is_fresh(tid, nonce) 验证后，再调用 verify_proof(pub_hex, proof_str, method, url, cache) 校验 Ed25519 签名与防重放",
+            "from_a": "没有",
+            "from_b": "使用了 sign_request 函数（DPoP 风格签名）、ReplayCache 类及 is_fresh 方法（防重放 nonce 去重）、verify_proof 函数（服务端综合校验）",
+            "steps": [
+              "客户端发起请求前，调用 sign_request 对 'METHOD|URL|NONCE|SHA256(BODY)' 进行 Ed25519 签名，将 proof 附在请求头",
+              "服务端拦截请求，提取 token 对应的终端公钥 pub_hex 与 proof 头",
+              "实例化 ReplayCache(ttl_sec=60)，调用 verify_proof 校验签名合法性及 nonce 新鲜度",
+              "若 verify_proof 返回 (False, why)，直接返回 401 并记录 why（如 signature invalid 或 nonce reused）"
+            ],
+            "artifacts": [
+              {
+                "path": "request_signer.py",
+                "purpose": "客户端请求拦截器，为每个 HTTP 请求自动注入 Ed25519 签名与防重放 nonce"
+              },
+              {
+                "path": "proof_validator.py",
+                "purpose": "服务端校验模块，验证请求中的 DPoP 签名并拒绝重放攻击"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "跨平台私钥加固与防降级欺骗",
+            "new_ratio": 0.1,
+            "parent_ratio": 0.9,
+            "markers": 10,
+            "specificity": 7.43,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "POSIX"
+            ]
+          },
+          {
+            "title": "DPoP风格签名与防重放校验闭环",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 16,
+            "specificity": 11.45,
+            "artifacts_ok": true,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.05,
+        "mean_parent_ratio": 0.95,
+        "mean_specificity": 9.44,
+        "artifacts_ok_rate": 1.0,
+        "name": "device-proof-guard"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 25.3
+    },
+    {
+      "arm": "b_only",
+      "run": 6,
+      "declared": {
+        "skill": {
+          "name": "dpop-tpm-hardened-attestation",
+          "purpose": "解决设备私钥在本机被root/admin读出导致的失效问题，结合TPM硬件绑定与DPoP风格签名，实现真正的私钥不出机器且不落盘"
+        },
+        "directions": [
+          {
+            "title": "TPM封装的Ed25519私钥防提取",
+            "new_mechanism": "使用TPM 2.0的密封机制(wrap_key_with_tpm)替代icacls文件权限收紧，私钥明文只在TPM内部，磁盘上只存config键tpm_wrapped_private_blob，请求时通过tpm_unsign_dpop执行TPM内部签名",
+            "from_a": "没有",
+            "from_b": "使用了材料中的icacls收紧函数harden_private_key和Ed25519签名流程sign_request",
+            "steps": [
+              "检测平台是否具备TPM 2.0设备（Linux看/dev/tpm0，Windows看tpm.msc），无则降级回材料中的harden_private_key并如实告知",
+              "生成Ed25519密钥对，调用TPM的密封接口将私钥与PCR寄存器状态绑定，输出tpm_wrapped_private_blob",
+              "将tpm_wrapped_private_blob存入配置文件，彻底删除pem明文私钥文件",
+              "每次请求时，传入method/url/body/nonce给tpm_unsign_dpop，由TPM解封并直接在硬件内部完成签名，返回sig"
+            ],
+            "artifacts": [
+              {
+                "path": "tpm_sealed_keygen.py",
+                "purpose": "生成Ed25519密钥并用TPM密封，输出wrapped blob替代原pem文件"
+              },
+              {
+                "path": "tpm_dpop_signer.py",
+                "purpose": "调用TPM执行解封与DPoP风格签名，保证私钥明文不进内存"
+              }
+            ]
+          },
+          {
+            "title": "基于PCR的策略防降级与防篡改",
+            "new_mechanism": "引入pcr_policy约束字段，通过measure_pcr_state度量系统安全状态，若PCR值变化（如被植入后门或降级攻击），TPM拒绝解封私钥，服务端校验增加字段tpm_pcr_quote",
+            "from_a": "没有",
+            "from_b": "使用了材料中的降级通道如实告知逻辑、公钥不可改机制(device_pubkey登记)和ReplayCache防重放nonce校验",
+            "steps": [
+              "在tpm_sealed_keygen.py中增加measure_pcr_state步骤，选取PCR 0/7/14度量固件与OS安全状态，密封私钥时绑定这些PCR值",
+              "启动时读取tpm_wrapped_private_blob并校验当前PCR，若不匹配则触发降级通道，打印如实警告'[!] PCR状态改变，TPM拒绝解封，降级为无设备签名保护'",
+              "请求签名时，附带生成TPM Quote（包含PCR值与防重放nonce的签名），放入字段tpm_pcr_quote中",
+              "服务端verify_proof中增加verify_tpm_quote步骤，校验Quote防重放nonce与请求nonce一致，并验证PCR值符合预设的安全基线"
+            ],
+            "artifacts": [
+              {
+                "path": "pcr_policy_checker.py",
+                "purpose": "度量和校验TPM PCR状态，决定是否允许解封私钥或触发如实降级告知"
+              },
+              {
+                "path": "tpm_quote_verifier.py",
+                "purpose": "服务端验证TPM Quote与防重放nonce，确保终端环境未被篡改"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "TPM封装的Ed25519私钥防提取",
+            "new_ratio": 1.0,
+            "parent_ratio": 0.0,
+            "markers": 1,
+            "specificity": 6.4,
+            "artifacts_ok": true,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "wrap_key_with_tpm"
+            ]
+          },
+          {
+            "title": "基于PCR的策略防降级与防篡改",
+            "new_ratio": 0.0,
+            "parent_ratio": 0.0,
+            "markers": 0,
+            "specificity": 5.1,
+            "artifacts_ok": true,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.5,
+        "mean_parent_ratio": 0.0,
+        "mean_specificity": 5.75,
+        "artifacts_ok_rate": 1.0,
+        "name": "dpop-tpm-hardened-attestation"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 27.8
+    },
+    {
+      "arm": "b_only",
+      "run": 7,
+      "declared": {
+        "skill": {
+          "name": "zero-trust-terminal-guard",
+          "purpose": "防止终端环境伪装与设备指纹越权，通过绑定不可篡改的硬件可信根与系统隔离沙箱，解决仅有软件层私钥保护时本地提权窃取的失效问题"
+        },
+        "directions": [
+          {
+            "title": "可信硬件绑定的防提权密钥存取",
+            "new_mechanism": "将 `load_or_create_key` 产生的 Ed25519 私钥通过 `tpm2_seal` 封印至 TPM SRK，替换原有的 `harden_private_key` 中的 `windows-icacls` 与 `posix-600` 纯文件权限收权机制，提供硬件级防读取",
+            "from_a": "没有",
+            "from_b": "使用了材料中的 `harden_private_key` (icacls/posix-600) 与 `load_or_create_key` (Ed25519生成) 机制",
+            "steps": [
+              "检测系统是否存在 TPM 设备 (/dev/tpm0 或 Windows TPM base services)",
+              "若存在，调用系统命令 `tpm2_createprimary` 与 `tpm2_create` 将 Ed25519 私钥的 PEM 内容封印至 TPM",
+              "覆写 `harden_private_key`，移除 icacls 或 chmod 逻辑，改为执行 `tpm2_evictcontrol` 持久化父密钥，并删除磁盘上的明文 PEM 文件",
+              "在每次请求签名时，通过 `tpm2_unseal` 临时解封私钥到内存，执行签名后立即清零内存"
+            ],
+            "artifacts": [
+              {
+                "path": "tpm_sealed_keyguard.py",
+                "purpose": "提供基于 TPM 硬件封印的密钥加载与权限收紧实现，替代原 icacls/chmod 逻辑"
+              }
+            ]
+          },
+          {
+            "title": "降级与沙箱逃逸的强制阻断",
+            "new_mechanism": "引入 `enforce_sandbox_isolation` 函数与 `CRITICAL_FAILURE` 状态码，在 `HAVE_CRYPTO=False` 或 `--no-device-key` 时阻断网络出口并强制审计日志，扩展原有的如实告知降级通道机制",
+            "from_a": "没有",
+            "from_b": "使用了材料中 `HAVE_CRYPTO=False` 时的降级告知机制与 `--no-device-key` 主动降级通道",
+            "steps": [
+              "在应用启动网络监听前，拦截 `HAVE_CRYPTO=False` 与 `args.no_device_key` 的判定逻辑",
+              "若触发降级条件，拒绝绑定外网端口 (0.0.0.0)，仅允许绑定环回地址 (127.0.0.1) 并关闭所有非本地鉴权路由",
+              "向 stderr 输出 `[CRITICAL_FAILURE]` 级别日志，并写入带时间戳与原因的 `isolation_breach_audit.` 文件",
+              "替换原有的 `print('[!] ...')` 纯告知逻辑，强制要求用户交互确认 (输入 `I_ACCEPT_RISK`) 才可继续执行降级启动"
+            ],
+            "artifacts": [
+              {
+                "path": "downgrade_sandbox_enforcer.py",
+                "purpose": "实现降级模式下的网络隔离、审计日志写入与阻断逻辑，防止无设备签名保护时暴露于公网"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "可信硬件绑定的防提权密钥存取",
+            "new_ratio": 0.222,
+            "parent_ratio": 0.778,
+            "markers": 9,
+            "specificity": 6.98,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "SRK",
+              "tpm2_seal"
+            ]
+          },
+          {
+            "title": "降级与沙箱逃逸的强制阻断",
+            "new_ratio": 0.333,
+            "parent_ratio": 0.667,
+            "markers": 6,
+            "specificity": 4.92,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "CRITICAL_FAILURE",
+              "enforce_sandbox_isolation"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.278,
+        "mean_parent_ratio": 0.723,
+        "mean_specificity": 5.95,
+        "artifacts_ok_rate": 0.5,
+        "name": "zero-trust-terminal-guard"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 27.5
+    },
+    {
+      "arm": "b_only",
+      "run": 8,
+      "declared": {
+        "skill": {
+          "name": "device-bound-dpop-attestation",
+          "purpose": "防止 token 被盗后跨设备冒充，通过本地不可出的 Ed25519 私钥对每个请求做 DPoP 风格签名，并在降级或权限收紧失败时强制如实告知用户"
+        },
+        "directions": [
+          {
+            "title": "跨平台私钥收紧与降级告知集成",
+            "new_mechanism": "函数 secure_key_or_fallback(pem_path: Path, strict_notice: bool) 整合 harden_private_key 的 icacls/posix-600 权限收紧与 load_or_create_key 的 no-cryptography-lib 降级，当权限收紧失败或降级发生时，向 stderr 写入不可忽略的显式警告并设置全局标志 DEVICE_KEY_SECURED=False",
+            "from_a": "没有",
+            "from_b": "harden_private_key (icacls / posix-600) 及 load_or_create_key (no-cryptography-lib 降级警告)",
+            "steps": [
+              "实现 secure_key_or_fallback(pem_path, strict_notice)，内部调用 harden_private_key",
+              "若 harden['ok'] 为 False，向 stderr 打印 '[!] 私钥权限收紧失败，本机其他用户可读' 并抛出异常或返回降级标识",
+              "若捕获到 ImportError (cryptography 未装)，向 stderr 打印 '[!] cryptography 库没装 → 没有设备签名保护' 并返回降级空密钥",
+              "若用户传入 --no-device-key，打印 '[!] 主动禁用：不受设备签名保护'",
+              "在所有降级与警告分支中，强制设置环境变量或全局变量 DEVICE_KEY_SECURED='false'，禁止静默运行"
+            ],
+            "artifacts": [
+              {
+                "path": "secure_key_or_fallback.py",
+                "purpose": "封装密钥生成、权限收紧与降级如实告知的核心逻辑"
+              }
+            ]
+          },
+          {
+            "title": "防重放 DPoP 签名与公钥锁定校验",
+            "new_mechanism": "函数 sign_dpop_request(pem, method, url, body) 与 verify_dpop_proof(pub_hex, proof_str, method, url, cache, is_pubkey_registered: bool) 结合 sign_request 的签名机制与 ReplayCache 的 nonce 去重，并在服务端验证时强制检查 is_pubkey_registered=True 以防止公钥被替换",
+            "from_a": "没有",
+            "from_b": "sign_request (DPoP 风格签名) 及 ReplayCache (防重放 nonce 去重) 及 公钥不可改(root登记) 逻辑",
+            "steps": [
+              "实现 sign_dpop_request，内部调用 sign_request 生成 nonce、sig、ts，并组装为 DPoP 请求头",
+              "实现 verify_dpop_proof，接收 is_pubkey_registered 参数",
+              "校验签名前，若 is_pubkey_registered 为 False，直接拒绝并返回 (False, 'pubkey not locked')",
+              "调用 ReplayCache.is_fresh(tid, nonce) 检查防重放，若为 False 返回 (False, 'nonce reused')",
+              "使用 Ed25519PublicKey.from_public_bytes 验证签名合法性"
+            ],
+            "artifacts": [
+              {
+                "path": "dpop_with_replay_guard.py",
+                "purpose": "提供带防重放与公钥锁定校验的 DPoP 签名生成与验证功能"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "跨平台私钥收紧与降级告知集成",
+            "new_ratio": 0.286,
+            "parent_ratio": 0.714,
+            "markers": 14,
+            "specificity": 6.86,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "DEVICE_KEY_SECURED",
+              "secure_key_or_fallback",
+              "stderr",
+              "strict_notice"
+            ]
+          },
+          {
+            "title": "防重放 DPoP 签名与公钥锁定校验",
+            "new_ratio": 0.2,
+            "parent_ratio": 0.8,
+            "markers": 15,
+            "specificity": 8.78,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "is_pubkey_registered",
+              "sign_dpop_request",
+              "verify_dpop_proof"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.243,
+        "mean_parent_ratio": 0.757,
+        "mean_specificity": 7.82,
+        "artifacts_ok_rate": 0.5,
+        "name": "device-bound-dpop-attestation"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.3
+    }
+  ],
+  "material_fingerprint": "fe8ac44befb8c8be8974e7b241e62979ade255db393840cf81220dada211c3b6",
+  "arms_run": [
+    "b_only"
+  ]
+}

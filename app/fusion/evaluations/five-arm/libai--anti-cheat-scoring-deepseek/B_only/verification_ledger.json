@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "ledger": [],
+  "audit_trail": {
+    "last_run_utc": null,
+    "total_entries_appended": 0
+  }
+}

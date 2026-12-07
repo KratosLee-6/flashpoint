@@ -1,0 +1,206 @@
+{
+  "direction_reviews": [],
+  "profiles": [
+    {
+      "parent": "A",
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "用 Python ast 模块把源码包成语法树，提取真实调用（处理链式 a.b.c）",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 71,
+              "end_line": 128,
+              "quote": "def parse(code: str) -> ast.Module:\n    return ast.parse(code)\n...\nclass Extract(ast.NodeVisitor):\n    def visit_Call(self, node):\n        f = self._qualified_name(node.func)",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a3yb63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "维护一个 SINKS 表把函数名映射到 fs:read / fs:write / net:out / exec / env:read",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 132,
+              "end_line": 155,
+              "quote": "SINKS = {\n    \"open\": \"fs:read\", \"Path\": \"fs:read\",\n    \"write_text\": \"fs:write\",\n    \"urlopen\": \"net:out\",\n    \"system\": \"exec\",\n    \"environ\": \"env:read\",\n}",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a3yb63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "用 is_path_like 区分 mode/encoding 字符串与真路径，避免把 \"rb\" / \"utf-8\" 当路径误报",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 180,
+              "end_line": 199,
+              "quote": "SAFE_MODE = {\"r\",\"w\",\"rb\",\"wb\",\"a\",\"ab\",\"r+\",\"w+\",\"a+\"}\nSAFE_ENC = {\"utf-8\",\"utf-16\",\"ascii\",\"latin-1\",\"gbk\",\"gb2312\",\"gb18030\"}\ndef is_path_like(s: str) -> bool: ...",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a3yb63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "把证据分级：硬 / 软 / 模糊，只有硬证据才标 critical，软证据只标 warning",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 168,
+              "end_line": 176,
+              "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定\n**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a3yb63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "regex + AST 两引擎并存并做 diff，量化 \"regex 漏、AST 中\" 的能力缺口",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 80,
+              "end_line": 89,
+              "quote": "def scan(code: str, declared: set) -> list[Finding]:\n    findings = []\n    findings += regex_extract(code)        # 兜底\n    findings += ast_extract(code)          # 主路径\n    # diff 阶段：同一段代码两引擎结果不同 = 一方漏判",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a3yb63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "声明 vs 实际：拿着 declared_perms 跟 AST 实际抓出来的 sink 做对比，发现越界",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 242,
+              "end_line": 260,
+              "quote": "def scan_file(path: str, declared_perms: dict) -> list[dict]:\n    ...\n    if u[\"args\"] and not in_any(u[\"args\"], allowed):\n        findings.append({\"perm\": perm, \"actual\": u[\"args\"],\n                          \"declared\": allowed, \"line\": u[\"line\"]})",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a3yb63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "明确列出 AST 看不穿的几类场景（加密/混淆、动态拼接），把锅丢给 sandbox",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 287,
+              "end_line": 300,
+              "quote": "### ⚠️ 两引擎必须并存\n...\n### ⚠️ AST 看不透加密/混淆\nimport base64\nexec(base64.b64decode(...).decode())\n要对付这种，靠**运行时检测**（sandbox）而不是静态扫描。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a3yb63d440dd"
+            }
+          ]
+        }
+      ],
+      "coverage": "partial",
+      "dependencies": [
+        "Python 3.11+ 标准库 ast",
+        "无外部网络依赖；icon.png 未解析（二进制资产）"
+      ],
+      "missing": [
+        "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+        "icon.png 未解析（不影响能力理解）"
+      ],
+      "retention": {
+        "keep": [
+          "AST 引擎的 5 类 sink 表（fs:read / fs:write / net:out / exec / env:read）",
+          "三档证据分级（硬 / 软 / 模糊）",
+          "is_path_like 区分 mode/encoding 与真路径的判定器",
+          "regex + AST 双引擎并存 + diff 的工作结构",
+          "声明 vs 实际的对照扫描模式"
+        ],
+        "discard": [
+          "A 自己写的 compare.py / scan / evil-fixture 等具体夹具（不在素材里，无可执行版本）",
+          "AST 看不穿加密字符串的边界声明（仅适用于 A 的代码扫描域，搬到设备密钥域是误导）",
+          "「单次价格」「面向后端工程师」这类元数据（与融合无关）"
+        ],
+        "reason": "A 的核心是「用静态结构证据链挑出真实调用并分级」——这是可移植的工作结构。A 域专属的具体夹具和「加密字符串看不穿」这一边界属于 A 的主题包袱，搬到设备密钥域会造成误导。"
+      }
+    },
+    {
+      "parent": "B",
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "用 Ed25519 做 DPoP 风格请求签名，每请求带 nonce + signature，私钥不出本机",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 61,
+              "end_line": 73,
+              "quote": "每次请求：\n    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "平台分支：Windows 上必须用 icacls 收紧私钥，POSIX 上 chmod 0o600",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 79,
+              "end_line": 99,
+              "quote": "if platform.system() == \"Windows\":\n    r = subprocess.run(\n        [\"icacls\", str(pem_path), \"/inheritance:r\",\n         \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"], ...)\nelse:\n    os.chmod(pem_path, 0o600)",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "降级通道 + 如实告知：cryptography 库缺失或 --no-device-key 时必须告诉用户「没保护」，不能默默跑 token-only",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 101,
+              "end_line": 141,
+              "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。\n[!] cryptography 库没装 → 这台终端没有设备签名保护，只有 token\n[!] --no-device-key：用户主动关的，只带 token 不受设备签名保护",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "ReplayCache：60s TTL 的 nonce 去重 + 过期清理，挡重放",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 143,
+              "end_line": 166,
+              "quote": "class ReplayCache:\n    def __init__(self, ttl_sec=60): ...\n    def is_fresh(self, tid: str, nonce: str) -> bool:\n        now = time.time()\n        self.seen[tid] = {n for n in self.seen[tid] if n[\"ts\"] > now - self.ttl}\n        if any(n[\"val\"] == nonce for n in self.seen[tid]): return False",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "服务端三步校验：拿公钥 → 验签 → 检查 nonce 未被用过",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+    <<<HERE>>>sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "公钥首次登记后锁死，攻击者不能换公钥冒充",
+          "evidence": [
+            {
+              "parent": "

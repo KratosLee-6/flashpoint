@@ -1,0 +1,101 @@
+{
+  "when": "2026-10-04",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "max_completion_tokens": 32768,
+  "note": "每臂样本量小，只报读数不下结论",
+  "arms": {
+    "skeleton_on": [
+      {
+        "outcome": "json",
+        "elapsed": 122.4,
+        "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 4873 列，字符 4872）。",
+        "round": 1
+      },
+      {
+        "outcome": "content",
+        "elapsed": 112.1,
+        "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 22 处，未能重锚 15 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='def scan(code: str, declared: set) -> list[Finding]:\\n    findings = []\\n    findings += regex_extract(code)        # 兜底（看'）；A/SKILL.md（avg=0.0 quote='SINKS = {\\n    # fs:read\\n    \"open\":          \"fs:read\",   ...'）；A/SKILL.md（avg=0.0 qu",
+        "round": 2
+      },
+      {
+        "outcome": "shape",
+        "elapsed": 121.0,
+        "detail": "FusionError: 方案结构与约定不符（result.candidates[2].evaluation[1]）：缺少 无；多出 ['validation']。约定必填 ['baselines', 'success_criterion', 'task']（引用重锚定：修正 5 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.345 quote='class Extract(ast.NodeVisitor):\\n    def visit_Call(self, node):\\n        # open(...) / Path(...) / urllib... / requests.g'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。",
+        "round": 3
+      },
+      {
+        "outcome": "content",
+        "elapsed": 103.5,
+        "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 16 处，未能重锚 9 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.632 quote='SINKS = {\\n    \"open\": \"fs:read\", \"Path\": \"fs:read\",\\n    \"write_text\": \"fs:write\", \"unlink\": \"fs:write\",\\n    \"urlopen\": \"'）；B/SKILL.md（avg=0.815 quote='def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\\n    ",
+        "round": 4
+      }
+    ],
+    "skeleton_off": [
+      {
+        "outcome": "json",
+        "elapsed": 233.4,
+        "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Invalid control character at（第 448 行第 62 列，字符 28576）。",
+        "round": 1
+      },
+      {
+        "outcome": "content",
+        "elapsed": 189.6,
+        "detail": "FusionError: candidates[0].ablation_checks must hold exactly 2",
+        "round": 2
+      },
+      {
+        "outcome": "content",
+        "elapsed": 233.5,
+        "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 3 处，未能重锚 4 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.78 quote='EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法'）；B/SKILL.md（avg=0.571 quote='## 许可\\n\\n302: MIT。'）；A/SKILL.md（avg=0.78 quote='EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH",
+        "round": 3
+      },
+      {
+        "outcome": "json",
+        "elapsed": 77.4,
+        "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 16714 列，字符 16713）。",
+        "round": 4
+      }
+    ]
+  },
+  "summary": {
+    "skeleton_on": {
+      "rounds": 4,
+      "counts": {
+        "json": 1,
+        "content": 2,
+        "shape": 1
+      },
+      "accepted": 0,
+      "reanchor_fixed": [],
+      "reanchor_unfixed": [],
+      "elapsed": [
+        122.4,
+        112.1,
+        121.0,
+        103.5
+      ]
+    },
+    "skeleton_off": {
+      "rounds": 4,
+      "counts": {
+        "json": 2,
+        "content": 2
+      },
+      "accepted": 0,
+      "reanchor_fixed": [],
+      "reanchor_unfixed": [],
+      "elapsed": [
+        233.4,
+        189.6,
+        233.5,
+        77.4
+      ]
+    }
+  }
+}

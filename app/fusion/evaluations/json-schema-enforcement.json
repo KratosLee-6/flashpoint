@@ -1,0 +1,30 @@
+{
+  "when": "2026-10-03",
+  "method": "枚举值是自造词且提示词里不提；出现 = 确实在强制",
+  "results": [
+    {
+      "provider": "minimax-cn",
+      "label": "MiniMax M3",
+      "model": "MiniMax-M3",
+      "raw": "It looks like you mentioned returning a JSON object that satisfies a schema, but I don't see any schema provided in your message. Could you please share the specific JSON schema you'd like me to follow? Once I have the schema, I can generate a JSON object that conforms to its requirements.",
+      "enforced": false,
+      "parsed": null
+    },
+    {
+      "provider": "zhipu",
+      "label": "GLM 通用端点",
+      "model": "glm-4.7",
+      "raw": "```json\n{}\n```",
+      "enforced": false,
+      "parsed": null
+    },
+    {
+      "provider": "zhipu-coding",
+      "label": "GLM Coding Plan",
+      "model": "glm-4.7",
+      "raw": "I don't have a schema — none was provided in our conversation. To help you, I'll need you to share the schema you'd like me to satisfy.\n\nPlease paste the schema (for example, a JSON Schema definition, a TypeScript interface, or just a description of the fields and types you need), and I'll return a ",
+      "enforced": false,
+      "parsed": null
+    }
+  ]
+}

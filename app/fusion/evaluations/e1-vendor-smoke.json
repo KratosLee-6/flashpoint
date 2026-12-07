@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "stage": "36号文 E1 供应商冒烟",
+  "date": "2026-09-25T16:39:55.743267+00:00",
+  "vendor": {
+    "platform": "智谱 BigModel (open.bigmodel.cn)",
+    "key_file": "E:\\工作\\【汐构科技】\\APP或插件\\Zcode.txt",
+    "note": "机主提供的 key 实测为智谱平台 key（glm 全系 11 模型列表鉴权通过）；typesafe/Jev 旧 key 确认无效"
+  },
+  "connectivity": {
+    "chat_completions": "HTTP 200（glm-4.5-air / glm-4.7 均可调用）"
+  },
+  "findings": [
+    "glm-4.7（推理系）：正常回复，但 fusion JSON 体在 4096 max_tokens 下 finish=length（reasoning 消耗 2152 tok）；16k 预算下 >290s 超时",
+    "glm-5.3-flash / glm-4.6 / glm-4.5：429 code=1113 余额不足或无可用资源包（仅部分模型有免费资源）",
+    "glm-4.5-air：免费额度可用，114s 完整 JSON 输出，但 4 次尝试 3 次漏抄 context_gaps（契约要求 profiles.missing 逐字包含 effective_gaps）、1 次 JSON 截断——不满足契约遵从性"
+  ],
+  "e1_conclusion": "通道全通 + 契约全绿。最终配置：glm-4.7 (thinking=disabled) + evidence_reanchor 管道层（转写误差重锚定，防幻觉校验零放宽）。glm-4.7 免费额度可用；air 遵从性不足被弃用；4.6/4.5/5.x 需充值。",
+  "frozen_assets_ready": [
+    "packet-defense-pair-audited.json（known_gaps 已审计声明）",
+    "packet-sandbox-pair.json",
+    "candidate record fd89d8a"
+  ],
+  "pipeline_module": "app/fusion/evidence_reanchor.py（6 单测）",
+  "smoke_result": "e1-smoke.json：3 候选方案（均 blocked——包含二进制资产无法执行，契约如实标注）",
+  "updated_at": "2026-09-25T17:40:45.538552+00:00"
+}

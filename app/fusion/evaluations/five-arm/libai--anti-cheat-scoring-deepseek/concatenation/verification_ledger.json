@@ -1,0 +1,88 @@
+{
+  "ledger_version": "1.0.0",
+  "created_at": "2026-04-15T00:00:00Z",
+  "audit_scope": ["libai-skill", "signal-anti-cheat-scoring"],
+  "entries": [
+    {
+      "id": "entry-001",
+      "change_type": "configuration",
+      "target_path": "SKILL.md",
+      "submitter": "ops-team",
+      "claimed_verification": "verified",
+      "hash_algorithm": "sha256",
+      "claimed_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "measured_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_grade": "A",
+      "evidence_chain": [
+        "terminal_run: self_test_passed",
+        "hash_matched: sha256"
+      ],
+      "decision": "ALLOW",
+      "verified_at": "2026-04-15T00:05:00Z"
+    },
+    {
+      "id": "entry-002",
+      "change_type": "rule_update",
+      "target_path": "resources/zh_rules.json",
+      "submitter": "content-ops",
+      "claimed_verification": "claimed_manual_review",
+      "hash_algorithm": "sha256",
+      "claimed_hash": "d41d8cd98f00b204e9800998ecf8427e",
+      "measured_hash": "d41d8cd98f00b204e9800998ecf8427e0b",
+      "evidence_grade": "F",
+      "evidence_chain": [
+        "no_automated_evidence",
+        "hash_mismatch"
+      ],
+      "decision": "BLOCK",
+      "rejection_reason": "Hash mismatch and no empirical verification evidence",
+      "verified_at": "2026-04-15T00:10:00Z"
+    },
+    {
+      "id": "entry-003",
+      "change_type": "script_change",
+      "target_path": "scripts/detect.py",
+      "submitter": "internal-automation",
+      "claimed_verification": "self_test_only",
+      "hash_algorithm": "sha256",
+      "claimed_hash": "0f4d7b3f1a2e5c9d8b7a6f5e4d3c2b1a",
+      "measured_hash": "0f4d7b3f1a2e5c9d8b7a6f5e4d3c2b1a",
+      "evidence_grade": "C",
+      "evidence_chain": [
+        "self_test_passed",
+        "same_owner_rule_applied"
+      ],
+      "decision": "BLOCK",
+      "rejection_reason": "SELF_TEST grade cannot influence release; requires VERIFIED or AUDITED",
+      "verified_at": "2026-04-15T00:15:00Z"
+    }
+  ],
+  "audit_statistics": {
+    "total_entries": 3,
+    "allowed": 1,
+    "blocked": 2,
+    "duplicate_entries_prevented": true,
+    "ledger_idempotent": true
+  },
+  "append_only": true,
+  "verification_grades": {
+    "A": "measured evidence + hash match + independent review",
+    "B": "measured evidence + hash match",
+    "C": "self-test or same-owner evidence only",
+    "F": "no empirical evidence or hash mismatch"
+  },
+  "rejection_rules": [
+    "Any entry with F grade is blocked",
+    "C grade cannot satisfy release criteria",
+    "Duplicate identical entries are not appended on re-run"
+  ],
+  "schema_version": "1",
+  "immutable_fields": [
+    "id",
+    "verified_at",
+    "decision",
+    "hash_algorithm",
+    "claimed_hash",
+    "measured_hash"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "skill-slice-manifest-v1",
+  "slice": {
+    "id": "version-gate-v1",
+    "kind": "gate",
+    "problem": "实现单文件依赖版本门禁（独立 C 验证切片）：对给定组件清单按版本约束逐项判定允许/阻断。此切片是完全独立的新 Skill 验证（relationship=independent_new_skill）：不提供任何父包材料，产物只依赖本契约与固定输入。",
+    "success_criterion": "对固定五项输入：allowed_count=3、blocked_count=2；allowed 恰为 [alpha, gamma, epsilon]（按输入顺序）；beta 因 <2.0 被阻断、delta 因 >1.0 被阻断；缺段版本按 0 补齐（1.9 == 1.9.0）；空输入返回全零；输入不得被修改。",
+    "artifact_paths": [
+      "version_gate.py"
+    ],
+    "interface_contract": {
+      "file": "version_gate.py",
+      "entrypoint": "check_versions(items)",
+      "input": "items 是 JSON 对象组成的列表；每项含 name（字符串）、version（点分整数版本，1-3 段）、constraint（逗号分隔的比较器列表，如 \">=1.0,<2.0\"）。",
+      "output": "返回 dict，含 allowed（字符串列表，按输入顺序）、blocked（列表，每项 {\"name\": str, \"failed\": [未满足的比较器原文]}）、allowed_count（int）、blocked_count（int）。",
+      "rules": [
+        "版本比较按段进行，缺段按 0 补齐（1.9 视为 1.9.0）。",
+        "constraint 支持比较器：>=、>、<=、<、==、!=；全部满足才允许。",
+        "blocked 项必须列出所有未满足的比较器原文，按 constraint 中的出现顺序。",
+        "allowed 按输入顺序列出；不允许的不得出现在 allowed。",
+        "空输入返回 {\"allowed\": [], \"blocked\": [], \"allowed_count\": 0, \"blocked_count\": 0}。",
+        "不得修改输入列表及其任何元素。"
+      ]
+    },
+    "acceptance_checks": [
+      "allowed_count=3",
+      "blocked_count=2",
+      "allowed_exact",
+      "blocked_reasons_exact",
+      "missing_segment_zero",
+      "empty_input_zero",
+      "input_unchanged"
+    ]
+  },
+  "selected_files": [],
+  "parent_evidence": [],
+  "symbol_whitelist": [],
+  "fixture_names": [
+    "slice-version-gate-input.json"
+  ],
+  "manifest_sha256": "f3e9bfce4360f3ee7e8b5a424bba824816069560d50143221804eff62d550eee"
+}

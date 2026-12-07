@@ -1,0 +1,20 @@
+{
+ "parent_evidence": [
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 62,
+   "end_line": 71,
+   "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+   "quote": "### 六类信号分级\n\n| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |"
+  },
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 100,
+   "end_line": 108,
+   "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+   "quote": "### 三条零成本规则（防自己人刷）\n\n这三条都是**结构上不可能漏判**的：\n\n| 规则 | 触发条件 | 一票否决 |\n|---|---|---|\n| **规则①** 本终端自己跑自己 | `terminal_id == owner == 这次执行` | 不算信号（权重 0）|\n| **规则②** 同 owner 多台机器 | 同一 owner 已有 VERIFIED | 不算\"新独立用户\" |\n| **规则③** 这台机器已经装过 | `installed[]` 里有这个包 | 不算信号 |"
+  }
+ ]
+}

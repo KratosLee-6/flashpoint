@@ -1,0 +1,126 @@
+{
+  "when": "2026-10-06",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "rounds": 3,
+  "required": {
+    "candidates": 3,
+    "profiles": 2,
+    "direction_reviews": 0
+  },
+  "note": "分段取数 + 本地拼装 + 产品自己的验收链（assemble/fill_evidence_hashes/_reanchor/validate_result），未重写任何一步。",
+  "records": [
+    {
+      "round": 1,
+      "calls": [
+        {
+          "what": "candidate:A",
+          "chars": 5723,
+          "elapsed": 48.9,
+          "tokens": 2454,
+          "finish": "stop"
+        },
+        {
+          "what": "candidate:B",
+          "chars": 10036,
+          "elapsed": 93.4,
+          "tokens": 4183,
+          "finish": "stop"
+        },
+        {
+          "what": "candidate:C",
+          "chars": 10457,
+          "elapsed": 277.9,
+          "tokens": 4433,
+          "finish": "stop"
+        },
+        {
+          "what": "profile:A",
+          "chars": 9897,
+          "elapsed": 57.4,
+          "tokens": 4040,
+          "finish": "stop"
+        },
+        {
+          "what": "profile:B",
+          "chars": 9404,
+          "elapsed": 64.9,
+          "tokens": 4109,
+          "finish": "stop"
+        }
+      ],
+      "stage": "rejected",
+      "got": {
+        "candidates": 3,
+        "profiles": 2,
+        "direction_reviews": 0
+      },
+      "candidate_jaccard": [
+        0.078,
+        0.088,
+        0.079
+      ],
+      "evidence_per_candidate": [
+        8,
+        13,
+        11
+      ],
+      "reanchor_fixed": 17,
+      "reanchor_unfixed": 45,
+      "error": "FusionError: 方案结构与约定不符（result.candidates[2]）：缺少 ['problem']；多出 无。约定必填 ['ablation_checks', 'artifacts', 'blockers', 'contribution_a', 'contribution_b', 'direction_id', 'disposition', 'evaluation', 'expected_outcome', 'gaps_to_fill', 'new_mechanism', 'orientation', 'problem', 'rationale', 'title', 'workflow']",
+      "elapsed": 547.7,
+      "tokens": 19219
+    },
+    {
+      "round": 2,
+      "calls": [
+        {
+          "what": "candidate:A",
+          "chars": 8447,
+          "elapsed": 63.3,
+          "tokens": 3638,
+          "finish": "stop"
+        },
+        {
+          "what": "candidate:B",
+          "chars": 6601,
+          "elapsed": 50.2,
+          "tokens": 2796,
+          "finish": "stop"
+        },
+        {
+          "what": "candidate:C",
+          "chars": 17554,
+          "elapsed": 144.4,
+          "tokens": 7113,
+          "finish": "stop"
+        }
+      ],
+      "stage": "fetch",
+      "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 17551 (char 17550)",
+      "elapsed": 258.3
+    },
+    {
+      "round": 3,
+      "calls": [
+        {
+          "what": "candidate:A",
+          "chars": 5953,
+          "elapsed": 50.0,
+          "tokens": 2468,
+          "finish": "stop"
+        },
+        {
+          "what": "candidate:B",
+          "chars": 14493,
+          "elapsed": 70.4,
+          "tokens": 5641,
+          "finish": "stop"
+        }
+      ],
+      "stage": "fetch",
+      "error": "JSONDecodeError: Extra data: line 1 column 13984 (char 13983)",
+      "elapsed": 120.8
+    }
+  ]
+}

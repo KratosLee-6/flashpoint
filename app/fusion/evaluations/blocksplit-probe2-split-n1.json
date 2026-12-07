@@ -1,0 +1,23 @@
+{
+  "when": "2026-10-07 14:31",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "rounds": 1,
+  "split_segments": true,
+  "segment_retries": 0,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "segment_rejected",
+      "elapsed": 269.0,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：profiles:A(1 次)：profiles[profiles:A].capabilities[0].evidence[1]：quote 不是该行号区间内的逐字原文；profiles[profiles:A].capabilities[2].evidence[1]：quote 不是该行号区间内的逐字原文；profiles[profiles:A].capabilities[3].evidence[0]：quote 不是该行号区间内的逐字原文 | profiles:B(1 次)：Invalid or ambiguous JSON, and the defect is not one this product repairs (only  | candidates:A(1 次)：Invalid or ambiguous JSON, and the defect is not one this product repairs (only  | candidates:B(1 次)：candidates[candidates:B].cont"
+    }
+  ]
+}

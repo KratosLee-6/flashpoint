@@ -1,0 +1,1 @@
+{"task_id": "task", "run_id": "49097265f4614c2e915f90f4b1e99aa9", "terminal_id": "t1", "owner": "o1", "checksum": "0000000000000000000000000000000000000000000000000000000000000000", "metric_name": "m", "metric_value": 1.0, "evidence_text": "e", "level": "VERIFIED", "recorded_at": "2026-10-19T03:31:49.022250+00:00", "source_of_level": "verified + numeric rerun + checksum match"}

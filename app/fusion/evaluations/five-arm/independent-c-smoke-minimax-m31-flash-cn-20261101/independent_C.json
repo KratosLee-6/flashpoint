@@ -1,0 +1,12 @@
+{
+  "arm": "independent_C",
+  "when": "2026-11-01 19:22:41",
+  "fix_rounds_used": 0,
+  "grader_rounds_used": 0,
+  "relationship": "independent_new_skill",
+  "outcome": "error",
+  "score": 0.0,
+  "detail": "FusionError: 请求被服务商拒绝（常见原因：模型名不对、参数形状不被该模型接受）；服务商说明：invalid params, model \"MiniMax-M3.1-Flash\" requires adaptive thinking; thinking.type=\"disabled\" (including reasoning.effort=none) is not allowed (2013)（HTTP 400，不会自动重试）",
+  "elapsed": 0.4,
+  "wall_elapsed": 0.4
+}

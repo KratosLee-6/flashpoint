@@ -1,0 +1,122 @@
+{
+  "when": "2026-10-07 19:16",
+  "model": "MiniMax-M3",
+  "evidence": "fuse-skillhub-libai-x-anticheat4.json",
+  "round": 1,
+  "pick": "C",
+  "title": "信号驱动的文本质量评估系统",
+  "diag": {
+    "calls": 4,
+    "retries": 0,
+    "blocks": [
+      {
+        "path": "feedback_integration_tool.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: feedback_integration_tool.py===\n\"\"\"\n反馈集成工具 - 将防刷信号计分机制与中文润色质量门控结合\n基于六类信号分级与权重涌现机制，评估用户反馈真实性。\n\"\"\"\n\nimport time\nfrom typing import Dict, List, Optional, Tuple\nfrom dataclasses import dataclass, field\nfrom enum import Enum\n\n\nclass SignalGrade(Enum):\n    \"\"\"六类信号分级\"\"\"\n    SELF_TEST = \"SELF_TEST\"\n    SAME_OWNER = \"SAME_OWNER\"\n    REPEAT = \"REPEAT\"\n    UNVERIFIED = \"UNVERIFIED\"\n    VERIFIED = \"VERIFIED\"\n    AUDITED = \"AUDITED\"\n\n\n@dataclass\nclass FeedbackSignal:\n    \"\"\"用户反馈信号\"\"\"\n    signal_id: str\n    user_id: str\n    content_id: str\n    signal_type: str\n    timestamp: float\n    grade: Signal"
+          }
+        ]
+      },
+      {
+        "path": "quality_assessment_report.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: quality_assessment_report.md===\n# 信号驱动的文本质量评估报告\n\n> **评估对象**：中文润色文本  \n> **评估体系**：信号驱动 · 六类分级 + 权重涌现 + 四步质控闭环 + 七维定论表  \n> **版本**：v1.0  \n> **生成时间**：2026-01-15  \n\n---\n\n## 一、报告概述\n\n本报告将防刷信号计分机制与中文润色质量门控系统融合，构建一个基于真实用户反馈的文本质量评估体系。核心思路是：把用户在社区中的反馈信号（点赞、收藏、评论、转发、举报等）经过 **六类分级** 与 **权重涌现**，映射到文本质量维度上，形成可解释、可追溯、可申诉的质量分数。\n\n### 1.1 评估目标\n\n| 目标 | 描述 |\n|------|------|\n| 真实性 | 评估反馈信号是否来自真实独立用户，而非刷量或同人操作 |\n| 可靠性 | 通过权重涌现算法衡量每个信号对最终质量的贡献度 |\n| 可申诉性 | 用户若对评分有异议，可依据零成本规则提出申诉 |\n| 可映射性 | 将信号权重转换为文本质量指标（可读性、流畅度、准确性等） |\n\n### 1.2 核心机制\n\n- **六类信号分级**：SELF_TEST / SAME_OWNER / REPEAT / UNVERIFIED / VERIFIED / AUDIT"
+          }
+        ]
+      },
+      {
+        "path": "signal_quality_mapping.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: signal_quality_mapping.py===\n\"\"\"\n信号驱动的文本质量评估系统\n\n将防刷信号计分机制与中文润色质量门控系统结合，通过六类信号分级\n(SELF_TEST、SAME_OWNER、REPEAT、UNVERIFIED、VERIFIED、AUDITED)\n和权重涌现机制，评估用户反馈的真实性和可靠性，并将这些信号映射\n到文本质量指标上。\n\n本模块仅依赖标准库，可独立运行。\n\"\"\"\n\nfrom __future__ import annotations\n\nimport math\nimport re\nimport statistics\nimport json\nfrom collections import Counter, defaultdict\nfrom dataclasses import dataclass, field, asdict\nfrom datetime import datetime, timedelta\nfrom typing import Any, Dict, List, Optional, Sequence, Tuple\n\n\n# ---------------------------------------------------------------------------\n# 六类信号分级\n# ------------"
+          }
+        ]
+      },
+      {
+        "path": "selftest.py",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [],
+            "path_pinned": false,
+            "raw_head": "===PATH: selftest.py===\n\"\"\"selftest.py — exercises every public entry-point in this package.\n\nCalls 真实 code paths with small synthetic data; exits 0 on success, 1 on failure.\n\"\"\"\n\nimport sys\nimport traceback\nfrom typing import List, Tuple\n\n\ndef _check(name, fn):\n    try:\n        fn()\n        print(f\"[OK]   {name}\")\n        return True\n    except Exception as e:  # noqa: BLE001\n        print(f\"[FAIL] {name}: {e}\")\n        traceback.print_exc()\n        return False\n\n\n# ---------------------------------------------------------------------------\n# signal_quality_mapping.py\n# ----------------------"
+          }
+        ]
+      }
+    ],
+    "path_pinned": 0
+  },
+  "files": {
+    "feedback_integration_tool.py": 14988,
+    "quality_assessment_report.md": 5056,
+    "signal_quality_mapping.py": 22187,
+    "selftest.py": 5739
+  },
+  "selftest": {
+    "exit_code": 0,
+    "stdout_tail": "同一文本的累计权重不得高于 0.4（SAME_OWNER 触顶 0.05）。\n • SELF_TEST 信号仅用于发起者本人自检，不进入最终可信度。\n • 时间窗 60 秒内的同 action 信号合并为一条 REPEAT 信号。\n[OK]   signal_quality_mapping\n=== 零成本防护日志 ===\nself_test_penalty: 1\nsame_owner_penalty: 1\nrepeat_suppression: 2\ndetails: ['剔除所有者信号: s1 (权重=-1.0)', '剔除自测信号: s2 (权重=-2.0)', '抑制重复信号: s3 (权重=0.07337460774921876)', '抑制重复信号: s8 (权重=0.04773730745230584)']\ntotal_protected: 4\n\n=== 等级分布 ===\n{'SAME_OWNER': 1, 'SELF_TEST': 1, 'REPEAT': 2, 'AUDITED': 4}\n\n=== 综合质量评估 ===\n内容ID: article_001\n信号数: 8\n信任总分: 2.991\n等级分布: {'SAME_OWNER': 1, 'SELF_TEST': 1, 'REPEAT': 2, 'AUDITED': 4}\n自然度: 0.662\n连贯性: 0.746\n信息量: 0.98\n流畅度: 0.662\n准确性: 0.653\n综合分: 0.724\n置信度: 0.8\n审计通过: False\n改进建议:\n  - 检测到自测信号，需排除内部测试干扰\n  - 检测到所有者自评信号，应予以剔除\n[OK]   feedback_integration_tool\n[OK]   quality_assessment_report.md\nALL CHECKS PASSED\n",
+    "stderr_tail": ""
+  },
+  "fix_rounds": [
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "feedback_integration_tool.py",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "selftest.py",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "patches": [
+        {
+          "attempt": 1,
+          "applied": true,
+          "path": "selftest.py",
+          "changed": true
+        }
+      ]
+    }
+  ],
+  "runnable": true
+}

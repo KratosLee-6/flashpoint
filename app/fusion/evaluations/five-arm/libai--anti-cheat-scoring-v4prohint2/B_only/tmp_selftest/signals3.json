@@ -1,0 +1,337 @@
+{
+  "entries": [
+    {
+      "entry_id": "0d577cef426443eca83c5b5a2b444de7",
+      "task_id": "pkg_0",
+      "pack_id": "pkg_0",
+      "terminal_id": "term_d0",
+      "owner": "user_d0",
+      "level": "VERIFIED",
+      "reported_score": 3,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "hash_0"
+      },
+      "created_at": "2026-10-24T15:38:25.699482+00:00"
+    },
+    {
+      "entry_id": "fee3b64920cf45828fe07239f513af3f",
+      "task_id": "pkg_0",
+      "pack_id": "pkg_0",
+      "terminal_id": "term_d1",
+      "owner": "user_d0",
+      "level": "SAME_OWNER",
+      "reported_score": 4,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.701263+00:00"
+    },
+    {
+      "entry_id": "6a663af8537d402aa568a7b2f9318b4b",
+      "task_id": "pkg_1",
+      "pack_id": "pkg_1",
+      "terminal_id": "term_d2",
+      "owner": "user_d1",
+      "level": "UNVERIFIED",
+      "reported_score": 5,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.702812+00:00"
+    },
+    {
+      "entry_id": "e99e6d93bb8a41608cb5d19193b1a303",
+      "task_id": "pkg_1",
+      "pack_id": "pkg_1",
+      "terminal_id": "term_d3",
+      "owner": "user_d1",
+      "level": "VERIFIED",
+      "reported_score": 6,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "hash_3",
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.704311+00:00"
+    },
+    {
+      "entry_id": "968bad26d8d04b439261df0bf71770c0",
+      "task_id": "pkg_2",
+      "pack_id": "pkg_2",
+      "terminal_id": "term_d4",
+      "owner": "user_d2",
+      "level": "UNVERIFIED",
+      "reported_score": 7,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.705836+00:00"
+    },
+    {
+      "entry_id": "597418b061b4486ebad04c9497588887",
+      "task_id": "pkg_2",
+      "pack_id": "pkg_2",
+      "terminal_id": "term_d5",
+      "owner": "user_d2",
+      "level": "UNVERIFIED",
+      "reported_score": 3,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.707588+00:00"
+    },
+    {
+      "entry_id": "e65b162b7b634f0bbcdc3ea45fbb441a",
+      "task_id": "pkg_3",
+      "pack_id": "pkg_3",
+      "terminal_id": "term_d6",
+      "owner": "user_d3",
+      "level": "VERIFIED",
+      "reported_score": 4,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "hash_6"
+      },
+      "created_at": "2026-10-24T15:38:25.709167+00:00"
+    },
+    {
+      "entry_id": "8cf4e166aa71453397d00181af70ba51",
+      "task_id": "pkg_3",
+      "pack_id": "pkg_3",
+      "terminal_id": "term_d7",
+      "owner": "user_d3",
+      "level": "SAME_OWNER",
+      "reported_score": 5,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.712180+00:00"
+    },
+    {
+      "entry_id": "29967ef8894e448fbff29bc057d2f0c3",
+      "task_id": "pkg_4",
+      "pack_id": "pkg_4",
+      "terminal_id": "term_d8",
+      "owner": "user_d4",
+      "level": "UNVERIFIED",
+      "reported_score": 6,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.714539+00:00"
+    },
+    {
+      "entry_id": "b0f7cc66e1d34b5584eb2716c5f3b28f",
+      "task_id": "pkg_4",
+      "pack_id": "pkg_4",
+      "terminal_id": "term_d9",
+      "owner": "user_d4",
+      "level": "VERIFIED",
+      "reported_score": 7,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "hash_9",
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.717043+00:00"
+    },
+    {
+      "entry_id": "4192ebf9b4e34575b775d319ad895119",
+      "task_id": "pkg_5",
+      "pack_id": "pkg_5",
+      "terminal_id": "term_d10",
+      "owner": "user_d5",
+      "level": "UNVERIFIED",
+      "reported_score": 3,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.718779+00:00"
+    },
+    {
+      "entry_id": "0f3dce7432b64fad95ec8cbfb5d0c112",
+      "task_id": "pkg_5",
+      "pack_id": "pkg_5",
+      "terminal_id": "term_d11",
+      "owner": "user_d5",
+      "level": "UNVERIFIED",
+      "reported_score": 4,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.720505+00:00"
+    },
+    {
+      "entry_id": "12a6fe3fe9504908aee91c6c496b381c",
+      "task_id": "pkg_6",
+      "pack_id": "pkg_6",
+      "terminal_id": "term_d12",
+      "owner": "user_d6",
+      "level": "VERIFIED",
+      "reported_score": 5,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "hash_12"
+      },
+      "created_at": "2026-10-24T15:38:25.722191+00:00"
+    },
+    {
+      "entry_id": "18eaf7d8234d4142a125c752329d7e07",
+      "task_id": "pkg_6",
+      "pack_id": "pkg_6",
+      "terminal_id": "term_d13",
+      "owner": "user_d6",
+      "level": "SAME_OWNER",
+      "reported_score": 6,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.723800+00:00"
+    },
+    {
+      "entry_id": "e180fe1a47ba454e9a1ca186a0695689",
+      "task_id": "pkg_7",
+      "pack_id": "pkg_7",
+      "terminal_id": "term_d14",
+      "owner": "user_d7",
+      "level": "UNVERIFIED",
+      "reported_score": 7,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.725783+00:00"
+    },
+    {
+      "entry_id": "b1b212879492408890aa334714d76df5",
+      "task_id": "pkg_7",
+      "pack_id": "pkg_7",
+      "terminal_id": "term_d15",
+      "owner": "user_d7",
+      "level": "VERIFIED",
+      "reported_score": 3,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "hash_15",
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.728205+00:00"
+    },
+    {
+      "entry_id": "689e9d2d60064009be66d9de729b8538",
+      "task_id": "pkg_8",
+      "pack_id": "pkg_8",
+      "terminal_id": "term_d16",
+      "owner": "user_d8",
+      "level": "UNVERIFIED",
+      "reported_score": 4,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.730088+00:00"
+    },
+    {
+      "entry_id": "7109f78bceee401aa1e14cfb252b8046",
+      "task_id": "pkg_8",
+      "pack_id": "pkg_8",
+      "terminal_id": "term_d17",
+      "owner": "user_d8",
+      "level": "UNVERIFIED",
+      "reported_score": 5,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.731864+00:00"
+    },
+    {
+      "entry_id": "dfb4f2949ef648d79a5b5d8598720dac",
+      "task_id": "pkg_9",
+      "pack_id": "pkg_9",
+      "terminal_id": "term_d18",
+      "owner": "user_d9",
+      "level": "VERIFIED",
+      "reported_score": 6,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "hash_18"
+      },
+      "created_at": "2026-10-24T15:38:25.733529+00:00"
+    },
+    {
+      "entry_id": "be054fb53769476db66c0f9cc834757e",
+      "task_id": "pkg_9",
+      "pack_id": "pkg_9",
+      "terminal_id": "term_d19",
+      "owner": "user_d9",
+      "level": "SAME_OWNER",
+      "reported_score": 7,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.735216+00:00"
+    }
+  ],
+  "installed": {
+    "term_d0": [
+      "pkg_0"
+    ],
+    "term_d3": [
+      "pkg_1"
+    ],
+    "term_d6": [
+      "pkg_3"
+    ],
+    "term_d9": [
+      "pkg_4"
+    ],
+    "term_d12": [
+      "pkg_6"
+    ],
+    "term_d15": [
+      "pkg_7"
+    ],
+    "term_d18": [
+      "pkg_9"
+    ]
+  },
+  "cashed_tasks": {
+    "pkg_0": true,
+    "pkg_1": true,
+    "pkg_3": true,
+    "pkg_4": true,
+    "pkg_6": true,
+    "pkg_7": true,
+    "pkg_9": true
+  },
+  "weights": {
+    "verified": 1.0,
+    "like": 0.0,
+    "save": 0.0,
+    "comment": 0.0,
+    "share": 0.0,
+    "self_report": 0.0
+  },
+  "weight_source": "default",
+  "version": 1
+}

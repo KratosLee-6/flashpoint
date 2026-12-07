@@ -1,0 +1,14 @@
+{
+  "when": "2026-10-31 20:21:16",
+  "arm": "independent_C",
+  "relationship": "independent_new_skill",
+  "slice_id": "booking-merge-window-v1",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "max_tokens": 32768,
+  "json_mode": true,
+  "grader_sha256": "c79d1a834810af1a51c2dfd87a3ad56dcc2d41934c18f6f7c649b23d2f440729",
+  "manifest_sha256": "0907afc21700b94f56dc26f07f5f147a2aaef08591c2298c614f961930affc84",
+  "parent_roots_passed": true,
+  "note": "a_root/b_root 传入真实父包根，验证独立 C 不注入父包白名单"
+}

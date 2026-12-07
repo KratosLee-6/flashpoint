@@ -1,0 +1,40 @@
+{
+  "schema": "skill-slice-manifest-v1",
+  "slice": {
+    "id": "signal-delivery-audit-v2",
+    "kind": "gate",
+    "problem": "实现单文件「文本润色交付事件审计门禁」（派生切片 v2）：对一批文本润色交付事件逐条定级并给出发布门禁。事件字段为 delivery_id、writer、terminal_id、owner、installed（字符串列表）、verify_passed、hash_matched、spot_checked。定级标签集合、每个标签的判定条件、标签之间的优先级、以及「能否进入发布队列」的判定标准，全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+    "success_criterion": "对固定八事件输入：每条事件获得恰好一个合法定级标签（合法集合只以证据引文为准）；输出 counts 覆盖全部合法定级标签，且各键计数与冻结判分器的期望一致；一票否决规则相关的判定结果与证据引文一致；publishable 列表与冻结判分器的期望一致（按输入顺序）；每条结果含非空 rule_hit 说明；输入列表及其元素不得被修改。",
+    "artifact_paths": [
+      "signal_delivery_audit.py"
+    ],
+    "interface_contract": {
+      "file": "signal_delivery_audit.py",
+      "entrypoint": "audit_deliveries(events)",
+      "input": "events 是 JSON 对象组成的列表，字段见 problem。",
+      "output": "返回 dict，含 results（列表，每项 {\"delivery_id\": str, \"level\": 合法定级标签, \"rule_hit\": 非空说明, \"publishable\": bool}）、counts（dict，键为全部合法定级标签、值为该级条数）、publishable（列表，按输入顺序）。",
+      "rules": [
+        "定级标签集合、判定条件与优先级全部以证据引文为准；本契约不提供任何映射。",
+        "rule_hit 为非空字符串，说明该条命中的规则。",
+        "publishable 的判定标准以证据引文为准。",
+        "不得修改输入列表及其任何元素。"
+      ]
+    },
+    "acceptance_checks": [
+      "schema_shape",
+      "labels_valid",
+      "counts_exact",
+      "veto_rules_apply",
+      "verification_gate",
+      "publishable_exact",
+      "input_unchanged"
+    ]
+  },
+  "selected_files": [],
+  "parent_evidence": [],
+  "symbol_whitelist": [],
+  "fixture_names": [
+    "slice-signal-delivery-audit-input.json"
+  ],
+  "manifest_sha256": "9d0b17b6be481b8597097ad7d22030e5bc4ccc10b3a3b5e912a486162f394c6b"
+}

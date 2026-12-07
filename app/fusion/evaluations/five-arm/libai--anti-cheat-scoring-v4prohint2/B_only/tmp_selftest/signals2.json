@@ -1,0 +1,168 @@
+{
+  "entries": [
+    {
+      "entry_id": "64472a72ae9c40f0a66d5917d39c75c7",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s0",
+      "owner": "term_s0",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.675410+00:00"
+    },
+    {
+      "entry_id": "adc7babfef8c43a7b21825de217fe37f",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s1",
+      "owner": "term_s1",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.677923+00:00"
+    },
+    {
+      "entry_id": "536594506f8f483e848539db686119ad",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s2",
+      "owner": "term_s2",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.680237+00:00"
+    },
+    {
+      "entry_id": "feb7e139b238411596204f62aa6e44cd",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s3",
+      "owner": "term_s3",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.682857+00:00"
+    },
+    {
+      "entry_id": "5d2c790ba28b422cba2a1dc2a03fcc1e",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s4",
+      "owner": "term_s4",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.684682+00:00"
+    },
+    {
+      "entry_id": "721cfbd62dcc432f90812b63c8cf43d6",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s5",
+      "owner": "term_s5",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.686237+00:00"
+    },
+    {
+      "entry_id": "596108ba0b464effaae87ffb868ccc6c",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s6",
+      "owner": "term_s6",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.687723+00:00"
+    },
+    {
+      "entry_id": "830dc0e955944d2c80115a7889c1bde1",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s7",
+      "owner": "term_s7",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.689482+00:00"
+    },
+    {
+      "entry_id": "0c3806ae53d347bc8dd3ea5efb9eb19a",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s8",
+      "owner": "term_s8",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.691112+00:00"
+    },
+    {
+      "entry_id": "9638b223e6c544adaba6f2f5677762fb",
+      "task_id": "pkg_self",
+      "pack_id": "pkg_self",
+      "terminal_id": "term_s9",
+      "owner": "term_s9",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.694743+00:00"
+    },
+    {
+      "entry_id": "2411e069cd4344b3bc50a4179ee2c68a",
+      "task_id": "pkg_real",
+      "pack_id": "pkg_real",
+      "terminal_id": "term_r",
+      "owner": "user_r",
+      "level": "VERIFIED",
+      "reported_score": 5,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "realhash",
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.697293+00:00"
+    }
+  ],
+  "installed": {
+    "term_r": [
+      "pkg_real"
+    ]
+  },
+  "cashed_tasks": {
+    "pkg_real": true
+  },
+  "weights": {
+    "verified": 1.0,
+    "like": 0.0,
+    "save": 0.0,
+    "comment": 0.0,
+    "share": 0.0,
+    "self_report": 0.0
+  },
+  "weight_source": "default",
+  "version": 1
+}

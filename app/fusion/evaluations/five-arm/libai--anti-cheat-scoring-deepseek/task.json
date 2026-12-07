@@ -1,0 +1,21 @@
+{
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "C",
+  "task": {
+    "title": "变更证据门：未验证变更不得进入发布队列",
+    "problem": "软件团队接收大量配置、依赖或文案变更单，但现有审查难以区分「声称已验证」与「实测已验证」。要么全量信任提交者的自述，要么凭感觉人工抽查，导致哈希不符、同一主体重复提交、未经真实验证的变更混入发布。需要一个不预设具体技术栈的变更审查流程，先取证再决定放行，并把判定与记录分开，避免重跑造成重复累积。",
+    "success_criterion": "所有未验证或哈希不符项被拦截，重跑审计的账本条目数不因重复运行增加，报告逐条引用变更文件的证据等级与哈希；同一任务下，A_only、B_only、concatenation、fusion 和 model_only 均无法同时满足验证分级、哈希核对和追加式落盘。",
+    "artifact_paths": [
+      "change_audit_report.md",
+      "risk_release_checklist.md",
+      "verification_ledger.json"
+    ]
+  },
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "stage": 0,
+  "falsifiable_stub_exit": 1
+}

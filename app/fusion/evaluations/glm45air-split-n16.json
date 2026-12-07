@@ -1,0 +1,463 @@
+{
+  "when": "2026-10-07 17:32",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "thinking": "disabled",
+  "rounds": 16,
+  "split_segments": true,
+  "segment_retries": 3,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "accepted",
+      "elapsed": 151.859,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 4
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 5
+    },
+    {
+      "round": 2,
+      "outcome": "accepted",
+      "elapsed": 116.995,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 3,
+      "outcome": "accepted",
+      "elapsed": 91.619,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 4,
+      "outcome": "segment_rejected",
+      "elapsed": 166.5,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：candidates:A(4 次)：candidates[candidates:A]：列了 blockers 却自称 hypothesis——二选一：① 方案确实受阻 → disposition "
+    },
+    {
+      "round": 5,
+      "outcome": "accepted",
+      "elapsed": 96.538,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 6,
+      "outcome": "accepted",
+      "elapsed": 101.325,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 7,
+      "outcome": "accepted",
+      "elapsed": 114.795,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 8,
+      "outcome": "accepted",
+      "elapsed": 111.061,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 3
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 3
+    },
+    {
+      "round": 9,
+      "outcome": "accepted",
+      "elapsed": 107.636,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 10,
+      "outcome": "accepted",
+      "elapsed": 97.133,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 11,
+      "outcome": "accepted",
+      "elapsed": 125.825,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 3
+    },
+    {
+      "round": 12,
+      "outcome": "segment_rejected",
+      "elapsed": 140.5,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：candidates:A(4 次)：candidates[candidates:A]：列了 blockers 却自称 hypothesis——二选一：① 方案确实受阻 → disposition "
+    },
+    {
+      "round": 13,
+      "outcome": "accepted",
+      "elapsed": 105.633,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 2
+    },
+    {
+      "round": 14,
+      "outcome": "accepted",
+      "elapsed": 156.741,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 4
+        }
+      ],
+      "retries": 5
+    },
+    {
+      "round": 15,
+      "outcome": "accepted",
+      "elapsed": 144.067,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 3
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 4
+    },
+    {
+      "round": 16,
+      "outcome": "accepted",
+      "elapsed": 113.013,
+      "candidates": 3,
+      "reanchor_fixed": 0,
+      "reanchor_unfixed": 0,
+      "blocks": [
+        {
+          "tag": "profiles:A",
+          "attempts": 1
+        },
+        {
+          "tag": "profiles:B",
+          "attempts": 1
+        },
+        {
+          "tag": "candidates:A",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:B",
+          "attempts": 2
+        },
+        {
+          "tag": "candidates:C",
+          "attempts": 2
+        }
+      ],
+      "retries": 3
+    }
+  ]
+}

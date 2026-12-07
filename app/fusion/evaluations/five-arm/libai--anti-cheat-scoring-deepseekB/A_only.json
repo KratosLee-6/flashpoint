@@ -1,0 +1,73 @@
+{
+  "when": "2026-10-14 21:17",
+  "arm": "A_only",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "n": 5,
+  "grader_sha256": "de52e1402fdac7941515e4a2976fd1c89c1a97d81e6191c9e1465fdfad24d439",
+  "records": [
+    {
+      "arm": "A_only",
+      "when": "2026-10-14 21:10:07",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 74.3,
+      "round": 1
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-14 21:11:22",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 91.8,
+      "round": 2
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-14 21:12:53",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 82.8,
+      "round": 3
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-14 21:14:16",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 83.1,
+      "round": 4
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-14 21:15:39",
+      "calls": 4,
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 85.7,
+      "round": 5
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+defect-captures-r01.txt：Expecting ',' delimiter @12955
+   [x] 修不了：形态不匹配：断点附近没有「裸词 + 引号」
+defect-captures-r02.txt：Expecting ',' delimiter @17659
+   [x] 修不了：形态不匹配：断点附近没有「裸词 + 引号」
+defect-captures-r03.txt：Unterminated string starting at @27401
+   [x] 修不了：形态不匹配：断点附近没有「裸词 + 引号」
+defect-captures-r05.txt：Unterminated string starting at @24224
+   [x] 修不了：形态不匹配：断点附近没有「裸词 + 引号」
+defect-captures-r06.txt：Expecting ',' delimiter @17401
+   [x] 修不了：形态不匹配：断点附近没有「裸词 + 引号」
+defect-captures-r08.txt：Unterminated string starting at @29056
+   [x] 修不了：形态不匹配：断点附近没有「裸词 + 引号」
+
+可修 0 / 6

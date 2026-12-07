@@ -1,0 +1,765 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 8,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "records": [
+    {
+      "arm": "both_bridge",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "ast-attest-gate",
+          "purpose": "防止 AST 静态扫描器自身因缺少 cryptography 库或处理跨平台文件权限时发生静默降级或误判，确保扫描器配置与执行环境的安全基线被设备密钥签名担保并如实告知用户。"
+        },
+        "directions": [
+          {
+            "title": "扫描器基线配置的设备签名担保",
+            "new_mechanism": "使用 Ed25519 私钥对 AST 引擎的 SINKS 表及 SAFE_MODE/SAFE_ENC 白名单的哈希进行签名，并在每次扫描前用公钥校验。防止规则表被篡改导致 AST 引擎从 5/5 命中率降级为漏判。若缺少 cryptography 库进入降级模式，必须调用如实告知机制打印警告。",
+            "from_a": "使用了 AST 引擎架构中的 SINKS 字典、SAFE_MODE 集合和 SAFE_ENC 集合机制",
+            "from_b": "使用了设备密钥对鉴权中的 sign_request 签名函数、verify_proof 校验函数，以及 HAVE_CRYPTO=False 时的如实告知机制",
+            "steps": [
+              "提取 AST 引擎的 SINKS、SAFE_MODE、SAFE_ENC 配置并序列化为 JSON",
+              "计算配置内容的 SHA256 哈希值",
+              "调用 sign_request 对哈希值进行 Ed25519 签名，生成基线证明 (baseline_proof)",
+              "在扫描器启动时，调用 verify_proof 校验当前配置的哈希与 baseline_proof 是否匹配",
+              "若校验失败或 HAVE_CRYPTO 为 False，触发如实告知机制，打印 '[!] 扫描规则基线未受设备签名保护，可能被篡改' 并退出"
+            ],
+            "artifacts": [
+              {
+                "path": "attest_sinks_baseline.py",
+                "purpose": "对 AST 引擎的核心规则配置进行哈希与 Ed25519 签名，生成基线担保凭据"
+              },
+              {
+                "path": "verify_scan_baseline.py",
+                "purpose": "在每次扫描前校验规则基线签名，未通过或降级时如实告知并阻断扫描"
+              }
+            ]
+          },
+          {
+            "title": "跨平台误判证据文件的权限收紧与防重放",
+            "new_mechanism": "将 AST 扫描产出的 EVIDENCE_HARD 硬证据文件视同私钥级别敏感数据，在 Windows 上使用 icacls 收紧其文件权限，并在写入证据时附加防重放 nonce，防止证据被篡改或越权读取导致审计误判。",
+            "from_a": "使用了 AST 引擎的 EVIDENCE_HARD（硬证据）分类机制及提取出的 usages 列表",
+            "from_b": "使用了设备密钥对鉴权中的 harden_private_key (icacls 收紧权限) 机制与 ReplayCache (防重放 nonce 缓存) 机制",
+            "steps": [
+              "AST 引擎完成扫描后，筛选出所有 EVIDENCE_HARD 类型的 usages 记录",
+              "为每条硬证据生成一次性 nonce，存入 ReplayCache 检查是否重放",
+              "将硬证据与 nonce 序列化写入本地文件 (如 evidence_hard.)",
+              "调用 harden_private_key 机制对该证据文件执行权限收紧（Windows 用 icacls，Linux 用 chmod 600），确保仅当前用户可读",
+              "若收紧失败，触发如实告知机制打印 '[!] 硬证据文件权限未收紧，存在被越权读取篡改的风险'"
+            ],
+            "artifacts": [
+              {
+                "path": "write_hard_evidence.py",
+                "purpose": "将硬证据附带防重放 nonce 写入文件，并调用 icacls/chmod 收紧文件权限"
+              },
+              {
+                "path": "audit_evidence_integrity.py",
+                "purpose": "审计时校验硬证据文件的权限状态与 nonce 新鲜度，发现异常如实告知"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "扫描器基线配置的设备签名担保",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 6,
+            "specificity": 6.02,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "跨平台误判证据文件的权限收紧与防重放",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 5,
+            "specificity": 5.0,
+            "artifacts_ok": true,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.0,
+        "mean_parent_ratio": 1.0,
+        "mean_specificity": 5.51,
+        "artifacts_ok_rate": 0.5,
+        "name": "ast-attest-gate"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.7
+    },
+    {
+      "arm": "both_bridge",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "attestation-aware-scanner",
+          "purpose": "解决 AST 扫描器自身被篡改或其运行环境降级（如无 cryptography 库）时，静默降级导致的「假阴性」漏报问题，确保扫描结果附带不可伪造的设备级签名与降级状态如实声明。"
+        },
+        "directions": [
+          {
+            "title": "签名声明的扫描结果防篡改",
+            "new_mechanism": "scan_and_sign() 函数：将 AST 引擎的 scan() 返回的 findings 列表哈希后，使用 Ed25519 私钥进行 sign_request() 风格签名，生成带有 device_proof 和 status 字段的 ScanReceipt 对象。服务端通过 verify_proof() 校验 findings 是否被中途篡改或替换。",
+            "from_a": "scan() 函数及 findings 列表结构",
+            "from_b": "sign_request() 与 verify_proof() 机制",
+            "steps": [
+              "在扫描器启动时调用 load_or_create_key() 获取本机 Ed25519 私钥，若不存在则触发降级通道",
+              "执行 AST 引擎的 scan() 获取 findings 结果列表",
+              "将 findings 序列化并计算 SHA256 摘要，调用 sign_request(pem, 'POST', '/scan-result', digest) 对结果签名",
+              "将 findings、签名 proof、以及运行环境状态封装为 ScanReceipt 输出"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_receipt.py",
+                "purpose": "执行 AST 扫描并对结果生成防篡改签名的入口脚本"
+              }
+            ]
+          },
+          {
+            "title": "依赖缺失与降级状态的硬性证据标记",
+            "new_mechanism": "evidence_harden() 函数：在 AST 提取的 values_for() 旁路，检查 HAVE_CRYPTO 标志及 harden_private_key() 结果。若降级或私钥权限未收紧，将扫描结果中的对应 Finding.evidence 强制降级为 EVIDENCE_SOFT 并在 Finding.degradation_notice 中写入如实告知的警告，确保不假装有保护。",
+            "from_a": "EVIDENCE_HARD / EVIDENCE_SOFT 证据分级与 values_for() 解析",
+            "from_b": "HAVE_CRYPTO 标志、harden_private_key() 权限收紧与降级如实告知机制",
+            "steps": [
+              "在 Extract 访问器初始化时，调用 harden_private_key() 检查当前设备私钥文件权限状态",
+              "若 HAVE_CRYPTO 为 False 或 harden 返回 '没有收紧'，激活降级模式标志",
+              "遍历 AST 提取的 findings，若降级模式激活，将原本判定为 EVIDENCE_HARD 的条目降级为 EVIDENCE_SOFT",
+              "在降级条目中注入 degradation_notice 字段，明确声明'因缺少 cryptography 或权限未收紧，此硬证据降级为软证据，不可作为 critical 判定依据'"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_harden.py",
+                "purpose": "根据环境安全状态动态降级证据级别的校验模块"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "签名声明的扫描结果防篡改",
+            "new_ratio": 0.4,
+            "parent_ratio": 0.6,
+            "markers": 10,
+            "specificity": 6.88,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "ScanReceipt",
+              "device_proof",
+              "scan_and_sign",
+              "status"
+            ]
+          },
+          {
+            "title": "依赖缺失与降级状态的硬性证据标记",
+            "new_ratio": 0.333,
+            "parent_ratio": 0.667,
+            "markers": 9,
+            "specificity": 5.43,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "degradation_notice",
+              "evidence",
+              "evidence_harden"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.367,
+        "mean_parent_ratio": 0.633,
+        "mean_specificity": 6.15,
+        "artifacts_ok_rate": 0.5,
+        "name": "attestation-aware-scanner"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 25.2
+    },
+    {
+      "arm": "both_bridge",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "ast-scan-with-honest-fallback",
+          "purpose": "解决静态扫描引擎降级时假装有保护（误报/漏报仍静默运行）的问题，确保在 AST 引擎缺失或降级为 regex 时如实告知用户保护等级降级，并量化降级带来的误报风险"
+        },
+        "directions": [
+          {
+            "title": "扫描引擎降级通道与如实告知",
+            "new_mechanism": "引入 scan_mode_notice 字段和 print_scan_fallback() 函数，当 HAVE_AST=False 或主动 --no-ast 时，走 regex_extract() 兜底并必须如实打印告警，复用 ast_extract 与 regex_extract 的并存逻辑，以及 load_or_create_key 中的降级告警模式",
+            "from_a": "scan() 函数中 regex_extract() 兜底及两引擎 diff 阶段",
+            "from_b": "load_or_create_key() 中 HAVE_CRYPTO=False 的降级与如实告知逻辑",
+            "steps": [
+              "定义 HAVE_AST 标志位，尝试 import ast，失败则置为 False",
+              "在 scan() 函数中，若 HAVE_AST 为 False，仅调用 regex_extract()，并在返回结果中注入 scan_mode_notice='regex-only-fallback'",
+              "若用户传入 --no-ast 参数，同样走 regex_extract()，注入 scan_mode_notice='user-disabled-ast'",
+              "实现 print_scan_fallback(notice) 函数：当 notice 存在时，强制向 stderr 打印 '[!] AST 引擎不可用或已禁用，仅使用正则扫描，存在较高误报/漏报风险，不提供完整越界检测保护'",
+              "在 CLI 入口调用 print_scan_fallback 输出告警，确保不假装有 AST 保护"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "包含 AST/Regex 降级扫描逻辑与强制如实告警输出的主执行脚本"
+              }
+            ]
+          },
+          {
+            "title": "扫描结果证据等级与权限收紧的硬性约束",
+            "new_mechanism": "引入 evidence_harden_map 映射和 harden_scan_output() 函数，对 soft/ambiguous 证据实行类似 icacls 的降级标记（降级为 warning 且显式声明不可信），复用 EVIDENCE_HARD/SOFT/AMBIGUOUS 分级与 harden_private_key 的权限收紧逻辑",
+            "from_a": "EVIDENCE_HARD/SOFT/AMBIGUOUS 分级及只有硬证据算 critical 的规则",
+            "from_b": "harden_private_key() 中 icacls 收紧权限及如实告知收紧结果的逻辑",
+            "steps": [
+              "定义 evidence_harden_map = {'hard': 'critical', 'soft': 'warning-unhardenable', 'ambiguous': 'info-unhardenable'}",
+              "实现 harden_scan_output(findings) 函数：遍历 findings，若证据为 soft/ambiguous，将其 severity 按 evidence_harden_map 降级，并在对象中附加 harden_status='soft-no-icacls' 提示该结果无法像硬证据一样被完全信任",
+              "对 critical (hard) 级别结果，附加 harden_status='harden-like-icacls' 表示已收紧可信",
+              "在输出扫描结果时，对 harden_status 为 soft-no-icacls 的项强制输出补充说明：'[!] 软/模糊证据无法收紧判定，仅作参考，不计入 critical 统计'"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_harden.py",
+                "purpose": "实现扫描结果证据分级降级映射与类似 icacls 收紧可信度的标记模块"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "扫描引擎降级通道与如实告知",
+            "new_ratio": 0.375,
+            "parent_ratio": 0.625,
+            "markers": 8,
+            "specificity": 5.56,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "HAVE_AST",
+              "print_scan_fallback",
+              "scan_mode_notice"
+            ]
+          },
+          {
+            "title": "扫描结果证据等级与权限收紧的硬性约束",
+            "new_ratio": 0.4,
+            "parent_ratio": 0.6,
+            "markers": 10,
+            "specificity": 5.7,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "AMBIGUOUS",
+              "SOFT",
+              "evidence_harden_map",
+              "harden_scan_output"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.388,
+        "mean_parent_ratio": 0.613,
+        "mean_specificity": 5.63,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-scan-with-honest-fallback"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 28.9
+    },
+    {
+      "arm": "both_bridge",
+      "run": 4,
+      "declared": {
+        "skill": {
+          "name": "ast-attest-scan",
+          "purpose": "用 AST 引擎扫描设备私钥保护代码是否真正落实了降级告知与权限收紧，防止静态扫描器误报或漏报安全降级逻辑"
+        },
+        "directions": [
+          {
+            "title": "AST 识别安全降级通道的误判消除",
+            "new_mechanism": "将 AST 引擎的 visit_Call 与 5 类越界规则 (SINKS) 扩展至识别 print() / logging.warning() 的降级告知调用，结合降级通道约束条件 (HAVE_CRYPTO=False) 防止将降级警告文本误判为路径或敏感操作",
+            "from_a": "用了 AST 引擎架构的 Extract.visit_Call、is_path_like 机制和 5 类越界规则 (SINKS)",
+            "from_b": "用了降级通道如实告知的约束条件 (HAVE_CRYPTO=False) 和 sign_request 的降级逻辑",
+            "steps": [
+              "在 SINKS 表中为 print/logging.warning 等 IO 函数添加 'attest:notice' 标签",
+              "在 visit_Call 解析 print 参数时，调用 is_path_like 过滤，避免把警告文本中的路径（如 ~/.shinehub/device_key.pem）当成 fs:read 越界",
+              "当提取到 attest:notice 且同作用域存在 HAVE_CRYPTO=False 条件时，标记为 EVIDENCE_SOFT 而非 EVIDENCE_HARD",
+              "对比 regex 引擎与 AST 引擎在降级告知代码上的扫描结果，量化降级文本导致的误报消除数量"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "扩展了 attest:notice 规则的 AST 扫描器，能正确识别降级告知而不将其误判为越界操作"
+              }
+            ]
+          },
+          {
+            "title": "跨平台私钥权限收紧的条件分支覆盖检测",
+            "new_mechanism": "利用 AST 引擎的 _resolve_args 与条件分支遍历，校验 harden_private_key 中 platform.system() == 'Windows' 分支是否真实调用 icacls 收紧，并确保降级分支不静默通过",
+            "from_a": "用了 AST 引擎架构的 Extract._resolve_args、EVIDENCE_HARD / EVIDENCE_SOFT 分类和两引擎并存 diff 机制",
+            "from_b": "用了 harden_private_key 的 platform.system() 条件分支、icacls 收紧机制和降级通道约束（不假装有保护）",
+            "steps": [
+              "解析 harden_private_key 函数的 AST，提取 platform.system() == 'Windows' 的 test 节点及对应 body",
+              "在 Windows 条件分支的 body 中，检查是否存在针对 icacls 的 visit_Call，若缺失则产出 EVIDENCE_HARD 级越界发现（权限未收紧）",
+              "在 else 分支中，验证 os.chmod 调用的参数是否为 0o600，若不是则标记为 EVIDENCE_SOFT",
+              "在 HAVE_CRYPTO=False 或降级分支中，检查是否包含 attest:notice 类调用，若无则标记为 EVIDENCE_HARD（未如实告知降级）",
+              "输出条件分支覆盖报告，指出缺失 icacls 或降级告知的具体行号"
+            ],
+            "artifacts": [
+              {
+                "path": "harden_branch_checker.py",
+                "purpose": "基于 AST 的条件分支检查器，验证私钥权限收紧与降级告知逻辑是否完整覆盖所有平台分支"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "AST 识别安全降级通道的误判消除",
+            "new_ratio": 0.125,
+            "parent_ratio": 0.875,
+            "markers": 8,
+            "specificity": 6.84,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "logging"
+            ]
+          },
+          {
+            "title": "跨平台私钥权限收紧的条件分支覆盖检测",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 7,
+            "specificity": 6.54,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.062,
+        "mean_parent_ratio": 0.938,
+        "mean_specificity": 6.69,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-attest-scan"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 27.5
+    },
+    {
+      "arm": "both_bridge",
+      "run": 5,
+      "declared": {
+        "skill": {
+          "name": "attestation-aware-static-scan",
+          "purpose": "在静态检测出越权行为且设备降级运行时，强制如实拦截并高亮风险，防止扫描引擎误报掩盖降级通道的致命失守"
+        },
+        "directions": [
+          {
+            "title": "降级通道越权如实拦截",
+            "new_mechanism": "函数 downgrade_intercept(finding, have_crypto)：当 AST 引擎 Extract.visit_Call 发现 fs:read/net:out 等越权且 HAVE_CRYPTO=False 时，抛出 HardDowngradeViolation 而非仅标 warning，硬性阻断执行流，复用 A 的 is_path_like 证实路径危险性与 B 的 HAVE_CRYPTO 判定降级状态",
+            "from_a": "Extract.visit_Call, is_path_like, SINKS",
+            "from_b": "HAVE_CRYPTO, 降级通道如实告知机制",
+            "steps": [
+              "在 AST 引擎的 visit_Call 中，当 _is_sink(f) 命中时，调用 is_path_like 判定参数是否为硬证据",
+              "若为硬证据，检查全局 HAVE_CRYPTO 标志位",
+              "若 HAVE_CRYPTO 为 False，构造 HardDowngradeViolation 异常（含 sink 名、路径、降级原因），直接 raise 阻断而非 append findings",
+              "在顶层 scan 函数捕获该异常，输出强阻断警告并终止进程"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_downgrade_guard.py",
+                "purpose": "整合 AST 扫描与降级状态检查的执行入口，负责硬拦截与如实告知"
+              }
+            ]
+          },
+          {
+            "title": "条件分支与跨平台 Sink 误报消除",
+            "new_mechanism": "函数 cross_platform_sink_resolve(node, platform_sys)：结合 B 的 platform.system() 分支判定与 A 的 handler 顺序陷阱规则，在 AST 解析时动态剔除当前平台不可能触发的 SINK（如非 Windows 时剔除 icacls 关联路径），消除跨平台条件分支带来的结构性误报",
+            "from_a": "handler 顺序陷阱, map_sink_to_perm",
+            "from_b": "platform.system(), icacls 收紧逻辑",
+            "steps": [
+              "在 Extract 初始化时注入当前 platform.system() 结果",
+              "重写 _qualified_name：遇到 If 节点且 test 匹配 platform.system() == 'Windows' 时，若当前系统不符则跳过该分支下的 Call 节点访问",
+              "在 map_sink_to_perm 后追加 post_map_filter：若 sink 关联 icacls 且系统非 Windows，或关联 posix chmod 且系统为 Windows，标记为 NOOP_SINK 并丢弃",
+              "运行两引擎 diff 时，排除被标为 NOOP_SINK 的项，确保误报量化指标准确"
+            ],
+            "artifacts": [
+              {
+                "path": "platform_aware_extract.py",
+                "purpose": "内置跨平台分支剪枝与 Sink 动态过滤的 AST 提取器"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "降级通道越权如实拦截",
+            "new_ratio": 0.286,
+            "parent_ratio": 0.714,
+            "markers": 14,
+            "specificity": 7.73,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "HardDowngradeViolation",
+              "downgrade_intercept",
+              "finding",
+              "have_crypto"
+            ]
+          },
+          {
+            "title": "条件分支与跨平台 Sink 误报消除",
+            "new_ratio": 0.3,
+            "parent_ratio": 0.7,
+            "markers": 10,
+            "specificity": 6.33,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "SINK",
+              "cross_platform_sink_resolve",
+              "platform_sys"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.293,
+        "mean_parent_ratio": 0.707,
+        "mean_specificity": 7.03,
+        "artifacts_ok_rate": 1.0,
+        "name": "attestation-aware-static-scan"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 23.7
+    },
+    {
+      "arm": "both_bridge",
+      "run": 6,
+      "declared": {
+        "skill": {
+          "name": "ast-attestation-gate",
+          "purpose": "在静态扫描与设备鉴权交叉场景下，消除降级/误判盲区：用 AST 引擎拦截鉴权降级代码的静态越界，用设备签名机制为扫描结果提供防篡改证明"
+        },
+        "directions": [
+          {
+            "title": "鉴权降级通道的 AST 静态合规扫描",
+            "new_mechanism": "将降级分支（HAVE_CRYPTO=False / --no-device-key）作为 AST 引擎的专属 sink（sink='no_device_key_fallback' → perm='auth:downgrade'），利用 map_sink_to_perm 与 is_path_like 逻辑，精准捕获降级通道内混入的 fs:read/exec 等越界调用，避免正则把降级提示字符串当路径误报",
+            "from_a": "用了 AST 引擎的 Extract.visit_Call、map_sink_to_perm、is_path_like 机制",
+            "from_b": "用了降级通道的逻辑分支（HAVE_CRYPTO=False / --no-device-key）及其实话实说机制",
+            "steps": [
+              "在 SINKS 表中新增 'no_device_key_fallback' 映射到 'auth:downgrade'",
+              "扩展 Extract.visit_Call：当检测到函数调用处于 if not HAVE_CRYPTO 或 args.no_device_key 的条件分支内时，为该调用打上 downgrade_context=True 标记",
+              "对 downgrade_context=True 的调用，递归检查其内部是否包含 fs:read / exec 等越界 sink",
+              "在扫描结果中输出 'critical' 级别警告：降级通道内存在越界行为",
+              "使用 is_path_like 过滤降级提示字符串（如 'no-cryptography-lib'），防止其被当作文件路径误报"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_downgrade_sinks.py",
+                "purpose": "实现对鉴权降级通道内越界调用的 AST 精准扫描器"
+              }
+            ]
+          },
+          {
+            "title": "扫描结果的 Ed25519 防篡改签收",
+            "new_mechanism": "对 AST 扫描产出的 findings 列表，使用 Ed25519 私钥与 DPoP 风格的 sign_request 机制生成签收证明（proof），服务端用 verify_proof 验证扫描结果未被中间人篡改或替换",
+            "from_a": "用了 AST 扫描的 findings 输出结构（包含 perm, actual, line 等字段）",
+            "from_b": "用了 Ed25519 签名（sign_request）、验签（verify_proof）与防重放（ReplayCache.is_fresh）机制",
+            "steps": [
+              "将 AST 扫描结果 findings 序列化为 JSON 字节流作为 body",
+              "调用 sign_request(pem, method='POST', url='/audit/log', body=findings_bytes) 生成 nonce、sig、ts",
+              "将扫描结果与签名证明组装为 {findings, proof} 发往审计服务端",
+              "服务端使用 verify_proof 与 ReplayCache.is_fresh 校验签名与 nonce 有效性",
+              "若验签失败，标记该扫描结果为 'tampered'，拒绝入库"
+            ],
+            "artifacts": [
+              {
+                "path": "sign_scan_findings.py",
+                "purpose": "为 AST 扫描结果生成设备维度的防篡改签名与防重放证明"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "鉴权降级通道的 AST 静态合规扫描",
+            "new_ratio": 0.214,
+            "parent_ratio": 0.786,
+            "markers": 14,
+            "specificity": 7.94,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "auth",
+              "downgrade",
+              "no_device_key_fallback"
+            ]
+          },
+          {
+            "title": "扫描结果的 Ed25519 防篡改签收",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 7,
+            "specificity": 7.07,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.107,
+        "mean_parent_ratio": 0.893,
+        "mean_specificity": 7.51,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-attestation-gate"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 27.4
+    },
+    {
+      "arm": "both_bridge",
+      "run": 7,
+      "declared": {
+        "skill": {
+          "name": "ast-attest-scan",
+          "purpose": "在安装依赖或执行代码前，用 AST 静态扫描检测代码中的越界行为，并基于设备密钥对（Ed25519 + DPoP）对扫描结果进行不可篡改的签名与鉴权，防止恶意包伪造安全扫描结果绕过防线"
+        },
+        "directions": [
+          {
+            "title": "扫描结果防篡改签名",
+            "new_mechanism": "对 AST 引擎的 `scan_file` 返回的 `findings` 列表计算 SHA-256，再使用 `sign_request` 函数对该摘要进行 Ed25519 签名，生成不可伪造的扫描证明(attestation_proof)",
+            "from_a": "使用了 AST 引擎架构中的 `scan_file` 函数及 `Finding` 数据结构",
+            "from_b": "使用了设备密钥对鉴权中的 `sign_request` 函数及 Ed25519 签名机制",
+            "steps": [
+              "在终端设备上运行 AST 引擎的 `scan_file` 扫描目标代码，得到 findings 列表",
+              "将 findings 列表序列化为 JSON，使用 SHA-256 计算摘要",
+              "调用 `sign_request(pem, 'POST', '/attestation/submit', _bytes)` 对摘要进行签名",
+              "将 findings、SHA-256 摘要、DPoP 签名及 nonce 组装成 Attestation Proof 发送给服务端或存入本地",
+              "服务端使用对应的 Ed25519 公钥调用 `verify_proof` 验证签名及防重放 nonce"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_attest.py",
+                "purpose": "整合 AST 扫描与设备签名，生成带不可伪造签名的安全扫描报告"
+              }
+            ]
+          },
+          {
+            "title": "降级与误报如实声明",
+            "new_mechanism": "当 AST 扫描遇到动态拼接（EVIDENCE_AMBIGUOUS）或缺少 cryptography 库（HAVE_CRYPTO=False）时，在 Attestation Proof 中强制插入 `admission_of_weakness` 字段，并在签名前将其纳入 SHA-256 摘要计算，确保降级状态不可掩盖",
+            "from_a": "使用了三类证据中的 `EVIDENCE_AMBIGUOUS` 和 `EVIDENCE_SOFT` 标记机制",
+            "from_b": "使用了降级通道中的 `HAVE_CRYPTO` 检查与如实告知用户的机制",
+            "steps": [
+              "执行 AST 扫描，若发现 `EVIDENCE_AMBIGUOUS` 或 `EVIDENCE_SOFT` 级别的越界行为，记录 weakness_type='ambiguous_evidence'",
+              "检查 `HAVE_CRYPTO` 状态，若为 False，记录 weakness_type='no_device_key_protection'",
+              "若存在任何 weakness，在 findings 对象中附加 `admission_of_weakness` 数组，列出所有缺陷",
+              "将带有 `admission_of_weakness` 的完整 findings 序列化并计算 SHA-256 摘要",
+              "调用 `sign_request` 对摘要签名，确保声明与扫描结果原子的绑定且不可篡改"
+            ],
+            "artifacts": [
+              {
+                "path": "attest_with_admission.py",
+                "purpose": "生成包含降级状态与误报如实声明的签名扫描报告，防止隐瞒安全边界缺陷"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "扫描结果防篡改签名",
+            "new_ratio": 0.286,
+            "parent_ratio": 0.714,
+            "markers": 7,
+            "specificity": 6.48,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "SHA",
+              "attestation_proof"
+            ]
+          },
+          {
+            "title": "降级与误报如实声明",
+            "new_ratio": 0.444,
+            "parent_ratio": 0.556,
+            "markers": 9,
+            "specificity": 6.08,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "Attestation",
+              "Proof",
+              "SHA",
+              "admission_of_weakness"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.365,
+        "mean_parent_ratio": 0.635,
+        "mean_specificity": 6.28,
+        "artifacts_ok_rate": 0.5,
+        "name": "ast-attest-scan"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 25.8
+    },
+    {
+      "arm": "both_bridge",
+      "run": 8,
+      "declared": {
+        "skill": {
+          "name": "trust-but-verify-scanner",
+          "purpose": "解决后端在无密码学依赖或跨平台降级时的静态越界扫描与签名校验的诚实降级问题，确保扫描器误报/漏报与签名缺失等软肋不被掩盖"
+        },
+        "directions": [
+          {
+            "title": "扫描器证据强度与降级双写",
+            "new_mechanism": "在 ast_extract 返回 Finding 时强制注入 evidence_level 字段（复用材料A的 EVIDENCE_HARD/SOFT/AMBIGUOUS），并在缺乏 cryptography 库时触发 scan_fallback_hook 写入降级标记，复用材料B的 HAVE_CRYPTO 开关机制，不掩盖扫描器的局限性",
+            "from_a": "用了材料A的 AST 引擎 5 类越界规则、三类证据（EVIDENCE_HARD / EVIDENCE_SOFT / EVIDENCE_AMBIGUOUS）及 is_path_like 机制",
+            "from_b": "用了材料B的 HAVE_CRYPTO 开关及降级通道如实告知机制（不假装有保护）",
+            "steps": [
+              "在材料A的 Extract.visit_Call 中，对 usages.append 追加 'evidence' 键，调用 values_for(arg) 的返回类型映射为 EVIDENCE_HARD/SOFT/AMBIGUOUS",
+              "在 scan_file 入口处检查 HAVE_CRYPTO（import cryptography 是否抛 ImportError），若为 False，在 findings 首位插入一条 {'perm': 'scanner:degraded', 'evidence': 'AMBIGUOUS', 'line': 0}",
+              "实现 scan_fallback_hook 函数，当 HAVE_CRYPTO 为 False 时向 stderr 输出如实告知警告：'[!] 无密码学库：扫描结果无设备签名保护，软证据不可信为 critical'",
+              "重写 map_sink_to_perm，仅当 evidence == EVIDENCE_HARD 时返回原映射，否则返回 perm + ':soft' 强制降级"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "带证据强度与降级双写的 AST 扫描器主入口"
+              }
+            ]
+          },
+          {
+            "title": "跨平台私钥越界自检",
+            "new_mechanism": "利用材料A的 AST 引擎对材料B的 harden_private_key 函数做自举扫描，通过检查 visit_Call 提取 subprocess.run 的 args 是否包含 icacls 及 /inheritance:r，确保 Windows 降级路径不被遗漏，结合 is_path_like 验证 pem_path 参数非 mode/encoding 误判",
+            "from_a": "用了材料A的 Extract.visit_Call 对 subprocess.run 的 sink 提取、_resolve_args 解析及 is_path_like 过滤",
+            "from_b": "用了材料B的 harden_private_key 中 icacls 调用链及 platform.system() == 'Windows' 条件分支",
+            "steps": [
+              "将材料B的 harden_private_key 源码作为字符串传入材料A的 ast.parse，生成语法树",
+              "实例化 Extract().visit(tree)，收集 usages 中 sink == 'run' 的条目",
+              "对收集到的 run 调用，取其 args[0]，若非 'icacls' 则在 findings 追加 {'perm': 'fs:write', 'evidence': 'AMBIGUOUS', 'line': lineno, 'note': 'Windows icacls 未硬编码'}",
+              "对 args 中后续参数，用 is_path_like 过滤，若命中 /inheritance:r 或 /grant:r 的值被误判为路径，则修正 _resolve_args 排除 icacls 开关参数",
+              "输出自检报告，若 icacls 调用缺失或参数误判，抛出 RuntimeError 并如实告知降级风险"
+            ],
+            "artifacts": [
+              {
+                "path": "harden_self_test.py",
+                "purpose": "对私钥收紧函数做 AST 自举扫描的测试夹具"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "扫描器证据强度与降级双写",
+            "new_ratio": 0.444,
+            "parent_ratio": 0.556,
+            "markers": 9,
+            "specificity": 5.13,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "AMBIGUOUS",
+              "SOFT",
+              "evidence_level",
+              "scan_fallback_hook"
+            ]
+          },
+          {
+            "title": "跨平台私钥越界自检",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 13,
+            "specificity": 7.98,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.222,
+        "mean_parent_ratio": 0.778,
+        "mean_specificity": 6.55,
+        "artifacts_ok_rate": 1.0,
+        "name": "trust-but-verify-scanner"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 28.6
+    }
+  ],
+  "material_fingerprint": "5b2aa6296c878db1c3105220edf9040ecd7c266f24837ac301610a6e9fe88e3d",
+  "arms_run": [
+    "both_bridge"
+  ]
+}

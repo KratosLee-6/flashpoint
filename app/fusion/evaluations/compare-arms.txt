@@ -1,0 +1,54 @@
+========================================================================================================
+多维度对比：A 裸 JSON vs B function-call
+必需数量（来自骨架）：{'profiles': 2, 'candidates': 3, 'direction_reviews': 0}
+各臂文件后缀：A 裸 JSON=.full.txt，B function-call=.txt
+========================================================================================================
+
+样本                       臂      字数       严格JSON    finish    完整性判据                      顶层数量
+--------------------------------------------------------------------------------------------------------
+ulltext-n16-r01.full.txt A      22527    不过        stop      trailing_junk              prof=— cand=— dire=—
+ulltext-n16-r02.full.txt A      47137    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r03.full.txt A      20442    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r04.full.txt A      18188    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r05.full.txt A      35816    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r06.full.txt A      26733    不过        stop      trailing_junk              prof=— cand=— dire=—
+ulltext-n16-r07.full.txt A      21842    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r08.full.txt A      24144    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r09.full.txt A      23280    不过        stop      incomplete_at_tail         prof=— cand=— dire=—
+ulltext-n16-r10.full.txt A      29625    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r11.full.txt A      24966    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r12.full.txt A      25843    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r13.full.txt A      19654    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r14.full.txt A      32886    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r15.full.txt A      24434    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+ulltext-n16-r16.full.txt A      34315    不过        stop      incomplete_mid_document    prof=— cand=— dire=—
+toolarm-n8-r01.txt       B      10474    过         tool_calls incomplete_missing_sections prof=1 cand=2 dire=0
+toolarm-n8-r02.txt       B      8410     过         tool_calls incomplete_too_few_items   prof=1 cand=1 dire=0
+toolarm-n8-r03.txt       B      13685    过         tool_calls incomplete_missing_sections prof=1 cand=2 dire=0
+toolarm-n8-r04.txt       B      17139    过         tool_calls incomplete_too_few_items   prof=2 cand=1 dire=0
+toolarm-n8-r05.txt       B      28423    过         tool_calls incomplete_too_few_items   prof=2 cand=1 dire=0
+toolarm-n8-r06.txt       B      15438    过         tool_calls incomplete_too_few_items   prof=2 cand=1 dire=0
+toolarm-n8-r07.txt       B      44007    过         tool_calls complete                   prof=2 cand=3 dire=0
+toolarm-n8-r08.txt       B      27306    过         tool_calls incomplete_too_few_items   prof=2 cand=1 dire=0
+
+========================================================================================================
+六条轴并排
+========================================================================================================
+#    维度                                           A 裸 JSON    B function-call
+--------------------------------------------------------------------------------------------------------
+1    语法：严格 json.loads 通过                              0/16                8/8
+2    完整性：classify 判据分布                  incomplete_mid_document=13,trailing_junk=2,incomplete_at_tail=1 incomplete_too_few_items=5,incomplete_missing_sections=2,complete=1
+2b   完整性：判为 complete 的比例                              0/16                1/8
+3    规模：输出字数                            中位24700 范围18188-47137 中位16288 范围8410-44007
+4    形状：三个顶层数组数量够不够                                   0/16                1/8
+5    成本：耗时                                   中位113s 最长183s      中位151s 最长259s
+5b   finish_reason 分布                              stop=16       tool_calls=8
+6    可核验性：引文可归位率                                  未测（需重锚定）           未测（需重锚定）
+
+--------------------------------------------------------------------------------------------------------
+**轴 6 没有数据。** 引文可归位率必须真的跑一遍重锚定才知道，
+本文件不拿别处的数字代填——没测就是没测。
+
+**轴 1 与轴 2b 必须一起看。** P0-C 已经实测过：轴 1 可以从
+13/16 掉到 0/16 而 `accepted` 一点不动。只报轴 1 会得出
+「结构问题解决了」的错误结论。

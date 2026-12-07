@@ -1,0 +1,53 @@
+{
+  "evidence": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Evidence unique identifier"
+        },
+        "content": {
+          "type": "string",
+          "description": "The actual evidence content"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source of the evidence"
+        },
+        "signal_type": {
+          "type": "string",
+          "enum": ["SELF_TEST", "SAME_OWNER", "REPEAT", "UNVERIFIED", "VERIFIED", "AUDITED"],
+          "description": "Type of signal associated with this evidence"
+        },
+        "signal_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Signal credibility score between 0 and 1"
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": ["PENDING", "VERIFIED", "REJECTED"],
+          "description": "Current verification status of the evidence"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Topic category this evidence belongs to"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this evidence was collected"
+        }
+      },
+      "required": ["id", "content", "source", "signal_type", "verification_status"]
+    }
+  },
+  "metadata": {
+    "version": "1.0",
+    "description": "Schema for evidence objects used in signal-enhanced fact checking outline generation",
+    "last_updated": "2023-11-15T00:00:00Z"
+  }
+}

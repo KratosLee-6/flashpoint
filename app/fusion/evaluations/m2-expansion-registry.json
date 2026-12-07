@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-09-25T17:48:01.170685+00:00",
+  "suites": {
+    "defense-pair": "b434f80c08e1e94221c3aef128b0349f848f2fa8354ae5ac2cddc326e6e33c9b",
+    "sandbox-pair": "b5916e4c31ec77c99ab056cb0f9807e5ba7542a065af3534e60ab6d850cf7cf1",
+    "huayu-retest": "c6e0dab5a7289adda6c0c9ee9596d7dc1988a246ab32933bd7d885ad37857c66"
+  },
+  "packets": {
+    "defense-pair": "e8c66bcc288baabe2f45af7c831174becae319d5fedd594cc746299b34ad22e8",
+    "sandbox-pair": "94ddf09ac82e761a27e931022b5bb8888f03ba26063f5f51d7b6c6c83ab0e6a7",
+    "huayu-retest": "huayu-eval packet 待 E3 用同脚本产出（原域复测对）"
+  },
+  "task_counts": {
+    "defense-pair": 10,
+    "sandbox-pair": 10,
+    "huayu-retest": 10
+  },
+  "fusion_form": "description_level_v2（方案描述 + workflow；候选构建器未建设，33 号文）",
+  "status": "frozen_before_generation"
+}

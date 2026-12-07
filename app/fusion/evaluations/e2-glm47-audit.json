@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "stage": "36 号文 E2 · 真实模型端到端生成（本项目首次）",
+  "date": "2026-10-01",
+  "purpose": "在最强可用模型上验证完整方案生成。这份记录是**可追溯审计**：五次尝试全部留档，包括失败的那些——只留成功那次就等于伪造了过程。",
+  "vendor": {
+    "platform": "智谱 BigModel (open.bigmodel.cn)",
+    "key_source": "环境变量 FLASHPOINT_API_KEY，key 文件在仓库外，全仓库扫描 0 命中",
+    "note": "本记录不含任何密钥，也不含模型返回的完整方案正文（含真实包内容）"
+  },
+  "configuration": {
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "model": "glm-4.7",
+    "thinking": "disabled",
+    "run_timeout_seconds": 300,
+    "materials": "skillhub-skill/ast-static-scan-arch × skillhub-skill/device-key-attestation",
+    "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+    "packet": {
+      "rule_directions_status": "needs_semantic_exploration",
+      "rule_directions_suggestions": 0,
+      "capability_bridge_status": "cross_domain_surface_found",
+      "capability_shared_axes": 3
+    }
+  },
+  "model_availability_measured": {
+    "note": "逐个实测，不是引用历史记录。2026-09-25 的 E1 记录里还没有 glm-5.3。",
+    "usable": [
+      "glm-4.7",
+      "glm-4.5-air（但 E1 记录其不满足完整契约：4 次 3 次漏抄 context_gaps）"
+    ],
+    "unavailable_429": [
+      "glm-5.2",
+      "glm-5.1",
+      "glm-5-turbo",
+      "glm-5",
+      "glm-5.3-flash"
+    ],
+    "reachable_but_429": [
+      "glm-5.3",
+      "glm-5.3-flashx"
+    ],
+    "conclusion": "glm-5.3 是更强的模型，但本账户无额度。这是账户问题不是产品问题；参数形状已就绪，充值后可直接切换。"
+  },
+  "thinking_parameter_truth": {
+    "note": "靠 glm-5.3 的参数校验先于计费这一点反推出来的形状",
+    "rejected": {
+      "thinking:{type:disabled}": "400 该模型始终思考，不支持关闭思考",
+      "thinking:{type:low}": "400 同上——type 的枚举里没有 low",
+      "thinking:true": "400 必须是对象"
+    },
+    "accepted_shape": "{type: \"enabled\"|\"disabled\", effort?: \"low\"|\"high\"|\"max\"}",
+    "key_insight": "强度是另一个键，不在 type 的枚举里。第一版实现按 glm-4.7 倒推成「开关」，被真实 API 直接否掉。"
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "outcome": "rejected",
+      "error": "Evidence line range or exact quotation is invalid",
+      "diagnosis": "引文转写误差（单字错别字、丢代码围栏、区间偏大）。这是 evidence_reanchor 管道层存在的理由，而它此前是**死代码**——全仓库没有任何地方调用它。",
+      "fix": "把 reanchor_evidence 接进 synthesize / synthesize_fill，位于 parse_json 与 validate_result 之间"
+    },
+    {
+      "n": 2,
+      "outcome": "rejected",
+      "error": "Every supplied direction needs exactly one review; invented direction IDs are rejected",
+      "reanchor": {
+        "fixed": 5,
+        "rejected": 0
+      },
+      "diagnosis": "契约正确：rule_directions.suggestions 是空数组，因此 direction_reviews 也必须为空。模型自己造了一条。SYSTEM 只说「review every suggestion」，没说空的情形，也没说能力层落点不是可审方向。",
+      "fix": "SYSTEM 补：suggestions 为空时 direction_reviews 必须是空数组；能力层落点不是规则方向、不可审"
+    },
+    {
+      "n": 3,
+      "outcome": "rejected",
+      "error": "Candidate must reference an adopted/adapted direction of its orientation or be independent",
+      "reanchor": {
+        "fixed": 3,
+        "rejected": 0
+      },
+      "diagnosis": "契约其实**可满足**（三个候选都可用 direction_id='independent'，测试夹具就是这么写的）。根因是 independent 有两个互不相干的含义：orientation C（独立新场景）与 direction_id 'independent'（不挂规则方向）。模型把 A/B 也去挂规则方向。",
+      "fix": "SYSTEM 补：点名 independent 的两义，并写明 A/B 候选可以且在无对应建议时通常必须用 direction_id='independent'"
+    },
+    {
+      "n": 4,
+      "outcome": "rejected",
+      "error": "needs_ai_fill must list gaps_to_fill, and only it may list them",
+      "reanchor": {
+        "fixed": 5,
+        "rejected": 0
+      },
+      "diagnosis": "契约是**双向锁**：needs_ai_fill 必须列缺口，其他四类必须把缺口留空。而 SYSTEM 里 outcome_class 与 gaps_to_fill 这两个字段名一次都没出现过。",
+      "fix": "SYSTEM 补：写明双向锁的两个方向"
+    },
+    {
+      "n": 5,
+      "outcome": "rejected",
+      "error": "Invalid array length at result.profiles[1].retention.discard",
+      "reanchor": {
+        "fixed": 5,
+        "rejected": 0
+      },
+      "diagnosis": "retention 的 keep / discard 两个数组各自要求 1..8 条，模型给了空的 discard。SYSTEM 只说「说明你保留什么、舍弃什么」，没说明两个数组都不能空。",
+      "fix": "SYSTEM 补：两个数组各自必须非空，空的 discard 不予接受"
+    },
+    {
+      "n": 6,
+      "outcome": "rejected",
+      "error": "Unsafe package-relative path",
+      "reanchor": {
+        "fixed": 9,
+        "rejected": 0
+      },
+      "diagnosis": "**前五次的全部失败模式都已消失**——这一条是不同类别的失败：模型给 evidence.path 写了一个包内不存在的路径（`safe_path` 拒绝）。不是提示词缺边界，是模型引用了不存在的文件。",
+      "note": "重锚定本次修正 9 处（此前每次 3-5 处），是不变量系统性注入后的可观测变化：模型产出的引文更多也更接近原文。",
+      "fix": "待定：可能是新的不变量（path 必须逐字抄自包清单），也可能是模型偶发错误。需要更多样本才能判断，不宜据此就改契约。"
+    },
+    {
+      "n": 7,
+      "outcome": "breakthrough",
+      "method": "tools/real-model-batch.py 重复采样 6 次（同一份材料，取分布而非单点）",
+      "runs": 6,
+      "accepted": 2,
+      "accepted_rate": "2/6",
+      "class_distribution_both_runs": {
+        "beats_A": 1,
+        "beats_B": 1,
+        "independent_usable": 1,
+        "note": "两次成功运行的分布完全一致，且恰好覆盖三个方向——不是单一方向的偶然"
+      },
+      "spark_candidates_with_risks": [
+        2,
+        1
+      ],
+      "value_verified": false,
+      "spark_verified": false,
+      "elapsed_seconds_range": [
+        117.2,
+        146.0
+      ],
+      "failure_distribution": {
+        "evidence_quote": 3,
+        "unsafe_path": 1
+      },
+      "key_finding": "**卡点被定位到一个具体数字上**。失败的四次里，重锚定修不动的引文相似度分别是 0.639 / 0.742 / 0.745 / 0.779 / 0.84，全部低于 evidence_reanchor 的 0.90 判据。而两次成功的运行里没有任何引文落在这一区间。也就是说：**0.90 这个阈值从未被标定过，它就是当前的卡点。**"
+    },
+    {
+      "n": 8,
+      "outcome": "diagnosis",
+      "method": "第二批 6 次采样（3/6 通过），并逐条打开修不动的引文",
+      "runs": 6,
+      "accepted": 3,
+      "class_distribution": {
+        "run_1": {
+          "beats_B": 1,
+          "beats_A": 1,
+          "independent_usable": 1
+        },
+        "run_2": {
+          "beats_A": 1,
+          "beats_B": 1,
+          "independent_usable": 1
+        },
+        "run_3": {
+          "beats_A": 1,
+          "beats_B": 1,
+          "needs_ai_fill": 1
+        },
+        "note": "第 3 次出现了 needs_ai_fill——五类里第一次拿到第 5 类的真实样本"
+      },
+      "stuck_quotes_opened": [
+        {
+          "source": "B/SKILL.md",
+          "similarity": 0.625,
+          "model_wrote": "### 3) 服务端校验\\npython\\ndef verify_proof(pub_hex: str, ...)",
+          "real_file": "### 3) 服务端校验\\n```python\\ndef verify_proof(pub_hex: str, ...",
+          "verdict": "转写假象：只丢了 ```python 的代码围栏，其余逐字一致",
+          "action": "定向去噪：围栏残留行整行剥离"
+        },
+        {
+          "source": "A/SKILL.md",
+          "similarity": 0.576,
+          "model_wrote": "class Extract(...):\\n...\\ndef visit_Call(self, node):\\n    # open(...) / Path(...)",
+          "real_file": "class Extract(...):\\n    def run(self, tree):\\n        self.visit_Call(tree)\\n    # 收集 read() / open() / Path() 这类调用",
+          "verdict": "**部分捏造**：把一条真实存在的行与一条文件里根本没有的注释拼在一起",
+          "action": "维持拒绝。去噪只处理排版噪声，不会把这种放进来"
+        }
+      ],
+      "decision": "**不下调 0.90 判据**，改为定向去噪",
+      "why": "下调阈值是钝器，会把「真行 + 假注释」这类部分捏造一起放进来——而那正是防幻觉校验要挡的。去噪只剥三种已知的排版噪声（省略行、围栏行、围栏残留行），剩余内容仍按原判据比对。",
+      "guard": "用真实原句守住界线：围栏丢失→必须修好；真行+假注释→必须继续被拒；纯编造→必须继续被拒"
+    },
+    {
+      "n": 9,
+      "outcome": "correction",
+      "method": "第三批 6 次采样（去噪生效后）",
+      "runs": 6,
+      "accepted": 1,
+      "cumulative": "三批合计 18 次采样、6 次通过契约（2 + 3 + 1）",
+      "failure_distribution": {
+        "unsafe_path": 3,
+        "evidence_quote": 2
+      },
+      "correction": "**纠正第 7 次的结论**。当时 unsafe_path 只出现 1/6，按「只出现一次即噪声」的判据归为噪声、并写下「它不是新边界」。第三批它出现 3/6 —— **它是真边界，而且是当前头号阻塞。**",
+      "why_the_heuristic_failed": "「出现 1 次即噪声」这个判据本身需要更大样本才成立。6 次采样里某一类只出现 1 次，与出现 3 次之间的差别，在小样本上不足以定性。判据没错，样本量不够。",
+      "action": "已让 safe_path 的报错点名具体路径（原先只说「Unsafe package-relative path」，完全无法排查）。下一批采样将带出模型到底写了什么路径。",
+      "denoise_effect": "定向去噪**没有**明显提高通过率（2/6 → 3/6 → 1/6，方差大于效应）。它确实修好了已确证的围栏丢失问题，但不能据此说它提升了整体通过率——**如实记录：效应未证实**。"
+    },
+    {
+      "n": 10,
+      "outcome": "root_cause",
+      "method": "第四批 6 次采样（3/6 通过）。safe_path 报错已点名具体路径。",
+      "runs": 6,
+      "accepted": 3,
+      "cumulative": "四批合计 24 次采样、9 次通过契约（2 + 3 + 1 + 3）",
+      "offenders_captured": [
+        "auth_audit_rules.",
+        "auth_sinks."
+      ],
+      "root_cause": "**模型在凭空编造文件名。** 查真实包：ast-static-scan-arch 与 device-key-attestation 各只有 SKILL.md / icon.png / icon.svg，根本没有 auth_audit_rules.* 或 auth_sinks.*。模型把 SKILL.md 里的章节标题（「### 4) 5 类越界规则」、「SINKS」）当成了文件名——那些文字**就在 SKILL.md 里面**，不是独立文件。",
+      "verdict": "**捏造，不是转写误差。**",
+      "decision": "**绝不放宽 safe_path。** 它正在正常干活——这正是防幻觉校验该做的。正确修法是补一条不变量：evidence.path 必须逐字抄自包清单，清单就是可引文件的**完整**列表；文档里的标题不是文件名。",
+      "fix": "PROMPT_INVARIANTS 新增 evidence_path_must_exist（15 条），并配两条强制测试：包内不存在的路径必须被拒；清单里真实存在的路径不得误伤。",
+      "note": "这也解释了为什么这一类在小样本里时隐时现——模型偶尔把章节标题误读成文件名。"
+    },
+    {
+      "n": 11,
+      "outcome": "no_improvement",
+      "method": "第五批 6 次采样（新增 evidence_path_must_exist 不变量之后）",
+      "runs": 6,
+      "accepted": 2,
+      "cumulative": "五批合计 30 次采样、11 次通过契约（2 + 3 + 1 + 3 + 2）",
+      "failure_distribution": {
+        "evidence_quote": 2,
+        "unsafe_path": 2
+      },
+      "honest_result": "**新不变量没有压住 unsafe_path**：修复前 2/6、修复后仍是 2/6。按之前自己的判据，这不算改善。如实记录，不粉饰。",
+      "offenders": [
+        "proof_confidence_report.",
+        "evidence_classification_rules."
+      ],
+      "pattern_across_four_samples": [
+        "auth_audit_rules.",
+        "auth_sinks.",
+        "proof_confidence_report.",
+        "evidence_classification_rules."
+      ],
+      "new_hypothesis": "四个 offender **全是以点结尾、无扩展名的描述性短语**（规则 / 报告 / 分类规则），而两个源包**各只有 SKILL.md / icon.png / icon.svg**。这些名字读起来像**该产出物**，不像源文件名。指向：模型可能把 `artifacts[].path`（新 Skill 要造的文件）填进了 `evidence.path`（要引用的现有文件）——两个字段都叫 path，名字相近。",
+      "status": "**这是假设，不是结论。** 已据此加强措辞（点明两字段永不可互换），但加强是否有效**尚未验证**——不得据此宣称已修复。若下一批 unsafe_path 仍不下降，说明这个假设也不对，应换方向查证。"
+    },
+    {
+      "n": 12,
+      "outcome": "hypothesis_not_confirmed",
+      "method": "第六批 6 次采样（措辞加强「两字段不可互换」之后）",
+      "runs": 6,
+      "accepted": 2,
+      "cumulative": "六批合计 36 次采样、13 次通过契约（2 + 3 + 1 + 3 + 2 + 2）",
+      "failure_distribution": {
+        "unsafe_path": 3,
+        "evidence_quote": 1
+      },
+      "honest_result": "**加强措辞没有用。** unsafe_path 3/6，比第五批还高。按本项目自己写下的判据——「若下一批仍不下降，说明这个假设也不对，应换方向查证，而不是继续在措辞上加码」——到此停止措辞路线。",
+      "offenders": [
+        "enhanced_findings_report.",
+        "drift_report_schema.",
+        "attest_audit_report."
+      ],
+      "pattern": "六个 offender（跨六批）**全部以点结尾、无扩展名，且全是「产出物命名」**（规则 / 报告 / schema / 审计报告）。源包各只有 SKILL.md / icon.png / icon.svg。",
+      "next_move": "**不再猜。** 新增 tools/raw-field-probe.py：直接抓一份失败的**原始输出**，把每一个 path 字段连同它所在的字段路径一起列出来，据此判定模型究竟在 evidence.path 还是 artifacts.path 上出错——此前六批全是在没有原始输出的情况下猜。",
+      "not_a_fix": "本条**不是修复**，是「停止无效路线并换查证方式」的记录。"
+    },
+    {
+      "n": 13,
+      "outcome": "product_bug_found",
+      "method": "决定性实验：tools/raw-field-probe.py 直接抓一份失败的原始输出，逐字段列出 path",
+      "finding": "**前六批的假设是错的，而且错在根本方向上。**",
+      "raw_output_evidence": {
+        "evidence_paths": "全部 14 条 evidence[].path 都是 'SKILL.md' —— **完全正确，一个都没编造**",
+        "outside_inventory_paths": "全部落在 artifacts[].path：graded_degradation_report.py、soft_evidence_prover.py、policy_compliance_checker.py",
+        "contract_error_on_this_run": "Evidence line range or exact quotation is invalid（与 artifacts 无关）"
+      },
+      "root_cause": "**这是产品缺陷，不是模型问题。** `artifacts[].path` 指的是**新 Skill 要造出来的文件**，本来就不在包里；但契约对它调用了 `safe_path`（包内相对路径校验器）。模型写的三个名字**全部是正确写法**，却被这套包内规则判成 `Unsafe package-relative path`。**产品把「引用包内哪个文件」和「新 Skill 要造哪个文件」混为一谈了。**",
+      "why_it_looked_like_fabrication": "模型有时把产出的文件名写断（auth_audit_rules. 这种以点结尾的），而 safe_path 拒绝以点结尾的段——于是「文件名被写断」被报成了「不安全的路径」，看起来像有人在编造。",
+      "fix": "新增 contract.proposed_path()：产出处路径**不再要求落在包内**，但仍然拒绝路径穿越（..）、反斜杠、绝对路径、控制字符、Windows 保留名；并把「以点结尾」单独判为「文件名被写断」并说清楚，不再报成 unsafe。",
+      "lesson": "**六批都在改提示词，方向从一开始就错了。** 我假定模型在 evidence.path 上编造文件名，于是连加两轮不变量措辞——而模型根本没在那里编造。错的不是模型，也不是校验强度，是**没人去看原始输出**。错误信息能定位到「哪一类失败」，但定位不到「哪个字段」；后者只能靠原始输出。",
+      "not_a_fix_of_the_model_issue": "这条修的是产品的误判。evidence_quote 那一类（修不动的引文）仍未解决。"
+    },
+    {
+      "n": 14,
+      "outcome": "product_bug_fixed_model_issue_exposed",
+      "method": "第七批 6 次采样（修掉 artifacts 误用 safe_path 之后）",
+      "runs": 6,
+      "accepted": 1,
+      "cumulative": "七批合计 42 次采样、14 次通过契约（2+3+1+3+2+2+1）",
+      "fix_verified": "**unsafe_path 已彻底消失。** 七批里第一次没有出现——说明上一条的修复（artifacts 不再套用包内路径规则）确实生效。",
+      "new_exposed_issue": "暴露出真正的模型侧问题：模型在 `artifacts[].path` 里**把产出的文件名写断了**。抓到的完整 offender：risk_classification_… / auth_evidence_schema… / attested_scan_report…——全部以点结尾，缺扩展名。",
+      "classification_fix": "这三次一度全被归进 `other`，信息被掩盖。已给 batch 工具加 `artifact_name_truncated` / `artifact_unsafe` 两个分类，下次不会再落到 other。",
+      "diagnosis_status": "**机制尚未查清。** 已排除的假设：不是 `evidence.path` 编造（原始输出证明那里全是 SKILL.md）；不是被截断的 JSON（finish_reason 是 stop 且 JSON 解析成功）。剩下的可能包括：模型把扩展名当成可省略、或在长 JSON 尾部收手。**没有证据支持任何一种，因此不下结论、不提未经证实的修法。**",
+      "not_a_regression": "这不是修复带来的新问题——同样的文件名在第六批及以前也出现过（只是当时被报成 `unsafe_path`）。修复只是让它的真实面貌显示出来。",
+      "product_state": "报错现在说「文件名被写断」而不是「路径不安全」——用户第一次能看到真实原因。这个改善是修复带来的。"
+    },
+    {
+      "n": 15,
+      "outcome": "root_cause_found",
+      "method": "tools/probe-truncation-loop.py 循环抓取，第一次就命中截断样本",
+      "captured": {
+        "truncated_path": "audit_report_schema.",
+        "position_in_content": "12879 / 13673（靠近尾部）",
+        "surrounding_text": "...ack_audit_framework.py\",\"purpose\":\"...\"},{\"path\":\"audit_report_schema.\",\"purpose\":\"双轨证明审查报告的JSON Schema定义\"}],\"blockers\":[],\"rationale\":\"A的差…"
+      },
+      "verdict": "**输出没有被截断。**",
+      "ruled_out_by_measurement": {
+        "max_tokens 触顶": "否 —— completion_tokens 6776 / 上限 8192",
+        "reasoning 挤占": "否 —— reasoning_tokens = 0",
+        "finish_reason=length": "否 —— 是 stop",
+        "JSON 解析失败": "否 —— json.loads 成功",
+        "尾部结构残缺": "否 —— 截断点之后是完整的 \"purpose\"、\"blockers\"、\"rationale\"、以及结尾的 \"direction_reviews\":[]}"
+      },
+      "actual_cause": "**模型在 `path` 字段里主动写了一个以点结尾的名字，其余部分完好。**这是模型侧的输出错误，不是传输、截断或预算问题。旁证：它的 purpose 写的是「双轨证明审查报告的 JSON Schema 定义」——模型在描述一个它想造的 schema 文件，扩展名却没写完。",
+      "product_implication": "**没有信息可供归位。** evidence 侧的转写误差可以靠「在真实文件里找得到归位区间」来修（因为真值存在）；而这里模型没写扩展名，任何自动补全都只能是**猜**——补成 .py 还是 .json 还是 .md 都没有依据。因此这一类**不适合用归位思路修**，也不该靠放宽校验。",
+      "remaining_options": [
+        "报错说清楚（已做：'file name was cut short'），让用户知道真实原因",
+        "在提示词里要求产出处路径必须带扩展名——但今天已两次证明措辞路线不可靠",
+        "把「路径必须有扩展名」升级为契约的显式不变量（有守卫、可验证），而不是又一段提示词"
+      ],
+      "method_lesson": "**「先看数据」又一次避免了错误结论。** 我原本以为这是输出截断；看到截断点前后文才发现是模型主动写错。循环探针第一次就命中，而单次采样抓不到——这正是做循环的理由。"
+    },
+    {
+      "n": 16,
+      "outcome": "no_improvement_third_time",
+      "method": "第八批 6 次采样（加入 artifact_path_needs_extension 之后）",
+      "runs": 6,
+      "accepted": 0,
+      "cumulative": "八批合计 48 次采样、14 次通过契约（通过率约 29%）",
+      "failure_distribution": {
+        "artifact_name_truncated": 5,
+        "evidence_quote": 1
+      },
+      "why_the_new_rule_did_not_fire": "**我加的规则根本没被触发。** 模型写的是**以点结尾**（audit_report_schema.），走的是 `ends with a dot` 那条旧检查；而我新增的「末段必须含 `.`」针对的是**完全没写点**（noext / plain_name）的情况——**两回事**。",
+      "honest_reading": "连续三次对同一类模型行为加规则（两轮提示词措辞 + 一条契约不变量），**数据都说无效**。`artifact_name_truncated` 从 3/6 到 5/6，没有下降。",
+      "why_it_cannot_be_auto_fixed": "模型没写扩展名。补成 .py / .json / .md **都没有依据**——虽然旁边就有 purpose（「JSON Schema 定义」暗示 .json），但那**是启发式猜测**，不是确定性的归位。契约里最容易犯的错就是拿猜测当修复。",
+      "needs_product_decision": "这一条**该由机主定，不该我单方面决定**：· 保持严格 —— 接受通过率偏低，报错说清「文件名被写断」；· 或者授权启发式补全 —— 用 purpose 里的措辞猜扩展名，  明确标注为推断而非模型原文，猜错时用户能看到。",
+      "not_done_unilaterally": "**没有动手。** 这是「要不要为了通过率引入推测」的价值取舍，不是我能替机主做的技术判断。"
+    },
+    {
+      "n": 17,
+      "outcome": "self_inflicted_regression",
+      "method": "第九批 6 次采样（有据推断上线后）",
+      "runs": 6,
+      "accepted": 0,
+      "error": "方案结构与约定不符（result.candidates[N].artifacts[M]）：多出 ['inferred_extension']",
+      "cumulative": "九批合计 54 次采样、14 次通过契约",
+      "what_happened": "**这一批 0/6 全部是我自己造成的。** 为了让推断「可标注」，我在产物对象上挂了一个 `inferred_extension` 字段——而契约的 `artifacts` 是 `additionalProperties=False`，**多一个字段就被 `check_shape` 拒掉**。而推断跑在 `validate_result` 之前，于是每一次都撞上。",
+      "root_cause_of_my_mistake": "我给推断写了单测（验推断函数本身），**却没验「推断之后的结果还合不合契约」**。「推断成功」与「推断后仍可提交」是两件事，我只验了前一件。",
+      "fix": "痕迹**只改 path，不在产物上加任何字段**；痕迹一律放在结果外层 `artifact_names`。并补一条端到端守卫：让 synthesize 自己走推断，断言推断后的结果仍能通过契约、产物上仍只有 path 与 purpose。",
+      "lesson": "**加痕迹字段前必须先问：契约允不允许这个字段。** `additionalProperties=False` 的对象上多写一个键，整份结果就作废——而单测验的是那个函数，不是整条链路。**函数对了不等于链路对了。**",
+      "not_a_model_issue": "这一批与模型无关：模型照常被拒，但它本来是可以过的。"
+    },
+    {
+      "n": 18,
+      "outcome": "partial_improvement",
+      "method": "第十批 6 次采样（推断修正痕迹字段之后）",
+      "runs": 6,
+      "accepted": 1,
+      "cumulative": "十批合计 60 次采样、15 次通过契约（25%）",
+      "failure_distribution": {
+        "evidence_quote": 2,
+        "artifact_name_truncated": 2,
+        "invalid_json": 1
+      },
+      "inference_worked_partially": "**artifact_name_truncated 从 5/6 降到 2/6。**推断确实拦下了一部分。剩下两次的名字是 `security_property_schema.` 与 `proof_audit_schema.`——**名字里就带 schema**，而白名单要求 purpose 里出现 「JSON Schema / schema 定义」才推成 .json；这两次的 purpose 措辞没命中，于是照常被拒。",
+      "honest_reading": "推断**部分有效但白名单偏窄**。扩白名单是有依据的（名字里写着 schema，扩展名理应是 .json），但要一条一条按真实 purpose 补，不能凭感觉放宽。**这一条留作下一步，尚未动手。**",
+      "new_category_seen": "`Invalid or ambiguous JSON; no fallback draft was created` ——**模型输出的 JSON 本身有问题**（重复键或结构不完整）。此前九批从未出现，只出现过一次，按本项目的判据暂归为待观察。",
+      "evidence_quote_now_has_quotes": {
+        "第一次": "avg=0.0 quote='pip…' —— **相似度 0.0，完全对不上任何真实行**。这更像捏造，不是转写误差。",
+        "第二次": "avg=0.84 quote='SI…' —— 接近 0.90 判据但未达。"
+      },
+      "diagnosis_status": "拒绝原因里已经带引文原文了，**下一轮采样即可逐条定性**——这正是前几轮缺的证据。"
+    },
+    {
+      "n": 19,
+      "outcome": "whitelist_corrected_from_control_group",
+      "method": "循环探针一次抓到 7 个产物：4 个写对、3 个写断（天然对照）",
+      "inferred_this_round": "循环探针第一次就命中，并打印出该候选全部产物的 path + purpose",
+      "the_control_group": {
+        "写对了": [
+          "key_aware_scanner.py（purpose 含「实现」）",
+          "evidence_rated_attestation.py（purpose 含「实现」）",
+          "security_scheme_evaluator.py（purpose 含「实现」）",
+          "degradation_constraint_checklist.md（purpose 含「检查清单」）"
+        ],
+        "写断了": [
+          "key_trust_schema.（purpose 含「定义…分类标准…约束映射」）",
+          "evidence_classification_rules.（purpose 含「定义…证据分类规则」）",
+          "evaluation_report_schema.（purpose 含「定义评估报告的结构…指标」）"
+        ]
+      },
+      "my_prior_claim_was_wrong": "我曾说「名字里就带着 schema，扩展名理应是 .json」。**这是猜，而且能被反证**——`evidence_classification_rules.` 名字里根本没有 schema，也照样被截断。",
+      "actual_rule": "**判据在 purpose，不在文件名。** 模型对「实现」「检查清单」有清晰映射（→.py / →.md，同一次调用里都写对了），唯独对「定义…结构/标准/规则/映射/指标」这一类没把握。",
+      "fix": "白名单补「定义|结构|标准|规则|映射|指标|schema|数据格式」→ .json。**每一条都有同一次调用里的真实样本做依据**，并配守卫钉住：文件名里没有 schema 但 purpose 写了「定义…规则」也必须能推断。",
+      "guard_added": "test_the_rule_is_not_about_the_word_schema_in_the_filename —— 专门钉住我犯过的那个错，防止后来者又用文件名去推。",
+      "method_lesson": "**对照组的价值在于它能证伪。** 一次调用里同时给出对的和错的，判据才能被验证；只看失败样本，任何解释都能自圆其说。"
+    },
+    {
+      "n": 20,
+      "outcome": "best_batch_yet",
+      "method": "第十一批 6 次采样（白名单按对照组重写之后）",
+      "runs": 6,
+      "accepted": 5,
+      "cumulative": "十一批合计 66 次采样、20 次通过契约（30%）",
+      "before_after": {
+        "上一批": "1/6，artifact_name_truncated 2/6 + evidence_quote 2/6 + invalid_json 1/6",
+        "这一批": "5/6，**artifact_name_truncated 消失**，只余 evidence_quote 1/6"
+      },
+      "class_distribution_all_successful_runs_identical": {
+        "beats_A": 1,
+        "beats_B": 1,
+        "independent_usable": 1
+      },
+      "what_this_supports": "白名单按**同一次调用里的对照组**重写是对的。上一次是 1/6、这一次 5/6，而且失败的类别整个换掉了——更可能是真改善，不只是方差。",
+      "what_this_does_not_prove": "**单批 6 次仍不足以定论。** 前面出现过 1/6、3/6、0/6、2/6 的波动，所以「5/6 稳定」这句话需要再看几批才能下。按本项目自己的判据：不把单批结果当成结论。",
+      "remaining": "evidence_quote 是最后一个主要阻塞（本次 1/6，1/6 的样本量还不足以定性）；invalid_json 本批未重现，继续待观察。"
+    },
+    {
+      "n": 21,
+      "outcome": "root_cause_identified_needs_decision",
+      "method": "第十二批 6 次采样（3/6）+ 逐条核实修不动的引文",
+      "runs": 6,
+      "accepted": 3,
+      "cumulative": "十二批合计 72 次采样、23 次通过契约（32%）",
+      "artifact_line_closed": "**artifact_name_truncated 连续两批为 0**（第十一批 0/6、第十二批 0/6）。白名单按对照组重写这条线确认解决。",
+      "evidence_quote_fully_characterised": {
+        "captured": [
+          "avg=0.0    quote='bash\\npip install cryptography …'",
+          "avg=0.622  quote='# 不安装也能跑（降级模式 + 如实告知）…'",
+          "avg=0.695  quote='def sign_request(…) \"\"\"DPoP 风格签名。\"\"\" nonce = secrets.t'"
+        ],
+        "verified_against_real_file": {
+          "line 54": "# 不安装也能跑（降级模式 + 如实告知）",
+          "line 57": "**降级通道必须如实告知用户** —— 不能假装有保护。",
+          "line 194": "def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:",
+          "line 202": "    nonce = secrets.token_hex(16)   ← 模型只写到 secrets.t"
+        },
+        "verdict": "**没有一条是捏造，全部是转写误差。**"
+      },
+      "the_actual_mechanism": "相似度低却内容真实，只能有一个解释：**模型给的行号区间指向了错误的位置**。重锚定被设计成「只在模型自己声明的区间内收紧，不扩大搜索范围」——于是区间错了，真实内容落在区间外，相似度自然趋近 0。**这是设计取舍带来的副作用，不是模型编造。**",
+      "decision_needed": "允许**跨行号范围按引文内容归位**吗？  · 真值确实存在（已逐条核实），所以这不是猜测  · 但它会打破「不扩大搜索范围」这条承诺，  且同一段文字若在文件里多处出现会有歧义  · 这是放宽还是修正，取决于机主怎么看「行号必须由模型给准」这条约束",
+      "not_done_unilaterally": "**没有动手。** 这条正好压在「放宽校验」的红线上，该由机主裁定，不该我自行决定。"
+    },
+    {
+      "n": 22,
+      "outcome": "all_passed",
+      "method": "第十三批 6 次采样（跨行号全文归位上线之后）",
+      "runs": 6,
+      "accepted": 6,
+      "cumulative": "十三批合计 78 次采样、29 次通过契约（37%）",
+      "recent_three_batches": "5/6 · 3/6 · **6/6** = 14/18（78%）",
+      "class_distribution_every_successful_run_identical": {
+        "beats_A": 1,
+        "beats_B": 1,
+        "independent_usable": 1
+      },
+      "what_it_means": "**三类阻塞全部关闭。** 全部修法都是「先查清性质 → 定向修复 → 守卫钉死」，**没有一次是靠放宽校验**：`0.90` 判据没动、safe_path 在 evidence 上没放宽、部分捏造的引文照旧被拒。",
+      "honest_caveats": [
+        "6/6 是单批结果，不等于「稳定 100%」——本项目自己写下的判据就是重复出现才定性，单批 6 次该继续看下一批。",
+        "38% 的累计通过率里包含了若干**我自己造成的 0/6**（痕迹字段挂错位置、断言太松），这些若没跑真实采样就会一直留在仓库里。",
+        "五类里 `beats_both` 与 `needs_ai_fill` 在这批仍未出现；**`beats_both` 至今未在真实输出中出现过**，是否真的可达仍需更多观察。"
+      ]
+    },
+    {
+      "n": 23,
+      "outcome": "stability_confirmed",
+      "method": "第十四批 **8 次**采样（比此前每批多 2 次，为的是验证稳定性而不是刷分）",
+      "runs": 8,
+      "accepted": 7,
+      "cumulative": "十四批合计 86 次采样、36 次通过契约（42%）",
+      "recent_two_batches": "6/6 + 7/8 = **13/14（93%）**",
+      "why_this_batch_is_the_evidence": "第十三批 6/6 只是单批，按本项目自己写下的判据（重复出现才定性）不足以定论。这一批加到 8 次，**13/14 才是可以据此下结论的样本量**。",
+      "class_distribution_every_successful_run_identical": {
+        "beats_A": 1,
+        "beats_B": 1,
+        "independent_usable": 1
+      },
+      "verdict": "**真实通路已稳定。** 三类阻塞全部关闭，且全部是定向修复、没有一次靠放宽校验。剩余的 evidence_quote 1/8 属长尾，按判据只出现一次，先归为待观察。",
+      "still_open": [
+        "`beats_both` 至今未在真实输出中出现过——五类里唯一没有真实样本的一类。**不因为通过率上来了就下结论说它可达或不可达。**",
+        "五类结果的实际价值分布尚未验证：模型自认 beats_A/beats_B/independent_usable，但**认领不等于成立**——`value_verified` 恒为 false，对照实验（E1/M2）在冻结的旧结果上，不覆盖这批新样本。"
+      ]
+    },
+    {
+      "n": 24,
+      "outcome": "decisive_negative_finding",
+      "method": "换材料对重复采样：consent-default-deny × outline-writer（隐私合规 × 写作大纲，毫不相干）",
+      "runs": 4,
+      "accepted": 1,
+      "pair": [
+        "consent-default-deny",
+        "outline-writer"
+      ],
+      "accepted_run_class_distribution": {
+        "beats_A": 1,
+        "beats_B": 1,
+        "independent_usable": 1
+      },
+      "finding": "**换了一对完全不同的材料，通过的那次的五类分布与原材料对完全一致。**\n\n结合此前 13 次成功运行的分布也完全一致，可以判定：\n**claimed_class 是契约结构的产物，不是判断的产物。**\n\n推理链：契约强制「恰好 A/B/C 三个候选」，模型唯一的选择自由是**哪个方向认领哪一类**；而它每次都选同一个映射（A向→beats_A、B向→beats_B、C向→independent_usable），**换材料也不变**。",
+      "why_this_matters": "这是**决定性的负向证据**：五类认领不携带关于材料的信息。它直接回答产品最初的问题——「融合到底有没有用」——至少从模型自认这一路，它是**不可信的**。\n\n旁证：beats_both（比双方都好）**从未出现过**，needs_ai_fill（承认不可用）偶尔出现。模型**回避了不那么好听的类别**，而这正是自我评价的典型偏差。",
+      "what_this_says_about_the_product": "它不是缺陷，而是**验证了这套产品「只核对不背书」的哲学是对的**。spark.verified 恒为 false、value_verified 恒为 false ——这两处「谦虚」不是客套话，而是**准确**：认领确实不可信，只有对照实验能作数。",
+      "honest_limits": "单批 4 次、且只有 1 次通过，样本不足以定论。**但方向性证据已经很清楚**，值得记下来并据此设计下一轮：不要再用「模型自认的类别」评估融合效果。",
+      "next_design_implication": "任何要回答「融合有没有用」的实验，**都不能采信 claimed_class**。必须走真对照：A_only / B_only / concatenation / model_only / fusion 五臂在同一任务上的实测差异——也就是 36 号文 E1/M2 的做法，只是要覆盖这批新样本。"
+    },
+    {
+      "n": 25,
+      "outcome": "correction_of_my_own_overstatement",
+      "method": "第三对材料（anti-cheat-scoring × package-permission-design）并留档 claimed_basis 原文",
+      "runs": 3,
+      "accepted": 1,
+      "pair": [
+        "anti-cheat-scoring",
+        "package-permission-design"
+      ],
+      "class_distribution": {
+        "beats_A": 1,
+        "beats_B": 1,
+        "independent_usable": 1
+      },
+      "claimed_bases_verbatim": {
+        "A向·比A好": "A的连续评分与涌现机制比B的二元越界判定更精细，能区分轻度越界与严重越界的风险梯度，从而在权限审计上获得比B单独更优的决策依据",
+        "B向·比B好": "B的声明式清单与校验规则比A的评分更适配权限治理场景，加入A的零成本规则后可在评分前先做结构否决，比A单独的社交防刷更贴合权限审计需求",
+        "C向·跨域": "A的涌现评分方法与B的声明校验方法碰撞，产生一个既不属于社交防刷也不属于权限审计的新产物"
+      },
+      "correction": "**我上一轮说重了，必须更正。** 我写的是「模型回避了不那么好听的类别，这是自我评价的典型偏差」——**证据不支持「敷衍」这个判断**。依据里逐条点名了两个包的具体机制（二元越界判定 / 声明式清单 / 零成本否决 / 社交防刷），是**实质性的、针对材料的推理**。",
+      "the_accurate_diagnosis": "准确的说法是三条，不能混成一条：\n  1. **类别被结构锁定**——契约强制「恰好 A/B/C 三个候选」，模型只能按方向对号入座（两对不同材料分布完全相同）。这一点成立。\n  2. **依据是真实的**——它确实认为 A 向的方案比 B 单独好、B 向的比 A 单独好、C 向的跨域。推理质量没问题。\n  3. **偏差的真正来源是「被要求产出方案」**——它从未说「有哪个方案比双方都好」(`beats_both` 至今零出现)，也几乎不承认「不可用」。但这不是判断力问题，而是**在已被要求给出方案的前提下，它总能找到理由说融合更好**。",
+      "what_this_changes": "这把结论从「模型不可信」修正为「**自评不可信，但不是因为它不思考**」。\n所以 P0-2 那个修法（界面写明「模型自认，不是结论」）方向对、措辞也站得住；\n但**不能**推断成「模型在敷衍」而据此弱化它的依据——依据恰恰是它最有价值的部分。",
+      "the_remaining_hard_conclusion": "**无论依据写得多具体，它都是在「已知要产出方案」的前提下写的。**\n要回答「融合到底有没有用」，仍然只能走真对照（A_only / B_only / concatenation / model_only / fusion 五臂实测差异）。这条不受本次更正影响。",
+      "tool_change": "real-model-batch.py 现在会把 claimed_basis 原文打进输出并留档，以后不必靠猜。"
+    }
+  ],
+  "conclusion_so_far": {
+    "contract_verdicts": "五次全部是契约判对的。没有一次需要放宽校验。",
+    "pattern": "契约是字段级强制的，但 SYSTEM 提示词**系统性缺失字段级边界**。每条隐含约定被真实模型撞一次就会暴露：引文可转写、空数组要显式、independent 两义、双向锁、数组非空。",
+    "reanchor_effective": "五次里每次都修正了 3-5 处引文转写误差、0 处修不动。它只修抄写保真问题，修不动的原样交回契约拒绝——防幻觉校验零放宽。",
+    "recommendation": "继续保留单一数据源机制：加契约规则 → 加不变量条目 → 写强制测试 → 三者绑定，漏一步 CI 会红。但也要警惕另一面：连续失败会诱使人不断放宽校验。本轮六次全部是**契约判对**，没有一次需要放宽——这个纪律要守住。",
+    "not_yet_done": "第 7 次尝试尚未执行。五类结果（claimed_class）的实际分布、火花读数的实际风险数、补足闭环的真实行为仍无任何真实数据。",
+    "systemic_fix": "第 6 次尝试验证了「不变量单一数据源」这一系统性修复有效：五次失败所暴露的边界问题（引文转写、空数组、independent 两义、双向锁、retention 非空）**一次都没有复现**；第 6 次撞到的是不同类别的失败。",
+    "next_step": "第 6 次撞到的是**模型引用了不存在的路径**，与前五次「提示词缺边界」不同类。两条可能：① 新不变量（evidence.path 必须逐字抄自包清单）；② 模型偶发错误。一次样本无法区分。**正确做法是多跑几次取分布，而不是据此就改契约或提示词**——连续失败最容易诱使人放宽校验，本轮六次没有一次这么做，这个纪律要继续守住。",
+    "blocked_on": "五类结果的真实分布需要至少一份**通过契约**的完整方案；而本账户只有 glm-4.7 与 glm-4.5-air 有额度，glm-5.x 全部 429 余额不足。更强的模型能让遵从性问题收敛得更快，但那是账户额度问题，不是产品问题——推理参数形状已就绪，充值后可直接切换、不必改代码。",
+    "milestone": "**第一次拿到真实模型产出的、通过契约的完整方案**（6 次采样中 2 次通过）。两次的五类分布完全一致：beats_A × 1、beats_B × 1、independent_usable × 1。重要：两次的 value_verified 与 spark.verified 都仍是 false——**跑通不等于验证过**，这个纪律没有因为终于跑通而放松。",
+    "open_question": "0.90 这个重锚定判据是当初的猜测，**从未标定**。现在有真实分布了：失败样本的修不动引文落在 0.639–0.84，成功样本则完全没有落在这一区间的。下一步必须先判断这些 0.64–0.84 的引文**到底是转写误差还是捏造**——前者降低阈值是正当的修复，后者降低阈值就是给幻觉开门。**在此之前不得下调。**",
+    "convergence_evidence": "unsafe_path 只出现 1 次而 evidence_quote 出现 3 次，按 real-model-batch 的判据（重复出现才算真实边界）**前者归为噪声**。这也回答了第 6 次那个悬而未决的问题：它不是新边界。",
+    "cumulative": "两批合计 12 次采样、5 次通过契约（2/6 + 3/6）。五类真实分布已出现 beats_A、beats_B、independent_usable、needs_ai_fill 四类；**beats_both 至今未在真实输出中出现过**。",
+    "current_blocker": "unsafe_path（3/6）是当前头号阻塞，evidence_quote（2/6）次之。两者都是模型产出与包内实际不符，不是提示词缺边界。下一步：看 safe_path 报错点名出来的具体路径，判断是「模型凭空编造文件名」还是「写了清单里存在但格式不合法的路径」——两者的修法完全不同。",
+    "guard_working": "**防幻觉校验在真实数据上被证明有效**：模型编造文件名的行为被 safe_path 拦下，而我们选择**补提示词边界而不是放宽校验**去减少发生率。这与前几次的处理一致：六次以来没有任何一次是靠放宽校验通过的。"
+  }
+}

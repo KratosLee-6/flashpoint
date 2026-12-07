@@ -1,0 +1,20 @@
+{
+ "manifest": {
+  "name": "demo-pack",
+  "version": "1.0.0",
+  "permissions": {
+   "fs:read": ["$HOME/.config/demo/**"],
+   "net:out": ["api.example.com"],
+   "exec": ["python"],
+   "cred:read": [],
+   "env:read": ["DEMO_KEY"],
+   "filesystem:read": ["$HOME/**"]
+  },
+  "claims_neg": ["read_ssh_keys", "spawn_shell"]
+ },
+ "scan": {
+  "verified_neg": {
+   "read_ssh_keys": true
+  }
+ }
+}

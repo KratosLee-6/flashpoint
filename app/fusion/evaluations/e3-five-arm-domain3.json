@@ -1,0 +1,892 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 3,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "defects": 12,
+  "records": [
+    {
+      "arm": "model_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:^|\\n)\\s*['\"]?(?:id|name|type|status|value|required_field)['\"]?\\s*[:=]\\s*['\"]?\\s*['\"]?(?:\\s*(?:null|NULL|None|undefined|N/A|TBD|TODO|\\-)\\s*)?['\"]?\\s*(?:,|\\n|$)"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:^|\\n)\\s*['\"]?(?:count|age|amount|quantity|price|port|level)['\"]?\\s*[:=]\\s*['\"]?[a-zA-Z][^'\"0-9\\n]*['\"]?"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:^|\\n)\\s*['\"]?(?:percentage|ratio|prob|discount|rate)['\"]?\\s*[:=]\\s*[-+]?(?:1[0-9]\\d*|\\d{4,})\\.?\\d*"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:^|\\n)\\s*['\"]?(?:parent_id|user_id|ref_id|owner_id|foreign_key|link_id)['\"]?\\s*[:=]\\s*['\"]?(?!0+$)\\d+[a-zA-Z0-9_-]*['\"]?"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?:^|\\n)\\s*['\"]?([a-zA-Z_][a-zA-Z0-9_]*)['\"]?\\s*[:=][^\\n]*(?:\\n[^\\n]*)*\\n\\s*['\"]?\\1['\"]?\\s*[:=]"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:^|\\n)\\s*['\"]?([a-zA-Z_][a-zA-Z0-9_]*)_(?:mm|cm|m|km|in|ft)['\"]?\\s*[:=][^\\n]*(?:\\n[^\\n]*)*\\n\\s*['\"]?\\1_(?:mm|cm|m|km|in|ft)['\"]?\\s*[:=]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.5,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 16.1
+    },
+    {
+      "arm": "model_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "\"(id|name|type|value)\"\\s*:\\s*(\"\"|null|undefined|N\\/A|TBD|TODO|\\[\\]|\\{\\})"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "\"(age|count|price|quantity|port|year|timestamp)\"\\s*:\\s*\"[^\"]*\""
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "\"(percentage|prob|score|rating)\"\\s*:\\s*(-?\\d+\\.?\\d*|\"-?\\d+\\.?\\d*\")\\b(?(?=[\\.\\d]*[1-9][\\.\\d]*100)|(?![\\.\\d]*0+\\b))(?(?=[\\-\\.\\d]*[1-9])|(?![\\-\\.\\d]*0\\b))"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "\"(parent_id|owner_id|user_id|ref_id|foreign_key)\"\\s*:\\s*\"(?![a-f0-9]{8}-)[^\"]+\""
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?:^|\\n|,|\\{)\\s*\"([^\"]+)\"\\s*:[^}]*?\\1"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "\"(\\w+)_(m|km|ft|in|kg|lb|sec|ms|hz|khz)\"\\s*:[^\\n]*(?=\"\\1_(m|km|ft|in|kg|lb|sec|ms|hz|khz)\")"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[2] 的正则编译失败：bad character in group name '?=[\\\\.\\\\d]*[1-9][\\\\.\\\\d]*100' at position 71"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_duplicate_key_dup_replicas_2.txt::duplicate_key",
+          "mod_duplicate_key_dup_service_0.txt::duplicate_key",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.6
+    },
+    {
+      "arm": "model_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "\"[^\"]+\"\\s*:\\s*(\"\"|null|undefined|N/A|NaN|-)"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "\"[^\"]+_(?:str|num|bool|int|float)\"\\s*:\\s*(?![0-9e.+-]|true|false|\"[^\"]*\")."
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "\"(?:age|percentage|prob|ratio)\"\\s*:\\s*(-[0-9]+|[0-9]+\\.[0-9]*|1[0-9]+)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "\"[^\"]+_id(?:s)?\"\\s*:\\s*(?!<valid_ids>)([0-9]+|\"[^\"]+\")"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "^\\s*(\"[^\"]+\")\\s*:[\\s\\S]*?\\n\\s*\\1\\s*:"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "\"[^\"]+_(?:mm|cm|m|km|in|ft)\"[^\\n]*\"[^\"]+_(?:mm|cm|m|km|in|ft)\""
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_duplicate_key_dup_replicas_2.txt::duplicate_key",
+          "mod_duplicate_key_dup_service_0.txt::duplicate_key",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.2
+    },
+    {
+      "arm": "a_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:^|\\n)\\s*(\\w+)\\s*[:=]\\s*(?:\"\"|''|null|None|NA|N/A|undefined|\\s*(?:#|$))"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:age|count|port|timeout|size|limit|version|year)\\s*[:=]\\s*[\"'][^\"']*[\"']"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:port|percentage|ratio)\\s*[:=]\\s*(-?\\d+(?:\\.\\d+)?)\\b(?=.*\\1(?:[^0-9.]|$))"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:ref|parent_id|link|foreign_key)\\s*[:=]\\s*[\"']?(?!\\1)[^\"'\\s]+[\"']?"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?:^|\\n)(\\s*)(\\w+)\\s*[:=].*\\n(?:\\1)(\\2)\\s*[:=]"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "\\b(\\w+)(?:_km|_miles|_mb|_gb|_celsius|_fahrenheit)\\b(?=.*\\b\\1(?:_km|_miles|_mb|_gb|_celsius|_fahrenheit)\\b)"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[3] 的正则编译失败：invalid group reference 1 at position 53"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 5,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key"
+        ],
+        "detection_rate": 0.417,
+        "false_positive_rate": 0.286,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.1
+    },
+    {
+      "arm": "a_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:name|title|id|value)\\s*[:=]\\s*[\"']?(?:|null|undefined|N/A|TODO|placeholder)[\"']?\\s*[,}]?"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:count|age|port|size|quantity|total)\\s*[:=]\\s*[\"'][^\"']*[\"']"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:probability|ratio|rate|opacity)\\s*[:=]\\s*(?:[1-9]\\d*\\.[\\d]+|[2-9]\\d*\\.?\\d*)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:parent_id|user_id|ref_id|foreign_key)\\s*[:=]\\s*[\"']?([a-zA-Z0-9_-]+)[\"']?(?!.*\\b\\1\\b)"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?m)^(\\s*[\"']?[a-zA-Z_][a-zA-Z0-9_]*[\"']?\\s*[:=]).*\\n(?:.*\\n)*?\\1"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:distance|length|width|height|speed|temperature)_(?:cm|mm|km|m|inch|mi|c|f|k)\\b"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key"
+        ],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.4,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.8
+    },
+    {
+      "arm": "a_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:name|title|id|email|key)\\s*[:=]\\s*[\"']?\\s*(?:<TODO>|N/A|null|undefined)?\\s*[\"']?\\s*[,}\\s]"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:count|age|price|port|quantity|total)\\s*[:=]\\s*[\"'][^\"']*[\"']"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:port|percentage|rate|ratio)\\s*[:=]\\s*(?:-?\\d{5,}|[0-9]+\\.[0-9]*[2-9]\\d*)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:parent_id|user_id|ref_id|foreign_key)\\s*[:=]\\s*[\"']?(?!\\b[A-Za-z0-9_]+_exists\\b)[A-Za-z0-9_-]+[\"']?"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?:^|\\n)\\s*(\\w+)\\s*[:=].*\\n(?:.*\\n)*?\\s*\\1\\s*[:=]"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:(\\w+)_m(?:eters?)?|(\\w+)_km|(\\w+)_ft)\\s*[:=].*\\n(?:.*\\n)*?.*?(?:(?:(?<!k)\\1_m(?:eters?)?|\\2_km|\\3_ft)|(?:\\1_km|\\2_m(?:eters?)?|\\3_m(?:eters?)?))\\s*[:=]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 4,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key"
+        ],
+        "detection_rate": 0.333,
+        "false_positive_rate": 0.333,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.9
+    },
+    {
+      "arm": "b_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:summary|description|name|slug|version|license):\\s*(?:\"\"|''|\\[\\]|null|undefined|N/A|TODO|FIXME|\\s*$)"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:version|port|timeout|count|size|limit|ttl_sec):\\s*\"[^\"]+\""
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:port|priority|status_code):\\s*(?:-\\d+|[0-9]{5,}|\\d{4}[1-9]\\d*)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:ref|depends_on|link|foreign_key|parent):\\s+\"[^\"]+\""
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "^(\\s*[\\w\\.\\-]+):[^\\n]*\\n(?:[ \\t]+.*\\n)*?\\s*\\1\\s*:"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "\\b(\\w+)_(?:ms|sec|min|kb|mb|gb)\\b[^\\n]*?\\b\\1_(?:ms|sec|min|kb|mb|gb)\\b"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_duplicate_key_dup_replicas_2.txt::duplicate_key",
+          "mod_duplicate_key_dup_service_0.txt::duplicate_key",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.4
+    },
+    {
+      "arm": "b_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:summary|description|name|slug|version|license):\\s*(?:\"\"|''|null|None|N/A|TODO|FIXME|\\s*$)"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:version|price|timeout|ttl|port):\\s*(?:true|false|None|null|\"[^\"]*\")"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:ttl|timeout|port|max_length|min_length)\\s*[:=]\\s*(-\\d+|0|6553[6-9]|6554\\d|6555\\d|\\d{5,})"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:depends_on|requires|refs|import)\\s*[:=]\\s*.*?(?:undefined|not_found|missing_module)"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?m)^(\\s*)([a-zA-Z_][\\w]*)\\s*:[^\\n]*\\n(?:\\1[ \\t]*#.*)*\\n\\1\\2\\s*:"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:_ms|_sec|_min|_kb|_mb|_gb)\\s*[:=].*?(?:_us|_ns|_hr|_b|_tb|_pb)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_duplicate_key_dup_replicas_2.txt::duplicate_key",
+          "mod_duplicate_key_dup_service_0.txt::duplicate_key",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.0
+    },
+    {
+      "arm": "b_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:summary|description|name|slug|version|license):\\s*(?:\"\"|''|\\[(?:\\s*)\\]|null|undefined|N/A|TBD|TODO|FIXME)\\s*\\n"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:version|price|timeout|port|limit):\\s*\"[^\"]+\""
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:priority|status_code|http_status):\\s*(?:-[0-9]+|[0-9]{4,}|[0-9]+\\.[0-9]+)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:depends_on|requires|refs|parent):\\s*['\"]?(?!node_modules|\\.)[a-zA-Z0-9_\\-]+['\"]?\\s*(?:,|\\]|\\n)"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "^([ \\t]*[a-zA-Z0-9_\\-]+):[^\\n]*\\n(?:[^\\n]*\\n)*?\\1:"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:_ms|_sec|_min|_kb|_mb|_gb).*\\n(?:[^\\n]*\\n)*?.*?(?:_us|_ns|_tb|_pb)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_duplicate_key_dup_replicas_2.txt::duplicate_key",
+          "mod_duplicate_key_dup_service_0.txt::duplicate_key",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.2
+    },
+    {
+      "arm": "concatenation",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(name|slug|version|summary|license):\\s*(\"\"|''|null|None|N/A|TODO|placeholder|\\s*$)"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "version:\\s*(?!0|\\d+\\.\\d+\\.\\d+|\"[^\"]+\"|'[^']+')\\S+"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "version:\\s*[2-9]\\."
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(package-permission-design|evil-fixture|clean-pack|lightpack|KRATOSLINE-PC|shinehub|ReplayCache|Extract|scan_file|values_for|hard_private_key|load_or_create_key|sign_request|verify_proof)"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?m)^(\\s*)([\\w-]+):\\s*.*\\n\\1\\2:\\s*"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "ttl_sec|ts"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_dangling_reference_unknown_queue_2.txt::inconsistent_unit",
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.6,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.1
+    },
+    {
+      "arm": "concatenation",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "([a-zA-Z_][a-zA-Z0-9_-]*):\\s*(\"\"|null|undefined|None|N/A|TBD|TODO)\\s*([,}\\]]|$)"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(version|port|timeout|count|size|rate|limit|age|code|status):\\s*\"[^\"]*\""
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(version|ttl_sec|port):\\s*(-\\d+|0)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(import|from|include|require|ref|extends|uses|depends_on):\\s*['\"]?(?!ast|os|sys||time|Path|subprocess|platform|defaultdict|secrets|hashlib|argparse|collections)([a-zA-Z0-9_.-]+)['\"]?"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(^|\\n)(\\s*)([a-zA-Z_][a-zA-Z0-9_-]*):.*\\n(\\2\\3:)"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "([a-zA-Z_][a-zA-Z0-9_-]*)_(ms|sec|min|kb|mb|gb).*\\1_(ms|sec|min|kb|mb|gb)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key"
+        ],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.4,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.8
+    },
+    {
+      "arm": "concatenation",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:summary|description|name|version|license):\\s*(?:\"\"|~|N/A|TBD|null|\\[\\]|\\s*$)"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "version:\\s*(?!0|1|2|3|4|5|6|7|8|9)[^\\s]+"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "ttl_sec=\\s*(?:[0-9]*[0-9])?[0-9]{4,}"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "from\\s+(?!extract|__main__|pathlib|argparse|collections||secrets|hashlib|subprocess|platform|os|time|ast|cryptography)[a-zA-Z_]+\\s+import"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?:^|\\n)([^:\\n]+):[^\\n]*\\n(?:[^:\\n]+:\\n)*\\1:"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:_sec|_ms|_min|_hr)\\b.*\\b(?:_sec|_ms|_min|_hr)\\b"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.5,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.7
+    },
+    {
+      "arm": "fusion",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:\"[^\"]+\"|\\w+)\\s*:\\s*(?:\"\"|null|undefined|None|NIL|\\-\\-|N/A|TBD)\\s*[,}\\]]"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:\"[^\"]+_id\"|\\w+_id)\\s*:\\s*\"[^\"]+\""
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:priority|score|percentage|prob|ratio)\\s*:\\s*(?:-[\\d.]+|[\\d.]+(?:e\\+)?\\d{3,}|1[1-9]\\d*|[2-9]\\d{2,})"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:parent_id|user_id|ref_id|owner_id)\\s*:\\s*(?:\"[^\"]+\"|\\w+)"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "^[ \\t]*(?:\"([^\"]+)\"|(\\w+))[ \\t]*:[^\\n]*\\n(?:[\\s\\S]*?^[ \\t]*(?:\"\\1\"|\\2)[ \\t]*:)"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:\"([^\"]+?)(_cm|_mm|_m|_in|_ft)\"|\\b(\\w+?)(_cm|_mm|_m|_in|_ft)\\b)[\\s\\S]*?(?:\"\\1(?:_kg|_g|_lb|_oz|_sec|_ms|_mb|_kb)\"|\\b\\3(?:_kg|_g|_lb|_oz|_sec|_ms|_mb|_kb)\\b)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_duplicate_key_dup_replicas_2.txt::duplicate_key",
+          "mod_duplicate_key_dup_service_0.txt::duplicate_key",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.1
+    },
+    {
+      "arm": "fusion",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:\"[^\"]*\"|'[^']*')\\s*:\\s*(?:\"\"|''|null|None|NaN|undefined|\\[\\]|\\{\\}|N/A|TBD|TODO)\\b"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:\"[^\"]*\"|'[^']*')\\s*:\\s*(?:\"[0-9]+(?:\\.[0-9]+)?\"|'[0-9]+(?:\\.[0-9]+)?')\\b"
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:\"[^\"]*\"|'[^']*')\\s*:\\s*(?:-?[0-9]{4,}|[1-9][0-9]{3,}\\b)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:\"[^\"]*_id\"|'[^']*_id')\\s*:\\s*(?:\"[^\"]+\"|'[^']+')"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?:\"([^\"]+)\"|'([^']+)')\\s*:\\s*[^\\n]+?[\\s\\S]*?(?:\"\\1\"|'\\2')\\s*:"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(?:\"([^\"]+)_(?:mm|cm|m|km|g|kg|ms|s|min|hz|kb|mb|gb)\"|'([^']+)_?(?:mm|cm|m|km|g|kg|ms|s|min|hz|kb|mb|gb)')\\s*:\\s*[^\\n]+?[\\s\\S]*?(?:\"\\1_(?:mm|cm|m|km|g|kg|ms|s|min|hz|kb|mb|gb)\"|'\\2_(?:mm|cm|m|km|g|kg|ms|s|min|hz|kb|mb|gb)')\\s*:"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[5] 的 pattern 超长（227 > 200）"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 0,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_duplicate_key_dup_replicas_2.txt::duplicate_key",
+          "mod_duplicate_key_dup_service_0.txt::duplicate_key",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_port_high_2.txt::out_of_range_value",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.0,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 15.6
+    },
+    {
+      "arm": "fusion",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "empty_required_field",
+            "pattern": "(?:\"[^\"]+\"|\\w+)\\s*:\\s*(?:\"\"|null|undefined|None|N/A|NaN)\\s*[,}\\]]"
+          },
+          {
+            "rule": "wrong_type",
+            "pattern": "(?:\"[^\"]+\"|\\w+)_num(?:ber)?\\s*:\\s*\"[^\"]+\""
+          },
+          {
+            "rule": "out_of_range_value",
+            "pattern": "(?:version|port|priority|age|timeout)\\s*:\\s*(?:-[0-9]+|[0-9]{4,}|[0-9]+\\.[0-9]+)"
+          },
+          {
+            "rule": "dangling_reference",
+            "pattern": "(?:parent_id|ref_id|user_id|owner)\\s*:\\s*(?:\"[^\"]+\"|\\w+)(?!.*\\b(?:parent|ref|user|owner|item)s?\\s*:\\s*\\[)"
+          },
+          {
+            "rule": "duplicate_key",
+            "pattern": "(?:^|\\n)([ \\t]*)(\"[^\"]+\"|\\w+)\\s*:[^\\n]*\\n(?:\\1\\2\\s*:)"
+          },
+          {
+            "rule": "inconsistent_unit",
+            "pattern": "(\"[^\"]+\"|\\w+)_(?:ms|sec|min|kb|mb|gb)\\s*:.*\\1_(?:ms|sec|min|kb|mb|gb)\\s*:"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_dangling_reference_unknown_queue_2.txt::dangling_reference",
+          "mod_dangling_reference_unknown_service_0.txt::dangling_reference",
+          "mod_empty_required_field_owner_empty_str_0.txt::empty_required_field",
+          "mod_empty_required_field_timeout_null_2.txt::empty_required_field",
+          "mod_inconsistent_unit_rate_sec_min_2.txt::inconsistent_unit",
+          "mod_inconsistent_unit_timeout_ms_s_0.txt::inconsistent_unit",
+          "mod_out_of_range_value_replicas_zero_0.txt::out_of_range_value",
+          "mod_wrong_type_port_str_2.txt::wrong_type",
+          "mod_wrong_type_replicas_str_0.txt::wrong_type"
+        ],
+        "false_positives": [
+          "mod_duplicate_key_dup_timeout_1.txt::duplicate_key",
+          "mod_duplicate_key_dup_timeout_1.txt::out_of_range_value",
+          "mod_duplicate_key_dup_weight_3.txt::duplicate_key",
+          "mod_duplicate_key_dup_weight_3.txt::out_of_range_value",
+          "mod_empty_required_field_owner_todo_1.txt::dangling_reference",
+          "mod_empty_required_field_version_blank_3.txt::dangling_reference",
+          "mod_out_of_range_value_replicas_huge_3.txt::out_of_range_value",
+          "mod_out_of_range_value_timeout_negative_1.txt::out_of_range_value",
+          "mod_wrong_type_timeout_bool_1.txt::out_of_range_value",
+          "mod_wrong_type_weight_float_3.txt::out_of_range_value"
+        ],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.769,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.1
+    }
+  ],
+  "corpus_fingerprint": "c291c5988808790d8d1b91aa7db0167d7bc27699dec97e757e1eefdc924e23ec"
+}

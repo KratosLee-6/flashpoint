@@ -1,0 +1,79 @@
+{
+  "arm": "model_only",
+  "when": "2026-11-03 21:12:18",
+  "fix_rounds_used": 1,
+  "grader_rounds_used": 1,
+  "relationship": "legacy_unclassified",
+  "calls": 4,
+  "generation_diagnostics": [
+    {
+      "path": "signal_delivery_audit.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 6743,
+          "tool_calls": false
+        }
+      ]
+    },
+    {
+      "path": "selftest.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 6594,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "fix_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "signal_delivery_audit.py"
+      ]
+    }
+  ],
+  "selftest_exit": 1,
+  "grader_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "signal_delivery_audit.py"
+      ],
+      "failed_before": [
+        "[CHECK] FAIL counts_exact",
+        "[CHECK] FAIL veto_rules_apply",
+        "[CHECK] FAIL verification_gate",
+        "[CHECK] FAIL publishable_exact"
+      ]
+    }
+  ],
+  "cross_check": {
+    "error": "name 'endpoint' is not defined"
+  },
+  "outcome": "graded",
+  "score": 0.0,
+  "grader_exit": 1,
+  "grader_detail": "",
+  "grader_failed": 4,
+  "elapsed": 66.8,
+  "wall_elapsed": 66.8
+}

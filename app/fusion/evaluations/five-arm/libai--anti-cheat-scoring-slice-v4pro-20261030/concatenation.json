@@ -1,0 +1,69 @@
+{
+  "when": "2026-10-30 22:21",
+  "arm": "concatenation",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "n": 1,
+  "grader_sha256": "326bfcaf11a3cd8c43701212c8511f8bd5d8e21038debc8f1440b6571609ce38",
+  "records": [
+    {
+      "arm": "concatenation",
+      "when": "2026-10-30 22:18:21",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "signal_audit.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 6718,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 5786,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 164.1,
+      "round": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-07 19:03",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "libai",
+  "b": "anti-cheat-scoring",
+  "goal": "把防刷信号计分的阈值与申诉纪律，用到中文润色质量的门禁上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 1.9,
+      "detail": "FusionError: Context budget exceeded; nothing was truncated or sent. Review whole-file selection and its reasons before sending"
+    }
+  ]
+}

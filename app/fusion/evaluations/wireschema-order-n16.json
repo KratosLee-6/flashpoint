@@ -1,0 +1,130 @@
+{
+  "when": "2026-10-04",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "max_completion_tokens": 32768,
+  "with_skeleton": "on",
+  "count_brief": "off",
+  "all_fixes_in_place": [
+    "skeleton_wired",
+    "json_repair",
+    "unfence",
+    "quote_escape_prompt_invariant",
+    "relocation_mark_stripped"
+  ],
+  "note": "分类口径见本文件模块 docstring；json_syntax 与 json_strict 必须分开",
+  "rounds": 16,
+  "distribution": {
+    "json_syntax": 14,
+    "shape": 2
+  },
+  "records": [
+    {
+      "round": 1,
+      "outcome": "json_syntax",
+      "elapsed": 159.3,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 158 行第 124 列，字符 6776）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 2,
+      "outcome": "json_syntax",
+      "elapsed": 215.2,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Extra data（第 2 行第 1 列，字符 24033）。（完整性：trailing_junk；json 判定：Extra data）"
+    },
+    {
+      "round": 3,
+      "outcome": "shape",
+      "elapsed": 225.7,
+      "detail": "FusionError: Empty or oversized text at result.profiles[1].capabilities[5].evidence[0].quote（引用重锚定：修正 9 处，未能重锚 0 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 4,
+      "outcome": "json_syntax",
+      "elapsed": 50.0,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ':' delimiter（第 1 行第 1613 列，字符 1612）。（完整性：incomplete_mid_document；json 判定：Expecting ':' delimiter）"
+    },
+    {
+      "round": 5,
+      "outcome": "json_syntax",
+      "elapsed": 157.7,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 19125 列，字符 19124）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 6,
+      "outcome": "json_syntax",
+      "elapsed": 181.9,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 24451 列，字符 24450）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    },
+    {
+      "round": 7,
+      "outcome": "json_syntax",
+      "elapsed": 168.2,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 25304 列，字符 25303）。（完整性：incomplete_at_tail；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 8,
+      "outcome": "json_syntax",
+      "elapsed": 155.2,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 14926 列，字符 14925）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 9,
+      "outcome": "json_syntax",
+      "elapsed": 152.3,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 14065 列，字符 14064）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    },
+    {
+      "round": 10,
+      "outcome": "json_syntax",
+      "elapsed": 165.7,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 27901 列，字符 27900）。（完整性：incomplete_at_tail；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 11,
+      "outcome": "shape",
+      "elapsed": 228.0,
+      "detail": "FusionError: Model omitted a user-audited source gap（引用重锚定：修正 16 处，未能重锚 48 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='SINKS = { \"open\": \"fs:read\", \"Path\": \"fs:read\", \"read_text\": \"fs:read\", ... \"urlopen\": \"net:out\", ... \"system\": \"exec\", '）；A/SKILL.md（avg=0.0 quote='EVIDENCE_HARD = \"硬证据\" # 字面量直接是 SSH 密钥路径 / EVIDENCE_SOFT = \"软证据\" # 变量名提示，但不绝对 / EVIDENCE_AMBIGUOUS = \"模糊\" # 表达式拼接，无法静态判定'）；A/SKILL.md（avg=0.595 quote='SAFE_MODE = {\"r\",\"w\",\"rb\",\"wb\",\"a\",\"ab\",\"r+\",\"w+\""
+    },
+    {
+      "round": 12,
+      "outcome": "json_syntax",
+      "elapsed": 135.6,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 21335 列，字符 21334）。（完整性：incomplete_at_tail；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 13,
+      "outcome": "json_syntax",
+      "elapsed": 88.8,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 3986 列，字符 3985）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 14,
+      "outcome": "json_syntax",
+      "elapsed": 175.9,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting ',' delimiter（第 1 行第 18328 列，字符 18327）。（完整性：incomplete_mid_document；json 判定：Expecting ',' delimiter）"
+    },
+    {
+      "round": 15,
+      "outcome": "json_syntax",
+      "elapsed": 168.5,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 20520 列，字符 20519）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    },
+    {
+      "round": 16,
+      "outcome": "json_syntax",
+      "elapsed": 152.2,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 4195 列，字符 4194）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    }
+  ],
+  "provenance": {
+    "generated_at": "2026-10-06T14:06:46+00:00",
+    "git_commit": "465bc26",
+    "git_dirty": true,
+    "algorithm_fingerprint": "883cc05da564bf2e"
+  }
+}

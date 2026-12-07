@@ -1,0 +1,159 @@
+{
+  "when": "2026-10-07 16:46",
+  "evidence": "fuse-glm45air-gen1.json",
+  "round": 1,
+  "pick": "A",
+  "model": "glm-4.5-air",
+  "gaps_in": [
+    "需要设计证据验证状态与信号分级之间的映射机制",
+    "需要实现evidence.与signal.的数据格式转换",
+    "需要建立事实核查与防刷信号的综合评分算法",
+    "需要开发验证结果的可视化展示界面"
+  ],
+  "validated": null,
+  "disposition": "usable",
+  "still_missing": [],
+  "elapsed_seconds": 40.428,
+  "reanchor": {
+    "applied": true,
+    "fixed": 2,
+    "relocation_marks_removed": 0,
+    "rejected": []
+  },
+  "detail": {
+    "version": "spark-fill-v1",
+    "title": "防刷信号驱动的写作提纲验证系统",
+    "addressed": [
+      {
+        "gap": "需要设计证据验证状态与信号分级之间的映射机制",
+        "resolution": "基于A包中的六类信号分级体系，设计证据验证状态到信号分级的映射关系：已核实事实(VERIFIED/AUDITED)对应高权重信号，部分核实(UNVERIFIED)对应中等权重，待核实事实则不计入评分。映射规则确保每个事实的可信度有明确的量化标准，防止主观判断。",
+        "evidence": [
+          {
+            "parent": "A",
+            "path": "SKILL.md",
+            "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+            "start_line": 64,
+            "end_line": 72,
+            "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |"
+          },
+          {
+            "parent": "B",
+            "path": "SKILL.md",
+            "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866",
+            "start_line": 17,
+            "end_line": 19,
+            "quote": "- 只将 verification 为已核实的记录写成确定性事实。\n- 每一节的关键论点都保留 source 和 location。\n- 信息不足时保留待补充问题，不捏造证据。"
+          }
+        ]
+      },
+      {
+        "gap": "需要实现evidence.与signal.的数据格式转换",
+        "resolution": "开发数据转换模块，将B包中的evidence.格式(claim, source, location, verification)转换为A包所需的信号数据格式。转换过程包括：1)提取事实声明(claim)作为信号内容；2)将source和location映射为信号来源标识；3)将verification状态转换为对应的信号等级(VERIFIED/UNVERIFIED)；4)添加时间戳和唯一标识符确保数据完整性。",
+        "evidence": [
+          {
+            "parent": "B",
+            "path": "SKILL.md",
+            "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866",
+            "start_line": 10,
+            "end_line": 14,
+            "quote": "## Inputs\n- evidence.json\n\n## Outputs\n- outline.md"
+          },
+          {
+            "parent": "A",
+            "path": "SKILL.md",
+            "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+            "start_line": 116,
+            "end_line": 128,
+            "quote": "```python\nfrom signal_book import SignalBook  # 见 references/\n\nbook = SignalBook(\"./data/signals.json\")\nbook.record_install(\n    pack_id=\"your-package\",\n    terminal_id=\"term_abc123\",\n    owner=\"u_xyz\",\n    is_self_test=(terminal_id == owner),\n    is_same_owner_existed=(\"u_xyz\" in known_owners),\n    is_repeat=(pack_id in installed_for_term),\n)\n"
+          }
+        ]
+      },
+      {
+        "gap": "需要建立事实核查与防刷信号的综合评分算法",
+        "resolution": "整合A包的权重涌现算法与B包的事实核查流程，设计综合评分系统：1)对每个提纲条目应用边际递减函数(_sat)防止单一高权重事实过度影响整体；2)使用权重涌现机制(derive_weights)自动计算不同来源类型的预测能力；3)结合事实验证状态(VERIFIED/UNVERIFIED)和来源多样性进行最终评分；4)实现评分解释功能(explain)展示各因素贡献度。",
+        "evidence": [
+          {
+            "parent": "A",
+            "path": "SKILL.md",
+            "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+            "start_line": 75,
+            "end_line": 90,
+            "quote": "def _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )"
+          },
+          {
+            "parent": "A",
+            "path": "SKILL.md",
+            "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+            "start_line": 137,
+            "end_line": 146,
+            "quote": "rows = [\n    {\"pack_id\": \"A\", \"verified\": 10, \"like\": 5,  \"save\": 30},\n    {\"pack_id\": \"B\", \"verified\": 8,  \"like\": 200,\"save\": 2},\n    {\"pack_id\": \"C\", \"verified\": 5,  \"like\": 0,  \"save\": 40},\n]\n\nw, source, meta = we.derive_weights(rows)\n# w = {\"verified\":1.0, \"save\":0.42, \"like\":0.0, \"comment\":0.0, \"share\":0.0}\n# source = \"derived\" | \"default\"（样本不够就标 default，不硬凑）"
+          }
+        ]
+      },
+      {
+        "gap": "需要开发验证结果的可视化展示界面",
+        "resolution": "创建可视化界面展示验证结果：1)使用A包的信号分级图标(🧪👤🔁⚠️✅🏆)直观显示事实可信度；2)实现评分分布图表展示各提纲条目的可信度得分；3)添加来源多样性指标防止单一来源过度影响；4)提供边际递减效果的可视化解释，展示为什么大量低可信度事实不能替代少量高可信度事实；5)集成验证状态追踪功能，显示事实验证历史和变更。",
+        "evidence": [
+          {
+            "parent": "A",
+            "path": "SKILL.md",
+            "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+            "start_line": 64,
+            "end_line": 72,
+            "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |"
+          },
+          {
+            "parent": "A",
+            "path": "SKILL.md",
+            "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671",
+            "start_line": 150,
+            "end_line": 155,
+            "quote": "ranked = we.rank(rows, w)\nfor r in ranked:\n    print(f\"#{r['rank']} {r['pack_id']} 得分 {r['score']}\")\n    print(f\"  {we.explain(r, w)}\")  # \"10 真装×1.0 + 30 save×0.42 + ...\""
+          }
+        ]
+      }
+    ],
+    "reassessment": {
+      "orientation": "A",
+      "title": "防刷信号驱动的写作提纲验证系统",
+      "disposition": "blocked",
+      "claimed_class": "beats_both",
+      "claimed_class_label": "比 A 和 B 都好",
+      "claimed_basis": "补足后复评",
+      "gaps_to_fill": [],
+      "novelty": {
+        "measurable": false,
+        "ratio": null,
+        "new_marker_count": 0,
+        "min_denominator": null,
+        "note": "未做新颖性核对（没有母包文本）"
+      },
+      "borrow_verification": {
+        "checked": false,
+        "note": "未做借用可核验核对"
+      },
+      "borrowed": {},
+      "risks": [],
+      "risk_count": 0
+    },
+    "usable_claimed": true,
+    "verified": false,
+    "reason_unverified": "补足后未运行对照实验；可用性是模型认领加结构核对的结果，不是已验证的结论。",
+    "model": "glm-4.5-air",
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "thinking": "disabled",
+    "reanchor": {
+      "applied": true,
+      "fixed": 2,
+      "relocation_marks_removed": 0,
+      "rejected": []
+    },
+    "artifact_names": {
+      "applied": false,
+      "inferred": [],
+      "unresolved": []
+    },
+    "elapsed_seconds": 40.428,
+    "request_characters": 27666
+  }
+}

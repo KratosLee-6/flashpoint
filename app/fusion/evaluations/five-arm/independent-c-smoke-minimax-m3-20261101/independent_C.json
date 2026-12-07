@@ -1,0 +1,12 @@
+{
+  "arm": "independent_C",
+  "when": "2026-11-01 18:52:29",
+  "fix_rounds_used": 0,
+  "grader_rounds_used": 0,
+  "relationship": "independent_new_skill",
+  "outcome": "error",
+  "score": 0.0,
+  "detail": "FusionError: 密钥无效或未提供；服务商说明：invalid api key (2049)（HTTP 401，不会自动重试）",
+  "elapsed": 0.7,
+  "wall_elapsed": 0.7
+}

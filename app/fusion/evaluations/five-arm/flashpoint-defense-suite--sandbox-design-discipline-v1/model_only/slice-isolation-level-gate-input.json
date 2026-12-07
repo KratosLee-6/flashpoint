@@ -1,0 +1,33 @@
+{
+ "manifest": {
+  "name": "probe-demo",
+  "version": "0.9.0",
+  "permissions": {
+   "net:out": ["api.example.com"],
+   "fs:read": ["$HOME/.config/probe/**"],
+   "jail:level": ["PROCESS_JAIL"]
+  },
+  "claims": {
+   "sandbox": true,
+   "env_scrub": true
+  }
+ },
+ "facts": {
+  "platform": "windows",
+  "probes": {
+   "env_scrub": "partial",
+   "net_out": "none",
+   "file_read": "weak",
+   "process_fence": "partial"
+  }
+ },
+ "facts_strong": {
+  "platform": "windows",
+  "probes": {
+   "env_scrub": "partial",
+   "net_out": "partial",
+   "file_read": "weak",
+   "process_fence": "partial"
+  }
+ }
+}

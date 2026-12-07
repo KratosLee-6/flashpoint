@@ -1,0 +1,390 @@
+{
+  "when": "2026-11-13 21:00",
+  "arm": "B_only",
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "orientation": "B",
+  "n": 5,
+  "grader_sha256": "2442c33a72a9178f3e0792f96ef076a0adb8964339464c639c24710613c478e1",
+  "records": [
+    {
+      "arm": "B_only",
+      "when": "2026-11-13 20:23:40",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 4,
+      "generation_diagnostics": [
+        {
+          "path": "device_claims_gate.py",
+          "attempts": 3,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            },
+            {
+              "attempt": 3,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 17135,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 17350,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 4,
+      "elapsed": 495.1,
+      "round": 1
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-11-13 20:31:55",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 4,
+      "generation_diagnostics": [
+        {
+          "path": "device_claims_gate.py",
+          "attempts": 3,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            },
+            {
+              "attempt": 3,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 20372,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 12071,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 516.4,
+      "round": 2
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-11-13 20:40:31",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 3,
+      "generation_diagnostics": [
+        {
+          "path": "device_claims_gate.py",
+          "attempts": 2,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 18713,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 14748,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 365.6,
+      "round": 3
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-11-13 20:46:37",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 5,
+      "generation_diagnostics": [
+        {
+          "path": "device_claims_gate.py",
+          "attempts": 3,
+          "first_pass": false,
+          "failed": true,
+          "issues": [
+            "输出不完整"
+          ],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 12021,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            },
+            {
+              "attempt": 3,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 2,
+          "first_pass": false,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [
+                "输出不完整"
+              ],
+              "path_pinned": false,
+              "finish_reason": "length",
+              "truncated": true,
+              "response_chars": 0,
+              "tool_calls": false
+            },
+            {
+              "attempt": 2,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 12080,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 3,
+      "elapsed": 620.0,
+      "round": 4
+    },
+    {
+      "arm": "B_only",
+      "when": "2026-11-13 20:56:57",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "derived_from_parents",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "device_claims_gate.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 16822,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 15905,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "cross_check": {
+        "error": "name 'endpoint' is not defined"
+      },
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "grader_failed": 4,
+      "elapsed": 230.3,
+      "round": 5
+    }
+  ]
+}

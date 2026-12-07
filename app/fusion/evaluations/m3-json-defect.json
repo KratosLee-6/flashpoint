@@ -1,0 +1,69 @@
+[
+  {
+    "n": 1,
+    "elapsed": 112.9,
+    "finish": "stop",
+    "usage": {
+      "total_tokens": 34228,
+      "total_characters": 0,
+      "prompt_tokens": 20721,
+      "completion_tokens": 13507,
+      "prompt_tokens_details": {
+        "cached_tokens": 20720
+      }
+    },
+    "chars": 36915,
+    "parse": "OK"
+  },
+  {
+    "n": 2,
+    "elapsed": 127.0,
+    "finish": "stop",
+    "usage": {
+      "total_tokens": 35031,
+      "total_characters": 0,
+      "prompt_tokens": 20721,
+      "completion_tokens": 14310,
+      "prompt_tokens_details": {
+        "cached_tokens": 20720
+      }
+    },
+    "chars": 41265,
+    "parse": "OK"
+  },
+  {
+    "n": 3,
+    "elapsed": 110.0,
+    "finish": "stop",
+    "usage": {
+      "total_tokens": 35133,
+      "total_characters": 0,
+      "prompt_tokens": 20721,
+      "completion_tokens": 14412,
+      "prompt_tokens_details": {
+        "cached_tokens": 20720
+      }
+    },
+    "chars": 40849,
+    "parse": "OK"
+  },
+  {
+    "n": 4,
+    "elapsed": 64.1,
+    "finish": "stop",
+    "usage": {
+      "total_tokens": 31150,
+      "total_characters": 0,
+      "prompt_tokens": 20721,
+      "completion_tokens": 10429,
+      "prompt_tokens_details": {
+        "cached_tokens": 20720
+      }
+    },
+    "chars": 26271,
+    "parse": "FAIL",
+    "error": "Expecting ',' delimiter: line 1 column 5995 (char 5994)",
+    "pos": 5994,
+    "context": "流\"]},{\"parent\":\"B\",\"retention\":{\"keep\":[\"4 条设计原则的骨架：私钥本机不传 / Windows 上 icacls 收紧 / 降级通道如实告知 / nonce 防重放 —— 作为审计目标清单\",\"`load_or_create_key` 的语义骨架（不存在就生成、写盘、收紧）—— 作为 AST 扫描要找出的目标模式\",\"`sign_request` payload 组成（method|url|nonce|body_sha256）—— 用于在密钥使用点识别签名动作\",\"Windows 分支条件（platform.system() == \\\"Windows\"）—— 作为 AST 条件分支扫描的练习场景\",\"18 个攻击场景的语义族（重放/换密钥/篡改/偷 token/超上限/退役）—— 用作密钥扫描后的攻击面标注\",\"降级运行时要把 ciphertext/HAVE_CRYPTO 状态对用户说清楚的硬约束 —— 作为审计结果展示的硬规则\"],\"disca"
+  }
+]

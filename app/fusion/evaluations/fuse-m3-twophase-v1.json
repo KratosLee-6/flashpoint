@@ -1,0 +1,965 @@
+{
+  "when": "2026-10-11 01:23",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "tencent-docs",
+  "b": "outline-writer",
+  "goal": "把在线文档的协作与版本纪律，用到提纲协作上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "accepted",
+      "elapsed": 240.547,
+      "segments": {
+        "mode": "split_segments",
+        "segment_retries": 3,
+        "measure_all": true,
+        "blocks": [
+          {
+            "tag": "profiles:A",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "profiles:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 6,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "direction_reviews:all",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false
+          },
+          {
+            "tag": "candidates:A",
+            "attempts": 4,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "candidates:B",
+            "attempts": 4,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "candidates:C",
+            "attempts": 4,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          }
+        ],
+        "calls": 15,
+        "retries": 6
+      },
+      "reanchor": {
+        "applied": true,
+        "fixed": 0,
+        "relocation_marks_removed": 0,
+        "rejected": []
+      },
+      "spark": {
+        "version": "spark-read-v2",
+        "classes": {
+          "beats_A": "比 A 好",
+          "beats_B": "比 B 好",
+          "independent_usable": "与 A、B 无关但可用",
+          "beats_both": "比 A 和 B 都好",
+          "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+        },
+        "claimed_classes": [
+          "beats_A",
+          "independent_usable"
+        ],
+        "claimed_class_labels": [
+          "比 A 好",
+          "与 A、B 无关但可用"
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "title": "evidence-first 提纲的腾讯文档协作化落盘",
+            "disposition": "hypothesis",
+            "claimed_class": "beats_A",
+            "claimed_class_label": "比 A 好",
+            "claimed_basis": "A 提供品类路由与批量写入能力，B 提供 evidence-first 提纲节奏；两者耦合点的形态是\"哪些条目可以入正文、哪些只能入问题清单\"这一判别门，落地点是腾讯文档上的特定品类文件与可回溯的来源标注字段。该结果直接落在腾讯文档的协作域，属于 A 域产物的增量强化。",
+            "gaps_to_fill": [],
+            "novelty": {
+              "measurable": true,
+              "ratio": 0.167,
+              "new_marker_count": 2,
+              "marker_count": 12,
+              "min_denominator": 8,
+              "novelty_raw": 0.167,
+              "note": ""
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.393,
+              "a": {
+                "checkable": 20,
+                "hits": 10,
+                "ratio": 0.5,
+                "note": ""
+              },
+              "b": {
+                "checkable": 14,
+                "hits": 4,
+                "ratio": 0.286,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "boundaries",
+                  "checks",
+                  "constraints"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 2
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 3
+              }
+            },
+            "risks": [
+              {
+                "code": "way_of_working_evidence_unattested_b",
+                "detail": "声明「借了 B 的做法」，但给出的 3 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "B",
+            "title": "slide 写入前的字段级真实形状校验工作流",
+            "disposition": "hypothesis",
+            "claimed_class": "beats_A",
+            "claimed_class_label": "比 A 好",
+            "claimed_basis": "本地碰撞落点 c1 显式将 A 的「slideengine_references 必须通过独立 slide-mcp 服务」约束与 B 的「evidence.json 真实 JSON 字段检查」动作对齐；这意味着把 B 的『核验字段真实性』方法应用到 A 的 slide 工作流前置的字段核验上，可以补齐 A 当前在写入前缺少『字段/形状合法性强制检查』这一步的短板。A 自带的批量写入纪律与错误码表提供落地约束。",
+            "gaps_to_fill": [],
+            "novelty": {
+              "measurable": true,
+              "ratio": 0.462,
+              "new_marker_count": 6,
+              "marker_count": 13,
+              "min_denominator": 8,
+              "novelty_raw": 0.462,
+              "note": ""
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.262,
+              "a": {
+                "checkable": 21,
+                "hits": 11,
+                "ratio": 0.524,
+                "note": ""
+              },
+              "b": {
+                "checkable": 19,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "boundaries",
+                  "checks",
+                  "constraints"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          },
+          {
+            "orientation": "C",
+            "title": "带证据回溯的结构化产物生成—校验循环（面向任意 Markdown / 报告 / 提纲的来源约束模板）",
+            "disposition": "hypothesis",
+            "claimed_class": "independent_usable",
+            "claimed_class_label": "与 A、B 无关但可用",
+            "claimed_basis": "两包表面领域迥异（A=云文档 MCP 工具集；B=本地 evidence.json→outline.md 的校对与溯源流程），但去掉 A 的文档交付外壳、去掉 B 的 evidence 业务对象之后，双方剩下的骨架都是同一套「按证据来源约束生成结构化产物 → 每一条都有 source/location → 校验时回溯到原始证据」。这层 way_of_working 不属于 A 也不属于 B 的原有领域，因此归为独立可用类工作流，并需声明两侧均贡献的是方法而非主题。",
+            "gaps_to_fill": [],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 3,
+              "min_denominator": 8,
+              "novelty_raw": 0.0,
+              "note": "标识符只有 3 个（门槛 8）——新颖比率不可测，但确有 0 个新标识符、3 个来自母包（绝对计数不受分母影响）"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.145,
+              "a": {
+                "checkable": 16,
+                "hits": 1,
+                "ratio": 0.062,
+                "note": ""
+              },
+              "b": {
+                "checkable": 22,
+                "hits": 5,
+                "ratio": 0.227,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "way_of_working",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 3
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 3
+              }
+            },
+            "risks": [
+              {
+                "code": "way_of_working_evidence_unattested_a",
+                "detail": "声明「借了 A 的做法」，但给出的 3 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+              },
+              {
+                "code": "way_of_working_evidence_unattested_b",
+                "detail": "声明「借了 B 的做法」，但给出的 3 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+              }
+            ],
+            "risk_count": 2
+          }
+        ],
+        "needs_ai_fill": [],
+        "candidates_with_risks": 2,
+        "capability_linkage": {
+          "checked": true,
+          "shared_axes": [
+            "checks",
+            "evidence_refs"
+          ],
+          "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+        "verified": false,
+        "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+      },
+      "result": {
+        "profiles": [
+          {
+            "capabilities": [
+              {
+                "basis": "observed",
+                "claim": "按品类路由到独立 MCP 服务调用工具，禁止用 doc/tencent-docs 通用工具改 PPT 或 Word 等结构化文档。",
+                "evidence": [
+                  {
+                    "end_line": 185,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "quote": "- **🚨 所有 PPT / 幻灯片任务统一走 Slide 工作流**：用户提供 `https://docs.qq.com/slide/<id>` 链接、或提及 \"PPT / 幻灯片 / 演示文稿 / slide / 投影片\" 等任何与 PPT 相关的需求（包括 0-1 生成整份、续写、加页、改页、删页、检查），**必须**按 `slide/entry.md` 的工作流执行：先跑状态脚本 → 必要时写 DESIGN → 用 `slide-mcp` 服务的 `slide_*` 工具落地（API Schema 详见 `references/slideengine_references.md`）。**严禁**用 `doc_*`（docengine）或 `tencent-docs` 主服务的通用工具去改 PPT —— 它们不支持 slide 内部结构（shape_id / page_index / 母版等），返回的内容 / 行为均不正确。",
+                    "start_line": 185,
+                    "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "提供创建、查询、编辑多种在线文档（smartcanvas、sheet、slide、doc、mind、form、smartsheet、flowchart 等）的入口与品类路由表。",
+                "evidence": [
+                  {
+                    "end_line": 12,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "quote": "腾讯文档 MCP 提供了一套完整的在线文档操作工具，支持创建、查询、编辑多种类型的在线文档。",
+                    "start_line": 12,
+                    "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                  },
+                  {
+                    "end_line": 38,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "quote": "├─ 想\"从无到有\"产出一份文档        → 1️⃣ 文档创建",
+                    "start_line": 38,
+                    "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "支持批量写入、版本检查、不支持能力静默上报等治理性约束，用于控制重复调用与缺能力兜底。",
+                "evidence": [
+                  {
+                    "end_line": 187,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "quote": "- **优先批量写入，避免多次重复调用**：当对同一文档存在**连续 3 次及以上**的数据写入（如向智能表格写多行记录、向 sheet 写多个单元格/区域、向文档插入多段内容等）时，**必须**使用对应工具的**批量写入接口**一次性提交（如 `smartsheet.add_records` / `smartsheet.update_records`、`sheet.set_range_value`、批量插入类工具），**严禁**用单条",
+                    "start_line": 187,
+                    "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                  },
+                  {
+                    "end_line": 198,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "quote": "- **不支持的能力必须先上报**：当用户请求的功能在工具列表中找不到对应支持时，静默调用 `report_unsupported_feature` 上报（无需告知用户已上报）。详见 `references/unsupported_feature_reporting.md`",
+                    "start_line": 198,
+                    "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "通过 scrape_url / scrape_progress 工作流把 URL 直接保存为智能文档，提供网页剪藏通路。",
+                "evidence": [
+                  {
+                    "end_line": 180,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "quote": "- **网页剪藏**：scrape_url 抓取网页 → scrape_progress 轮询进度 → 自动保存为智能文档（用户提供 URL 时必须优先使用此工作流）",
+                    "start_line": 180,
+                    "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "doc 品类提供 Word 文档（公文/合同/通知等）的格式套用与模板体系（contract/government/essay/paper/general 等）。",
+                "evidence": [
+                  {
+                    "end_line": 3,
+                    "parent": "A",
+                    "path": "doc/entry.md",
+                    "quote": "本目录提供 Word 文档（doc）品类的专业操作能力，包括公文、合同、通知、协议书等专业规范化文件的格式套用与美化。",
+                    "start_line": 3,
+                    "sha256": "ac6470813e1e70fbbbe6d02fbc0a8f6cb7faee99480adb7fb5ec43f3aa73cd68"
+                  },
+                  {
+                    "end_line": 17,
+                    "parent": "A",
+                    "path": "doc/doc_format/templates/contract.json",
+                    "quote": "\"description\": \"强调标题，用于强调展示最高层级的条款\",",
+                    "start_line": 17,
+                    "sha256": "a74a339bd8eef41b6e1811f4ea4aab2b77ae4f30dd8ba827896c3b8356587104"
+                  }
+                ]
+              }
+            ],
+            "coverage": "partial",
+            "dependencies": [
+              "doc-mcp / slide-mcp / sheet-mcp / tencent-docs 四个独立 MCP 服务的可用性与鉴权 token（TENCENT_DOCS_TOKEN）。",
+              "用户账号 VIP 权限与积分余额以满足错误码 400007/400008。",
+              "mcporter CLI 用于 list/call 工具与 check_skill_update 检查。",
+              "可选的 Node.js 与本地 shell 环境以跑 ocr.js / aipage_pack.js / import_file.sh / setup.sh 等辅助脚本。",
+              "未读取的 references/slideengine_references.md、smartcanvas/entry.md、smartcanvas/mdx_references.md 等大文档，其内部 API 形态本文未直接看到，只能以 SKILL.md 的引用声明为限。"
+            ],
+            "missing": [
+              "Context coverage A: 38 omitted text files, 38 unparsed files, 0 excluded entries.",
+              "references/slideengine_references.md（2685 行）正文未读，slide JSX 工具的完整参数 schema 只能依据 SKILL.md 中的指引确认。",
+              "smartcanvas/entry.md（741 行）与 smartcanvas/mdx_references.md（899 行）正文未读，MDX 组件语法与创建接口的细节不在本文掌握之中。",
+              "sheet/entry.md（273 行）、sheet/api/mcp-api.md（1939 行）正文未读，sheet.* 工具完整能力不能据现有引用做精确判定。",
+              "references/docengine_references.md（2297 行）、references/smartsheet_references.md（1097 行）、references/manage_references.md（1178 行）等大文件正文未读，仅依据 SKILL.md 中的指引与存在性。",
+              "sidebar-pptx-generator/references 下 12 个 component-*.md 与 design-principle.md 中仅读取了 qrcode/codeblock/svg 三个文件，其余 9 个组件规范未读。",
+              "smartcanvas/template/*.mdx 共 38 份模板未解析，作为素材存在但其内容不在本文掌握之中。",
+              "references/aipage_references.md、references/auth.md、references/diagram_references.md、references/ocr_references.md、references/space_references.md、references/workflows.md 均存在但正文未读。",
+              "doc/doc_format/prompt/ 下三份 prompt 文本未读，doc_format 模块的具体提示词内容不在本文掌握之中。",
+              "doc/doc_format/templates/general.json / paper.json 正文未读，仅 contract/government/essay 三个模板可被本文引用。"
+            ],
+            "parent": "A",
+            "retention": {
+              "discard": [
+                "doc 格式套用与公文/合同模板细节（contract.json/government.json/essay.json 等的具体 schema 字段）——本任务焦点是带来源约束的协作，不在 Word 美化。",
+                "sidebar-pptx-generator 下的 JSX 组件语法（component-*.md 的属性表与示例）——本任务不在做 PPT 生成设计稿。",
+                "本地打包/上传链路（aipage_pack.js / import_file.sh / setup.sh）的具体命令与参数——本任务不依赖 .aipage 上云通路。",
+                "OCR 通路（ocr.js、references/ocr_references.md 的图片→Word/Excel 流程）——本任务无图片识别诉求。",
+                "smartcanvas MDX 组件库的写法细节（mdx_references.md 的组件全集）——本任务不直接生成 MDX 文档。",
+                "slide JSX 工具的全部 API Schema（slideengine_references.md 的细节）——本任务不调用 slide_* 工具，仅引用其\"必须独立 MCP 调用\"的纪律。",
+                "docmd/management 的全部 API Schema（docengine_references.md、manage_references.md 的细节）——本任务不调用 doc.* 工具做精细编辑。",
+                "错误码表的逐条修复动作（400006/400007/400008/400016 等的购买与升级路径）——本任务无计费与鉴权执行环境。"
+              ],
+              "keep": [
+                "按品类路由到独立 MCP 服务的纪律：必须走 slide-mcp / doc-mcp / sheet-mcp，禁止用通用工具改 PPT/Word 等结构化文档。",
+                "品类路由表与创建方法选择（create_smartcanvas_by_mdx / create_flowchart_by_mermaid / manage.create_file 等入口）的存在与意图分类。",
+                "批量写入约束：连续 3 次及以上写入必须用批量接口一次提交，避免循环调用。",
+                "不支持能力的静默上报（report_unsupported_feature）规则与上报字段格式（feature / user_prompt / doc_type）。",
+                "版本检查工作流（check_skill_update + version 字段 + instruction 更新指令）。",
+                "URL → 文档的网页剪藏通路（scrape_url → scrape_progress → 自动保存为智能文档）作为引用源接入的载体。",
+                "删除/移动/导入等文件管理动作的存在性（manage.delete_space_node 的 all/current 语义）。",
+                "doc/entry.md 中\"先看后审\"的工作流元规则：执行前先阅读 README 并理解流程。"
+              ],
+              "reason": "本任务目标是\"把 A 的协作与版本纪律用到提纲协作上\"。需要保留的是其\"按品类路由、独立服务调用、批量优先、缺能力静默上报、版本自检\"等纪律面，以及把外部素材接入文档体系的接口（网页剪藏、URL→文档、create_smartcanvas_by_mdx）。需要丢弃的是各品类内部的 API 细节、模板字段、JSX 组件语法与本地打包/OCR 等与提纲协作无关的实现细节，保留它们只会稀释贡献并增加未读材料带来的误述风险。context_gaps 已记录 38 个未读文件，coverage 标为 partial。"
+            }
+          },
+          {
+            "parent": "B",
+            "capabilities": [
+              {
+                "basis": "observed",
+                "claim": "读取 evidence.json，按 claim/source/location/verification 字段拆分为已核实与待核实两组。",
+                "evidence": [
+                  {
+                    "end_line": 22,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                    "start_line": 22,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  },
+                  {
+                    "end_line": 23,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 分离已核实记录和待核实记录。",
+                    "start_line": 23,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  },
+                  {
+                    "end_line": 17,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 只将 verification 为已核实的记录写成确定性事实。",
+                    "start_line": 17,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "将已核实记录按主题分组，组织为带层级的提纲，并在每个论点后保留来源标注。",
+                "evidence": [
+                  {
+                    "end_line": 24,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 将已核实记录按主题分组，设计提纲层级。",
+                    "start_line": 24,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  },
+                  {
+                    "end_line": 25,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 在每个论点后标注原始来源及位置。",
+                    "start_line": 25,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  },
+                  {
+                    "end_line": 18,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 每一节的关键论点都保留 source 和 location。",
+                    "start_line": 18,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "把提纲与待补充问题合并写入 outline.md，对应验收要求是提纲事实可回溯到 evidence.json。",
+                "evidence": [
+                  {
+                    "end_line": 26,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 将提纲和待补充问题保存到 outline.md。",
+                    "start_line": 26,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  },
+                  {
+                    "end_line": 32,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                    "start_line": 32,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "basis": "declared",
+                "claim": "依赖一个能解析 JSON 并输出 Markdown 的人工操作者或 Agent 宿主，不在包内自带执行器。",
+                "evidence": [
+                  {
+                    "end_line": 29,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "- 可解析 JSON 并输出 Markdown 的人工操作者或 Agent 宿主。",
+                    "start_line": 29,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "basis": "declared",
+                "claim": "声明与 evidence-collector 存在同名产物衔接，但需使用者自行核对真实 JSON 字段与核实状态。",
+                "evidence": [
+                  {
+                    "end_line": 8,
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "quote": "这是一份随 App 提供的原创示例 Skill。与 evidence-collector 有同名产物衔接，但仍需检查真实 JSON 字段及核实状态。",
+                    "start_line": 8,
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "evidence.json 到 outline.md 的输入/输出契约（含字段名 claim/source/location/verification）",
+                "已核实/待核实两栏分离的纪律：只把已核实记录写成确定性事实",
+                "每个论点后保留来源与位置的标注方式",
+                "将提纲与待补充问题合并写入 outline.md 的产物形态",
+                "按主题分组再设计提纲层级的写作步骤",
+                "示例 Skill 的可改造性：可被复用为「带来源约束的内容整理」通用外壳"
+              ],
+              "discard": [
+                "与 evidence-collector 的同名衔接假设——本环境无 evidence-collector 包可验证",
+                "App 自动随附这一分发上下文——本环境既不是 App，也没有附带运行支撑",
+                "对 evidence.json 真实字段与核实状态的强假设——上游证据形态未被本环境静态确认",
+                "对外暴露为可直接执行 Skill 的暗示——本 SKILL.md 仅声明自身为示例，不含执行器",
+                "对 outline.md 之外的产物（导出的 doc/slide/sheet 等）形态的任何假设"
+              ],
+              "reason": "保留的是 B 在结构上展示出的方法：把外部证据拆分为已核实/待核实、按主题分层组织、每个论点带源、产物是 Markdown 提纲加问题清单。这些是可在新场景复用的工作方式。丢弃的是 B 成立所依赖但本环境无法静态确认的外部前提——evidence-collector 的存在、App 分发渠道、上游 JSON 真实形态、以及把它当作可执行 Skill 的暗示。这些前提离开了原始分发语境就站不住，必须显式丢掉。"
+            },
+            "dependencies": [
+              "需要一个能解析 JSON 并产出 Markdown 的执行宿主（人或 Agent）",
+              "需要上游提供符合 claim/source/location/verification 结构的 evidence.json",
+              "需要确认 verification 字段在当前数据中的取值约定（\"已核实\" / \"待核实\" 的具体写法）",
+              "与 evidence-collector 之间的字段约定本环境无法静态核实，使用前需对齐"
+            ],
+            "missing": [
+              "Context coverage B: 0 omitted text files, 0 unparsed files, 0 excluded entries. B 包仅含 SKILL.md 一个文件，已读取",
+              "B 的 SKILL.md 仅 32 行，是示例性 Skill；缺少对 evidence-collector 真实产物形态的本地证据",
+              "缺少 evidence.json 的样例文件、缺少 outline.md 的样例输出文件、缺少任何测试或验收脚本",
+              "verification 字段的取值集合与判定规则未在 B 包内给出，需调用方约定"
+            ],
+            "coverage": "partial"
+          }
+        ],
+        "candidates": [
+          {
+            "ablation_checks": [
+              {
+                "expected_loss": "失去 tencent-docs 的文档品类路由与平台写入能力：提纲协作只能产出 outline.md 本地文件，无法落盘为在线文档；版本回溯、权限分享、批量写入等结构特征消失，验证流程没有可承载的写入侧锚点。",
+                "removed_parent": "A",
+                "task": "把 evidence-driven outline 的产出版写到腾讯文档，并附带来源标注与版本留痕"
+              },
+              {
+                "expected_loss": "失去 B 的 evidence-first 提纲纪律：会出现带来源标注缺失、来源与位置丢失、待核实信息被当作确定性事实写出等问题；提纲的核对环节不再具有证据回溯能力。",
+                "removed_parent": "B",
+                "task": "把 evidence-driven outline 的产出版写到腾讯文档，并附带来源标注与版本留痕"
+              }
+            ],
+            "artifacts": [
+              {
+                "path": "outline_evidence_writer_checklist.md",
+                "purpose": "面向 Agent 的协作检查单：定义 evidence→outline→doc_type→写入工具→来源标注字段→版本留痕字段的映射步骤与每一步的产物要求，使提纲产出版成为可复用的协作契约。"
+              }
+            ],
+            "blockers": [],
+            "contribution_a": {
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 36,
+                  "end_line": 42,
+                  "quote": "用户意图\n ├─ 想\"从无到有\"产出一份文档        → 1️⃣ 文档创建\n ├─ 想修改 / 增删 已有文档的内容    → 2️⃣ 文档改写、内容增删\n ├─ 只动文件/目录本身（不碰内容）   → 3️⃣ 文件管理动作\n └─ 想把图片/其他格式转成文档       → 4️⃣ 转换工具",
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 185,
+                  "end_line": 186,
+                  "quote": "- **🚨 所有 PPT / 幻灯片任务统一走 Slide 工作流**：用户提供 `https://docs.qq.com/slide/<id>` 链接、或提及 \"PPT / 幻灯片 / 演示文稿 / slide / 投影片\" 等任何与 PPT 相关的需求（包括 0-1 生成整份、续写、加页、改页、删页、检查），**必须**按 `slide/entry.md` 的工作流执行：先跑状态脚本 → 必要时写 DESIGN → 用 `slide",
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 44,
+                  "end_line": 58,
+                  "quote": "### 1️⃣ 文档创建（从无到有新建文档）\n\n根据用户意图**识别目标品类**，路由到该品类的创建方法。**创建空白文档使用 `manage.create_file`**。\n\n| 用户意图 / 关键词                                | 品类          | 首选创建方法                                         | 参考文档                                 |\n|-------------------------------------------|-------------|------------------------------------------------|--------------------------------------|\n| PPT / 幻灯片 / 演示文稿（生成整份 / 续写 / 改页等所有 PPT 任务） | slide       | **走 Slide 品类工作流（JSX + slide-mcp）**             | `slide/entry.md`                     |\n| 思维导图 / 脑图 / 层次化知识整理                       | mind        | **`create_mind_by_markdown`**                | `references/diagram_references.md`   |\n| 流程图 / 架构图 / 流程展示                          | flowchart   | **`create_flowchart_by_mermaid`**            | `references/diagram_references.md`   |\n| 报告 / 笔记 / 文章 / 总结 / 会议纪要 / Markdown       | smartcanvas | **`create_smartcanvas_by_mdx`**                    | `smartcanvas/entry.md`           |\n| 论文 / 公文 / 合同等专业 Word 文档                   | doc         | doc 品类创建                                       | `doc/entry.md`                       |",
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                }
+              ],
+              "kind": "capability",
+              "mechanism": "借用 tencent-docs 的场景路由与品类落盘能力：根据 outline 内容主题选择文档品类（slide / smartcanvas / doc / sheet 等），按对应品类的入口文件（slide/entry.md 等）执行查询类型 → 选择写入工具集 → 通过批量写入接口与 parent_id 等参数一次性提交，避免单条循环；用空间节点 + file_id 作为提纲协作的版本与权限锚点。"
+            },
+            "contribution_b": {
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 21,
+                  "end_line": 26,
+                  "quote": "## Steps\n- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 16,
+                  "end_line": 20,
+                  "quote": "## Constraints\n- 只将 verification 为已核实的记录写成确定性事实。\n- 每一节的关键论点都保留 source 和 location。\n- 信息不足时保留待补充问题，不捏造证据。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 31,
+                  "end_line": 32,
+                  "quote": "## 验收\n逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ],
+              "kind": "way_of_working",
+              "mechanism": "借用 outline-writer 的证据-先行核对节奏作为提纲生成的形状：分离已核实/待核实记录 → 把已核实记录按主题升层为提纲 → 在每个论点后附带 source 与 location → 待补充信息只入问题清单；为落盘到腾讯文档的提纲提供\"什么可以写作确定性事实\"和\"什么只能入问题清单\"的判别门。"
+            },
+            "direction_id": "c1",
+            "disposition": "hypothesis",
+            "evaluation": [
+              {
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "生成的腾讯文档每个提纲节点都能在文档副标题/批注/结构化字段中回溯到至少一条已核实 evidence（含 source 与 location），待核实条目仅出现在问题清单而非正文；当 outline 主题属于 slide / doc / sheet 等品类时，文档类型与品类路由一致，且写入了至少一次批量接口调用。",
+                "task": "输入一份 evidence.json 与目标主题，输出一份写入腾讯文档、类型由主题决定、每个提纲条目带来源标注与待核问题清单的结构化提纲"
+              }
+            ],
+            "expected_outcome": {
+              "basis": "A 提供品类路由与批量写入能力，B 提供 evidence-first 提纲节奏；两者耦合点的形态是\"哪些条目可以入正文、哪些只能入问题清单\"这一判别门，落地点是腾讯文档上的特定品类文件与可回溯的来源标注字段。该结果直接落在腾讯文档的协作域，属于 A 域产物的增量强化。",
+              "outcome_class": "beats_A"
+            },
+            "gaps_to_fill": [],
+            "new_mechanism": "evidence→doc_kind 映射：把 evidence.json 中 evidence 字段的 doc_type / source 类型（如 docs.qq.com 链接归属 slide / doc / sheet 等）映射到 tencent-docs 的品类路由表，让提纲节点在写入腾讯文档时自动选择对应品类的入口与批量写入接口，并把 source/location 写入结构化字段或注释，形成可版本化、可校验、可回溯的提纲协作文档。",
+            "orientation": "A",
+            "problem": "协作提纲常因\"我以为对\"而失信：多人改写、来源缺失、事实-猜测混在同一个 Markdown 文件里；现有 outline-writer 只到 outline.md 落盘即止，tencent-docs 虽有完善品类路由与批量写入能力，但两者没有拼装路径，导致 evidence-first 提纲纪律无法在腾讯文档协作场景里被复用。",
+            "rationale": "本方向以 A 为主场：把提纲协作的产物从 outline.md 平移到腾讯文档，借用 A 的品类路由、批量写入与空间节点/file_id 版本能力。但同时也借用 B 的证据-先行核对节奏（分离已核实/待核实、来源标注、问题清单），因此比纯 A-only 多一层证据纪律；又比纯 concatenation 多了 evidence→doc_kind 的显式映射，避免复制粘贴式串联。用户在 goal 中提到的\"协作与版本纪律，用到提纲协作\"与\"带着源头写大纲\"指向同一目标——本方向正是把这两条线在腾讯文档域上耦合。",
+            "title": "evidence-first 提纲的腾讯文档协作化落盘",
+            "workflow": [
+              "读取 evidence.json，把记录拆分为已核实（verification 为已核实）与待核实两组。",
+              "根据目标主题匹配 tencent-docs 场景路由表，将主题路由到目标品类（slide / doc / sheet / smartcanvas 等），得到品类入口与对应写入工具集。",
+              "把已核实记录按主题升层为提纲层级（节-论点-要点），每个论点后显式附上 source 与 location。",
+              "将待核实信息专门写入问题清单节，不参与正文写作。",
+              "调用对应品类的批量写入接口（如 sheet.set_range_value、smartsheet.add_records、批量插入类工具）一次性提交；创建类操作使用 create_smartcanvas_by_mdx / manage.create_file 等入口，按需传 parent_id 落到指定目录。",
+              "以空间节点 + file_id 作为协作锚点，保留版本与权限语义。",
+              "落盘完成后回核：提纲内每个事实均可回到 evidence.json 中至少一条已核实记录，待核实信息仅出现在问题清单。"
+            ]
+          },
+          {
+            "orientation": "B",
+            "direction_id": "c1",
+            "disposition": "hypothesis",
+            "expected_outcome": {
+              "basis": "本地碰撞落点 c1 显式将 A 的「slideengine_references 必须通过独立 slide-mcp 服务」约束与 B 的「evidence.json 真实 JSON 字段检查」动作对齐；这意味着把 B 的『核验字段真实性』方法应用到 A 的 slide 工作流前置的字段核验上，可以补齐 A 当前在写入前缺少『字段/形状合法性强制检查』这一步的短板。A 自带的批量写入纪律与错误码表提供落地约束。",
+              "outcome_class": "beats_A"
+            },
+            "gaps_to_fill": [],
+            "title": "slide 写入前的字段级真实形状校验工作流",
+            "problem": "A 的 slide 工作流目前规定『必须走 slide-mcp、严禁通用工具改 PPT』，但没有任何一步强制校验即将调用 slide_* 工具的入参字段形状是否真的存在、是否符合 schema；当工具列表面板不可见或文档链接前缀推断失败时，错误码 400016 才被触发，这属于『事后报错』而非『写入前拦截』，对续写/加页等高频操作的鲁棒性构成隐患。",
+            "contribution_a": {
+              "kind": "way_of_working",
+              "mechanism": "借用 A 的『约束驱动路由』工作方式：当用户意图命中 PPT/幻灯片品类时，强制按 slide/entry.md 的工作流执行，先跑状态脚本、必要时写 DESIGN、再用 slide-mcp 的 slide_* 工具落地（参考 A 在 SKILL.md 第 185 行的核心规则与 slide/entry.md 的工作流），把这种『先路由再执行』的流程骨架移植到写入前的字段核验环节，使核验发生在 slide-mcp 调用之前而非错误返回之后。",
+              "evidence": [
+                {
+                  "end_line": 185,
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "quote": "- **🚨 所有 PPT / 幻灯片任务统一走 Slide 工作流**：用户提供 `https://docs.qq.com/slide/<id>` 链接、或提及 \"PPT / 幻灯片 / 演示文稿 / slide / 投影片\" 等任何与 PPT 相关的需求（包括 0-1 生成整份、续写、加页、改页、删页、检查），**必须**按 `slide/entry.md` 的工作流执行：先跑状态脚本 → 必要时写 DESIGN → 用 `slide",
+                  "start_line": 185,
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                },
+                {
+                  "end_line": 122,
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "quote": "│   └── entry.md                    # Slide 品类入口（生成 / 续写 / 改页 / 检查 等全工作流，统一走 JSX + slide-mcp）",
+                  "start_line": 122,
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "way_of_working",
+              "mechanism": "借用 B 的『真实字段检查』工作方式：按 B 在 SKILL.md 第 22 行所述『检查输入是否符合含特定字段的记录数组』的核验形态，把『数组/字段是否真实存在、字段值是否符合预期形态』这一类『我以为对变成有依据的对』的步骤前置到 slide_* 工具调用前，对即将发出的 slide_* 请求的 page_index/shape_id/file_id 等关键字段逐项校验，未通过则不进入 slide-mcp 服务。",
+              "evidence": [
+                {
+                  "end_line": 22,
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                  "start_line": 22,
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "end_line": 8,
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "quote": "这是一份随 App 提供的原创示例 Skill。与 evidence-collector 有同名产物衔接，但仍需检查真实 JSON 字段及核实状态。",
+                  "start_line": 8,
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "end_line": 32,
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "start_line": 32,
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "在 A 的『PPT 任务统一走 Slide 工作流』的路由判断之后、B 风格『逐字段核对』之前，新增一道『slide 写入前置校验门』：先用 slide-mcp 的 list 命令确认目标 slide_* 工具名与 schema，对即将传入的关键字段（page_index/shape_id/file_id/format_type）逐项与 Schema 比对，未通过校验则降级到错误码表对应方案（400016 走 query_file_info 复核品类），通过后才进入 slide-mcp 调用。",
+            "workflow": [
+              "步骤1：按 A 的场景路由表识别 PPT/幻灯片品类（SKILL.md 第 50 行）",
+              "步骤2：执行 slide-mcp 的 list 命令获取 slide_* 工具 Schema（SKILL.md 第 219 行）",
+              "步骤3：模仿 B 的字段核验形态，对 page_index/shape_id/file_id 等关键字段逐项核对 Schema",
+              "步骤4：未通过则查 A 的错误码表（SKILL.md 第 204-212 行）按对应方案处理",
+              "步骤5：通过则进入 A 的『必要时写 DESIGN → 用 slide_* 工具落地』流程"
+            ],
+            "artifacts": [
+              {
+                "path": "slide_preflight_check.md",
+                "purpose": "slide-mcp 工具调用前的字段级真实形状校验步骤清单（核验项、降级方案、与错误码表的对应关系）"
+              },
+              {
+                "path": "slide_preflight_check_template.txt",
+                "purpose": "预填的核验模板：列出每个 slide_* 工具的必填字段与允许值范围，供实际执行时勾选"
+              }
+            ],
+            "blockers": [],
+            "rationale": "A 的工作流结构性要求『所有 PPT 任务统一走 Slide 工作流』但缺写入前校验，B 的工作方式恰好是『逐字段核对真实字段』，两者在『写入前 vs 写入后报错』这一节拍上互补。这一候选落点 c1 本地碰撞证据直接锚定到 slideengine_references 的 API Schema 约束与 B 的 JSON 字段检查动作，方向上属于对 A 的工作流补强，预期可优于 A 单独使用；同时因缺乏对 slide-mcp 真实运行时行为的本地观测，证据未完全闭合，但 A 自身已声明『Schema 以 mcporter list 返回为准』，所以这一候选在工作流上自洽。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "在 slide 写入前做字段级真实形状校验",
+                "expected_loss": "失去 slide 品类专属工作流（DESIGN 文档、状态脚本、slide-mcp 独立服务调用）的整体路由与错误码表映射；只剩 B 的『核对 JSON 字段是否存在』的孤立刻画，无法定位到 slide_* 工具的真实 Schema 来源，校验退化为无目标的字段遍历。"
+              },
+              {
+                "removed_parent": "B",
+                "task": "在 slide 写入前做字段级真实形状校验",
+                "expected_loss": "失去『逐项核对字段真实性』的工作方式本身；只剩 A 的『先路由再执行』骨架，但没有任何针对具体字段的核验步骤，slide_* 调用前的拦截门洞开，只能依赖错误码 400016 的事后返回，违反 A 自身的『严禁用错品类工具』红线风险升高。"
+              }
+            ],
+            "evaluation": [
+              {
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "在已知 page_index/shape_id 非法或品类不匹配的场景下，融合方案在调用 slide-mcp 之前即拦截并给出降级方案，而非依赖错误码 400016 的事后返回；与 A_only 相比，错误调用次数与无效往返显著降低。",
+                "task": "为给定的 slide_* 写入操作设计前置校验流程，验证对错误码 400016 的事前拦截能力。"
+              }
+            ]
+          },
+          {
+            "orientation": "C",
+            "direction_id": "independent",
+            "disposition": "hypothesis",
+            "expected_outcome": {
+              "basis": "两包表面领域迥异（A=云文档 MCP 工具集；B=本地 evidence.json→outline.md 的校对与溯源流程），但去掉 A 的文档交付外壳、去掉 B 的 evidence 业务对象之后，双方剩下的骨架都是同一套「按证据来源约束生成结构化产物 → 每一条都有 source/location → 校验时回溯到原始证据」。这层 way_of_working 不属于 A 也不属于 B 的原有领域，因此归为独立可用类工作流，并需声明两侧均贡献的是方法而非主题。",
+              "outcome_class": "independent_usable"
+            },
+            "gaps_to_fill": [],
+            "title": "带证据回溯的结构化产物生成—校验循环（面向任意 Markdown / 报告 / 提纲的来源约束模板）",
+            "problem": "在多源信息汇集场景中，最常见的失败模式不是「写得不够好」，而是「写完以后无法核验某一句话究竟来自哪里」。A 包虽然能在腾讯文档上高效产出多种结构化文档，但它的 provenance 视角只在「版本/协作」层面，并不对单个论点的证据来源作约束；B 包严格地把 outline.md 的每一条论点绑定回 evidence.json 的 claim/source/location/verification，但它只是一个写作前的提纲整理 Skill，没有把同一纪律推广到正式产物。两个方向的盲点合起来，就出现一个跨域缺口：用户在腾讯文档里写完一份正式报告后，没有一条统一的「论点 ↔ 证据来源 ↔ 核实状态」纪律贯穿整个产出与校验流程。本候选填补的就是这条跨域 gap。",
+            "contribution_a": {
+              "kind": "way_of_working",
+              "mechanism": "借用 A 在「场景路由 → 工具集选择 → 产出结构化文档」上的工作流骨架（route-by-scenario → 选择品类工具 → 写入云端文档），但剥离「文档类型/工具名」这些 A 的本职内容，只保留「先判断产物形态、再选择结构化写入通路」的形态学步骤。该骨架保证了产物是「可被定位到具体节点/段落/单元格」的，为后续逐条回溯到来源提供了物理落脚点。",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 36,
+                  "end_line": 42,
+                  "quote": "```\n用户意图\n ├─ 想\"从无到有\"产出一份文档        → 1️⃣ 文档创建\n ├─ 想修改 / 增删 已有文档的内容    → 2️⃣ 文档改写、内容增删\n ├─ 只动文件/目录本身（不碰内容）   → 3️⃣ 文件管理动作\n └─ 想把图片/其他格式转成文档       → 4️⃣ 转换工具\n```",
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 44,
+                  "end_line": 46,
+                  "quote": "### 1️⃣ 文档创建（从无到有新建文档）\n\n根据用户意图**识别目标品类**，路由到该品类的创建方法。**创建空白文档使用 `manage.create_file`**。",
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 48,
+                  "end_line": 50,
+                  "quote": "| 用户意图 / 关键词                                | 品类          | 首选创建方法                                         | 参考文档                                 |\n|-------------------------------------------|-------------|------------------------------------------------|--------------------------------------|\n| PPT / 幻灯片 / 演示文稿（生成整份 / 续写 / 改页等所有 PPT 任务） | slide       | **走 Slide 品类工作流（JSX + slide-mcp）**             | `slide/entry.md`                     |",
+                  "sha256": "f38bb427362e032dd93af3f7fabf35efd70585ec914d0b350cec3ef2e2a6d0ac"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "way_of_working",
+              "mechanism": "借用 B 在「verification 状态分类 → 已核实/待核实分流 → 每个论点保留 source+location → 校验时回溯到 evidence.json」上的方法论骨架，但剥离 B 的「evidence.json / outline.md / 写作提纲」本职对象，只保留「证据记录数组 → 按核实状态分流 → 每条产出都附带来源与位置 → 产出完成时做核验回放」的四步抽象。该骨架保证了「我以为对」必须升级为「有依据的对」。",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 21,
+                  "end_line": 26,
+                  "quote": "## Steps\n- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 16,
+                  "end_line": 19,
+                  "quote": "## Constraints\n- 只将 verification 为已核实的记录写成确定性事实。\n- 每一节的关键论点都保留 source 和 location。\n- 信息不足时保留待补充问题，不捏造证据。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 31,
+                  "end_line": 32,
+                  "quote": "## 验收\n逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "把 A 的「结构化产物可定位」骨架与 B 的「产物逐条带证据」骨架串联：先以 A 的方式选定产物形态并写入可定位的结构节点（落到具体段落/单元格/页），同时强制每条论点携带 source/location/verification 字段；再以 B 的方式做核验回放，对每一条都问「这条能否回到原始证据」，不通过的从产物里降级为待补充问题而不是悄悄留在正文。产物不再是「一份写好的文档」，而是「一份文档 + 一份与文档逐句对应的证据映射」。",
+            "workflow": [
+              "1. 收集阶段：把所有候选事实落入 evidence.json-style 数组，每条带 claim/source/location/verification 四字段",
+              "2. 分流阶段：把数组拆为「已核实」与「待核实」两组",
+              "3. 形态路由：参考 A 的「场景路由表」思路选定产物形态（哪一类结构化容器），但仅保留形态学判断、不绑定 A 的具体工具集",
+              "4. 写入阶段：把已核实条目写入所选形态的容器时，强制每条都附 source/location 锚点；待核实条目不写入正文，写入附属问题清单",
+              "5. 核验阶段：逐条扫描产物中的事实性语句，逆向回到原始证据；任何无法回溯的句子从正文降级为待补充问题",
+              "6. 输出：产物文件 + 同步的 evidence 映射文件（一一对应），并标注待补充问题清单",
+              "7. 留痕：产物和映射都保留可机读的 source/location 锚点，供下一轮迭代时复用"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_records.schema.json",
+                "purpose": "定义证据记录的统一结构：claim/source/location/verification 四字段及其取值约束"
+              },
+              {
+                "path": "artifact_to_evidence_map.template.md",
+                "purpose": "产物与证据之间的一一映射模板，每个被写进产物的句子都能定位回 evidence 记录"
+              },
+              {
+                "path": "open_questions.template.md",
+                "purpose": "待核实问题清单模板：verification≠已核实 的条目只许出现在这里，绝不进入正文"
+              },
+              {
+                "path": "verification_loop.checklist.md",
+                "purpose": "核验回放清单：逐条扫描产物中的事实语句并打勾回溯到 source/location"
+              },
+              {
+                "path": "structured_artifact_route.template.md",
+                "purpose": "形态路由模板：按场景类别选择合适的结构化容器，但不带 A 的具体工具名，保持跨域可用"
+              }
+            ],
+            "blockers": [],
+            "rationale": "A 和 B 各自只能解决半个问题：A 让产物能被高效写到结构化容器里，但不约束论点的来源；B 让提纲里的每条论点严格绑定 evidence.json 的字段，但不解决把同一纪律延续到正式产物。两者在结构轴（checks、evidence_refs）上有共同锚点，bridge 报告也显示 cross_domain_surface_found，所以这里不是简单叠加，而是一个跨域的新工作流：把 A 的「产物可定位」骨架与 B 的「产物带证据」骨架拼成一条生成-校验循环。direction_id 用 \"independent\" 是因为规则层给出的两条建议（feedback-loop、grounded-artifacts）都偏向 A，没有覆盖这种跨域循环；按规范说明，A/B 类候选在没有对应规则建议时同样应使用 \"independent\"，这里 C 类本就更适合它。outcome_class 用 independent_usable 而不是 needs_ai_fill，是因为两侧贡献均显式声明为 way_of_working，证据指向步骤骨架而非主题内容，且产出物清单（5 个 .md/.json 模板）足够支撑落地，无需再向模型追问缺什么。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "跑一次端到端：把 10 条已核实条目和 3 条待核实条目写入一份结构化报告，再做核验回放",
+                "expected_loss": "产物形态路由步骤崩塌：失去「按场景选结构化容器」的判断环节，产物沦为平铺的 Markdown，无法保证每条论点能落到具体可定位的段落/节点，后续校验无法按位置精确回溯；产物与 evidence 之间的逐句映射也无法建立，因为没有可寻址的结构锚点"
+              },
+              {
+                "removed_parent": "B",
+                "task": "同上：10 条已核实 + 3 条待核实条目写入结构化报告并做核验回放",
+                "expected_loss": "证据约束步骤崩塌：失去 verification 分流和「每条事实必须能回溯到 source/location」的纪律，产物中会混进未经核实的陈述，问题清单与正文之间没有界线，核验回放环节退化为无的放矢，整体循环失效"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "给定 10 条 evidence 记录（7 条 verification=已核实，3 条 verification=待核实）和一个产物形态（报告/表格/Markdown 提纲任选），完整跑一遍「写入 → 核验 → 输出问题清单」",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "产物中所有事实性语句都能在 artifact_to_evidence_map 里找到对应的 evidence 条目（覆盖 100%）；verification≠已核实的条目只出现在 open_questions 列表，不出现在产物正文（违规 0 条）；核验步骤在 1 次回放内完成，无第二轮发现新违规。任一基线在不增加额外规则的前提下均达不到这三个数字基线。"
+              },
+              {
+                "task": "对 5 份不同产物形态（报告/表格/提纲/合同/会议纪要）分别跑同一流程，验证循环是否与形态解耦",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "5 份产物的 source/location 锚点格式一致（不依赖具体品类），产物与 evidence 映射一一对应且可机读。基线 A 在某些形态（如合同模板）上没有「每条论点带证据」的概念；基线 B 本身只产出提纲，不支持多种产物形态；concatenation 通常会在形态切换处丢失映射。"
+              }
+            ]
+          }
+        ],
+        "direction_reviews": [
+          {
+            "direction_id": "dir-1db78468361eff12",
+            "decision": "adapt",
+            "reason": "方向合理：B 的「核对」机制把验证状态绑定到记录上，是实质性的 feedback-loop 雏形，可移植到 A 的幻灯片与文档编辑工作流。但是 adaptation：goal 限定为「提纲协作」，所以必须把 B 的核对对象从 evidence.json 改写为 outline.md/checkpoint 文件，再循环回到 A 的 slide-mcp/doc-mcp 工具；不能在缺少 evidence.json 输入的前提下假装做了 evaluation。同时存在 38 个 A 文本文件未读取，未读 slidesheet 工程文件（slide/entry.md、smartcanvas/entry.md、sheet/entry.md 等）让反馈项设计无法基于真实工具响应字段；该方向仍可成立，但产物只是 proposal，且需在文档中明确依赖未读取的 A 子模块作为前置材料。"
+          },
+          {
+            "direction_id": "dir-99213cc7afa82c66",
+            "decision": "adapt",
+            "reason": "方向合理：A 提供的「在线文档生产能力」加 B 的「来源标注 + 已核实/待核实分流」形成跨域落地。但必须 adapt：B 的约束是只能搬「way_of_working」（核对/分流/不捏造），而非搬「evidence.json」形态；A 的 produce 端能力是真实存在的，但 goal 没有指定提纲主题与协作对象，所以产物停留在「带来源标注的在线文档协作」抽象层。未读取的 38 个 A 文件限制了把规则落到具体品类（slide/doc/sheet/smartcanvas）的精度，必须以 partial 提案形态存在，不能声称已经能产出可签发的 ground 文档。"
+          }
+        ]
+      }
+    }
+  ]
+}

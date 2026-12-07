@@ -1,0 +1,152 @@
+{
+  "candidates": [
+    {
+      "ablation_checks": [
+        {
+          "expected_loss": "失去 AST 静态扫描能力：无法对 device_key_attestation 仓库自身的代码做「读 ~/.ssh/id_rsa / 调 icacls / 写设备注册 endpoint」这类行为抽取；签名密钥本身的「声明 vs 实际」鸿沟靠人肉审计兜底。",
+          "removed_parent": "A",
+          "task": "用 AST 引擎扫 device-key-attestation 的参考实现，给每条 fs/net 调用产出 sink + perm + line 号"
+        },
+        {
+          "expected_loss": "失去设备密钥语义目标：AST 不知道 Ed25519/DPoP/nonce 防重放/icacls 收紧/降级告知这些「想保护什么」；扫描出的 sink 列表没有「私钥文件 = critical」「签名调用 = critical」这类语义加权。",
+          "removed_parent": "B",
+          "task": "把 AST 产出的 sink 列表按设备密钥语义标注 critical/warning/info（区分私钥文件、签名调用、nonce 生成 vs 普通 fs:read）"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "devicekey_audit_runner.py",
+          "purpose": "入口脚本：加载 B 的参考实现文件树 → 跑 A 的 Extract/AST 引擎 → 输出 findings.json；区分硬证据（字面量私钥路径、签名调用）和软证据（变量名暗示）。"
+        },
+        {
+          "path": "devicekey_sink_map.json",
+          "purpose": "B 侧语义加权表：fs:read 命中 device_key.pem → critical；调用 ed25519.sign/verify → critical；调用 icacls → info；其他 fs/net 默认 warning。把这张表作为 A 的 SINKS 之上的『per-device-key-policy』层。"
+        },
+        {
+          "path": "declared_vs_actual_report.md",
+          "purpose": "对照表：B 的设计原则（私钥不出本机 / icacls 收紧 / 防重放 nonce / 降级如实告知）逐条对应到 A 实际扫出的代码行为，标出「声明了但代码没做」或「代码做了但没在原则里」。
+        },
+        {
+          "path": "fixture_harden_windows.py",
+          "purpose": "B 风格的回归夹具：在 fixture 里写一段应该被 A 引擎命中 critical 的代码（字面量 ~/.ssh/id_rsa + ed25519 调用 + icacls subprocess），用来校验 AST 提取在 Ed25519 这类不常见 sink 上不漏报。"
+        },
+        {
+          "path": "diff_two_engines.md",
+          "purpose": "按 A 的「两引擎必须并存」做法跑一遍 regex + AST 对照，记录 B 实现里哪些 sink 被 regex 误报、哪些被 AST 命中、哪些两者都没看到（如 base64 编码的私钥）。"
+        }
+      ],
+      "blockers": [],
+      "contribution_a": {
+        "evidence": [
+          {
+            "end_line": 83,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "def scan(code: str, declared: set) -> list[Finding]:\n    findings = []\n    findings += regex_extract(code)        # 兜底（看直观动作）\n    findings += ast_extract(code)          # 主路径（看真实调用）",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 82
+          },
+          {
+            "end_line": 149,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "SINKS = {\n    # fs:read\n    \"open\":          \"fs:read\",   \"Path\":       \"fs:read\",\n    ...\n    \"environ\":       \"env:read\",  \"getenv\":     \"env:read\",\n}",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 133
+          },
+          {
+            "end_line": 174,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 170
+          },
+          {
+            "end_line": 260,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "findings.append({\"perm\": perm, \"actual\": u[\"args\"],\n                  \"declared\": allowed, \"line\": u[\"line\"]})",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 257
+          }
+        ],
+        "kind": "way_of_working",
+        "mechanism": "借 A 的「两引擎并存 + AST 真实动作抽取 + 三类证据分级 + declared vs actual 对照」这套形状：用 AST 把 B 的设备密钥实现解析成 sink（fs:read 命中 device_key.pem、subprocess 调用 icacls、调用 ed25519.X），再按硬/软证据分级，把 declared_perms（来自 B 的 4 条设计原则）做白名单比对，产出『声明了但代码没做』或『代码做了但没在原则里』的偏差清单。A 本身的代码扫描业务在这里不被搬来；搬的是它的『动作抽取 + 声明对照』方法。"
+      },
+      "contribution_b": {
+        "evidence": [
+          {
+            "end_line": 73,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）",
+            "sha256": "e42aaf410804804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 69
+          },
+          {
+            "end_line": 99,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "**实测**：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 99
+          },
+          {
+            "end_line": 142,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "[!] Windows 上 chmod 不真限制读取\n    必须用 icacls 收紧\n    收紧结果：<方法名>（实际动作）/ <\"没有收紧\">（如实告知）",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 131
+          },
+          {
+            "end_line": 269,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "**这套方案**只挡**网络上的攻击者**（偷了 token 也签不出 signature）。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 268
+          }
+        ],
+        "kind": "way_of_working",
+        "mechanism": "借 B 的「4 条设计原则 + 如实告知 + 降级语义」这套形状：把 A 抽出来的 sink 列表按 B 的语义加权——命中 device_key.pem 的 fs:read → critical（对应「私钥只在本机」原则），调用 ed25519.sign/verify → critical（对应「每请求签名」原则），subprocess 调 icacls → critical（对应「Windows 上必须用 icacls」原则），调用 environ['USERNAME'] → info（私钥收紧上下文），其他 fs/net → warning。B 自己的 Ed25519/DPoP 协议不搬来；搬的是它的「原则 → 行为映射」分级方法。"
+      },
+      "direction_id": "c1",
+      "disposition": "hypothesis",
+      "evaluation": [
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "对 B 的参考实现代码（load_or_create_key / sign_request / verify_proof / harden_private_key）跑一遍：(1) AST 引擎能命中 device_key.pem 的字面量路径（硬证据 critical）；(2) ed25519.Ed25519PrivateKey.generate() 被识别为 sink 并标 critical；(3) subprocess 调 icacls 的那条被识别为 fs:write 而非漏报；(4) declared_vs_actual_report 里 4 条原则至少有 3 条对得上具体 sink+line；(5) model_only 给出泛泛而谈的 Ed25519 介绍但不给 sink 行号 —— 必须低于 fusion 的覆盖率。"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "对一段 fixture（故意写 hardcode 私钥路径 + base64 编码私钥）跑两引擎对照：regex 命中字面量路径但漏 base64；AST 命中字面量路径且把 ed25519 调用识别为 sink；concatenation（A 单独跑 + B 单独跑）能看到 AST 输出但看不到 B 语义加权，fusion 应该多一层 device_key.pem → critical 的标注。"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "success_criterion": "误报率测试：跑一段干净的 Ed25519 示例代码（没有私钥文件路径字面量），AST 引擎误报 ≤ 1 处（参考 A 自报『干净包误报 1 处』基准）；B_only 没有扫描能力故不参与此项；fusion 不应因为加了 B 语义加权而新增误报。"
+        }
+      ],
+      "expected_outcome": {
+        "basis": "A 提供动作抽取 + 声明对照的形状（AST 真实动作、三类证据、declared vs actual diff），B 提供语义加权的形状（4 条原则 → 行为映射、降级如实告知、Windows icacls 特例）。两者形状互补：A 的 declared 参数正好吃进 B 的 4 条原则作为白名单；B 的 sink 权重正好给 A 的硬/软证据加一层『对设备密钥来说算不算 critical』的判定。融合产物既不是 A 也不是 B 的纯业务（不是包安全扫描器，也不是设备密钥 SDK），而是一台『设备密钥实现的静态审计器』——拿 A 的方法审计 B 的实现。这是用户原话『把静态分析里的证据链方法用到设备密钥证明上』的直接落地。",
+        "outcome_class": "beats_both"
+      },
+      "gaps_to_fill": [],
+      "new_mechanism": "AST-as-Auditor-of-Device-Key-Implementation：A 的『AST 真实动作抽取 + 声明 vs 实际对照』流程被原样保留，作为执行引擎；B 的 4 条设计原则被编译成一份 `devicekey_sink_map.json` 喂给 A 的 declared_perms 参数，使 AST 在扫描设备密钥实现时能区分『对密钥安全关键的 sink（critical）』和『普通 fs/net 行为（warning）』。新增的动作是：在 A 的硬/软证据分级之上叠一层 B 的语义加权，让产出从『fs:read at line N』变成『私钥文件被以非预期方式读取 at line N（critical）→ 违反原则①私钥只在本机』。",
+      "orientation": "B",
+      "problem": "B 的设备密钥方案有 4 条硬性设计原则（私钥不出本机 / Windows icacls 收紧 / 降级如实告知 / nonce 防重放），但实现代码本身没有任何『声明 vs 实际』的对照机制——靠人肉审计原则是否被代码真正落实。A 的 AST 静态扫描提供了一套成熟的『声明 ↔ 代码行为 diff』流水线（AST 真实动作抽取 + 三类证据分级 + 两引擎 diff），正好可以拿来对 B 的参考实现做静态审计：把 4 条原则编译成 declared_perms，跑 AST 引擎产出 sink 清单 + 硬/软证据分级 + 偏差报告。但 A 本身的扫描规则（fs:read / net:out / exec 这套通用 sink 表）不知道 Ed25519/DPoP/icacls 这些『对设备密钥来说算 critical』的语义，必须靠 B 的语义加权来补。",
+      "rationale": "方向锚点用 collision.candidates 里给出的 c1：它在结构上指认了 A 的某条约束（requests.get 的 args 是 List 不应按字符串处理）在 B 的某条场景（Windows 上必须用 icacls）下没有可援引规则——这是『A 的方法不知道 B 的语义场景』的结构事实。本方向正是补救这个事实：把 B 的 Windows-icacls 场景、私钥文件场景、Ed25519 调用场景编进 A 的 declared/sink 框架，让 A 的 AST 方法在 B 的语义场里跑得起来。rule_directions.suggestions 为空（needs_semantic_exploration），所以方向不是被规则层推荐的，而是从 c1 锚点 + 用户目标（『把静态分析里的证据链方法用到设备密钥证明上』）共同推出的。",
+      "title": "AST 静态审计 × 设备密钥实现：用 A 的证据链方法证明 B 的 4 条原则真的落地了",
+      "workflow": [
+        "把 B 的 4 条设计原则编译成 `devicekey_sink_map.json`：原则① → fs:read 命中 device_key.pem 标 critical；原则② → subprocess 调 icacls 标 critical；原则③ → 任何调用 ed25519.X 且无 try/except ImportError 兜底 → info；原则④ → 任何暴露 nonce/secret 的 fs:write 标 critical。",
+        "复用 A 的 Extract 类 + scan_file 函数：把 B 的 SKILL.md 里给出的 load_or_create_key / sign_request / verify_proof / harden_private_key 4 段代码抽成 fixture 文件树，逐个 AST 解析。",
+        "跑两引擎并存（按 A 的硬性要求）：regex 抽直观动作（字面量 ~/.ssh/id_rsa、'icacls' 字符串）+ AST 抽真实调用（ed25519.Ed25519PrivateKey.generate()、subprocess.run(['icacls', ...])），diff 出『regex 漏 AST 中』的能力缺口。",
+        "对每条 finding 叠 B 的语义加权：A 的三类证据分级（硬/软/模糊）保留，再加一层『对设备密钥安全是不是 critical』——critical 列表来自 devicekey_sink_map.json。",
+        "产出 declared_vs_actual_report.md：4 条原则 × 代码里的具体 sink + line 号，标出『声明了但代码没做』『代码做了但没在原则里』『对齐』三态。",
+        "跑 fixture_harden_windows.py 回归：故意写一段字面量私钥路径 + base64 编码私钥的代码，验证 AST 能命中前者、把后者标 ambiguous（参考 A 的『AST 看不透加密/混淆』自承）。",
+        "按 B 的「降级如实告知」原则，把『本次审计跑下来 declared vs actual 的偏差数』原样告诉用户，不美化。"
+      ]
+    }
+  ]
+}

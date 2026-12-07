@@ -1,0 +1,974 @@
+{
+  "when": "2026-10-11 01:42",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "multi-search-engine",
+  "b": "evidence-collector",
+  "goal": "把多引擎搜索的覆盖与去重纪律，用到证据采集上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "accepted",
+      "elapsed": 197.333,
+      "segments": {
+        "mode": "split_segments",
+        "segment_retries": 3,
+        "measure_all": true,
+        "blocks": [
+          {
+            "tag": "profiles:A",
+            "attempts": 4,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "profiles:B",
+            "attempts": 3,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 1,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "direction_reviews:all",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false
+          },
+          {
+            "tag": "candidates:A",
+            "attempts": 3,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "candidates:B",
+            "attempts": 3,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "candidates:C",
+            "attempts": 3,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 0,
+            "reanchor_unfixed": 0
+          }
+        ],
+        "calls": 17,
+        "retries": 8
+      },
+      "reanchor": {
+        "applied": true,
+        "fixed": 0,
+        "relocation_marks_removed": 0,
+        "rejected": []
+      },
+      "spark": {
+        "version": "spark-read-v2",
+        "classes": {
+          "beats_A": "比 A 好",
+          "beats_B": "比 B 好",
+          "independent_usable": "与 A、B 无关但可用",
+          "beats_both": "比 A 和 B 都好",
+          "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+        },
+        "claimed_classes": [
+          "beats_A",
+          "beats_both",
+          "needs_ai_fill"
+        ],
+        "claimed_class_labels": [
+          "比 A 好",
+          "比 A 和 B 都好",
+          "不可用，有缺失，需要 AI 补足"
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "title": "可追溯的多引擎检索报告生成器",
+            "disposition": "hypothesis",
+            "claimed_class": "beats_A",
+            "claimed_class_label": "比 A 好",
+            "claimed_basis": "A 提供了多引擎覆盖与去重的搜索执行能力（SKILL.md lines 53–57 列出多源聚合去重、语义搜索、定时监控、结构化导出、知识图谱能力声明），其结构指纹中具备 ordered_verified 与 deliverable_making 形状；任务目标是评估在保留这些执行能力的同时，能否把 B 的证据采集纪律（每条事实保留来源文件名与段落/行号，无法确认则标记待核实，SKILL.md lines 17–19）注入到搜索结果的处理环节，使每一份检索回来的事实都具备可追溯的位置与核验状态。期望效果是输出一个对每条结果同时给出 claim/source/location/verification 的结构化清单，而不是 A 默认的搜索排名聚合。outcome 落在 A 主导的执行域内，并借用 B 的来源约束方法。",
+            "gaps_to_fill": [],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 5,
+              "marker_count": 5,
+              "min_denominator": 8,
+              "novelty_raw": 1.0,
+              "note": "标识符只有 5 个（门槛 8）——新颖比率不可测，但确有 5 个新标识符、0 个来自母包（绝对计数不受分母影响）"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.077,
+              "a": {
+                "checkable": 8,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 13,
+                "hits": 2,
+                "ratio": 0.154,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "boundaries"
+                ],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "constraints",
+                  "evidence_refs"
+                ],
+                "shared_axes": [
+                  "evidence_refs"
+                ],
+                "unattested_evidence": 2
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          },
+          {
+            "orientation": "B",
+            "title": "带逐条来源指针的多源证据报告生成器",
+            "disposition": "hypothesis",
+            "claimed_class": "beats_both",
+            "claimed_class_label": "比 A 和 B 都好",
+            "claimed_basis": "A 的多源去重形状被借用到证据采集阶段，使同一事实获得多个独立来源指针；B 的逐条来源+复核治理直接落到 JSON 记录与人工复核日志；两者在『校验』与『依据』两条共有结构轴上耦合，产物同时具备跨源广度与逐条可追溯性，理论上同时优于 A（无来源指针）与 B（覆盖窄）。",
+            "gaps_to_fill": [],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 5,
+              "marker_count": 5,
+              "min_denominator": 8,
+              "novelty_raw": 1.0,
+              "note": "标识符只有 5 个（门槛 8）——新颖比率不可测，但确有 5 个新标识符、0 个来自母包（绝对计数不受分母影响）"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.151,
+              "a": {
+                "checkable": 19,
+                "hits": 1,
+                "ratio": 0.053,
+                "note": ""
+              },
+              "b": {
+                "checkable": 12,
+                "hits": 3,
+                "ratio": 0.25,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "boundaries"
+                ],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              }
+            },
+            "risks": [],
+            "risk_count": 0
+          },
+          {
+            "orientation": "C",
+            "title": "可追溯的多源公开证据整理工作流",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "产物落在 A（多引擎覆盖/B 词义不属于 B 范围）与 B（本地逐条来源纪律/网络访问受限）之间的中间地带：既不是单纯的多引擎搜索结果集，也不是只面向本地资料的证据文件，而是带 B 治理形状的「可追溯多源证据整理」框架。",
+            "gaps_to_fill": [
+              "缺少可执行的多引擎检索实现：A 只声明 16 引擎能力，没有附带可运行的检索代码或凭证处理流程，需要在 Agent 宿主体内补齐一份真正的检索脚本或调用契约。",
+              "缺少数值化的字段完整度与复核比例指标定义：现有文本只描述四字段与人工复核，没有给出可机读的复核记录格式（例如 reviewer、timestamp、verdict）。",
+              "缺少把 brief.md 子问题映射到检索 query 的拆解范例：当前只有一份 33 行的 SKILL.md，无法得知典型拆解粒度与粒度过粗/过细的判定准则。"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 5,
+              "marker_count": 5,
+              "min_denominator": 8,
+              "novelty_raw": 1.0,
+              "note": "标识符只有 5 个（门槛 8）——新颖比率不可测，但确有 5 个新标识符、0 个来自母包（绝对计数不受分母影响）"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.045,
+              "a": {
+                "checkable": 8,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 11,
+                "hits": 1,
+                "ratio": 0.091,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "steps"
+                ],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 3
+              }
+            },
+            "risks": [
+              {
+                "code": "way_of_working_evidence_unattested_b",
+                "detail": "声明「借了 B 的做法」，但给出的 3 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+              }
+            ],
+            "risk_count": 1
+          }
+        ],
+        "needs_ai_fill": [
+          "可追溯的多源公开证据整理工作流"
+        ],
+        "candidates_with_risks": 1,
+        "capability_linkage": {
+          "checked": true,
+          "shared_axes": [
+            "checks",
+            "evidence_refs"
+          ],
+          "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+        "verified": false,
+        "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+      },
+      "result": {
+        "profiles": [
+          {
+            "parent": "A",
+            "coverage": "partial",
+            "dependencies": [
+              "依赖LLM API（Agent内置LLM提供，必需）",
+              "运行环境：支持SKILL.md的任意AI Agent（Claude Code / Cursor / Codex / Gemini CLI等），操作系统Windows/macOS/Linux",
+              "工具依赖：read、exec、glob、grep（声明于tools字段，文件未给出实现，仅观察到声明）"
+            ],
+            "missing": [
+              "context_gaps.A：本地未提供context_gaps条目",
+              "known_gaps.A：本地未提供known_gaps条目",
+              "observed capabilities 引用的若干检查/约束条目（如 L183、L208、L209、L276）对应的修复细节正文仅出现在已选 SKILL.md 段内，本地未拆分独立修复脚本",
+              "A 的16引擎底层实现、聚合去重算法、语义摘要模块均未提供源码或脚本文件——本档案仅能依据 SKILL.md 自描述"
+            ],
+            "capabilities": [
+              {
+                "basis": "declared",
+                "claim": "提供多搜索引擎调用入口，声明集成 16 个引擎（7 国内+9 全球）",
+                "evidence": [
+                  {
+                    "end_line": 6,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 6,
+                    "quote": "Multi search engine integration with 16 engines (7 CN + 9 Global)。核心能力: -",
+                    "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                  }
+                ]
+              },
+              {
+                "basis": "declared",
+                "claim": "在免费版/付费版对比表中声明多源数据聚合与去重、语义搜索与智能摘要、定时监控与变化推送、研究结论结构化导出、知识图谱构建与关系推理等进阶能力属于付费版",
+                "evidence": [
+                  {
+                    "end_line": 57,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 50,
+                    "quote": "| 多源数据聚合与去重 | 不支持 | 支持 |\n| 语义搜索与智能摘要 | 不支持 | 支持 |\n| 定时监控与变化推送 | 不支持 | 支持 |\n| 研究结论结构化导出 | 不支持 | 支持 |\n| 知识图谱构建与关系推理 | 不支持 | 支持 |",
+                    "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "通过 web_fetch 等调用模式给出站定查询语法（如 site:、filetype:、tbs=qdr:w、!gh bangs、Wolfram 计算）",
+                "evidence": [
+                  {
+                    "end_line": 175,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 154,
+                    "quote": "// Basic search\nweb_fetch({\"url\": \"https://www.google.com/search?q=python+tutorial\"})\n// ...\n// Site-specific\ngoogle.com/search?q=site:github.com+react\"})\n// ...\n// File type\ngoogle.com/search?q=machine+learning+filetype:pdf\"})\n// ...\n// Time filter (past week)\ngoogle.com/search?q=ai+news&tbs=qdr:w\"})",
+                    "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "声明并展示 ordered_verified 操作步骤：确认运行环境→选择使用方式→检查输出→参考错误处理",
+                "evidence": [
+                  {
+                    "end_line": 82,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 78,
+                    "quote": "1. 确认运行环境满足依赖说明中的要求\n2. 根据适用场景选择合适的使用方式\n3. 执行操作并检查输出结果\n4. 如遇错误，参考错误处理章节",
+                    "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "提供 overall_grade / total_score / details[].item+status+score+comment / improvements[].priority+suggestion+expected_gain 的 JSON 输出模板作为 deliverable_making 形状",
+                "evidence": [
+                  {
+                    "end_line": 128,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 90,
+                    "quote": "## 输出规范\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"overall_grade\": \"A\",\n    \"total_score\": 92,\n    \"max_score\": 100,\n    \"summary\": \"处理完成\",\n    \"details\": [\n      {\n        \"item\": \"代码风格\",\n        \"status\": \"pass\",\n        \"score\": 95,\n        \"comment\": \"符合规范\"\n      },\n      {\n        \"item\": \"安全合规\",\n        \"status\": \"warn\",\n        \"score\": 80,\n        \"comment\": \"符合规范\"\n      }\n    ],\n    \"improvements\": [\n      {\n        \"priority\": \"high\",\n        \"suggestion\": \"建议优化\",\n        \"expected_gain\": \"+5分\"\n      },\n      {\n        \"priority\": \"medium\",\n        \"suggestion\": \"建议优化\",\n        \"expected_gain\": \"+3分\"\n      }\n    ]\n  },\n  \"error\": null\n}\n```",
+                    "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                  }
+                ]
+              },
+              {
+                "basis": "declared",
+                "claim": "以表格列出异常恢复条目（401/429/504/文件不存在/权限不足/命令执行失败/进程超时/网络连接失败）作为 checks 形状",
+                "evidence": [
+                  {
+                    "end_line": 279,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 269,
+                    "quote": "| 错误类型 | 原因分析 | 解决方案 |\n|---------|---------|---------|\n| API认证失败(401) | API密钥错误或过期 | 检查密钥配置,重新生成token |\n| 接口限流(429) | 请求频率超出限制 | 降低调用频率,启用重试退避策略 |\n| 响应超时(504) | 网络延迟或服务端负载过高 | 增加超时阈值,检查网络连接 |",
+                    "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                  }
+                ]
+              },
+              {
+                "basis": "declared",
+                "claim": "将自身划入适用边界：安全审计/漏洞扫描/加密保护、独立开发者与一人公司效率提升、自动化工作流与智能决策辅助；并声明不适用于需要实时索引和全文检索的私有数据搜索",
+                "evidence": [
+                  {
+                    "end_line": 76,
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 18,
+                    "quote": "  适用场景:\n\n  - 安全审计、漏洞扫描、加密保护\n\n  - 独立开发者与一人公司效率提升\n\n  - 自动化工作流与智能决策辅助\ntags:\n  - Security\n  - Integrations\n  - 搜索\n  - 检索\n  - 工具\n  - search\n  - web_fetch\n  - url\n  - https\ntools:\n  - read\n  - exec\n  - glob\n  - grep\nhomepage: \"\"\ncategory: \"Knowledge\"\nhomepage: \"\"\npricing_tier: \"L2-标准级\"\n---\n> **核心功能**: 本技能提供化工作流与智能决策辅助等能力。\n\n# Multi Search Engine\n\n## 付费版进阶功能\n| 能力 | 免费版 | 付费版 |\n|---|---|---|\n| 基础功能 | 支持 | 支持 |\n| 多源数据聚合与去重 | 不支持 | 支持 |\n| 语义搜索与智能摘要 | 不支持 | 支持 |\n| 定时监控与变化推送 | 不支持 | 支持 |\n| 研究结论结构化导出 | 不支持 | 支持 |\n| 知识图谱构建与关系推理 | 不支持 | 支持 |\n\n## 能力概览\n- Multi search engine integration with 16 engines (7 CN + 9 Global)\n\n## 快速部署\n1. 确认运行环境满足依赖说明中的要求\n2. 在AI Agent对话中调用本技能,提供必要的输入参数\n3. 检查输出结果,根据需要进行后续处理\n\n> 详细的输入输出格式请参考下方章节说明。\n\n## 场景示例\n| 场景 | 输入 | 输出 |\n|:-----|:-----|:-----|\n| 多引擎搜索 | 搜索关键词和目标引擎 | 聚合搜索结果和排名 |\n| 中文搜索 | 中文查询词 | 国内搜索引擎结果汇总 |\n| 全球搜索 | 英文查询词 | 国际搜索引擎结果汇总 |\n\n**不适用于**：需要实时索引和全文检索的私有数据搜索",
+                    "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "keep · ordered_verified 操作步骤骨架：确认运行环境→选择使用方式→检查输出→参考错误处理（A:78–82）——可被 B 的「保留来源文件名+行号」硬约束叠加",
+                "keep · 输出 JSON 模板的 deliverable_making 形状（overall_grade/details/improvements，A:90–128）——作为承载结构，便于承载证据条目字段",
+                "keep · web_fetch 调用入口与查询语法示例（site:、filetype:、tbs=qdr:w、!gh，A:154–175）——作为引擎调用层的最小事实来源",
+                "keep · 异常恢复表条目（401/429/504/权限/网络，A:269–279）——作为对 B 的人工复核步骤失败时的兜底检查",
+                "keep · 边界声明「不适用于实时索引与全文检索的私有数据搜索」（A:76）——用于新场景中显式排除"
+              ],
+              "discard": [
+                "discard · 付费版宣称的能力（多源数据聚合与去重 / 语义搜索与智能摘要 / 定时监控与变化推送 / 研究结论结构化导出 / 知识图谱构建与关系推理，A:50–57）——本地未给出实现，纳入只会造成虚标",
+                "discard · 16 引擎（7 国内 + 9 全球）的具体引擎清单与对应端点（A:6, A:194）——本档未提供清单/脚本，盲信清单会误导 B 端落地",
+                "discard · 自动化效率提升的量化宣称（如搜索时间缩短30%、结果质量提高20%，A:225）——属于营销声明，无基线",
+                "discard · API Key 通过环境变量注入的 bash 配方（A:148–151）——与 B 的「不访问网络」硬约束冲突，融合方向不能保留该路径",
+                "discard · 工具字段声明的 read/exec/glob/grep（A:36–39）——本档无对应实现文件，声明 ≠ 可用",
+                "discard · 适用场景中的安全审计/漏洞扫描/加密保护（A:19）——与 B 的本地资料整理场景无领域重合，强行引入会扩散目标"
+              ],
+              "reason": "A 的可保留部分集中在「如何在多源外部环境发起查询 + 如何规范化产出」的工作形态；其面向安全的领域宣称、未验证的付费能力、以及与 B「不访问网络」约束冲突的网络/API 配方均不应被带入证据整理类融合。主体保留 ordered_verified + reference_bound + deliverable_making 三种结构形状，B 的 governed/reference_bound 是对接面。"
+            }
+          },
+          {
+            "parent": "B",
+            "coverage": "partial",
+            "capabilities": [
+              {
+                "basis": "observed",
+                "claim": "从用户提供的本地资料（brief.md 等 Markdown/文本）中摘取与问题相关的事实，输出到 evidence.json",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 10,
+                    "end_line": 14,
+                    "quote": "## Inputs\n- brief.md\n\n## Outputs\n- evidence.json",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  },
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 22,
+                    "end_line": 23,
+                    "quote": "- 阅读 brief.md，确认任务问题、资料范围和交付用途。\n- 从指定本地资料中摘取与问题相关的事实。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "每条事实强制保留来源文件名与段落/行号，并把无法确认的内容标记为「待核实」，禁止补写为事实",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 17,
+                    "end_line": 19,
+                    "quote": "- 只使用用户明确提供的本地资料，不访问网络。\n- 每条事实必须保留来源文件名和段落或行号。\n- 无法确认的内容标记为待核实，不补写为事实。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  },
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 32,
+                    "end_line": 33,
+                    "quote": "## 验收\n输出必须是可解析的 JSON 数组，每条记录包含上述四个字段；没有来源的结论不得标记为已核实。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "输出记录必须包含 claim、source、location、verification 四个字段，并保存为可解析 JSON 数组",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 24,
+                    "end_line": 25,
+                    "quote": "- 逐条记录 claim、source、location 和 verification 字段。\n- 将记录保存到 evidence.json，并标记尚未核实的条目。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  },
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 32,
+                    "end_line": 33,
+                    "quote": "输出必须是可解析的 JSON 数组，每条记录包含上述四个字段；没有来源的结论不得标记为已核实。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "流程以「人工复核来源位置是否能支持对应事实」作为最后一步验收门槛",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 26,
+                    "end_line": 26,
+                    "quote": "- 人工复核来源位置是否能支持对应事实。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              },
+              {
+                "basis": "observed",
+                "claim": "依赖与运行边界：不联网、只使用本地 Markdown/文本，依赖外部人工或 Agent 宿主进行文件读写",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 17,
+                    "end_line": 17,
+                    "quote": "- 只使用用户明确提供的本地资料，不访问网络。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  },
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 28,
+                    "end_line": 30,
+                    "quote": "## Dependencies\n- 用户提供的本地 Markdown 或文本资料。\n- 能够按上述流程读写文件的人工操作者或 Agent 宿主。",
+                    "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "reason": "B 是一份以「本地、不可联网、逐条带 source/location 的人工复核」为骨架的证据整理 Skill。它的可借用形态（必带来源字段、待核实标记、人工复核门槛）在融合里是有价值的；但它的输入范式（仅本地 brief.md）和「不访问网络」刚性约束与 A 的多引擎在线搜索几乎正交，强行并入会让网络搜索侧丧失存在意义，因此只借方法、不借素材范围。",
+              "keep": [
+                "保留「每条事实必带来源文件名和段落/行号」的引用格式约束，作为新流程的取证骨架",
+                "保留「无法确认即标记待核实，不补写为事实」的诚实记录规则",
+                "保留「claim/source/location/verification 四字段 JSON 数组」的可解析交付形态",
+                "保留「人工复核来源位置是否能支持对应事实」作为最后一道验收门槛",
+                "保留「只基于用户提供资料、不擅自扩展来源集合」的边界原则"
+              ],
+              "discard": [
+                "丢弃「输入仅限 brief.md」的单一文件假设：融合任务里来源集合由 A 决定，不应被钉死成单一 brief",
+                "丢弃「禁止访问网络」的硬约束：A 的搜索结果本身就是网络取证来源，必须解除",
+                "丢弃「依赖人工操作者逐步复核」的纯人工假设：可作为可选项，但不能成为融合流程的唯一把关",
+                "丢弃「以 brief.md 为任务问题源」的语义前提：融合后任务问题应由用户或 A 检索词提供",
+                "丢弃 brief.md 文本格式的输出文件名硬编码（evidence.json 仍可保留，但不应作为唯一产出名）"
+              ]
+            },
+            "dependencies": [],
+            "missing": [
+              "未提供 evidence.json 的字段类型详细规范（如 verification 取值集合、location 行号格式）",
+              "未提供 brief.md 的样例内容、字段约定与长度假设",
+              "未提供对「待核实」条目后续如何被消费（回到检索还是直接丢弃）的下游流程",
+              "context_gaps 为空，但 packages 只读入 SKILL.md 全文，未观察到任何参考实现或模板文件，无法验证实际输出样例"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "direction_id": "independent",
+            "disposition": "hypothesis",
+            "expected_outcome": {
+              "basis": "A 提供了多引擎覆盖与去重的搜索执行能力（SKILL.md lines 53–57 列出多源聚合去重、语义搜索、定时监控、结构化导出、知识图谱能力声明），其结构指纹中具备 ordered_verified 与 deliverable_making 形状；任务目标是评估在保留这些执行能力的同时，能否把 B 的证据采集纪律（每条事实保留来源文件名与段落/行号，无法确认则标记待核实，SKILL.md lines 17–19）注入到搜索结果的处理环节，使每一份检索回来的事实都具备可追溯的位置与核验状态。期望效果是输出一个对每条结果同时给出 claim/source/location/verification 的结构化清单，而不是 A 默认的搜索排名聚合。outcome 落在 A 主导的执行域内，并借用 B 的来源约束方法。",
+              "outcome_class": "beats_A"
+            },
+            "gaps_to_fill": [],
+            "title": "可追溯的多引擎检索报告生成器",
+            "problem": "A 默认的输出（SKILL.md lines 91–128 的 JSON 模板）是按 overall_grade/total_score 与 details 聚合的评分型结构，对每个搜索结果是否真的由指定来源支持、是否能人工复核到具体位置，缺乏可追溯的字段。任务希望保留 A 的多引擎覆盖（16 引擎，lines 60、226）能力，同时让每一条聚合结果像 B 那样具备来源定位与核验字段。",
+            "contribution_a": {
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 87,
+                  "end_line": 88,
+                  "quote": "| query | string | 是 | 搜索关键词 |\n| engines | string | 否 | 搜索引擎列表, 如: google,bing,baidu, 默认: 全部16引擎 |",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 53,
+                  "end_line": 53,
+                  "quote": "| 多源数据聚合与去重 | 不支持 | 支持 |",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 199,
+                  "end_line": 200,
+                  "quote": "### Q4: Multi Search Engine如何处理重复的搜索结果？\nA: Multi Search Engine会自动聚合和去重搜索结果，确保每个结果只显示一次。",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                }
+              ],
+              "kind": "capability",
+              "mechanism": "借用 A 的多搜索引擎调度与结果聚合能力——通过 query、engines 参数（SKILL.md lines 87–88）调用 16 个引擎，再用 A 自有的去重与聚合步骤（SKILL.md lines 53、199–200）把跨引擎重复条目压成单一记录，作为后续可追溯化处理的输入。"
+            },
+            "contribution_b": {
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 18,
+                  "end_line": 18,
+                  "quote": "- 每条事实必须保留来源文件名和段落或行号。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 19,
+                  "end_line": 19,
+                  "quote": "- 无法确认的内容标记为待核实，不补写为事实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 24,
+                  "end_line": 24,
+                  "quote": "- 逐条记录 claim、source、location 和 verification 字段。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                }
+              ],
+              "kind": "way_of_working",
+              "mechanism": "借用 B 的来源约束方法——对每条聚合后的事实，要求附 source（文件名/域名）、location（段落或行号）、verification（待核实/已核实）四个字段；不确定的内容一律标记为待核实，不补写为已确认事实（SKILL.md lines 18–19、33）。这是 B 的工作形状，不是 B 的本地资料采集主题。"
+            },
+            "new_mechanism": "在 A 的多引擎聚合管道末端接入一个「来源定位与核验」层：每个聚合条目进入时，检查是否带有 URL、行号或标题锚点；对只有 URL 的条目，自动抓取标题与首段位置作为 location 候选并标 verification=pending；对同时含文件路径与行号的条目直接进入 verification=verified。",
+            "workflow": [
+              "接收 query 与可选 engines 列表，按 A 的快速部署步骤（SKILL.md lines 63–65）初始化环境。",
+              "调用 A 的多引擎检索能力，逐引擎收集原始返回。",
+              "执行 A 的去重聚合（SKILL.md lines 53、199–200），输出去重后的中间列表。",
+              "对每条中间结果，应用 B 的四字段模板（claim/source/location/verification，SKILL.md lines 23–25）填充位置与核验状态。",
+              "将无法定位来源或位置缺失的条目统一标记 verification=pending（SKILL.md line 19）。",
+              "按 JSON 数组形式输出（SKILL.md line 33 的可解析 JSON 约束）。",
+              "人工复核来源位置是否支撑事实（SKILL.md line 26），未通过复核的条目保留 pending 标记。"
+            ],
+            "artifacts": [
+              {
+                "path": "traceable_search_report.json",
+                "purpose": "最终的搜索结果文件，结构为 B 风格的 JSON 数组，每条记录含 claim/source/location/verification 四字段，融合 A 的多引擎覆盖结果。"
+              },
+              {
+                "path": "source_location_template.md",
+                "purpose": "描述每条事实如何填写 source 与 location 的填写指引模板，引用 B 的字段定义（SKILL.md lines 23–25）。"
+              },
+              {
+                "path": "verification_checklist.md",
+                "purpose": "人工复核使用的清单，对应 B 的「人工复核来源位置是否能支持对应事实」(SKILL.md line 26)。"
+              }
+            ],
+            "blockers": [],
+            "rationale": "rule_directions 中两条建议（B 朝向 feedback-loop 与 C 朝向 grounded-artifacts）都不属于 A 朝向；本地 collision.candidates 为空（collision.unanchored=空），说明没有可锚定的 A 朝向落点，因此按规则采用 direction_id=independent 并从证据出发自由构建。A 的结构指纹（ordered_verified、deliverable_making、reference_bound）支持把 B 的约束方法嵌入到产出末端而不破坏 A 的执行路径。outcome 落在 A 的搜索域内，不是跨域碰撞，因此不算 independent_usable；评分依据是结构对齐而非真实运行结果，A_only 与 fusion 的对照见 evaluation。",
+            "ablation_checks": [
+              {
+                "expected_loss": "失去 16 引擎覆盖与去重聚合（SKILL.md lines 60、199–200），每条事实只能由单一引擎或人工给出，覆盖度下降且重复项无法压缩。",
+                "removed_parent": "A",
+                "task": "在去掉 A 的情况下，由 B 单独对同一组 query 整理来源化结果：输出仍可包含四字段，但来源集合受限、跨引擎去重不再发生。"
+              },
+              {
+                "expected_loss": "失去来源定位与 verification 状态（SKILL.md lines 18–19、33），输出回到 A 默认的评分型 JSON（SKILL.md lines 91–128），无法回答「这条事实出自哪里、是否人工复核过」。",
+                "removed_parent": "B",
+                "task": "在去掉 B 的方法约束下，让 A 自行完成检索：保留多引擎聚合，但每条结果不再带 source/location/verification 字段。"
+              }
+            ],
+            "evaluation": [
+              {
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "对同一组 query：(1) 至少出现 N 个不同引擎域名；(2) 每条记录同时具备 source、location、verification 三字段；(3) 无 verification=verified 的条目其 location 为空指针式；(4) 跨引擎重复条目被压成单条并保留所有来源 URL 列表。",
+                "task": "运行「可追溯的多引擎检索」管线，评估输出是否同时满足覆盖度与可追溯度两个维度的硬指标。"
+              }
+            ]
+          },
+          {
+            "ablation_checks": [
+              {
+                "expected_loss": "任务失去「多引擎覆盖与去重」的来源多样化机制：A 的 web_fetch/16 引擎抓取链路若被剥离，B 侧只剩 brief.md + 本地资料一条来源线，证据池从『跨引擎交叉验证』退化为『单源复述』，无法支撑『多源佐证』这条目标要求。",
+                "removed_parent": "A",
+                "task": "针对用户给定的研究问题，从多源证据生成可追溯、带校验环节的结构化报告。"
+              },
+              {
+                "expected_loss": "任务失去「逐条引用 + 人工复核 + 待核实标记」的治理结构：B 的 evidence.json 校验逻辑被剥离后，结果不再保留每条事实的来源文件名与段落/行号，『每条事实必须保留来源文件名和段落或行号』这条硬约束无法满足，『verification 字段』与『待核实』标记一并消失，输出变成无据可查的总结。",
+                "removed_parent": "B",
+                "task": "针对用户给定的研究问题，从多源证据生成可追溯、带校验环节的结构化报告。"
+              }
+            ],
+            "artifacts": [
+              {
+                "path": "report_skeleton.md",
+                "purpose": "最终报告骨架模板：每条结论后面必须跟一个『证据指针』段（指向 evidence.json 中的 claim_id 与 source/location），便于人工复核。"
+              },
+              {
+                "path": "evidence.json",
+                "purpose": "由 B 的 evidence-collector 流程生成的逐条事实清单，每条记录 claim、source、location、verification 四字段；verification 不通过的条目保留为待核实状态。"
+              },
+              {
+                "path": "engine_coverage.json",
+                "purpose": "记录本次检索覆盖了哪些引擎（google/bing/baidu/duckduckgo 等）、各引擎返回条数与去重后净增条数，对应 A 的『多源数据聚合与去重』。"
+              },
+              {
+                "path": "verification_log.md",
+                "purpose": "人工复核与自动校验的合并日志：每条结论后标注『已核实 / 待核实 / 冲突』，与 B 的『人工复核来源位置是否能支持对应事实』流程对齐。"
+              },
+              {
+                "path": "conflict_report.md",
+                "purpose": "跨引擎结果冲突清单：当同一事实由不同引擎得出不同表述或不同来源时，记录冲突点、来源差异、初步裁决与需人工确认项。"
+              },
+              {
+                "path": "search_queries.txt",
+                "purpose": "A 侧检索词与引擎选择记录，作为可重放审计材料，对应 A 的『快速部署』与场景示例章节。"
+              },
+              {
+                "path": "report.md",
+                "purpose": "最终交付报告正文：把 evidence.json 中已核实条目编织进叙事，未核实条目以独立『待核实』段落呈现，避免与已核实结论混淆。"
+              }
+            ],
+            "blockers": [],
+            "contribution_a": {
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 53,
+                  "end_line": 57,
+                  "quote": "| 多源数据聚合与去重 | 不支持 | 支持 |\n| 语义搜索与智能摘要 | 不支持 | 支持 |\n| 定时监控与变化推送 | 不支持 | 支持 |\n| 研究结论结构化导出 | 不支持 | 支持 |\n| 知识图谱构建与关系推理 | 不支持 | 支持 |",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 70,
+                  "end_line": 76,
+                  "quote": "| 场景 | 输入 | 输出 |\n|:-----|:-----|:-----|\n| 多引擎搜索 | 搜索关键词和目标引擎 | 聚合搜索结果和排名 |\n| 中文搜索 | 中文查询词 | 国内搜索引擎结果汇总 |\n| 全球搜索 | 英文查询词 | 国际搜索引擎结果汇总 |\n\n**不适用于**：需要实时索引和全文检索的私有数据搜索",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 199,
+                  "end_line": 200,
+                  "quote": "### Q4: Multi Search Engine如何处理重复的搜索结果？\nA: Multi Search Engine会自动聚合和去重搜索结果，确保每个结果只显示一次。",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                }
+              ],
+              "kind": "way_of_working",
+              "mechanism": "借用 A 的『分引擎逐源抓取 + 跨源去重』工作流形状，而非把它当作搜索引擎能力本身。具体做法是：把 A 的 16 引擎调用拆成多源证据采集步骤——对同一事实问题分别在多个引擎触发查询，让不同引擎返回的 URL/摘要构成 evidence.json 中同一 claim 的多个独立 source 条目，并由 A 自身已声明的『多源数据聚合与去重』能力把同源重复剔除，保留跨引擎差异作为冲突证据。"
+            },
+            "contribution_b": {
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 17,
+                  "end_line": 26,
+                  "quote": "- 只使用用户明确提供的本地资料，不访问网络。\n- 每条事实必须保留来源文件名和段落或行号。\n- 无法确认的内容标记为待核实，不补写为事实。\n\n## Steps\n- 阅读 brief.md，确认任务问题、资料范围和交付用途。\n- 从指定本地资料中摘取与问题相关的事实。\n- 逐条记录 claim、source、location 和 verification 字段。\n- 将记录保存到 evidence.json，并标记尚未核实的条目。\n- 人工复核来源位置是否能支持对应事实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 33,
+                  "quote": "## 验收\n输出必须是可解析的 JSON 数组，每条记录包含上述四个字段；没有来源的结论不得标记为已核实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                }
+              ],
+              "kind": "capability",
+              "mechanism": "直接承接 B 的本地证据整理能力：每条事实写成 JSON 记录（claim / source / location / verification），保留来源文件名与段落或行号，并把无法确认的条目标记为待核实而非补写为事实；最后由人工复核来源位置是否能支持对应事实，作为可追溯性的硬约束。"
+            },
+            "direction_id": "dir-6e32c7ee684751ec",
+            "disposition": "hypothesis",
+            "evaluation": [
+              {
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "对同一研究问题：fusion 输出中至少 80% 的『已核实』结论在 evidence.json 中能找到对应的 source+location 指针；多引擎覆盖率 ≥ 3 个不同引擎；跨引擎冲突被显式记录到 conflict_report.md，而非静默去重；待核实条目单独成段、不与已核实结论混合。",
+                "task": "给定一个研究问题，生成带证据指针的结构化报告：每个结论都标注来源文件名/段落或行号，并标记已核实 / 待核实。"
+              },
+              {
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "A_only（仅靠搜索引擎聚合）能给出丰富内容但每条事实没有稳定的本地来源指针；B_only（仅靠本地 brief）能保证每条事实有来源但覆盖窄、缺跨源校验；concatenation（先 A 后 B）会出现来源信息在二次加工中丢失；fusion 在 A_only 上补齐来源指针、在 B_only 上补齐覆盖广度，相对纯模型回答多出可追溯的结构层。",
+                "task": "在四个候选方案上分别跑同一研究问题，对比输出的可追溯性、覆盖广度与冲突可见性。"
+              }
+            ],
+            "expected_outcome": {
+              "basis": "A 的多源去重形状被借用到证据采集阶段，使同一事实获得多个独立来源指针；B 的逐条来源+复核治理直接落到 JSON 记录与人工复核日志；两者在『校验』与『依据』两条共有结构轴上耦合，产物同时具备跨源广度与逐条可追溯性，理论上同时优于 A（无来源指针）与 B（覆盖窄）。",
+              "outcome_class": "beats_both"
+            },
+            "gaps_to_fill": [],
+            "new_mechanism": "把 A 的『多引擎并行抓取 + 去重』工作流当作『多源证据采集器』来用，而不是当作『答案生成器』：每条结论在落盘前先经过 (1) 多引擎并行搜索、(2) 按 URL/域名去重、(3) 与 brief.md 中的本地资料交叉、(4) 写入 evidence.json 并保留 verification 字段、(5) 冲突单独归档。来源指针的硬约束来自 B，覆盖广度的来源多样化机制借自 A，二者在『校验』与『依据』这两条共有结构轴上对齐——同一事实既要来自多个引擎，又要落到具体的文件名+段落号。",
+            "orientation": "B",
+            "problem": "用户给出一个研究问题，希望得到一份既能跨多个来源交叉验证、又能逐条追溯到原始出处的结构化报告，而不是一份来源不可考的聚合摘要。",
+            "rationale": "方向 B『把评价结果用于下一步修订』贴合本场景：B 本身就是一个生成 + 评价闭环（生成 evidence.json → 人工复核 → 标记 verification），把 A 的『多源聚合』作为 B 的输入扩充，等价于给 B 的评价环节喂入更丰富的证据池；A 不贡献搜索能力本体（那是模型/工具的事），只贡献『多源并行 + 去重』的采集工作流形状，方向明确落在 B 的治理框架内。本方向采用 rule_directions.suggestions 中 dir-6e32c7ee684751ec 的 orientation=B 建议并整体采纳：建议要求『必须定义评价项到调整动作的映射』，本候选把 verification 字段的 pass/warn/fail 显式映射到下一步动作（pass→入正文、warn→入待核实段、fail→退回检索）。",
+            "title": "带逐条来源指针的多源证据报告生成器",
+            "workflow": [
+              "确认运行环境与可用的搜索引擎与本地资料范围（brief.md + 其它用户提供的资料）。",
+              "把研究问题拆成 2–5 个可独立检索的子问题，并为每个子问题选定 ≥3 个目标引擎。",
+              "按子问题在多引擎并行触发检索，记录返回的 URL、标题与摘要——这一步借用 A 的『分引擎逐源抓取』工作流形状。",
+              "按 URL/域名/标题做去重，仅保留跨引擎差异作为冲突证据，统计净增条数写入 engine_coverage.json。",
+              "对照 brief.md 中的本地资料，把跨引擎检索到的事实与本地资料交叉，写入 evidence.json 的每条记录：claim、source（URL 或文件名）、location（段落或行号）、verification（pass / warn / fail）。",
+              "verification=warn 或 fail 的条目单独进入 verification_log.md 的『待核实』清单；冲突条目进入 conflict_report.md 并要求人工裁决。",
+              "把 evidence.json 中 verification=pass 的条目编织进 report.md 主体，warn/fail 条目放入独立的『待核实』段落，避免与已核实结论混合。",
+              "人工复核：对每个 verification=pass 的条目，确认 source+location 真正能支撑 claim；不通过的降级为 warn。",
+              "输出最终交付：report.md（正文+待核实段）、evidence.json、verification_log.md、conflict_report.md、engine_coverage.json、search_queries.txt。"
+            ]
+          },
+          {
+            "ablation_checks": [
+              {
+                "expected_loss": "失去多搜索引擎覆盖与 URL 聚合输入面：少了把同一事实从多源走查的途径，证据文件只围绕单源本地资料，无法交叉确认；多关键词/多语种检索分解策略也消失。",
+                "removed_parent": "A",
+                "task": "用 A 覆盖 + B 约束的双重工作流，从 brief.md 与多引擎结果中产出带源指针的 evidence.json，并在不访问远端私库的前提下保留公开检索层。"
+              },
+              {
+                "expected_loss": "失去“来源/段落/核实状态”必填字段纪律与人工复核环节：没有 verification 维度，条目可能默认成已核实；JSON 解析约束失效；模糊事实不再被强制标成待核实。",
+                "removed_parent": "B",
+                "task": "用 A 覆盖 + B 约束的双重工作流，从 brief.md 与多引擎结果中产出带源指针的 evidence.json，并在不访问远端私库的前提下保留公开检索层。"
+              }
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_checklist.md",
+                "purpose": "为每条事实给出四字段填写规范（claim/source/location/verification）的简明条目，作为人工复核用的对照表。"
+              },
+              {
+                "path": "evidence_review_template.json",
+                "purpose": "把 brief.md 解析出的子问题清单与来自多引擎检索的引用条目一一对应，留待人工复核逐条勾选 verified/pending。"
+              }
+            ],
+            "blockers": [
+              "多引擎检索结果只有在 Agent 宿主实际能联网调用 16 个引擎时才可获得；当前仅看到 SKILL.md 的描述性文本，没有任何可执行的检索脚本或凭证路径，本地无法独立重现 A 的能力。",
+              "未提供 brief.md 的真实样本，证据字段演示与对齐样例只能示意；缺少样例就缺少可被校验的 evidence.json 真值。"
+            ],
+            "contribution_a": {
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 63,
+                  "end_line": 65,
+                  "quote": "1. 确认运行环境满足依赖说明中的要求\n2. 在AI Agent对话中调用本技能,提供必要的输入参数\n3. 检查输出结果,根据需要进行后续处理",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 72,
+                  "end_line": 73,
+                  "quote": "| 多引擎搜索 | 搜索关键词和目标引擎 | 聚合搜索结果和排名 |",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 199,
+                  "end_line": 200,
+                  "quote": "### Q4: Multi Search Engine如何处理重复的搜索结果？\nA: Multi Search Engine会自动聚合和去重搜索结果，确保每个结果只显示一次。",
+                  "sha256": "fa37340b520c86684f919165dddabb3d43873a653c67aed49eaa2d7b40456a02"
+                }
+              ],
+              "kind": "way_of_working",
+              "mechanism": "借用 A 的「多引擎聚合 + 去重」工作流骨架与「按子问题拆分关键词」的检索步骤，作为面向公开网络开放域采集的方法层；不引入 A 的搜索后端，只复刻其检索调度形状（拆 query → 多源 → 聚合）。"
+            },
+            "contribution_b": {
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 17,
+                  "end_line": 19,
+                  "quote": "- 只使用用户明确提供的本地资料，不访问网络。\n- 每条事实必须保留来源文件名和段落或行号。\n- 无法确认的内容标记为待核实，不补写为事实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 24,
+                  "end_line": 26,
+                  "quote": "- 逐条记录 claim、source、location 和 verification 字段。\n- 将记录保存到 evidence.json，并标记尚未核实的条目。\n- 人工复核来源位置是否能支持对应事实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 33,
+                  "quote": "## 验收\n输出必须是可解析的 JSON 数组，每条记录包含上述四个字段；没有来源的结论不得标记为已核实。",
+                  "sha256": "c498361171eac1748f3d74c03957b67d3944c0137125713ebd76dd866793c0f3"
+                }
+              ],
+              "kind": "way_of_working",
+              "mechanism": "借用 B 的「逐条 claim/source/location/verification 四字段 + 人工复核 + 待核实标记」治理骨架，把从公开检索得到的事实按同款四字段写进 evidence.json，并把无法核对者显式标记为待核实。"
+            },
+            "direction_id": "independent",
+            "disposition": "blocked",
+            "evaluation": [
+              {
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "融合流程生成的 evidence.json 中，至少 80% 条目带 source + location，且非空；标为 verified 的条目必须 100% 出现在人工复核通过的子集内；标为 pending 的条目能给出未通过原因关键词（无法定位/原文未提/链接失效 等）。",
+                "task": "给定一段 brief.md（问题描述 + 已知参考资料列表 + 允许公开检索声明），驱动一次多引擎聚合检索，再把结果与本地资料合并为四字段 evidence.json，并对每条进行待核实/已核实标记。"
+              },
+              {
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "没有任何条目因为缺少 source/location 字段被 silent drop；聚合阶段不会因为两条来源不同但等价而把事实条目数虚增；输出文件能被解析为严格 JSON 数组。",
+                "task": "提供两组题面重叠的查询，比较融合流程与 A_only / B_only / 串联 / 纯模型在 evidence.json 体量、字段完整度、可复核条目比例上的差异。"
+              }
+            ],
+            "expected_outcome": {
+              "basis": "产物落在 A（多引擎覆盖/B 词义不属于 B 范围）与 B（本地逐条来源纪律/网络访问受限）之间的中间地带：既不是单纯的多引擎搜索结果集，也不是只面向本地资料的证据文件，而是带 B 治理形状的「可追溯多源证据整理」框架。",
+              "outcome_class": "needs_ai_fill"
+            },
+            "gaps_to_fill": [
+              "缺少可执行的多引擎检索实现：A 只声明 16 引擎能力，没有附带可运行的检索代码或凭证处理流程，需要在 Agent 宿主体内补齐一份真正的检索脚本或调用契约。",
+              "缺少数值化的字段完整度与复核比例指标定义：现有文本只描述四字段与人工复核，没有给出可机读的复核记录格式（例如 reviewer、timestamp、verdict）。",
+              "缺少把 brief.md 子问题映射到检索 query 的拆解范例：当前只有一份 33 行的 SKILL.md，无法得知典型拆解粒度与粒度过粗/过细的判定准则。"
+            ],
+            "new_mechanism": "「公开检索层 + 本地证据治理层」双层工作流：先按 B 的拆分思路把 brief.md 切成可被逐引擎对照的子问题，再按 A 的多引擎聚合步骤收集候选事实，最后用 B 的四字段 + 待核实标记写回 evidence.json，并显式区分 verified 与 pending。",
+            "orientation": "C",
+            "problem": "如何在不放松「来源可追溯、人工必须复核」纪律的前提下，把多引擎检索带来的广覆盖能力嫁接到本地资料证据整理流程上，给出一个能产出 evidence.json 的端到端工作流。",
+            "rationale": "rule_directions 只给了两条落点（dir-6e32c7ee684751ec 偏 B、dir-ff8e8c5821ff5812 偏 C），且 B 已有 hypothesis 候选；本候选作为独立 C 落点，把 A 的多引擎覆盖骨架当作「广度」层，把 B 的四字段+复核当作「约束」层，两层不互相替换而互为输入，因此以「独立新场景」定位。同时显式承认证据样本地与 A 的可执行性尚缺，必须以 needs_ai_fill 标注。",
+            "title": "可追溯的多源公开证据整理工作流",
+            "workflow": [
+              "读取 brief.md，抽取任务问题、资料范围、交付用途与允许的检索边界。",
+              "把问题切成若干子问题，每个子问题对应一条待核实事实的占位项。",
+              "按 A 的拆关键词思路为每个子问题派生公开检索 query，并标注期望命中的引擎（不在此执行实际检索，交给宿主）。",
+              "将子问题 → query → 期望来源映射成 evidence_review_template.json，供检索返回后回填。",
+              "收集到的候选事实逐条填 claim/source/location/verification 四字段；无法核对者显式标为待核实并写明原因。",
+              "人工复核所有 verified 条目，剔除无法支持的；剩余条目按 B 的可解析 JSON 数组格式落盘到 evidence.json。",
+              "对照 evidence_checklist.md 复核字段完整度与未核实条目比例，输出复核结论。"
+            ]
+          }
+        ],
+        "direction_reviews": [
+          {
+            "direction_id": "dir-6e32c7ee684751ec",
+            "decision": "adapt",
+            "reason": "B 的 evidence-collector 确实有「评价后人工复核」步骤（SKILL.md 第 26 行「人工复核来源位置是否能支持对应事实」），A 的 multi-search-engine 有结构化的评分/建议输出（第 90–127 行的 overall_grade/total_score/details/improvements JSON 规范）。把 A 的多维度评分结构作为 B 的反馈环形式是可行的，但 A 的评分字段（代码风格/安全合规等）是模板化的通用条目，与 B 的「事实-来源-核实」字段（claim/source/location/verification）维度并不天然对齐。必须显式定义「verification=pass/fail → 下一轮重抓/补来源」的映射规则，否则会把 A 的通用评分误当作领域正确性。建议 adapt 而非 adopt：保留方向但要求新增映射表，并标注 A 模板字段不能直接套用为 B 评估项。"
+          },
+          {
+            "direction_id": "dir-ff8e8c5821ff5812",
+            "decision": "adapt",
+            "reason": "B 的「每条事实保留来源文件名和段落或行号」（SKILL.md 第 18 行）和「输出可解析 JSON 数组」（第 33 行）为 grounding 提供了硬约束；A 的多引擎聚合与去重（第 50–57 行付费版功能：多源数据聚合与去重、定时监控、变化推送）可作为外部证据采集层。但 A 的 license=MIT 仅覆盖其代码本身，不覆盖其调用搜索引擎后返回的内容版权；B 的约束明确「不访问网络、只使用本地资料」（第 17 行），与 A 的网络检索能力直接冲突。Fusion 必须显式区分「本地资料走 B 原始纪律」与「在线检索走 A 通路并标注来源 URL=URL」，并声明检索结果非权威、需复核。建议 adapt 并加入「在线结果降级为待核实」的强制规则，避免把搜索引擎返回当作已核实证据。"
+          }
+        ]
+      }
+    }
+  ]
+}

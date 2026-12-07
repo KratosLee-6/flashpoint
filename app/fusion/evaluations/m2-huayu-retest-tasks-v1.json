@@ -1,0 +1,22 @@
+{
+  "id": "m2-expansion-huayu-retest-v1",
+  "frozen_on": "2026-09-26",
+  "status": "preregistered_not_run",
+  "audience": "成人电工备考者；仅模拟学习任务，非真实作业指导",
+  "content": "synthetic_learner_inputs_no_customer_data",
+  "scope": "36号文 M2-2 扩样实验（第 3 对，原域复测）。= a-error-visual-v1 全部 6 题 + 新增 4 题（同口径预登记评分点）。复测目的：验证第一轮 4/6 vs 5/6 的结果稳定性。",
+  "common_output": [
+    "区分观察到的错误与待确认错因",
+    "标注实际收到的来源路径、哈希、行号",
+    "给出与错因对应的图示结构或文本图，不虚称已看见/生成图像",
+    "先提示再自述，区分复练与首次学习"
+  ],
+  "tasks": "SEE_NOTE_BELOW",
+  "scoring": "INHERIT_FROM a-error-visual-v1（六题）+ 新四题沿用 dimensions/threshold，value_gate 同 defense-pair（≥7/10 优于单臂与拼接）",
+  "comparison_plan": {
+    "arms": ["A_only", "B_only", "mechanical_concatenation", "model_only", "fusion", "fusion_without_A", "fusion_without_B"],
+    "fusion_form": "description_level_v2",
+    "blinding": "评分者不知来源臂；随机顺序"
+  },
+  "note": "本文件是元套件：tasks 1-6 = a-error-visual-v1.json 的 tasks 原样；tasks 7-10 = 新增 A07-A10（定义见 run 脚本 m2_build_huayu_retest.py，冻结于 2026-09-26）。拆分原因：避免复制原文六题造成双源漂移——E3 冻结时由脚本合并两源为单一 suite 文件并计算哈希。"
+}

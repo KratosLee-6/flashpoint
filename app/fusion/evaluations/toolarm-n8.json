@@ -1,0 +1,91 @@
+{
+  "when": "2026-10-06",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "carrier": "tool",
+  "stem": "toolarm-n8",
+  "rounds": 8,
+  "legal_json": 8,
+  "records": [
+    {
+      "round": 1,
+      "elapsed": 126.5,
+      "finish": "tool_calls",
+      "completion_tokens": 12431,
+      "outcome": "ok",
+      "chars": 10474,
+      "legal_json": true,
+      "file": "toolarm-n8-r01.txt"
+    },
+    {
+      "round": 2,
+      "elapsed": 140.4,
+      "finish": "tool_calls",
+      "completion_tokens": 13767,
+      "outcome": "ok",
+      "chars": 8410,
+      "legal_json": true,
+      "file": "toolarm-n8-r02.txt"
+    },
+    {
+      "round": 3,
+      "elapsed": 133.4,
+      "finish": "tool_calls",
+      "completion_tokens": 14967,
+      "outcome": "ok",
+      "chars": 13685,
+      "legal_json": true,
+      "file": "toolarm-n8-r03.txt"
+    },
+    {
+      "round": 4,
+      "elapsed": 142.0,
+      "finish": "tool_calls",
+      "completion_tokens": 15197,
+      "outcome": "ok",
+      "chars": 17139,
+      "legal_json": true,
+      "file": "toolarm-n8-r04.txt"
+    },
+    {
+      "round": 5,
+      "elapsed": 258.7,
+      "finish": "tool_calls",
+      "completion_tokens": 20422,
+      "outcome": "ok",
+      "chars": 28423,
+      "legal_json": true,
+      "file": "toolarm-n8-r05.txt"
+    },
+    {
+      "round": 6,
+      "elapsed": 160.2,
+      "finish": "tool_calls",
+      "completion_tokens": 17053,
+      "outcome": "ok",
+      "chars": 15438,
+      "legal_json": true,
+      "file": "toolarm-n8-r06.txt"
+    },
+    {
+      "round": 7,
+      "elapsed": 183.1,
+      "finish": "tool_calls",
+      "completion_tokens": 20645,
+      "outcome": "ok",
+      "chars": 44007,
+      "legal_json": true,
+      "file": "toolarm-n8-r07.txt"
+    },
+    {
+      "round": 8,
+      "elapsed": 182.8,
+      "finish": "tool_calls",
+      "completion_tokens": 18973,
+      "outcome": "ok",
+      "chars": 27306,
+      "legal_json": true,
+      "file": "toolarm-n8-r08.txt"
+    }
+  ]
+}

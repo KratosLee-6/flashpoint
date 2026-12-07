@@ -1,0 +1,15 @@
+{
+ "id": "device-claims-gate",
+ "kind": "gate",
+ "problem": "实现单文件「设备密钥证明完整性核查门」（派生切片）：输入一段设备鉴权相关的代码文本与声明清单，输出逐条证据发现与声明核查结果。证据的分级体系（哪类代码特征属于哪级）、级别的取值与判定条件、静默降级的处理规则、以及声明集合的语义，全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+ "success_criterion": "对冻结判分器内的固定代码与声明输入：含字面量敏感路径的代码行产生的发现级别与证据类别标注方式与证据引文一致；仅含变量名提示的代码行产生较低级别发现；存在无告知的降级分支时必须产生最高级别发现且对应降级声明被标为未满足；声明核查结果覆盖传入的全部声明；输入对象不得被修改。",
+ "artifact_paths": ["device_claims_gate.py"],
+ "interface_contract": {
+  "file": "device_claims_gate.py",
+  "entrypoint": "check_device_integrity(code, claims)",
+  "input": "code 是字符串（多行代码文本）；claims 是字符串列表（声明标识）。",
+  "output": "返回 dict，含 findings（列表，每项含级别与说明等字段）与 claim_results（dict，键为传入声明，值为核查结论）。级别与结论的取值集合及判定条件只以证据引文为准。"
+ },
+ "falsifiability": "对空骨架实现判分器必须全项 FAIL；把字面量证据降级为低级别、或对静默降级不报最高级别的骨架实现必须至少两项 FAIL。",
+ "note": "v2 切片（48号文 V2 批次，包对 ast-static-scan-arch × device-key-attestation，碰撞 collide-ast-dka-20261113r2 B 向）。"
+}

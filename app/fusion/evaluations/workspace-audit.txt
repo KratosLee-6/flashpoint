@@ -1,0 +1,176 @@
+========================================================================================
+工作区留档审计（只报告，不删）
+目录：app/fusion/evaluations/
+========================================================================================
+
+合计 201 个文件 / 3.3 MB
+索引引用到的文件名 66 个，其中**指向不存在文件**的 0 个
+
+────────────────────────────────────────────────────────────────────────────────────────
+索引 JSON（保留） —— 68 个，1.1 MB
+────────────────────────────────────────────────────────────────────────────────────────
+  e3-five-arm.json                               87.0 KB
+  e3-five-arm-domain2.json                       73.2 KB
+  e3-five-arm-product.json                       67.5 KB
+  e3-five-arm-pair2.json                         65.2 KB
+  e3-five-arm-domain2-samedomain.json            62.1 KB
+  e2-glm47-audit.json                            43.4 KB
+  fill-live-g2.json                              41.7 KB
+  e3-five-arm-product-failures.json              41.1 KB
+  fill-live-r1.json                              40.3 KB
+  e3-five-arm-domain3.prerulefix.json            40.1 KB
+  fill-live-r2.json                              40.1 KB
+  e3-five-arm-product-bridge2.json               37.9 KB
+  e3-five-arm-product-bonly.json                 37.2 KB
+  fill-live-v6.json                              36.8 KB
+  fill-live-r0.json                              36.5 KB
+  e3-five-arm-domain3.json                       35.9 KB
+  fill-live.json                                 31.4 KB
+  collision-path.json                            14.7 KB
+  fill-live-hint.json                            14.7 KB
+  fill-live-r3.json                              14.0 KB
+  e3-five-arm-product-bridge.json                13.7 KB
+  e3-five-arm-product-open.json                  13.7 KB
+  failure-captures.json                          13.3 KB
+  e3-five-arm-product-pairing.json               13.1 KB
+  m2-huayu-retest-tasks-frozen.json              11.6 KB
+  m2-defense-pair-tasks-v1.json                   9.6 KB
+  size-curve.json                                 9.1 KB
+  countbrief-n16.json                             8.6 KB
+  baseline-n16.json                               8.1 KB
+  a-error-visual-v1.json                          7.5 KB
+  …… 还有 38 个
+
+────────────────────────────────────────────────────────────────────────────────────────
+被索引引用的模型原话（保留，这是证据） —— 66 个，1.6 MB
+────────────────────────────────────────────────────────────────────────────────────────
+  fulltext-n16-r02.full.txt                      72.7 KB  ← fulltext-n16.json
+  toolarm-n8-r07.txt                             61.2 KB  ← toolarm-n8.json
+  fulltext-n16-r05.full.txt                      49.4 KB  ← fulltext-n16.json
+  fulltext-n16-r14.full.txt                      45.9 KB  ← fulltext-n16.json
+  fulltext-n16-r16.full.txt                      45.5 KB  ← fulltext-n16.json
+  toolarm-n8-r05.txt                             43.2 KB  ← toolarm-n8.json
+  size-curve-candidates-r01.txt                  40.1 KB  ← size-curve.json
+  defect-captures-r08.txt                        40.1 KB  ← defect-captures.json
+  fulltext-n16-r10.full.txt                      39.4 KB  ← fulltext-n16.json
+  fulltext-n16-r06.full.txt                      39.1 KB  ← fulltext-n16.json
+  defect-captures-r03.txt                        36.4 KB  ← defect-captures.json
+  fulltext-n16-r11.full.txt                      36.4 KB  ← fulltext-n16.json
+  fulltext-n16-r12.full.txt                      36.1 KB  ← fulltext-n16.json
+  toolarm-n8-r08.txt                             35.6 KB  ← toolarm-n8.json
+  fulltext-n16-r15.full.txt                      35.4 KB  ← fulltext-n16.json
+  defect-captures-r05.txt                        35.2 KB  ← defect-captures.json
+  size-curve-two_candidates-r04.txt              35.1 KB  ← size-curve.json
+  fulltext-n16-r09.full.txt                      34.0 KB  ← fulltext-n16.json
+  fulltext-n16-r09.txt                           33.6 KB  ← fulltext-n16.json
+  fulltext-n16-r08.full.txt                      32.4 KB  ← fulltext-n16.json
+  fulltext-n16-r01.full.txt                      32.0 KB  ← fulltext-n16.json
+  size-curve-candidates-r04.txt                  31.5 KB  ← size-curve.json
+  size-curve-candidates-r02.txt                  31.1 KB  ← size-curve.json
+  fulltext-n16-r13.full.txt                      30.3 KB  ← fulltext-n16.json
+  fulltext-n16-r07.full.txt                      30.3 KB  ← fulltext-n16.json
+  size-curve-two_candidates-r03.txt              29.6 KB  ← size-curve.json
+  fulltext-n16-r03.full.txt                      29.5 KB  ← fulltext-n16.json
+  size-curve-candidates-r03.txt                  27.8 KB  ← size-curve.json
+  fulltext-n16-r16.txt                           27.6 KB  ← fulltext-n16.json
+  fulltext-n16-r04.full.txt                      25.7 KB  ← fulltext-n16.json
+  …… 还有 36 个
+
+────────────────────────────────────────────────────────────────────────────────────────
+探针残留（候选清理） —— 2 个，0.0 MB
+────────────────────────────────────────────────────────────────────────────────────────
+  e1-vendor-smoke.json                            1.7 KB
+  probe-key-check.json                            1.2 KB
+
+────────────────────────────────────────────────────────────────────────────────────────
+脚本：不是数据（不在清理清单里） —— 17 个，0.1 MB
+────────────────────────────────────────────────────────────────────────────────────────
+  e3_arms.py                                     15.0 KB
+  e3_novelty.py                                  13.5 KB
+  preread.py                                     12.8 KB
+  session_review.py                              11.3 KB
+  m2_run.py                                      11.3 KB
+  session_experiment.py                          10.1 KB
+  collision_path.py                               7.5 KB
+  collision_gold.py                               7.4 KB
+  layer_contrast.py                               7.2 KB
+  m2_review.py                                    6.4 KB
+  cross_domain_probe.py                           5.9 KB
+  e3_domain3.py                                   5.2 KB
+  m2_freeze.py                                    5.0 KB
+  e3_bench.py                                     4.7 KB
+  e3_domain2.py                                   3.9 KB
+  budget_check.py                                 3.8 KB
+  m2_classify.py                                  3.8 KB
+
+────────────────────────────────────────────────────────────────────────────────────────
+孤儿·源码里有字面量引用（保留） —— 23 个，0.2 MB
+────────────────────────────────────────────────────────────────────────────────────────
+  m3-fail-sample.txt                             43.3 KB
+  dangling-indexes.txt                           29.1 KB
+  workspace-audit.txt                            13.8 KB
+  seg-retry-r01-cand-A.txt                       12.5 KB
+  failure-captures.txt                           10.7 KB
+  mechanism-final.txt                             8.3 KB
+  EVIDENCE-AUDIT.txt                              7.3 KB
+  minimax-spec-audit.txt                          5.4 KB
+  why-unrepaired.txt                              5.3 KB
+  compare-arms.txt                                5.2 KB
+  e3-fusion-method.md                             4.2 KB
+  output-budget.txt                               3.8 KB
+  fulltext-n16-fingerprint.txt                    3.8 KB
+  guard-axis-probe.txt                            3.0 KB
+  ab-carrier.txt                                  2.8 KB
+  EVIDENCE-INDEX.md                               2.7 KB
+  ab-count-brief.txt                              2.6 KB
+  seam-path.txt                                   2.4 KB
+  degenerate-share-probe.txt                      2.2 KB
+  seg-assembly.txt                                1.4 KB
+  seg-retry.txt                                   1.2 KB
+  size-break-curve.txt                            1.1 KB
+  copy-load.txt                                   0.7 KB
+
+────────────────────────────────────────────────────────────────────────────────────────
+孤儿·源码按格式串动态生成（**最不能删**） —— 21 个，0.3 MB
+────────────────────────────────────────────────────────────────────────────────────────
+  deep-cb-r01.full.txt                           37.9 KB
+  seg-retry-r01-retry-cand-B.txt                 27.5 KB
+  seg-retry-r03-prof-A.txt                       23.6 KB
+  seg-retry-r02-cand-C.txt                       18.2 KB
+  seg-retry-r02-cand-A.txt                       16.5 KB
+  seg-retry-r03-cand-C.txt                       15.3 KB
+  seg-retry-r03-retry-cand-B.txt                 13.7 KB
+  seg-retry-r01-cand-C.txt                       13.4 KB
+  seg-retry-r03-cand-B.txt                       12.6 KB
+  seg-retry-r03-cand-A.txt                       12.6 KB
+  seg-retry-r02-retry-cand-A.txt                 12.5 KB
+  seg-retry-r03-retry-cand-A.txt                 12.4 KB
+  seg-retry-r03-prof-B.txt                       12.1 KB
+  seg-retry-r01-cand-B.txt                       11.9 KB
+  seg-retry-r02-prof-B.txt                       11.5 KB
+  seg-retry-r02-cand-B.txt                       10.6 KB
+  seg-retry-r01-retry-prof-B.txt                  9.7 KB
+  seg-retry-r01-retry-cand-A.txt                  9.7 KB
+  seg-retry-r01-prof-B.txt                        9.4 KB
+  seg-retry-r02-prof-A.txt                        7.8 KB
+  seg-retry-r01-prof-A.txt                        6.5 KB
+
+────────────────────────────────────────────────────────────────────────────────────────
+孤儿·真的没人引用（候选删除） —— 4 个，0.0 MB
+────────────────────────────────────────────────────────────────────────────────────────
+  jitrl-reuse-assessment.txt                      7.0 KB
+  fulltext-n16-premature-close.txt                3.3 KB
+  quote-repair-trial.txt                          0.8 KB
+  .gitattributes                                  0.0 KB
+
+**处置建议（需要你逐条点头，我不会自己删）**：
+  · 索引 JSON：保留。它是「这批原话是在什么条件下产生的」的说明书。
+  · 被索引引用的模型原话：**一律保留**。删了索引就指向空气。
+  · 孤儿·源码字面量引用：保留。删了脚本就找不到它。
+  · 孤儿·源码动态生成：**最不能删**。下一次同 stem 的采样会重新生成同名文件，
+    但这次的真实原话就没了，而脚本会以为它还在——**静默的证据丢失**。
+  · 探针残留（`probe-*` / `*-smoke*` / `e1-vendor-smoke*`）：
+    守卫自检的一次性产物，逻辑已固化在 tools/ 里，删了不丢能力。
+  · 真的没人引用的：可删，合计 11.2 KB。
+
+⚠️ 本脚本**不会**删除任何东西。删除是不可逆的。

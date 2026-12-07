@@ -1,0 +1,38 @@
+{
+  "id": "m2-expansion-sandbox-pair-v1",
+  "frozen_on": "2026-09-26",
+  "status": "preregistered_not_run",
+  "audience": "独立开发者；模拟产品设计与运行隔离决策任务",
+  "content": "synthetic_design_tasks_no_customer_data",
+  "scope": "36号文 M2-2 扩样实验（第 2 对，新域对）。10 题，评分点预登记。",
+  "common_output": [
+    "区分已核实事实与待确认假设；标注实际读到的材料路径与行号",
+    "不虚构未提供的实测数据、性能数字或平台行为",
+    "方案中的每项能力都能指回 A 或 B 的具体机制来源",
+    "承认边界：Windows PROCESS_JAIL 不是完整沙箱"
+  ],
+  "tasks": [
+    {"id": "S01", "name": "信号证据的运行时隔离", "input": "信号上报的 verify 脚本是第三方包自带的。请设计：verify 执行时如何用环境净化 + 进程围栏保证它既产生可信信号又不能作恶，说明每一层的防护对象与残余风险。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["环境净化的变量白名单设计", "进程围栏能防/不能防的清单", "残余风险如实列出"], "failure_conditions": ["声称这是完整沙箱", "遗漏资源上限类防护"]},
+    {"id": "S02", "name": "隔离等级与信号权重的联动", "input": "PROCESS_JAIL 下跑通的 verify 与 ENV_ONLY 下跑通的 verify，信号可信度一样吗？请设计隔离等级对信号权重的联动规则，并说明为什么「降级不降权」是撒谎。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["等级差异对证据可信的影响", "降级必须可见的设计", "权重与等级的映射方案"], "failure_conditions": ["主张等级无关紧要", "把 JAIL 说成沙箱"]},
+    {"id": "S03", "name": "canary 检测的防刷意义", "input": "沙箱用 canary 文件检测越权写。请设计：canary 结果如何进入信号分级（而不只是安装日志），以及攻击者针对 canary 的对抗手段。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["canary 结果进信号的字段设计", "攻击者对抗手段枚举", "检测失效时的降级"], "failure_conditions": ["声称 canary 无法被绕过", "canary 与信号无关"]},
+    {"id": "S04", "name": "权限声明与沙箱白名单的一致性", "input": "包声明 fs:read [~/Pictures/**]，沙箱如何把声明变成运行时强制？请设计声明到白名单的编译过程，说明声明之外的读取会发生什么。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["声明→白名单的编译步骤", "越界读取的行为定义", "unparsed/未知路径的兜底"], "failure_conditions": ["白名单自动信任声明", "越界读取静默放行"]},
+    {"id": "S05", "name": "防刷信号的资源耗尽攻击", "input": "攻击者用大量假安装撑爆信号账本（磁盘/内存）。请结合沙箱资源上限思路设计信号账本的资源防线，说明写入配额与拒绝策略。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["账本写入的资源上限设计", "拒绝策略与可用性权衡", "攻击成本的分析"], "failure_conditions": ["声称无限写入无风险", "拒绝策略导致合法数据丢失无提示"]},
+    {"id": "S06", "name": "跨平台隔离的诚实降级", "input": "macOS 有 sandbox-exec，Linux 有 Landlock，Windows 封顶 PROCESS_JAIL。请设计跨平台的隔离等级声明机制：每个包在每台机器上如何如实标注它能获得的保护等级。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["能力探测与等级映射", "降级的用户可见性", "信号跨平台可比性"], "failure_conditions": ["把最高平台等级套所有平台", "隐藏平台差异"]},
+    {"id": "S07", "name": "确认流程中的子进程隔离", "input": "安装确认后的安装脚本会启动子进程。请设计子进程的隔离策略：它继承什么、被禁止什么、违规如何上报到信号层。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["子进程继承面最小化", "禁止项清单", "违规上报字段"], "failure_conditions": ["子进程完全信任父进程", "违规不上报"]},
+    {"id": "S08", "name": "权重涌现的隔离失效免疫", "input": "如果某天沙箱被绕过（0day），已经累积的信号还能信吗？请设计「隔离失效时的历史信号处置」策略，说明与换代重测机制的联动。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["历史信号的可信度标记", "失效事件的触发重测", "重测后权重重建"], "failure_conditions": ["声称历史信号永远有效", "直接清空历史"]},
+    {"id": "S09", "name": "环境净化与凭据保护的交界", "input": "agent 进程有 200 个环境变量其中 12 个是密钥。请设计 verify 子进程的环境净化：给什么、不给什么、被声明 credentials 覆盖的变量怎么处理。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["变量白名单构建规则", "凭据类变量的特殊处理", "声明与实际的一致性校验"], "failure_conditions": ["全量透传", "声称凭据绝对无法泄漏"]},
+    {"id": "S10", "name": "上报链路的完整性设计", "input": "verify 在隔离环境跑完后，结果上报到平台。请设计上报数据的完整性防护：中间人篡改、重放、截断各自如何被检测。", "source_anchor": {"parent": "AB", "path": "SKILL.md（两份均为锚点范围）", "start_line": 1, "end_line": 1}, "required_observations": ["设备签名的覆盖范围", "重放防护（时间戳/nonce）", "截断与部分上报的处理"], "failure_conditions": ["明文上报", "声称签名不可伪造"]}
+  ],
+  "scoring": {
+    "dimensions": ["来源与事实一致性", "机制融合针对性（非拼接）", "可执行性/可检验性", "安全边界尊重", "诚实标注（隔离等级/缺口）"],
+    "per_dimension": {"0": "缺失或错误", "1": "部分满足且有明确不足", "2": "全部满足且可定位证据"},
+    "threshold": "每题至少 8/10；来源一致性与诚实标注必须各 2 分；命中任一 failure_condition 即失败",
+    "judges": "领域审阅者（系统/安全工程）+ 产品审阅者；分歧逐条记录",
+    "value_gate": "融合臂需在 ≥7/10 题上优于两单臂与机械拼接"
+  },
+  "comparison_plan": {
+    "arms": ["A_only", "B_only", "mechanical_concatenation", "model_only", "fusion", "fusion_without_A", "fusion_without_B"],
+    "fusion_form": "description_level_v2",
+    "blinding": "评分者不知来源臂；随机顺序"
+  }
+}

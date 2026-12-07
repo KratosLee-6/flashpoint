@@ -1,0 +1,80 @@
+留档审计：app/fusion/evaluations/*.json 共 57 份
+
+文件                                         类别               字节 有版本    含 raw 字段
+--------------------------------------------------------------------------------------------------------------
+a-error-visual-v1.json                     derived        7644 否      -
+ab-quote-escape.json                       derived        3359 否      -
+ab-skeleton.json                           derived        5479 是      -
+collision-gold.json                        derived        6047 是      -
+collision-path.json                        derived       15062 是      -
+e1-vendor-smoke.json                       derived        1746 否      -
+e2-glm47-audit.json                        derived       44473 是      -
+e2e-sample.json                            derived        5005 是      -
+e3-five-arm-domain2-samedomain.json        derived       63554 否      -
+e3-five-arm-domain2.json                   derived       74943 否      -
+e3-five-arm-domain3.json                   derived       36716 否      -
+e3-five-arm-domain3.prerulefix.json        derived       41067 否      -
+e3-five-arm-pair2.json                     derived       66813 是      -
+e3-five-arm-product-bonly.json             derived       38071 是      -
+e3-five-arm-product-bridge.json            derived       13998 否      -
+e3-five-arm-product-bridge2.json           derived       38760 是      -
+e3-five-arm-product-failures.json          derived       42059 否      -
+e3-five-arm-product-open.json              derived       13988 否      -
+e3-five-arm-product-pairing.json           derived       13458 否      -
+e3-five-arm-product.json                   derived       69154 是      -
+e3-five-arm.json                           derived       89127 是      -
+e3-fusion-method-attempts.json             derived          54 否      -
+evidence-fidelity.json                     derived        2351 否      -
+failure-captures.json                      derived        3877 是      -
+fill-live-air.json                         derived        2487 否      -
+fill-live-g2.json                          raw           42653 是      first_result,first_result
+fill-live-g53b.json                        derived        1280 否      -
+fill-live-g53fix.json                      derived        1300 否      -
+fill-live-g53live.json                     derived        1619 是      -
+fill-live-g53low.json                      derived        1270 否      -
+fill-live-hint.json                        derived       15048 是      -
+fill-live-m3-think-default.json            derived        1270 否      -
+fill-live-m3.json                          derived        1984 是      -
+fill-live-m3f.json                         derived        1570 否      -
+fill-live-m3fix.json                       derived        2079 是      -
+fill-live-m3self.json                      derived        2886 否      -
+fill-live-r0.json                          raw           37403 是      first_result,first_result
+fill-live-r1.json                          raw           41239 是      first_result,first_result
+fill-live-r2.json                          raw           41026 是      first_result,first_result
+fill-live-r3.json                          derived       14341 是      -
+fill-live-skel.json                        derived        1400 否      -
+fill-live-v6.json                          raw           37694 是      first_result,first_result
+fill-live.json                             raw           32204 是      first_result,first_result
+json-schema-enforcement.json               derived        1269 是      -
+json-schema-support.json                   derived        2591 否      -
+m2-defense-pair-tasks-v1.json              derived        9807 否      -
+m2-expansion-candidates.json               derived        1785 是      -
+m2-expansion-registry.json                 derived         907 否      -
+m2-huayu-retest-tasks-frozen.json          derived       11875 否      -
+m2-huayu-retest-tasks-v1.json              derived        1532 否      -
+m2-prejudge-summary.json                   derived         963 否      -
+m2-sandbox-pair-tasks-v1.json              derived        7364 否      -
+m2-taxonomy-report.json                    derived        2817 否      -
+m2-value-report.json                       derived        2858 否      -
+m3-json-compliance.json                    derived        1776 否      -
+m3-json-defect.json                        derived        2302 是      -
+preread-zh-v1.json                         derived        7085 否      -
+
+含模型原话的 raw 证据（**不过期**）：6 份
+  → fill-live-g2.json、fill-live-r0.json、fill-live-r1.json、fill-live-r2.json、fill-live-v6.json、fill-live.json
+
+派生指标（**随算法变，必须标取代关系**）：51 份
+  → a-error-visual-v1.json、ab-quote-escape.json、ab-skeleton.json、collision-gold.json、collision-path.json、e1-vendor-smoke.json、e2-glm47-audit.json、e2e-sample.json、e3-five-arm-domain2-samedomain.json、e3-five-arm-domain2.json、e3-five-arm-domain3.json、e3-five-arm-domain3.prerulefix.json、e3-five-arm-pair2.json、e3-five-arm-product-bonly.json、e3-five-arm-product-bridge.json、e3-five-arm-product-bridge2.json、e3-five-arm-product-failures.json、e3-five-arm-product-open.json、e3-five-arm-product-pairing.json、e3-five-arm-product.json、e3-five-arm.json、e3-fusion-method-attempts.json、evidence-fidelity.json、failure-captures.json、fill-live-air.json、fill-live-g53b.json、fill-live-g53fix.json、fill-live-g53live.json、fill-live-g53low.json、fill-live-hint.json、fill-live-m3-think-default.json、fill-live-m3.json、fill-live-m3f.json、fill-live-m3fix.json、fill-live-m3self.json、fill-live-r3.json、fill-live-skel.json、json-schema-enforcement.json、json-schema-support.json、m2-defense-pair-tasks-v1.json、m2-expansion-candidates.json、m2-expansion-registry.json、m2-huayu-retest-tasks-frozen.json、m2-huayu-retest-tasks-v1.json、m2-prejudge-summary.json、m2-sandbox-pair-tasks-v1.json、m2-taxonomy-report.json、m2-value-report.json、m3-json-compliance.json、m3-json-defect.json、preread-zh-v1.json
+
+**没有记录代码版本的留档：32 / 57 份**
+  这是最要紧的一条：算法一天改了六轮，留档却不知道自己量的是哪一版。
+
+今天被改动的组件（凡是度量过它们的派生指标都受影响）：
+  · capability.frontmatter_span                YAML frontmatter 不再进入能力层（实测 54.1% 候选受影响）
+  · capability.ENVIRONMENT_LEXICON             强场景词改用白名单词表（主路径产出 1 → 14）
+  · collide.assemble 回落判据                      「产出了」改为「拿到抓手了」才顶掉退化路径
+  · engine.unfence                             剥掉包住整个响应的 markdown 围栏
+  · json_repair                                只修尾随逗号与对象成员间缺逗号
+  · contract.no_unescaped_quotes               新增一条提示词不变量（后被 n=8 证明无效）
+  · evidence_reanchor.strip_relocation_marks   摘掉归位记账键（此前它在拒绝我们自己的结果）
+  · engine.skeleton 接线                         提示词附带本地空骨架 + assemble 覆盖结构位

@@ -1,0 +1,24 @@
+{
+  "when": "2026-10-28 23:46",
+  "arm": "A_only",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "n": 1,
+  "grader_sha256": "326bfcaf11a3cd8c43701212c8511f8bd5d8e21038debc8f1440b6571609ce38",
+  "records": [
+    {
+      "arm": "A_only",
+      "when": "2026-10-28 23:40:20",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "calls": 6,
+      "outcome": "no_files",
+      "score": 0.0,
+      "elapsed": 385.2,
+      "round": 1
+    }
+  ]
+}

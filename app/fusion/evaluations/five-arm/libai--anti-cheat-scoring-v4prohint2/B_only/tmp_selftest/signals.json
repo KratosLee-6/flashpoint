@@ -1,0 +1,98 @@
+{
+  "entries": [
+    {
+      "entry_id": "cd0480e5f7dd479aa0e67ca296189540",
+      "task_id": "pkg_x",
+      "pack_id": "pkg_x",
+      "terminal_id": "term_self",
+      "owner": "term_self",
+      "level": "SELF_TEST",
+      "reported_score": 100,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.664888+00:00"
+    },
+    {
+      "entry_id": "c74fc6f3cd6c4c0c804a4820e3f42165",
+      "task_id": "pkg_y",
+      "pack_id": "pkg_y",
+      "terminal_id": "term_a",
+      "owner": "user_1",
+      "level": "VERIFIED",
+      "reported_score": 10,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "abc123hash",
+        "rerun_count": 2
+      },
+      "created_at": "2026-10-24T15:38:25.667162+00:00"
+    },
+    {
+      "entry_id": "6e53d45ce16440fc92ddce79756e1cf0",
+      "task_id": "pkg_z",
+      "pack_id": "pkg_z",
+      "terminal_id": "term_b",
+      "owner": "user_1",
+      "level": "VERIFIED",
+      "reported_score": 8,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "def456hash"
+      },
+      "created_at": "2026-10-24T15:38:25.670039+00:00"
+    },
+    {
+      "entry_id": "ea80c6d44f714923baf614aa3059ba75",
+      "task_id": "pkg_y",
+      "pack_id": "pkg_y",
+      "terminal_id": "term_a",
+      "owner": "user_1",
+      "level": "SAME_OWNER",
+      "reported_score": 12,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "abc123hash"
+      },
+      "created_at": "2026-10-24T15:38:25.672003+00:00"
+    },
+    {
+      "entry_id": "8d1fc23c8bab4377a44540d32286876f",
+      "task_id": "pkg_nv",
+      "pack_id": "pkg_nv",
+      "terminal_id": "term_c",
+      "owner": "user_2",
+      "level": "UNVERIFIED",
+      "reported_score": 50,
+      "computed_score": 0.0,
+      "weight_source": "default",
+      "evidence": {},
+      "created_at": "2026-10-24T15:38:25.673548+00:00"
+    }
+  ],
+  "installed": {
+    "term_a": [
+      "pkg_y"
+    ],
+    "term_b": [
+      "pkg_z"
+    ]
+  },
+  "cashed_tasks": {
+    "pkg_y": true,
+    "pkg_z": true
+  },
+  "weights": {
+    "verified": 1.0,
+    "like": 0.0,
+    "save": 0.0,
+    "comment": 0.0,
+    "share": 0.0,
+    "self_report": 0.0
+  },
+  "weight_source": "default",
+  "version": 1
+}

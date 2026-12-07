@@ -1,0 +1,13 @@
+{
+ "a": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\flashpoint-defense-suite",
+ "b": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\skillhub-skill\\consent-default-deny",
+ "goal": "把安装确认的人话清单与默认拒绝决策用到防护体系的安装防线上（引用双方的代码证据）",
+ "endpoint": "https://api.deepseek.com/v1/chat/completions",
+ "model": "deepseek-v4-pro",
+ "thinking": "disabled",
+ "budget": 30000,
+ "packet_sha256": "e725d7bd7cccd8c537915e3f12ed57aa28bc42e4a23153de4782b22e1453f861",
+ "job": "8f9a83dbad15c6744075dcd870c92cb2",
+ "elapsed_seconds": 128.3,
+ "when": "2026-11-13 22:34:05"
+}

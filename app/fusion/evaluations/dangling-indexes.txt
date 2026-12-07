@@ -1,0 +1,198 @@
+============================================================================================
+断链索引审计：索引引用了不存在的文件
+============================================================================================
+
+断链条目 179 处，涉及 15 个索引
+
+引用它的索引                                 缺失的文件名                             在索引里的键路径
+--------------------------------------------------------------------------------------------
+a-error-visual-v1.json                 03-理论高频考点.md                       .tasks[0].source_anchor.path  ← 仓库别处有同名（挪窝了）
+a-error-visual-v1.json                 03-理论高频考点.md                       .tasks[1].source_anchor.path  ← 仓库别处有同名（挪窝了）
+a-error-visual-v1.json                 06-备考策略.md                         .tasks[2].source_anchor.path  ← 仓库别处有同名（挪窝了）
+a-error-visual-v1.json                 06-备考策略.md                         .tasks[3].source_anchor.path  ← 仓库别处有同名（挪窝了）
+e1-vendor-smoke.json                   Zcode.txt                          .vendor.key_file
+e1-vendor-smoke.json                   packet-sandbox-pair.json           .frozen_assets_ready[1]  ← 仓库别处有同名（挪窝了）
+e2-glm47-audit.json                    SKILL.md                           .attempts[7].stuck_quotes_opened[0].source  ← 仓库别处有同名（挪窝了）
+e2-glm47-audit.json                    SKILL.md                           .attempts[7].stuck_quotes_opened[1].source  ← 仓库别处有同名（挪窝了）
+e3-five-arm-product.json               evidence_class.md                  .records[12].declared.directions[1].artifacts[1].path
+e3-five-arm-product.json               evidence_class.md                  .records[13].declared.directions[1].artifacts[1].path
+e3-five-arm-product.json               evidence_class.md                  .records[14].declared.directions[1].artifacts[1].path
+e3-five-arm-product.json               evidence_report_schema.md          .records[12].declared.directions[2].artifacts[2].path
+e3-five-arm-product.json               evidence_report_schema.md          .records[13].declared.directions[2].artifacts[2].path
+e3-five-arm-product.json               evidence_report_schema.md          .records[14].declared.directions[2].artifacts[2].path
+fill-live-g2.json                      SKILL.md                           .first_result.context_coverage.A.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.context_coverage.B.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.context_selection.A[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.context_selection.B[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.candidates[0].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.candidates[0].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.candidates[1].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.candidates[1].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.candidates[2].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.candidates[2].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[3].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[3].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-g2.json                      compliance_proof.md                .first_result.result.candidates[2].artifacts[3].path
+fill-live-g2.json                      compliance_rule_schema.json        .first_result.artifact_names.inferred[0].to
+fill-live-g2.json                      compliance_rule_schema.json        .first_result.result.candidates[2].artifacts[0].path
+fill-live-hint.json                    SKILL.md                           .fill.returned.addressed[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.returned.addressed[0].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.returned.addressed[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.returned.addressed[1].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.returned.revised.artifacts[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.validated.addressed[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.validated.addressed[0].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.validated.addressed[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-hint.json                    SKILL.md                           .fill.validated.addressed[1].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.context_coverage.A.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.context_coverage.B.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.context_selection.A[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.context_selection.B[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.candidates[0].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.candidates[0].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.candidates[1].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.candidates[1].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.candidates[2].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.candidates[2].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r0.json                      degradation_notice_schema.json     .first_result.artifact_names.inferred[1].to
+fill-live-r0.json                      degradation_notice_schema.json     .first_result.result.candidates[2].artifacts[1].path
+fill-live-r0.json                      signed_scan_report_schema.json     .first_result.artifact_names.inferred[0].to
+fill-live-r0.json                      signed_scan_report_schema.json     .first_result.result.candidates[0].artifacts[0].path
+fill-live-r1.json                      SKILL.md                           .first_result.context_coverage.A.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.context_coverage.B.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.context_selection.A[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.context_selection.B[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[0].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[0].contribution_a.evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[0].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[0].contribution_b.evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[1].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[1].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[2].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[2].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.candidates[2].contribution_b.evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r1.json                      audit_protocol_schema.json         .first_result.artifact_names.inferred[2].to
+fill-live-r1.json                      audit_protocol_schema.json         .first_result.result.candidates[2].artifacts[1].path
+fill-live-r1.json                      audit_protocol_spec.md             .first_result.result.candidates[2].artifacts[0].path
+fill-live-r1.json                      device_proof_scan_report.md        .first_result.result.candidates[0].artifacts[1].path
+fill-live-r1.json                      device_proof_sinks.json            .first_result.artifact_names.inferred[0].to
+fill-live-r1.json                      device_proof_sinks.json            .first_result.result.candidates[0].artifacts[0].path
+fill-live-r1.json                      static_evidence_schema.json        .first_result.artifact_names.inferred[1].to
+fill-live-r1.json                      static_evidence_schema.json        .first_result.result.candidates[1].artifacts[1].path
+fill-live-r2.json                      SKILL.md                           .first_result.context_coverage.A.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.context_coverage.B.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.context_selection.A[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.context_selection.B[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.candidates[0].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.candidates[0].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.candidates[1].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.candidates[1].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.candidates[2].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.candidates[2].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r2.json                      assertion_protocol_schema.json     .first_result.artifact_names.inferred[2].to
+fill-live-r2.json                      assertion_protocol_schema.json     .first_result.result.candidates[2].artifacts[2].path
+fill-live-r2.json                      evidence_schema.json               .first_result.artifact_names.inferred[0].to
+fill-live-r2.json                      evidence_schema.json               .first_result.result.candidates[0].artifacts[2].path
+fill-live-r2.json                      protocol_spec.md                   .first_result.result.candidates[2].artifacts[3].path
+fill-live-r2.json                      scan_report_schema.json            .first_result.artifact_names.inferred[1].to
+fill-live-r2.json                      scan_report_schema.json            .first_result.result.candidates[1].artifacts[2].path
+fill-live-r3.json                      SKILL.md                           .fill.returned.addressed[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.returned.addressed[0].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.returned.addressed[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.returned.addressed[1].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.returned.revised.artifacts[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.validated.addressed[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.validated.addressed[0].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.validated.addressed[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-r3.json                      SKILL.md                           .fill.validated.addressed[1].evidence[1].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.context_coverage.A.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.context_coverage.B.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.context_selection.A[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.context_selection.B[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.candidates[0].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.candidates[0].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.candidates[1].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.candidates[1].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.candidates[2].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.candidates[2].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.profiles[0].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      SKILL.md                           .first_result.result.profiles[1].capabilities[2].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live-v6.json                      audit_checklist.md                 .first_result.result.candidates[2].artifacts[1].path
+fill-live-v6.json                      claim_proof_audit_framework.md     .first_result.result.candidates[2].artifacts[0].path
+fill-live-v6.json                      proof_evidence_schema.json         .first_result.artifact_names.inferred[0].to
+fill-live-v6.json                      proof_evidence_schema.json         .first_result.result.candidates[1].artifacts[1].path
+fill-live-v6.json                      scan_with_proof_check.md           .first_result.result.candidates[0].artifacts[1].path
+fill-live.json                         SKILL.md                           .first_result.context_coverage.A.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.context_coverage.B.files[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.context_selection.A[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.context_selection.B[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.candidates[0].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.candidates[0].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.candidates[1].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.candidates[1].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.candidates[2].contribution_a.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.candidates[2].contribution_b.evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.profiles[0].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.profiles[0].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.profiles[1].capabilities[0].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         SKILL.md                           .first_result.result.profiles[1].capabilities[1].evidence[0].path  ← 仓库别处有同名（挪窝了）
+fill-live.json                         audit_checklist.md                 .first_result.result.candidates[2].artifacts[1].path
+fill-live.json                         honest_scan_report_schema.json     .first_result.artifact_names.inferred[0].to
+fill-live.json                         honest_scan_report_schema.json     .first_result.result.candidates[0].artifacts[0].path
+fill-live.json                         proof_chain_audit_schema.json      .first_result.artifact_names.inferred[1].to
+fill-live.json                         proof_chain_audit_schema.json      .first_result.result.candidates[2].artifacts[0].path
+fill-live.json                         proof_evidence_policy.md           .first_result.result.candidates[1].artifacts[0].path
+m2-expansion-candidates.json           packet-defense-pair.json           .candidates[0].packet  ← 仓库别处有同名（挪窝了）
+m2-expansion-candidates.json           packet-sandbox-pair.json           .candidates[1].packet  ← 仓库别处有同名（挪窝了）
+m2-huayu-retest-tasks-frozen.json      01-考核框架.md                         .tasks[7].source_anchor.path
+m2-huayu-retest-tasks-frozen.json      02-易错点清单.md                        .tasks[8].source_anchor.path
+m2-huayu-retest-tasks-frozen.json      03-理论高频考点.md                       .tasks[0].source_anchor.path  ← 仓库别处有同名（挪窝了）
+m2-huayu-retest-tasks-frozen.json      03-理论高频考点.md                       .tasks[1].source_anchor.path  ← 仓库别处有同名（挪窝了）
+m2-huayu-retest-tasks-frozen.json      03-理论高频考点.md                       .tasks[6].source_anchor.path  ← 仓库别处有同名（挪窝了）
+m2-huayu-retest-tasks-frozen.json      05-学习方法.md                         .tasks[9].source_anchor.path
+m2-huayu-retest-tasks-frozen.json      06-备考策略.md                         .tasks[2].source_anchor.path  ← 仓库别处有同名（挪窝了）
+m2-huayu-retest-tasks-frozen.json      06-备考策略.md                         .tasks[3].source_anchor.path  ← 仓库别处有同名（挪窝了）
+preread-zh-v1.json                     SKILL.md                           .catalog[0].source  ← 仓库别处有同名（挪窝了）
+preread-zh-v1.json                     SKILL.md                           .catalog[1].source  ← 仓库别处有同名（挪窝了）
+preread-zh-v1.json                     SKILL.md                           .catalog[2].source  ← 仓库别处有同名（挪窝了）
+preread-zh-v1.json                     SKILL.md                           .catalog[3].source  ← 仓库别处有同名（挪窝了）
+preread-zh-v1.json                     SKILL.md                           .catalog[4].source  ← 仓库别处有同名（挪窝了）
+
+============================================================================================
+**处置建议（要你点头，我不自己动）**
+
+  · 标「挪窝了」的：补一行「旧名 → 新名」映射就能救回来，**不用作废**。
+  · 标「疑似误报」的：是我的引用扫描把普通字符串当成了文件名，
+    **该修的是扫描器，不是索引**。
+  · 其余（真找不到同名文件）：那些实验的原始证据已经不在了，
+    索引只能标作废，**不能继续当证据引用**。
+
+小结：挪窝 136 条，疑似误报 43 条，真缺失 43 条

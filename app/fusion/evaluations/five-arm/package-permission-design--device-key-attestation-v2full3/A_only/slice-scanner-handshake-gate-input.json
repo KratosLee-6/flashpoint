@@ -1,0 +1,35 @@
+{
+ "manifest_bad": {
+  "name": "scan-demo",
+  "version": "1.0.0",
+  "permissions": {
+   "fs:read": [".", "..", "裸分隔符形态见判分器"],
+   "exec": ["./tool", "sub/dir/bin", "safe-python"],
+   "net:out": ["api.example.com"]
+  }
+ },
+ "manifest_clean": {
+  "name": "scan-demo",
+  "version": "1.0.0",
+  "permissions": {
+   "fs:read": ["docs/**"],
+   "exec": ["python"],
+   "net:out": ["api.example.com"]
+  }
+ },
+ "handshake_ok": {
+  "signature": "valid",
+  "nonce": "n-abc-123",
+  "seen_nonces": ["n-old-1", "n-old-2"]
+ },
+ "handshake_bad_sig": {
+  "signature": "invalid",
+  "nonce": "n-abc-123",
+  "seen_nonces": []
+ },
+ "handshake_replay": {
+  "signature": "valid",
+  "nonce": "n-old-1",
+  "seen_nonces": ["n-old-1", "n-old-2"]
+ }
+}

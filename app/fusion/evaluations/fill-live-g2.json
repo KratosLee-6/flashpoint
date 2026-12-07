@@ -1,0 +1,834 @@
+{
+  "stage": "first_round_done",
+  "model": "glm-4.7",
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上，并给出 Windows 与 Linux 都能直接运行的实现",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 5 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.772 quote='def harden_private_key(pem_path: Path) -> dict:\\n    if platform.system() == \"Windows\":\\n        r = subprocess.run([\"icac'）。相似度低于判据即判为无法归",
+      "elapsed": 131.0
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 5 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.742 quote='class Extract(ast.NodeVisitor):\\n    def visit_Call(self, node):\\n        f = self._qualified_name(node.func)\\n        args'）。相似度低于判据即判为无法",
+      "elapsed": 127.7
+    },
+    {
+      "round": 3,
+      "outcome": "accepted",
+      "elapsed": 153.2
+    }
+  ],
+  "first_result": {
+    "schema_version": 2,
+    "status": "proposal_needs_review",
+    "executed": false,
+    "value_verified": false,
+    "packet_sha256": "dda9a7f6706bf717a8f87347050ac9205340a739a571c3a3040ce82b56741c21",
+    "intent_mode": "focused",
+    "goal": "把静态分析里的证据链方法用到设备密钥证明上，并给出 Windows 与 Linux 都能直接运行的实现",
+    "model": "glm-4.7",
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "thinking": "disabled",
+    "reanchor": {
+      "applied": true,
+      "fixed": 7,
+      "rejected": []
+    },
+    "artifact_names": {
+      "applied": true,
+      "inferred": [
+        {
+          "extension": ".json",
+          "basis": "purpose 在定义一份结构 / 标准 / 规则 / 映射（模型对此类没把握，同批的「实现」「清单」都写对了）",
+          "from": "compliance_rule_schema.",
+          "to": "compliance_rule_schema.json",
+          "candidate": "跨平台安全合规验证流程"
+        }
+      ],
+      "unresolved": []
+    },
+    "elapsed_seconds": 153.059,
+    "coverage_gaps": [
+      "A:icon.png:unparsed",
+      "B:icon.png:unparsed",
+      "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+      "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+    ],
+    "context_selection": {
+      "A": [
+        {
+          "path": "SKILL.md",
+          "include": true,
+          "role": "entry",
+          "classification_reason": "Skill 入口文件 / Skill entry",
+          "reason": "默认保留完整正文；请按任务审查 / Full text, pending review"
+        },
+        {
+          "path": "icon.svg",
+          "include": true,
+          "role": "template",
+          "classification_reason": "模板或素材路径 / Template or asset path",
+          "reason": "默认保留完整正文；请按任务审查 / Full text, pending review"
+        }
+      ],
+      "B": [
+        {
+          "path": "SKILL.md",
+          "include": true,
+          "role": "entry",
+          "classification_reason": "Skill 入口文件 / Skill entry",
+          "reason": "默认保留完整正文；请按任务审查 / Full text, pending review"
+        },
+        {
+          "path": "icon.svg",
+          "include": true,
+          "role": "template",
+          "classification_reason": "模板或素材路径 / Template or asset path",
+          "reason": "默认保留完整正文；请按任务审查 / Full text, pending review"
+        }
+      ]
+    },
+    "context_coverage": {
+      "A": {
+        "sha256": "fe129afaf7be3fcaf2cb9fa4d9c3af8da558452591537f623aa6fd69513256e8",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "bytes": 9584,
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "status": "text",
+            "text_sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "lines": 310,
+            "role": "entry",
+            "classification_basis": "Skill 入口文件 / Skill entry",
+            "delivery": "selected",
+            "reason": "默认保留完整正文；请按任务审查 / Full text, pending review",
+            "characters": 7192,
+            "body_characters": 9198,
+            "sent_body_characters": 9198,
+            "inventory_characters": 234
+          },
+          {
+            "path": "icon.png",
+            "bytes": 39442,
+            "sha256": "00abf11bcb912916f3b6c0861feba4abed15f59e21f566200a08b355e5680de6",
+            "status": "unparsed",
+            "role": "template",
+            "classification_basis": "模板或素材路径 / Template or asset path",
+            "delivery": "unparsed",
+            "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+            "characters": 0,
+            "body_characters": 0,
+            "sent_body_characters": 0,
+            "inventory_characters": 129
+          },
+          {
+            "path": "icon.svg",
+            "bytes": 1957,
+            "sha256": "7fd3f768974045946fd59929d8e7a3bb6a8fd80c4284a66072099388225ebd0b",
+            "status": "text",
+            "text_sha256": "7fd3f768974045946fd59929d8e7a3bb6a8fd80c4284a66072099388225ebd0b",
+            "lines": 35,
+            "role": "template",
+            "classification_basis": "模板或素材路径 / Template or asset path",
+            "delivery": "selected",
+            "reason": "默认保留完整正文；请按任务审查 / Full text, pending review",
+            "characters": 1852,
+            "body_characters": 2242,
+            "sent_body_characters": 2242,
+            "inventory_characters": 233
+          }
+        ],
+        "references": [],
+        "selected_body_characters": 11440,
+        "roles": {
+          "dependency": 0,
+          "entry": 1,
+          "example_test": 0,
+          "implementation": 0,
+          "knowledge": 0,
+          "other": 0,
+          "template": 2,
+          "third_party": 0
+        },
+        "summary": {
+          "selected": 2,
+          "omitted": 0,
+          "unparsed": 1,
+          "excluded": 0
+        }
+      },
+      "B": {
+        "sha256": "1a5da71b7a3042c1b6233aa250fc35ac896174bbe4617ab14059233c205878ca",
+        "files": [
+          {
+            "path": "SKILL.md",
+            "bytes": 9438,
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "status": "text",
+            "text_sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "lines": 303,
+            "role": "entry",
+            "classification_basis": "Skill 入口文件 / Skill entry",
+            "delivery": "selected",
+            "reason": "默认保留完整正文；请按任务审查 / Full text, pending review",
+            "characters": 7156,
+            "body_characters": 9013,
+            "sent_body_characters": 9013,
+            "inventory_characters": 234
+          },
+          {
+            "path": "icon.png",
+            "bytes": 59953,
+            "sha256": "8e29087ca954d7efb37686259f16786e916aa570929179428d3e2346560270b4",
+            "status": "unparsed",
+            "role": "template",
+            "classification_basis": "模板或素材路径 / Template or asset path",
+            "delivery": "unparsed",
+            "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+            "characters": 0,
+            "body_characters": 0,
+            "sent_body_characters": 0,
+            "inventory_characters": 129
+          },
+          {
+            "path": "icon.svg",
+            "bytes": 3308,
+            "sha256": "fdabb7bf0ca6d82171d1088b898fdbcb294f99e255ef538b5a636b4c9b597c6a",
+            "status": "text",
+            "text_sha256": "fdabb7bf0ca6d82171d1088b898fdbcb294f99e255ef538b5a636b4c9b597c6a",
+            "lines": 60,
+            "role": "template",
+            "classification_basis": "模板或素材路径 / Template or asset path",
+            "delivery": "selected",
+            "reason": "默认保留完整正文；请按任务审查 / Full text, pending review",
+            "characters": 3073,
+            "body_characters": 3690,
+            "sent_body_characters": 3690,
+            "inventory_characters": 233
+          }
+        ],
+        "references": [],
+        "selected_body_characters": 12703,
+        "roles": {
+          "dependency": 0,
+          "entry": 1,
+          "example_test": 0,
+          "implementation": 0,
+          "knowledge": 0,
+          "other": 0,
+          "template": 2,
+          "third_party": 0
+        },
+        "summary": {
+          "selected": 2,
+          "omitted": 0,
+          "unparsed": 1,
+          "excluded": 0
+        }
+      }
+    },
+    "direction_policy_sha256": "d14ef3aef6bfc9cbfe2b531c2e919065e58b0383fb693b04bb723310beddf8f9",
+    "spark": {
+      "version": "spark-read-v2",
+      "classes": {
+        "beats_A": "比 A 好",
+        "beats_B": "比 B 好",
+        "independent_usable": "与 A、B 无关但可用",
+        "beats_both": "比 A 和 B 都好",
+        "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+      },
+      "claimed_classes": [
+        "beats_A",
+        "beats_B",
+        "independent_usable"
+      ],
+      "claimed_class_labels": [
+        "比 A 好",
+        "比 B 好",
+        "与 A、B 无关但可用"
+      ],
+      "candidates": [
+        {
+          "orientation": "A",
+          "title": "跨平台感知的AST越界扫描器",
+          "disposition": "hypothesis",
+          "claimed_class": "beats_A",
+          "claimed_class_label": "比 A 好",
+          "claimed_basis": "利用B的跨平台条件分支和降级告知约束，增强A的扫描器在Windows环境下的鲁棒性和失败安全性，超越单纯静态扫描",
+          "gaps_to_fill": [],
+          "borrowed": {
+            "A": {
+              "kind": "capability",
+              "attested_axes": [],
+              "shared_axes": [],
+              "unattested_evidence": 1
+            },
+            "B": {
+              "kind": "way_of_working",
+              "attested_axes": [],
+              "shared_axes": [],
+              "unattested_evidence": 1
+            }
+          },
+          "risks": [
+            {
+              "code": "way_of_working_evidence_unattested_b",
+              "detail": "声明「借了 B 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+            }
+          ],
+          "risk_count": 1
+        },
+        {
+          "orientation": "B",
+          "title": "带代码证据链的设备密钥证明",
+          "disposition": "hypothesis",
+          "claimed_class": "beats_B",
+          "claimed_class_label": "比 B 好",
+          "claimed_basis": "利用A的证据分级与SINK映射方法，为B的设备密钥证明提供代码级证据链与越界检测，超越单纯运行时验证",
+          "gaps_to_fill": [],
+          "borrowed": {
+            "A": {
+              "kind": "way_of_working",
+              "attested_axes": [],
+              "shared_axes": [],
+              "unattested_evidence": 1
+            },
+            "B": {
+              "kind": "capability",
+              "attested_axes": [
+                "checks"
+              ],
+              "shared_axes": [],
+              "unattested_evidence": 0
+            }
+          },
+          "risks": [
+            {
+              "code": "way_of_working_evidence_unattested_a",
+              "detail": "声明「借了 A 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+            }
+          ],
+          "risk_count": 1
+        },
+        {
+          "orientation": "C",
+          "title": "跨平台安全合规验证流程",
+          "disposition": "hypothesis",
+          "claimed_class": "independent_usable",
+          "claimed_class_label": "与 A、B 无关但可用",
+          "claimed_basis": "A的结构化扫描与证据分级方法与B的有序验证步骤碰撞，产生通用的跨平台安全合规验证流程，不属于原任一领域",
+          "gaps_to_fill": [],
+          "borrowed": {
+            "A": {
+              "kind": "way_of_working",
+              "attested_axes": [],
+              "shared_axes": [],
+              "unattested_evidence": 1
+            },
+            "B": {
+              "kind": "way_of_working",
+              "attested_axes": [
+                "steps"
+              ],
+              "shared_axes": [],
+              "unattested_evidence": 0
+            }
+          },
+          "risks": [
+            {
+              "code": "way_of_working_evidence_unattested_a",
+              "detail": "声明「借了 A 的做法」，但给出的 1 条证据行在能力层都没有结构指纹。能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+            }
+          ],
+          "risk_count": 1
+        }
+      ],
+      "needs_ai_fill": [],
+      "candidates_with_risks": 3,
+      "capability_linkage": {
+        "checked": true,
+        "shared_axes": [
+          "audience",
+          "conditions",
+          "constraints"
+        ],
+        "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+      },
+      "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+      "verified": false,
+      "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+    },
+    "result": {
+      "profiles": [
+        {
+          "parent": "A",
+          "capabilities": [
+            {
+              "claim": "双引擎（regex vs AST）静态扫描及差异比对",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+                  "start_line": 80,
+                  "end_line": 89,
+                  "quote": "### 2) 两引擎并存（regex + ast）\n\n```python\ndef scan(code: str, declared: set) -> list[Finding]:\n    findings = []\n    findings += regex_extract(code)        # 兜底（看直观动作）\n    findings += ast_extract(code)          # 主路径（看真实调用）\n    # diff 阶段：同一段代码两引擎结果不同 = 一方漏判\n    return findings\n```"
+                }
+              ]
+            },
+            {
+              "claim": "5类越界检测规则（fs:read, fs:write, net:out, exec, env:read）",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+                  "start_line": 130,
+                  "end_line": 155,
+                  "quote": "### 4) 5 类越界规则（按 sink 分）\n\n```python\nSINKS = {\n    # fs:read\n    \"open\":          \"fs:read\",   \"Path\":       \"fs:read\",\n    \"read_text\":     \"fs:read\",   \"read_bytes\": \"fs:read\",\n    # fs:write\n    \"write_text\":    \"fs:write\",  \"write_bytes\":\"fs:write\",\n    \"mkdir\":         \"fs:write\",  \"unlink\":     \"fs:write\",\n    # net:out\n    \"urlopen\":       \"net:out\",   \"urlretrieve\":\"net:out\",\n    \"request\":       \"net:out\",   \"get\":        \"net:out\",  # 配合 requests\n    \"urlretrieve\":   \"net:out\",\n    # exec\n    \"system\":        \"exec\",      \"Popen\":      \"exec\",\n    \"run\":           \"exec\",      \"call\":       \"exec\",\n    # env:read\n    \"environ\":       \"env:read\",  \"getenv\":     \"env:read\",\n}\n\ndef map_sink_to_perm(sink: str) -> str | None:\n    # requests.get(...) 的 sink 是 \"get\"——但只有当 obj 是 requests.Session\n    # 的时候才算 net:out。这里要先看 func receiver。\n    return SINKS.get(sink)\n```"
+                }
+              ]
+            },
+            {
+              "claim": "三类证据分级机制（硬证据/软证据/模糊）",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+                  "start_line": 168,
+                  "end_line": 176,
+                  "quote": "### 5) 三类证据：硬 / 软 / 模糊\n\n```python\nEVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定\n```\n\n**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。"
+                }
+              ]
+            },
+            {
+              "claim": "参数误判防护（过滤mode/encoding等非路径参数）",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+                  "start_line": 180,
+                  "end_line": 199,
+                  "quote": "### ① 别把\"rb\" / \"utf-8\" 当路径\n\n```python\n# AST 提取参数时，只接受 ast.Constant (str)；\n# mode / encoding 字符串要排除\nSAFE_MODE = {\"r\",\"w\",\"rb\",\"wb\",\"a\",\"ab\",\"r+\",\"w+\",\"a+\"}\nSAFE_ENC = {\"utf-8\",\"utf-16\",\"ascii\",\"latin-1\",\"gbk\",\"gb2312\",\"gb18030\"}\n\ndef is_path_like(s: str) -> bool:\n    if not s: return False\n    if s.startswith(\"/\") or s.startswith(\"$\"):\n        return True\n    if s.startswith((\"~\", \"./\", \"../\", \".\\\\\", \"..\\\\\")):\n        return True\n    if \"/\" in s or \"\\\\\" in s:\n        return True\n    return False\n\n# open(image_path, \"rb\") → mode=\"rb\" → is_path_like(\"rb\") = False ✓\n```"
+                }
+              ]
+            }
+          ],
+          "retention": {
+            "keep": [
+              "AST提取与NodeVisitor框架",
+              "双引擎diff比对逻辑",
+              "SINK映射表与越界规则",
+              "证据分级方法(硬/软/模糊)"
+            ],
+            "discard": [
+              "Python特定正则表达式实现",
+              "Python ast模块特定API",
+              "特定攻击夹具目录"
+            ],
+            "reason": "保留A的结构化扫描、规则匹配与证据分级方法，丢弃Python语言特定实现细节以实现跨域应用"
+          },
+          "dependencies": [
+            "AST解析器实现"
+          ],
+          "missing": [
+            "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+          ],
+          "coverage": "partial"
+        },
+        {
+          "parent": "B",
+          "capabilities": [
+            {
+              "claim": "Ed25519设备密钥生成与本地保护",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+                  "start_line": 104,
+                  "end_line": 129,
+                  "quote": "def load_or_create_key(pem_path: Path) -> tuple[str, str, str]:\n    \"\"\"返回 (私钥, 公钥, 收紧方式)。如失败，给 None + 警告。\"\"\"\n    try:\n        from cryptography.hazmat.primitives.asymmetric import ed25519\n        from cryptography.hazmat.primitives import serialization\n    except ImportError:\n        return (\"\", \"\", \"no-cryptography-lib\")\n\n    if pem_path.exists():\n        pem_bytes = pem_path.read_bytes()\n        priv = serialization.load_pem_private_key(pem_bytes, password=None)\n    else:\n        priv = ed25519.Ed25519PrivateKey.generate()"
+                }
+              ]
+            },
+            {
+              "claim": "Windows平台icacls权限收紧",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+                  "start_line": 83,
+                  "end_line": 97,
+                  "quote": "def harden_private_key(pem_path: Path) -> dict:\n    \"\"\"收紧私钥文件权限 —— 谁都读得到 = 全部白做。\"\"\"\n    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls\n        r = subprocess.run(\n            [\"icacls\", str(pem_path), \"/inheritance:r\",\n             \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"],\n            capture_output=True, text=True\n        )\n        return {\"method\": \"windows-icacls\", \"ok\": r.returncode == 0}\n    else:\n        os.chmod(pem_path, 0o600)\n        return {\"method\": \"posix-600\", \"ok\": True}"
+                }
+              ]
+            },
+            {
+              "claim": "DPoP风格请求签名与防重放nonce",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+                  "start_line": 194,
+                  "end_line": 211,
+                  "quote": "def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\n    \"\"\"DPoP 风格签名。\"\"\"\n    from cryptography.hazmat.primitives.asymmetric import ed25519\n    from cryptography.hazmat.primitives import serialization\n\n    if not pem:\n        return {}\n\n    nonce = secrets.token_hex(16)\n    payload = f\"{method}|{url}|{nonce}|{hashlib.sha256(body).hexdigest()}\"\n    priv = serialization.load_pem_private_key(pem.encode(), password=None)\n    sig = priv.sign(payload.encode(\"ascii\"))\n    return {\n        \"nonce\": nonce,\n        \"sig\": sig.hex(),\n        \"ts\": int(time.time()),\n    }"
+                }
+              ]
+            },
+            {
+              "claim": "降级通道与如实告知约束",
+              "basis": "observed",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+                  "start_line": 57,
+                  "end_line": 57,
+                  "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。"
+                }
+              ]
+            }
+          ],
+          "retention": {
+            "keep": [
+              "跨平台文件权限收紧逻辑",
+              "签名验证与防重放步骤",
+              "降级通道如实告知约束",
+              "密钥生命周期管理流程"
+            ],
+            "discard": [
+              "特定Ed25519加密实现细节",
+              "特定PEM序列化格式",
+              "Redis生产部署指引"
+            ],
+            "reason": "保留B的安全验证流程、跨平台条件逻辑与约束规范，丢弃密码学特定实现以适配抽象验证"
+          },
+          "dependencies": [
+            "密码学库(如cryptography)",
+            "目标平台文件系统"
+          ],
+          "missing": [
+            "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "candidates": [
+        {
+          "orientation": "A",
+          "direction_id": "independent",
+          "disposition": "hypothesis",
+          "expected_outcome": {
+            "outcome_class": "beats_A",
+            "basis": "利用B的跨平台条件分支和降级告知约束，增强A的扫描器在Windows环境下的鲁棒性和失败安全性，超越单纯静态扫描"
+          },
+          "gaps_to_fill": [],
+          "title": "跨平台感知的AST越界扫描器",
+          "problem": "现有AST扫描器缺乏平台感知：在Windows上可能漏判icacls调用、chmod失效等平台特有越界，且扫描失败时静默跳过而非如实告知",
+          "contribution_a": {
+            "kind": "capability",
+            "mechanism": "提供AST提取、SINK映射与证据分级的核心扫描能力",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "SKILL.md",
+                "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+                "start_line": 97,
+                "end_line": 110,
+                "quote": "class Extract(ast.NodeVisitor):\n    def __init__(self):\n        self.usages = []   # 收集到的所有\"动作\"\n\n    def visit_Call(self, node):\n        # open(...) / Path(...) / urllib... / requests.get(...) / subprocess.run(...)\n        # 1. 解析 func 名（处理 a.b.c 这种链式调用）\n        f = self._qualified_name(node.func)\n        # 2. 提取参数（按 sink 类型处理）\n        args = self._resolve_args(node.args)\n        # 3. 标记 sink\n        if self._is_sink(f):\n            self.usages.append({\"sink\": f, \"args\": args, \"line\": node.lineno})"
+              }
+            ]
+          },
+          "contribution_b": {
+            "kind": "way_of_working",
+            "mechanism": "借用B的平台条件分支模式与降级如实告知约束，为扫描器增加平台感知与失败安全机制",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+                "start_line": 83,
+                "end_line": 97,
+                "quote": "def harden_private_key(pem_path: Path) -> dict:\n    \"\"\"收紧私钥文件权限 —— 谁都读得到 = 全部白做。\"\"\"\n    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls\n        r = subprocess.run(\n            [\"icacls\", str(pem_path), \"/inheritance:r\",\n             \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"],\n            capture_output=True, text=True\n        )\n        return {\"method\": \"windows-icacls\", \"ok\": r.returncode == 0}\n    else:\n        os.chmod(pem_path, 0o600)\n        return {\"method\": \"posix-600\", \"ok\": True}"
+              }
+            ]
+          },
+          "new_mechanism": "平台条件感知的SINK映射表与扫描降级通道：根据运行平台动态切换越界规则（如Windows下加入icacls/chmod失效检测），并在扫描引擎不可用时如实发出降级警告而非静默失败",
+          "workflow": [
+            "1. 检测运行平台（Windows/Linux/macOS）",
+            "2. 根据平台加载对应SINK映射表与越界规则",
+            "3. 运行双引擎（regex+AST）扫描",
+            "4. 若AST解析失败或引擎缺失，触发降级通道并如实告知用户扫描降级",
+            "5. 输出含平台标签与降级状态的证据分级报告"
+          ],
+          "artifacts": [
+            {
+              "path": "platform_sink_map.py",
+              "purpose": "按平台条件动态生成SINK映射表"
+            },
+            {
+              "path": "scan_with_fallback.py",
+              "purpose": "集成降级通道与如实告知的扫描入口"
+            }
+          ],
+          "blockers": [],
+          "rationale": "A的扫描能力需要平台感知才能在Windows下发现icacls等特有越界，B的条件分支与降级约束恰好提供此工作方式；用户目标明确要求Windows与Linux均可运行",
+          "ablation_checks": [
+            {
+              "removed_parent": "A",
+              "task": "扫描一段含icacls调用的代码，检测越界行为",
+              "expected_loss": "失去AST核心扫描能力与SINK映射，无法提取任何越界证据"
+            },
+            {
+              "removed_parent": "B",
+              "task": "在Windows上运行扫描器，检测chmod调用是否生效",
+              "expected_loss": "失去平台条件分支与降级告知，扫描器在Windows下无法识别chmod失效，且失败时静默跳过"
+            }
+          ],
+          "evaluation": [
+            {
+              "task": "在Windows上扫描含chmod调用的代码，检测越界",
+              "baselines": [
+                "A_only",
+                "B_only",
+                "concatenation",
+                "fusion",
+                "model_only"
+              ],
+              "success_criterion": "fusion能识别chmod在Windows上不生效并标记为平台特有越界，A_only漏判，B_only无扫描能力"
+            },
+            {
+              "task": "AST解析失败时的行为验证",
+              "baselines": [
+                "A_only",
+                "B_only",
+                "concatenation",
+                "fusion",
+                "model_only"
+              ],
+              "success_criterion": "fusion发出降级警告并继续regex扫描，A_only静默跳过，B_only无此场景"
+            }
+          ]
+        },
+        {
+          "orientation": "B",
+          "direction_id": "independent",
+          "disposition": "hypothesis",
+          "expected_outcome": {
+            "outcome_class": "beats_B",
+            "basis": "利用A的证据分级与SINK映射方法，为B的设备密钥证明提供代码级证据链与越界检测，超越单纯运行时验证"
+          },
+          "gaps_to_fill": [],
+          "title": "带代码证据链的设备密钥证明",
+          "problem": "设备密钥证明仅验证运行时签名与防重放，无法证明客户端代码本身不越界（如私钥读取后外传），缺乏从代码到证明的证据链",
+          "contribution_a": {
+            "kind": "way_of_working",
+            "mechanism": "借用A的证据分级方法（硬/软/模糊）与SINK映射思路，构建密钥相关越界的代码级证据链",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "SKILL.md",
+                "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+                "start_line": 168,
+                "end_line": 176,
+                "quote": "### 5) 三类证据：硬 / 软 / 模糊\n\n```python\nEVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定\n```\n\n**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。"
+              }
+            ]
+          },
+          "contribution_b": {
+            "kind": "capability",
+            "mechanism": "提供设备密钥生成、签名、验证与防重放的完整证明流程",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+                "start_line": 213,
+                "end_line": 245,
+                "quote": "### 3) 服务端校验\n\n```python\ndef verify_proof(pub_hex: str, proof_str: str, method: str, url: str,\n                 cache: ReplayCache) -> tuple[bool, str]:\n    \"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"\n    if not proof_str:\n        return False, \"no proof\"\n\n    # 1. 解析 proof（JSON / DPoP）\n    try:\n        proof = json.loads(proof_str)\n    except: return False, \"bad proof json\"\n\n    # 2. 查公钥\n    pub_bytes = bytes.fromhex(pub_hex)\n    from cryptography.hazmat.primitives.asymmetric import ed25519\n    pub = ed25519.Ed25519PublicKey.from_public_bytes(pub_bytes)\n\n    # 3. 重算签名\n    nonce = proof.get(\"nonce\")\n    sig = bytes.fromhex(proof.get(\"sig\", \"\"))\n    payload = f\"{method}|{url}|{nonce}|{proof.get('body_sha256','')}\"\n    try:\n        pub.verify(sig, payload.encode(\"ascii\"))\n    except: return False, \"signature invalid\"\n\n    # 4. 防重放\n    if not cache.is_fresh(tid, nonce):\n        return False, \"nonce reused\"\n\n    return True, \"ok\"\n```"
+              }
+            ]
+          },
+          "new_mechanism": "代码证据链绑定设备证明：对客户端代码做静态扫描，将密钥相关越界（如私钥外传网络调用）的分级证据嵌入设备证明的元数据中，服务端验证签名同时验证代码证据链完整性",
+          "workflow": [
+            "1. 对客户端代码运行密钥相关SINK扫描（net:out, fs:read等）",
+            "2. 按证据分级（硬/软/模糊）过滤密钥路径相关发现",
+            "3. 将分级证据摘要嵌入设备证明的附加字段",
+            "4. 服务端验证签名时同步验证证据链（如硬证据为零才通过）"
+          ],
+          "artifacts": [
+            {
+              "path": "key_evidence_scanner.py",
+              "purpose": "针对密钥相关越界的专用扫描器"
+            },
+            {
+              "path": "proof_with_evidence.py",
+              "purpose": "携带代码证据链的设备证明生成与验证"
+            }
+          ],
+          "blockers": [],
+          "rationale": "B的运行时证明无法保证代码不越界，A的证据分级方法可补齐代码级保证；用户目标要求将静态分析证据链用于设备密钥证明",
+          "ablation_checks": [
+            {
+              "removed_parent": "A",
+              "task": "验证客户端代码无私钥外传越界",
+              "expected_loss": "失去代码级证据链，只能验证运行时签名，无法证明代码不含密钥外传"
+            },
+            {
+              "removed_parent": "B",
+              "task": "生成并验证设备密钥证明",
+              "expected_loss": "失去设备证明核心流程，代码证据链无载体可附着"
+            }
+          ],
+          "evaluation": [
+            {
+              "task": "客户端代码含密钥外传时，服务端验证应拒绝",
+              "baselines": [
+                "A_only",
+                "B_only",
+                "concatenation",
+                "fusion",
+                "model_only"
+              ],
+              "success_criterion": "fusion因硬证据非零拒绝证明，B_only仅验签名通过，A_only无证明流程"
+            },
+            {
+              "task": "客户端代码干净时，证明应含空证据链且通过",
+              "baselines": [
+                "A_only",
+                "B_only",
+                "concatenation",
+                "fusion",
+                "model_only"
+              ],
+              "success_criterion": "fusion生成含空证据链的证明且服务端通过，与B_only行为一致但多代码保证"
+            }
+          ]
+        },
+        {
+          "orientation": "C",
+          "direction_id": "independent",
+          "disposition": "hypothesis",
+          "expected_outcome": {
+            "outcome_class": "independent_usable",
+            "basis": "A的结构化扫描与证据分级方法与B的有序验证步骤碰撞，产生通用的跨平台安全合规验证流程，不属于原任一领域"
+          },
+          "gaps_to_fill": [],
+          "title": "跨平台安全合规验证流程",
+          "problem": "缺乏一种通用流程：对任意安全敏感操作（不限于代码扫描或密钥证明），先静态收集分级证据，再按平台条件执行验证步骤，最后生成合规证明且降级如实告知",
+          "contribution_a": {
+            "kind": "way_of_working",
+            "mechanism": "借用A的双引擎比对、SINK规则映射与证据分级结构，作为通用合规证据的收集与分级方法",
+            "evidence": [
+              {
+                "parent": "A",
+                "path": "SKILL.md",
+                "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+                "start_line": 83,
+                "end_line": 89,
+                "quote": "def scan(code: str, declared: set) -> list[Finding]:\n    findings = []\n    findings += regex_extract(code)        # 兜底（看直观动作）\n    findings += ast_extract(code)          # 主路径（看真实调用）\n    # diff 阶段：同一段代码两引擎结果不同 = 一方漏判\n    return findings"
+              }
+            ]
+          },
+          "contribution_b": {
+            "kind": "way_of_working",
+            "mechanism": "借用B的有序验证步骤、平台条件分支、防重放检查与降级如实告知约束，作为通用合规验证的执行流程框架",
+            "evidence": [
+              {
+                "parent": "B",
+                "path": "SKILL.md",
+                "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+                "start_line": 65,
+                "end_line": 72,
+                "quote": "    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发\n\n服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）"
+              }
+            ]
+          },
+          "new_mechanism": "双阶段合规验证：第一阶段用双引擎方法收集并分级合规证据（硬/软/模糊），第二阶段按平台条件执行有序验证步骤，两阶段结果合并为合规证明，降级时如实告知",
+          "workflow": [
+            "1. 定义合规规则（SINK映射）与平台条件",
+            "2. 双引擎收集合规证据并分级（硬/软/模糊）",
+            "3. 按平台条件选择验证步骤序列",
+            "4. 有序执行验证（含防重放等状态检查）",
+            "5. 合并证据分级与验证结果为合规证明",
+            "6. 降级时在证明中如实标注并告知用户"
+          ],
+          "artifacts": [
+            {
+              "path": "compliance_rule_schema.json",
+              "purpose": "通用合规规则与SINK映射的schema定义"
+            },
+            {
+              "path": "dual_engine_collector.py",
+              "purpose": "双引擎合规证据收集与分级器"
+            },
+            {
+              "path": "platform_validator.py",
+              "purpose": "按平台条件执行有序验证步骤的框架"
+            },
+            {
+              "path": "compliance_proof.md",
+              "purpose": "合规证明报告模板（含证据分级、验证结果、降级状态）"
+            }
+          ],
+          "blockers": [],
+          "rationale": "A的扫描结构与B的验证结构在方法层面高度互补：收集证据vs执行验证、规则映射vs步骤序列、分级标注vs降级告知；碰撞产生的新流程既非代码扫描也非密钥证明，而是通用合规验证",
+          "ablation_checks": [
+            {
+              "removed_parent": "A",
+              "task": "对文件权限操作做合规验证",
+              "expected_loss": "失去双引擎证据收集与分级能力，只能执行验证步骤，无静态证据链"
+            },
+            {
+              "removed_parent": "B",
+              "task": "对文件权限操作做合规验证",
+              "expected_loss": "失去有序验证步骤、平台条件分支与降级告知，只有静态证据无运行时验证"
+            }
+          ],
+          "evaluation": [
+            {
+              "task": "对混合平台环境下的安全操作生成合规证明",
+              "baselines": [
+                "A_only",
+                "B_only",
+                "concatenation",
+                "fusion",
+                "model_only"
+              ],
+              "success_criterion": "fusion生成含证据分级+验证结果+降级状态的完整合规证明，A_only仅有证据无验证，B_only仅有验证无证据，concatenation两阶段割裂无合并"
+            },
+            {
+              "task": "验证降级如实告知约束是否满足",
+              "baselines": [
+                "A_only",
+                "B_only",
+                "concatenation",
+                "fusion",
+                "model_only"
+              ],
+              "success_criterion": "fusion在降级时证明中标注且告知用户，B_only满足但无证据上下文，A_only无降级概念"
+            }
+          ]
+        }
+      ],
+      "direction_reviews": []
+    }
+  }
+}

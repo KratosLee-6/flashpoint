@@ -1,0 +1,71 @@
+{
+  "what": "2026-10-02 MiniMax M3 逐次读数：thinking=disabled、max_completion_tokens=16384、response_format=json_object 已发",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "wire_characters": 59636,
+  "attempts": [
+    {
+      "n": 1,
+      "elapsed": 162.3,
+      "finish_reason": "stop",
+      "completion_tokens": 11237,
+      "chars": 31614,
+      "fenced": true,
+      "parse": "FAIL Illegal trailing comma before end of object: line 677 column 66 (char 29486) @29486"
+    },
+    {
+      "n": 2,
+      "elapsed": 168.4,
+      "finish_reason": "stop",
+      "completion_tokens": 11534,
+      "chars": 31756,
+      "fenced": true,
+      "parse": "OK"
+    },
+    {
+      "n": 3,
+      "elapsed": 161.7,
+      "finish_reason": "stop",
+      "completion_tokens": 12203,
+      "chars": 34400,
+      "fenced": true,
+      "parse": "OK"
+    },
+    {
+      "n": 4,
+      "elapsed": 192.2,
+      "finish_reason": "stop",
+      "completion_tokens": 13814,
+      "chars": 38350,
+      "fenced": true,
+      "parse": "OK"
+    },
+    {
+      "n": 5,
+      "elapsed": 114.1,
+      "finish_reason": "stop",
+      "completion_tokens": 8876,
+      "chars": 25426,
+      "fenced": true,
+      "parse": "FAIL Expecting ',' delimiter: line 216 column 120 (char 8843) @8843"
+    },
+    {
+      "n": 6,
+      "elapsed": 162.2,
+      "finish_reason": "stop",
+      "completion_tokens": 11690,
+      "chars": 33063,
+      "fenced": true,
+      "parse": "OK"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "fenced": 6,
+    "strict_json_ok": 4,
+    "failures": [
+      "FAIL Illegal trailing comma before end of object: line 677 column 66 (char 29486) @29486",
+      "FAIL Expecting ',' delimiter: line 216 column 120 (char 8843) @8843"
+    ]
+  }
+}

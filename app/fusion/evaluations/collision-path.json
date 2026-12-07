@@ -1,0 +1,551 @@
+{
+  "package_count": 9,
+  "pair_count": 36,
+  "stage_counts": {
+    "S2_no_gap_degenerate_took_over": 21,
+    "S3_gap_but_unanchored": 1,
+    "primary_path_with_anchors": 14
+  },
+  "packages_with_strong_terms": [
+    "device-key-attestation",
+    "sandbox-design-discipline"
+  ],
+  "packages_without_strong_terms": [
+    "anti-cheat-scoring",
+    "ast-static-scan-arch",
+    "consent-default-deny",
+    "evidence-collector",
+    "flashpoint-defense-suite",
+    "outline-writer",
+    "package-permission-design"
+  ],
+  "pairs": [
+    {
+      "a": "evidence-collector",
+      "b": "outline-writer",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 2,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 2,
+      "unanchored": 0
+    },
+    {
+      "a": "evidence-collector",
+      "b": "anti-cheat-scoring",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 3,
+      "unanchored": 1
+    },
+    {
+      "a": "evidence-collector",
+      "b": "ast-static-scan-arch",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 2,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 2,
+      "unanchored": 0
+    },
+    {
+      "a": "evidence-collector",
+      "b": "consent-default-deny",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 1,
+      "gap_count": 0,
+      "candidates": 8,
+      "unanchored": 0
+    },
+    {
+      "a": "evidence-collector",
+      "b": "device-key-attestation",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 2,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 2,
+      "gap_count": 1,
+      "candidates": 5,
+      "unanchored": 2
+    },
+    {
+      "a": "evidence-collector",
+      "b": "flashpoint-defense-suite",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 7,
+      "unanchored": 1
+    },
+    {
+      "a": "evidence-collector",
+      "b": "package-permission-design",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 6,
+      "unanchored": 0
+    },
+    {
+      "a": "evidence-collector",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 2,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 1,
+      "candidates": 6,
+      "unanchored": 1
+    },
+    {
+      "a": "outline-writer",
+      "b": "anti-cheat-scoring",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 2,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 0,
+      "unanchored": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "ast-static-scan-arch",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 1,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 0,
+      "unanchored": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "consent-default-deny",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 2,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 1,
+      "gap_count": 0,
+      "candidates": 0,
+      "unanchored": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "device-key-attestation",
+      "stage": "S3_gap_but_unanchored",
+      "shared_axes": 1,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 2,
+      "gap_count": 1,
+      "candidates": 0,
+      "unanchored": 1
+    },
+    {
+      "a": "outline-writer",
+      "b": "flashpoint-defense-suite",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 2,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 0,
+      "unanchored": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "package-permission-design",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 2,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 0,
+      "unanchored": 0
+    },
+    {
+      "a": "outline-writer",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 1,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 1,
+      "candidates": 1,
+      "unanchored": 0
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "ast-static-scan-arch",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 2,
+      "unanchored": 0
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "consent-default-deny",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 4,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 1,
+      "gap_count": 0,
+      "candidates": 8,
+      "unanchored": 0
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "device-key-attestation",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 3,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 2,
+      "gap_count": 1,
+      "candidates": 4,
+      "unanchored": 3
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "flashpoint-defense-suite",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 4,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 6,
+      "unanchored": 2
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "package-permission-design",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 4,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 6,
+      "unanchored": 0
+    },
+    {
+      "a": "anti-cheat-scoring",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 3,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 1,
+      "candidates": 6,
+      "unanchored": 1
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "consent-default-deny",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 1,
+      "gap_count": 0,
+      "candidates": 8,
+      "unanchored": 0
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "device-key-attestation",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 2,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 2,
+      "gap_count": 1,
+      "candidates": 1,
+      "unanchored": 0
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "flashpoint-defense-suite",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 8,
+      "unanchored": 0
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "package-permission-design",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 3,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 6,
+      "unanchored": 0
+    },
+    {
+      "a": "ast-static-scan-arch",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 3,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 1,
+      "candidates": 1,
+      "unanchored": 0
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "device-key-attestation",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 4,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 3,
+      "gap_count": 1,
+      "candidates": 5,
+      "unanchored": 2
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "flashpoint-defense-suite",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 6,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 1,
+      "gap_count": 0,
+      "candidates": 7,
+      "unanchored": 1
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "package-permission-design",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 5,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 1,
+      "gap_count": 0,
+      "candidates": 6,
+      "unanchored": 0
+    },
+    {
+      "a": "consent-default-deny",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 5,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 1,
+      "gap_count": 1,
+      "candidates": 6,
+      "unanchored": 1
+    },
+    {
+      "a": "device-key-attestation",
+      "b": "flashpoint-defense-suite",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 4,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 2,
+      "gap_count": 1,
+      "candidates": 7,
+      "unanchored": 2
+    },
+    {
+      "a": "device-key-attestation",
+      "b": "package-permission-design",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 3,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 2,
+      "gap_count": 1,
+      "candidates": 6,
+      "unanchored": 1
+    },
+    {
+      "a": "device-key-attestation",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 3,
+      "strong_terms_checked": 2,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 2,
+      "gap_count": 2,
+      "candidates": 6,
+      "unanchored": 2
+    },
+    {
+      "a": "flashpoint-defense-suite",
+      "b": "package-permission-design",
+      "stage": "S2_no_gap_degenerate_took_over",
+      "shared_axes": 5,
+      "strong_terms_checked": 0,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 0,
+      "candidates": 6,
+      "unanchored": 0
+    },
+    {
+      "a": "flashpoint-defense-suite",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 7,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 1,
+      "candidates": 1,
+      "unanchored": 0
+    },
+    {
+      "a": "package-permission-design",
+      "b": "sandbox-design-discipline",
+      "stage": "primary_path_with_anchors",
+      "shared_axes": 4,
+      "strong_terms_checked": 1,
+      "strong_terms_covered": 0,
+      "weak_terms_ignored": 0,
+      "gap_count": 1,
+      "candidates": 1,
+      "unanchored": 0
+    }
+  ],
+  "package_profiles": {
+    "evidence-collector": {
+      "conditions": 0,
+      "constraints": 2,
+      "strong_terms": [],
+      "weak_terms": [],
+      "condition_samples": []
+    },
+    "outline-writer": {
+      "conditions": 0,
+      "constraints": 0,
+      "strong_terms": [],
+      "weak_terms": [],
+      "condition_samples": []
+    },
+    "anti-cheat-scoring": {
+      "conditions": 2,
+      "constraints": 4,
+      "strong_terms": [],
+      "weak_terms": [],
+      "condition_samples": [
+        "- 「新模型一定更好」这个假设被当成事实写进报告",
+        "如果包没在 verify 里输出 `SCORE: x` 这样的分数，平台**只能说\"变了\"**——不能说\"变好了\"。"
+      ]
+    },
+    "ast-static-scan-arch": {
+      "conditions": 6,
+      "constraints": 3,
+      "strong_terms": [],
+      "weak_terms": [],
+      "condition_samples": [
+        "Regex 模式：「open(image_path, \"rb\")」  ← 把 \"rb\" 当路径，误报 8 条",
+        "| 把模式 `\"rb\"` 当路径 | `open(image_path, \"rb\")` | 误报 |"
+      ]
+    },
+    "consent-default-deny": {
+      "conditions": 6,
+      "constraints": 3,
+      "strong_terms": [],
+      "weak_terms": [
+        "critical"
+      ],
+      "condition_samples": [
+        "if scan[\"critical\"]:",
+        "if not auto_yes:"
+      ]
+    },
+    "device-key-attestation": {
+      "conditions": 6,
+      "constraints": 5,
+      "strong_terms": [
+        "Windows"
+      ],
+      "weak_terms": [
+        "nonce",
+        "val"
+      ],
+      "condition_samples": [
+        "if platform.system() == \"Windows\":",
+        "if pem_path.exists():"
+      ]
+    },
+    "flashpoint-defense-suite": {
+      "conditions": 6,
+      "constraints": 6,
+      "strong_terms": [],
+      "weak_terms": [],
+      "condition_samples": [
+        "if k not in ALLOWED_KEYS:",
+        "if not g or g in [\".\", \"..\", \"/\"]:"
+      ]
+    },
+    "package-permission-design": {
+      "conditions": 6,
+      "constraints": 6,
+      "strong_terms": [],
+      "weak_terms": [],
+      "condition_samples": [
+        "if k not in ALLOWED_KEYS:",
+        "if not g or g in [\".\", \"..\", \"/\"]:"
+      ]
+    },
+    "sandbox-design-discipline": {
+      "conditions": 4,
+      "constraints": 4,
+      "strong_terms": [
+        "macos"
+      ],
+      "weak_terms": [],
+      "condition_samples": [
+        "if env_var_name not in env:",
+        "kept = {k: v for k, v in os.environ.items() if k in allowed}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "stage": "first_round",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 16 处，未能重锚 3 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.706 quote='def load_or_create_key(pem_path: Path) -> tuple[str, str, str]:\\n    ...\\n    if pem_path.exists():\\n        ...\\n    else:\\n'）；B/SKILL.m",
+      "elapsed": 112.6
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any.",
+      "elapsed": 97.6
+    },
+    {
+      "round": 3,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any.",
+      "elapsed": 95.5
+    },
+    {
+      "round": 4,
+      "outcome": "rejected",
+      "error": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 1 处，未能重锚 2 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：B/SKILL.md（avg=0.757 quote='### ① 私钥只在本机，不传\\n\\n```\\n每次请求：\\n    1. 生成 nonce（一次性）\\n    2. 用 nonce + method + URL + body 算签名\\n    3. 使用本地私钥签名 payload\\n\\n服务端校验：'）；B/SKILL",
+      "elapsed": 126.3
+    },
+    {
+      "round": 5,
+      "outcome": "rejected",
+      "error": "FusionError: Invalid or ambiguous JSON and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any.",
+      "elapsed": 69.5
+    },
+    {
+      "round": 6,
+      "outcome": "rejected",
+      "error": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 19 处，未能重锚 8 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.548 quote='SINKS = {\\n    \"open\": \"fs:read\", \"Path\": \"fs:read\", \"read_text\": \"fs:read\", \"read_bytes\": \"fs:read\",\\n    \"write_text\": \"'）；A/SKILL.md（a",
+      "elapsed": 128.1
+    }
+  ],
+  "note": "六次全部被契约拒绝——这是真实结果，如实留档。"
+}

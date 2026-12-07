@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvidenceSchema",
+  "description": "定义信号增强事实核查提纲生成器的输入证据数据结构。每个证据条目携带原始信息、来源指针、信号分级评估字段和验证状态字段，供提纲生成器在防刷信号计分与申诉纪律的约束下组织事实。",
+  "type": "object",
+  "required": ["schema_version", "inputs"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "证据模式版本号"
+    },
+    "inputs": {
+      "type": "array",
+      "description": "输入证据条目数组，每条为一个待核查的事实片段",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "sources", "signal_class", "verification"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "证据条目的唯一标识符，格式如 EV-001",
+            "pattern": "^EV-[0-9]+$"
+          },
+          "claim": {
+            "type": "string",
+            "description": "事实断言的可摘录文本"
+          },
+          "topic": {
+            "type": "string",
+            "description": "所属主题标签，用于按主题分组进入提纲层级"
+          },
+          "sources": {
+            "type": "array",
+            "description": "原始来源及位置列表，每条标注来源类型与定位锚点",
+            "items": {
+              "type": "object",
+              "required": ["source_type", "locator"],
+              "properties": {
+                "source_type": {
+                  "type": "string",
+                  "enum": ["document", "URL", "interview", "dataset", "other"],
+                  "description": "来源类型"
+                },
+                "locator": {
+                  "type": "string",
+                  "description": "来源内定位锚点，例如页码、章节、段落号、URL 片段、时间戳"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "对来源的简短文字说明"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "signal_class": {
+            "type": "string",
+            "enum": ["SELF_TEST", "SAME_OWNER", "REPEAT", "UNVERIFIED", "VERIFIED", "AUDITED"],
+            "description": "防刷信号分级类别，由 A 的六类信号分级机制产出"
+          },
+          "signal_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "信号计分，由权重涌现机制根据实际行为数据加权得出"
+          },
+          "verification": {
+            "type": "object",
+            "required": ["status", "last_reviewed_at"],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["verified", "pending", "disputed", "rejected"],
+                "description": "验证状态，verified 进入提纲主线，pending/disputed 进入待核实清单"
+              },
+              "last_reviewed_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "最近一次核查时间戳"
+              },
+              "reviewer": {
+                "type": "string",
+                "description": "核查者标识"
+              },
+              "notes": {
+                "type": "string",
+                "description": "核查备注，特别是对 UNVERIFIED / SAME_OWNER 类的申诉路径说明"
+              }
+            }
+          },
+          "appeal": {
+            "type": "object",
+            "description": "若证据被申诉，记录申诉纪律字段",
+            "properties": {
+              "in_appeal": {
+                "type": "boolean",
+                "description": "是否处于申诉期"
+              },
+              "appeal_window_days": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "申诉窗口天数，零成本规则约束下应短且明确"
+              },
+              "appeal_basis": {
+                "type": "string",
+                "description": "申诉依据说明"
+              }
+            }
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "description": "防刷信号计分的阈值与申诉纪律配置",
+      "properties": {
+        "min_score_for_main_outline": {
+          "type": "number",
+          "default": 60,
+          "description": "进入提纲主线所需的最低信号分"
+        },
+        "min_score_for_citation": {
+          "type": "number",
+          "default": 40,
+          "description": "进入提纲但仅作弱引用所需的最低信号分"
+        },
+        "appeal_window_days": {
+          "type": "integer",
+          "default": 7,
+          "description": "默认申诉窗口天数"
+        },
+        "weight_emergence_seed": {
+          "type": "object",
+          "description": "权重涌现机制的初始权重种子，由实际数据迭代",
+          "properties": {
+            "SELF_TEST": {"type": "number"},
+            "SAME_OWNER": {"type": "number"},
+            "REPEAT": {"type": "number"},
+            "UNVERIFIED": {"type": "number"},
+            "VERIFIED": {"type": "number"},
+            "AUDITED": {"type": "number"}
+          }
+        }
+      }
+    }
+  }
+}

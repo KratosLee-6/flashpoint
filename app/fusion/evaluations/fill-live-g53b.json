@@ -1,0 +1,42 @@
+{
+  "stage": "first_round",
+  "attempts": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "error": "FusionError: Model output was incomplete or requested tools; no proposal accepted",
+      "elapsed": 299.5
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "error": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback",
+      "elapsed": 300.3
+    },
+    {
+      "round": 3,
+      "outcome": "rejected",
+      "error": "FusionError: Model output was incomplete or requested tools; no proposal accepted",
+      "elapsed": 288.7
+    },
+    {
+      "round": 4,
+      "outcome": "rejected",
+      "error": "FusionError: Model connection/timeout/encoding failure; no automatic retry or fallback",
+      "elapsed": 300.5
+    },
+    {
+      "round": 5,
+      "outcome": "rejected",
+      "error": "FusionError: Model output was incomplete or requested tools; no proposal accepted",
+      "elapsed": 289.6
+    },
+    {
+      "round": 6,
+      "outcome": "rejected",
+      "error": "FusionError: Model output was incomplete or requested tools; no proposal accepted",
+      "elapsed": 292.6
+    }
+  ],
+  "note": "六次全部被契约拒绝——这是真实结果，如实留档。"
+}

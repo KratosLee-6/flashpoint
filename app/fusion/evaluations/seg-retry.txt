@@ -1,0 +1,19 @@
+============================================================================================
+分段拼装 + 按段重试
+============================================================================================
+对照（无重试）：accepted 0/3，中位 258 秒
+
+轮    阶段         重试了什么            调用       耗时       tokens    
+--------------------------------------------------------------------------------------------
+1    rejected   candidate:B、profile:B 8        486s     29517     
+2    rejected   candidate:A      6        343s     21334     
+3    rejected   无                7        499s     28316     
+--------------------------------------------------------------------------------------------
+accepted 0 / 3
+中位耗时 486 秒，中位调用 7 次
+第1轮卡在：FusionError: Model returned 2 candidates but the contract requires 3; content cannot be invented locally
+第2轮卡在：FusionError: Invalid array length at result.profiles[1].retention.keep
+第3轮卡在：FusionError: Invalid array length at result.profiles[1].retention.keep
+
+**判据：accepted 上去，且代价可接受。**
+n=3 太小，别拿单点下结论——但 accepted 从 0 变非 0 是方向性事实。

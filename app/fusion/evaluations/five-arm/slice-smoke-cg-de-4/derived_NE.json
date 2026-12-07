@@ -1,0 +1,70 @@
+{
+  "arm": "derived_NE",
+  "when": "2026-11-03 23:36:20",
+  "fix_rounds_used": 0,
+  "grader_rounds_used": 1,
+  "relationship": "novel_extension",
+  "calls": 3,
+  "generation_diagnostics": [
+    {
+      "path": "install_consent_gate.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 3765,
+          "tool_calls": false
+        }
+      ]
+    },
+    {
+      "path": "selftest.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 7235,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "selftest_exit": 0,
+  "grader_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "install_consent_gate.py"
+      ],
+      "failed_before": [
+        "[CHECK] FAIL counts_exact",
+        "[CHECK] FAIL consent_hash_rule",
+        "[CHECK] FAIL installable_exact"
+      ]
+    }
+  ],
+  "cross_check": {
+    "error": "name 'endpoint' is not defined"
+  },
+  "outcome": "graded",
+  "score": 0.0,
+  "grader_exit": 1,
+  "grader_detail": "",
+  "grader_failed": 3,
+  "elapsed": 36.8,
+  "wall_elapsed": 36.8
+}

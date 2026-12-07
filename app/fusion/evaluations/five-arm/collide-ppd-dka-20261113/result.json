@@ -1,0 +1,1072 @@
+{
+ "schema_version": 2,
+ "status": "proposal_needs_review",
+ "executed": false,
+ "value_verified": false,
+ "packet_sha256": "8433c3603bd3e864f72c83995ab6f9258e1ee3bafe2a71260f85ad902417a177",
+ "intent_mode": "focused",
+ "goal": "把设备密钥证明的签名校验用到权限清单中密钥类字段的完整性核查上",
+ "model": "deepseek-v4-pro",
+ "endpoint": "https://api.deepseek.com/v1/chat/completions",
+ "thinking": "disabled",
+ "reanchor": {
+  "applied": true,
+  "fixed": 0,
+  "relocation_marks_removed": 0,
+  "rejected": []
+ },
+ "artifact_names": {
+  "applied": false,
+  "inferred": [],
+  "unresolved": []
+ },
+ "assembly": {
+  "model_shape": {
+   "direction_reviews": 2,
+   "profiles": 2,
+   "candidates": 3
+  },
+  "truncated": [],
+  "disagreements": [],
+  "pinned": [
+   "profiles[0].parent",
+   "profiles[1].parent",
+   "candidates[0].orientation",
+   "candidates[0].direction_id",
+   "candidates[1].orientation",
+   "candidates[1].direction_id",
+   "candidates[2].orientation",
+   "candidates[2].direction_id"
+  ],
+  "evidence_hashes_filled": 25
+ },
+ "json_repairs": [],
+ "completeness": {
+  "verdict": "complete",
+  "parsed": true,
+  "reason": "必需项数量齐全",
+  "from_end": null,
+  "missing": [],
+  "short": []
+ },
+ "segments": {
+  "mode": "split_segments",
+  "segment_retries": 3,
+  "measure_all": false,
+  "blocks": [
+   {
+    "tag": "profiles:A",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 3,
+    "reanchor_unfixed": 0
+   },
+   {
+    "tag": "profiles:B",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0
+   },
+   {
+    "tag": "direction_reviews:all",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false
+   },
+   {
+    "tag": "candidates:A",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "artifact_extension_inferred": 0
+   },
+   {
+    "tag": "candidates:B",
+    "attempts": 2,
+    "first_pass": false,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "artifact_extension_inferred": 0
+   },
+   {
+    "tag": "candidates:C",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "reanchor_fixed": 0,
+    "reanchor_unfixed": 0,
+    "artifact_extension_inferred": 0
+   }
+  ],
+  "calls": 7,
+  "retries": 1
+ },
+ "elapsed_seconds": 102.317,
+ "coverage_gaps": [
+  "A:icon.png:unparsed",
+  "B:icon.png:unparsed",
+  "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+  "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+ ],
+ "context_selection": {
+  "A": [
+   {
+    "path": "SKILL.md",
+    "include": true,
+    "role": "entry",
+    "classification_reason": "Skill 入口文件 / Skill entry",
+    "reason": "入口文件必留"
+   },
+   {
+    "path": "icon.svg",
+    "include": true,
+    "role": "template",
+    "classification_reason": "模板或素材路径 / Template or asset path",
+    "reason": "快速模式：预算内保留正文"
+   }
+  ],
+  "B": [
+   {
+    "path": "SKILL.md",
+    "include": true,
+    "role": "entry",
+    "classification_reason": "Skill 入口文件 / Skill entry",
+    "reason": "入口文件必留"
+   },
+   {
+    "path": "icon.svg",
+    "include": true,
+    "role": "template",
+    "classification_reason": "模板或素材路径 / Template or asset path",
+    "reason": "快速模式：预算内保留正文"
+   }
+  ]
+ },
+ "context_coverage": {
+  "A": {
+   "sha256": "c2044cc469042fa1d662178242c4c2b62946a877f45dd7edcce9f5965f61797e",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 8245,
+     "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994",
+     "status": "text",
+     "text_sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994",
+     "lines": 255,
+     "role": "entry",
+     "classification_basis": "Skill 入口文件 / Skill entry",
+     "delivery": "selected",
+     "reason": "入口文件必留",
+     "characters": 5745,
+     "body_characters": 7434,
+     "sent_body_characters": 7434,
+     "inventory_characters": 234
+    },
+    {
+     "path": "icon.png",
+     "bytes": 46464,
+     "sha256": "621793d07c0da8629f8b6c68d3eddc5095d119d0b9a69f34a3b6c67dc77d837e",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 129
+    },
+    {
+     "path": "icon.svg",
+     "bytes": 2048,
+     "sha256": "81497b2e67d991647b842a0da811758598d6449875b52ff7c342c712169262e4",
+     "status": "text",
+     "text_sha256": "81497b2e67d991647b842a0da811758598d6449875b52ff7c342c712169262e4",
+     "lines": 38,
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "selected",
+     "reason": "快速模式：预算内保留正文",
+     "characters": 1961,
+     "body_characters": 2366,
+     "sent_body_characters": 2366,
+     "inventory_characters": 233
+    }
+   ],
+   "references": [],
+   "selected_body_characters": 9800,
+   "roles": {
+    "dependency": 0,
+    "entry": 1,
+    "example_test": 0,
+    "implementation": 0,
+    "knowledge": 0,
+    "other": 0,
+    "template": 2,
+    "third_party": 0
+   },
+   "summary": {
+    "selected": 2,
+    "omitted": 0,
+    "unparsed": 1,
+    "excluded": 0
+   }
+  },
+  "B": {
+   "sha256": "1a5da71b7a3042c1b6233aa250fc35ac896174bbe4617ab14059233c205878ca",
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 9438,
+     "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+     "status": "text",
+     "text_sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+     "lines": 303,
+     "role": "entry",
+     "classification_basis": "Skill 入口文件 / Skill entry",
+     "delivery": "selected",
+     "reason": "入口文件必留",
+     "characters": 7156,
+     "body_characters": 9013,
+     "sent_body_characters": 9013,
+     "inventory_characters": 234
+    },
+    {
+     "path": "icon.png",
+     "bytes": 59953,
+     "sha256": "8e29087ca954d7efb37686259f16786e916aa570929179428d3e2346560270b4",
+     "status": "unparsed",
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "unparsed",
+     "reason": "仅清单；正文未解析或因安全规则未读取 / Inventory only",
+     "characters": 0,
+     "body_characters": 0,
+     "sent_body_characters": 0,
+     "inventory_characters": 129
+    },
+    {
+     "path": "icon.svg",
+     "bytes": 3308,
+     "sha256": "fdabb7bf0ca6d82171d1088b898fdbcb294f99e255ef538b5a636b4c9b597c6a",
+     "status": "text",
+     "text_sha256": "fdabb7bf0ca6d82171d1088b898fdbcb294f99e255ef538b5a636b4c9b597c6a",
+     "lines": 60,
+     "role": "template",
+     "classification_basis": "模板或素材路径 / Template or asset path",
+     "delivery": "selected",
+     "reason": "快速模式：预算内保留正文",
+     "characters": 3073,
+     "body_characters": 3690,
+     "sent_body_characters": 3690,
+     "inventory_characters": 233
+    }
+   ],
+   "references": [],
+   "selected_body_characters": 12703,
+   "roles": {
+    "dependency": 0,
+    "entry": 1,
+    "example_test": 0,
+    "implementation": 0,
+    "knowledge": 0,
+    "other": 0,
+    "template": 2,
+    "third_party": 0
+   },
+   "summary": {
+    "selected": 2,
+    "omitted": 0,
+    "unparsed": 1,
+    "excluded": 0
+   }
+  }
+ },
+ "direction_policy_sha256": "d14ef3aef6bfc9cbfe2b531c2e919065e58b0383fb693b04bb723310beddf8f9",
+ "spark": {
+  "version": "spark-read-v2",
+  "classes": {
+   "beats_A": "比 A 好",
+   "beats_B": "比 B 好",
+   "independent_usable": "与 A、B 无关但可用",
+   "beats_both": "比 A 和 B 都好",
+   "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+  },
+  "claimed_classes": [
+   "independent_usable",
+   "needs_ai_fill"
+  ],
+  "claimed_class_labels": [
+   "与 A、B 无关但可用",
+   "不可用，有缺失，需要 AI 补足"
+  ],
+  "candidates": [
+   {
+    "orientation": "A",
+    "title": "面向 Windows 的包权限清单平台扫描器",
+    "disposition": "hypothesis",
+    "claimed_class": "needs_ai_fill",
+    "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+    "claimed_basis": "本候选的机制复用双方已有代码片段，但目标环境（Windows 平台扫描）在 A 中完全缺失可援引规则，且未提供真实 Windows 机器或测试结果，无法在本阶段声称可观察价值。",
+    "gaps_to_fill": [
+     "需要补充 Windows 平台上平台扫描器的运行约束或适配层；A 的约束全部围绕 manifest 内容，未提及 Windows。",
+     "需要提供目标场景中 A 的 fs:read 等字段应如何映射到 Windows 路径语义，目前只能推断。"
+    ],
+    "novelty": {
+     "measurable": true,
+     "ratio": 0.3,
+     "new_marker_count": 3,
+     "marker_count": 10,
+     "min_denominator": 8,
+     "novelty_raw": 0.3,
+     "note": ""
+    },
+    "borrow_verification": {
+     "checked": true,
+     "ratio": 0.337,
+     "a": {
+      "checkable": 10,
+      "hits": 4,
+      "ratio": 0.4,
+      "note": ""
+     },
+     "b": {
+      "checkable": 11,
+      "hits": 3,
+      "ratio": 0.273,
+      "note": ""
+     }
+    },
+    "borrowed": {
+     "A": {
+      "kind": "capability",
+      "attested_axes": [
+       "checks",
+       "constraints"
+      ],
+      "shared_axes": [
+       "checks",
+       "constraints"
+      ],
+      "unattested_evidence": 0
+     },
+     "B": {
+      "kind": "way_of_working",
+      "attested_axes": [
+       "conditions",
+       "constraints"
+      ],
+      "shared_axes": [
+       "conditions",
+       "constraints"
+      ],
+      "unattested_evidence": 0
+     }
+    },
+    "risks": [],
+    "risk_count": 0
+   },
+   {
+    "orientation": "B",
+    "title": "Windows 设备签名的包权限清单扫描器",
+    "disposition": "blocked",
+    "claimed_class": "needs_ai_fill",
+    "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+    "claimed_basis": "从 B 继承设备密钥签名与防重放的机制，从 A 借用声明式清单的字段结构与校验思想，但当前缺少 Windows 平台包权限审计的实际清单来源和已知程序池边界，无法支撑可验证的端到端价值。",
+    "gaps_to_fill": [
+     "需要明确 Windows 平台包权限审计的权威清单位置与格式（注册表、本地安全策略或第三方清单）。",
+     "需要补充 Windows 已知程序池（KNOWN_EXECS）的维护来源和更新规则，避免跨平台时 A 的字段校验失效。",
+     "需要说明如何获取设备公钥对应的终端 ID 与权限清单执行者的绑定关系，防止越权扫描。"
+    ],
+    "novelty": {
+     "measurable": false,
+     "ratio": null,
+     "new_marker_count": 1,
+     "marker_count": 4,
+     "min_denominator": 8,
+     "novelty_raw": 0.25,
+     "note": "标识符只有 4 个（门槛 8）——新颖比率不可测，但确有 1 个新标识符、3 个来自母包（绝对计数不受分母影响）"
+    },
+    "borrow_verification": {
+     "checked": true,
+     "ratio": 0.167,
+     "a": {
+      "checkable": 6,
+      "hits": 2,
+      "ratio": 0.333,
+      "note": ""
+     },
+     "b": {
+      "checkable": 4,
+      "hits": 0,
+      "ratio": 0.0,
+      "note": ""
+     }
+    },
+    "borrowed": {
+     "A": {
+      "kind": "way_of_working",
+      "attested_axes": [
+       "conditions",
+       "constraints"
+      ],
+      "shared_axes": [
+       "conditions",
+       "constraints"
+      ],
+      "unattested_evidence": 0
+     },
+     "B": {
+      "kind": "capability",
+      "attested_axes": [
+       "checks",
+       "conditions",
+       "constraints"
+      ],
+      "shared_axes": [
+       "checks",
+       "conditions",
+       "constraints"
+      ],
+      "unattested_evidence": 0
+     }
+    },
+    "risks": [],
+    "risk_count": 0
+   },
+   {
+    "orientation": "C",
+    "title": "证书透明日志监控技能",
+    "disposition": "hypothesis",
+    "claimed_class": "independent_usable",
+    "claimed_class_label": "与 A、B 无关但可用",
+    "claimed_basis": "两个母包分别提供权限清单结构与设备签名校验方法，但本候选不借用其中任何能力或工作方式，只从它们的表面交集（证书、密钥、清单）出发设计一个独立的证书透明日志监控技能。该技能有完整的工作流、产物和评估标准，可以作为独立技能使用，其价值仅通过 C_only 基线评估。",
+    "gaps_to_fill": [],
+    "novelty": {
+     "measurable": false,
+     "ratio": null,
+     "new_marker_count": 0,
+     "marker_count": 0,
+     "min_denominator": 8,
+     "novelty_raw": null,
+     "note": "一个标识符都没有——这段话不可核对"
+    },
+    "borrow_verification": {
+     "checked": true,
+     "ratio": 0.0,
+     "a": {
+      "checkable": 2,
+      "hits": 0,
+      "ratio": 0.0,
+      "note": ""
+     },
+     "b": {
+      "checkable": 2,
+      "hits": 0,
+      "ratio": 0.0,
+      "note": ""
+     }
+    },
+    "borrowed": {
+     "A": {
+      "kind": "not_used",
+      "attested_axes": [],
+      "shared_axes": [],
+      "unattested_evidence": 0
+     },
+     "B": {
+      "kind": "not_used",
+      "attested_axes": [],
+      "shared_axes": [],
+      "unattested_evidence": 0
+     }
+    },
+    "risks": [
+     {
+      "code": "missing_baselines",
+      "detail": "对照臂缺 A_only、B_only、concatenation、fusion、model_only：没有对照就说不清比谁好"
+     },
+     {
+      "code": "missing_ablation",
+      "detail": "缺少分别去掉 A / B 的消融检查"
+     },
+     {
+      "code": "claimed_borrow_unverified",
+      "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+     }
+    ],
+    "risk_count": 3
+   }
+  ],
+  "needs_ai_fill": [
+   "面向 Windows 的包权限清单平台扫描器",
+   "Windows 设备签名的包权限清单扫描器"
+  ],
+  "candidates_with_risks": 1,
+  "capability_linkage": {
+   "checked": true,
+   "shared_axes": [
+    "checks",
+    "conditions",
+    "constraints"
+   ],
+   "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+  },
+  "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+  "verified": false,
+  "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+ },
+ "result": {
+  "profiles": [
+   {
+    "parent": "A",
+    "capabilities": [
+     {
+      "claim": "提供 12 字段声明式权限清单（fs:read/fs:write/net:out/exec/env:read/env:write/cred:read/cred:write/paths/signals/capabilities/ui:show）的设计，包作者必须声明要读什么、写什么、连什么。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "SKILL.md",
+        "start_line": 26,
+        "end_line": 26,
+        "quote": "一个**12 字段声明式权限清单**的设计 + Schema + 校验。",
+        "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+       },
+       {
+        "parent": "A",
+        "path": "SKILL.md",
+        "start_line": 31,
+        "end_line": 32,
+        "quote": "包的作者必须写：\"我要读 $HOME/.ssh/，要连 api.x.com，要起 python 子进程\"。\n没说 = 越界 = 拦下。",
+        "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+       }
+      ]
+     },
+     {
+      "claim": "校验规则采用默认拒绝（Default Deny），任何不在白名单的字段都拒绝，net:out 的通配符也拒绝。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "SKILL.md",
+        "start_line": 113,
+        "end_line": 127,
+        "quote": "### ① 默认拒绝（Default Deny）\n\n```python\nALLOWED_KEYS = {\"fs:read\",\"fs:write\",\"net:out\",\"exec\",\"env:read\",\"env:write\",\n                \"cred:read\",\"cred:write\",\"paths\",\"signals\",\"capabilities\",\"ui:show\"}\n\ndef validate(perms: dict) -> list[str]:\n    errs = []\n    for k in perms:\n        if k not in ALLOWED_KEYS:\n            errs.append(f\"未知字段：{k}\")\n    return errs\n```\n\n**任何不在白名单的字段都拒**。**`net:out: [\"*\"]` 也拒**（不允许通配）。",
+        "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+       }
+      ]
+     },
+     {
+      "claim": "提供 glob 校验，非法 glob（空 glob、点、根目录）及双星未配目录边界都会被拒绝。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "SKILL.md",
+        "start_line": 129,
+        "end_line": 137,
+        "quote": "### ② glob 必须能展开（不能写「.」这种空 glob）\n\n```python\ndef validate_globs(globs):\n    for g in globs:\n        if not g or g in [\".\", \"..\", \"/\"]:\n            yield f\"非法 glob：{g!r}\"\n        if \"**\" in g and not g.endswith(\"/**\") and not g.endswith(\"/**/*\"):\n            yield f\"双星必须配 / 目录边界：{g}\"",
+        "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+       }
+      ]
+     },
+     {
+      "claim": "exec 字段必须是已知程序名，不允许路径，防止通过 './anything' 逃逸。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "SKILL.md",
+        "start_line": 140,
+        "end_line": 151,
+        "quote": "### ③ exec 必须是已知程序（防止「exec: [\"./anything\"]」逃逸）\n\n```python\nKNOWN_EXECS = {\"python\", \"python3\", \"node\", \"ffmpeg\", \"convert\",\n               \"git\", \"curl\"}  # 名单按需扩\n\ndef validate_exec(execs):\n    for e in execs:\n        if e.startswith(\"./\") or \"/\" in e or \"\\\\\" in e:\n            yield f\"exec 必须是已知程序名，不允许路径：{e}\"\n        if e not in KNOWN_EXECS:\n            yield f\"未知程序：{e}（需先在 KNOWN_EXECS 注册）\"",
+        "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+       }
+      ]
+     },
+     {
+      "claim": "cred:read 和 cred:write 字段默认必须为空，有值即为极高风险并要求审计；capabilities 必须从已知清单选择。",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "A",
+        "path": "SKILL.md",
+        "start_line": 154,
+        "end_line": 162,
+        "quote": "### ④ 凭据字段默认空（不是可选，是必须空）\n\n```python\nif perms.get(\"cred:read\") or perms.get(\"cred:write\"):\n    yield (\"warn\", \"cred:read/write 应默认全空，\"\n           \"有值说明这个包要高权限，必须走审计\")\n```\n\n**默认全空**。**有值 = 极高风险**。",
+        "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+       },
+       {
+        "parent": "A",
+        "path": "SKILL.md",
+        "start_line": 164,
+        "end_line": 168,
+        "quote": "### ⑤ capabilities 必须从已知清单选\n\n```python\nKNOWN_CAPS = {\"vision\", \"audio\", \"long_context\", \"tools\",\n              \"function_call\", \"code_exec\", \"web_search\"}",
+        "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+       }
+      ]
+     }
+    ],
+    "retention": {
+     "keep": [
+      "声明式权限清单的 12 字段设计和默认拒绝校验思路，因为它提供了跨包可审计的机器可读边界。",
+      "glob/exec/cred/capabilities 的具体校验规则，因为这些规则体现了声明式安全的最小必要约束。",
+      "禁止绝对路径、使用 $HOME/$INSTALL_DIR 等变量占位符的约束，因为它解决跨机器可移植性问题。"
+     ],
+     "discard": [
+      "icon.svg 中关于权限清单的视觉说明，因为它不承载可复用的安全校验逻辑。",
+      "触发词、单次价格、依赖安装等营销/入口性内容，因为它们不构成可复用的方法。",
+      "结果展示表中宣称的实测指标（2026-09-18 lightpack），因为它属于特定部署的声明而非通用能力。",
+      "跨包审计示例中直接操作 packs/ 目录的文件扫描代码，因为该实现依赖具体部署路径，不直接转移。"
+     ],
+     "reason": "保留 A 的核心声明式清单设计与五条校验规则，它们定义了可审计的权限边界；丢弃视觉素材、营销性描述和只针对特定部署的审计示例，因为这些内容要么不能复用，要么只是营销声明。"
+    },
+    "dependencies": [],
+    "missing": [
+     "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+    ],
+    "coverage": "partial"
+   },
+   {
+    "parent": "B",
+    "capabilities": [
+     {
+      "claim": "提供 Ed25519 设备密钥对的生成与本地存储，私钥不出机器",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 61,
+        "end_line": 75,
+        "quote": "### ① 私钥只在本机，不传\n\n```\n每次请求：\n    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发\n\n服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）\n```\n\n**私钥永远不出机器**。",
+        "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+       }
+      ]
+     },
+     {
+      "claim": "支持 Windows 与 POSIX 的私钥文件权限收紧，并对 Windows 上 chmod 无效的实测结果给出 icacls 方案",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 83,
+        "end_line": 99,
+        "quote": "def harden_private_key(pem_path: Path) -> dict:\n    \"\"\"收紧私钥文件权限 —— 谁都读得到 = 全部白做。\"\"\"\n    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls\n        r = subprocess.run(\n            [\"icacls\", str(pem_path), \"/inheritance:r\",\n             \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"],\n            capture_output=True, text=True\n        )\n        return {\"method\": \"windows-icacls\", \"ok\": r.returncode == 0}\n    else:\n        os.chmod(pem_path, 0o600)\n        return {\"method\": \"posix-600\", \"ok\": True}\n```\n\n**实测**：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。",
+        "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+       }
+      ]
+     },
+     {
+      "claim": "实现 DPoP 风格请求签名与 nonce 防重放缓存",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 194,
+        "end_line": 210,
+        "quote": "def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:\n    \"\"\"DPoP 风格签名。\"\"\"\n    from cryptography.hazmat.primitives.asymmetric import ed25519\n    from cryptography.hazmat.primitives import serialization\n\n    if not pem:\n        return {}\n\n    nonce = secrets.token_hex(16)\n    payload = f\"{method}|{url}|{nonce}|{hashlib.sha256(body).hexdigest()}\"\n    priv = serialization.load_pem_private_key(pem.encode(), password=None)\n    sig = priv.sign(payload.encode(\"ascii\"))\n    return {\n        \"nonce\": nonce,\n        \"sig\": sig.hex(),\n        \"ts\": int(time.time()),\n    }",
+        "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+       }
+      ]
+     },
+     {
+      "claim": "对降级通道和加密货币库缺失情况强制诚实告知用户，不允许静默降级",
+      "basis": "observed",
+      "evidence": [
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 57,
+        "end_line": 57,
+        "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。",
+        "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+       },
+       {
+        "parent": "B",
+        "path": "SKILL.md",
+        "start_line": 133,
+        "end_line": 139,
+        "quote": "[!] cryptography 库没装 → 这台终端没有设备签名保护，只有 token\n    想要更强保护：pip install cryptography 然后重启\n\n[!] --no-device-key：用户主动关的，只带 token 不受设备签名保护\n\n[!] Windows 上 chmod 不真限制读取\n    必须用 icacls 收紧",
+        "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+       }
+      ]
+     }
+    ],
+    "retention": {
+     "keep": [
+      "Ed25519 设备密钥对的生成、每请求签名和防重放缓存的静态实现",
+      "Windows 上必须使用 icacls 收紧私钥文件权限的实测约束",
+      "降级通道必须如实告知用户的硬性边界"
+     ],
+     "discard": [
+      "具体攻击场景表格中的 lightpack 实测指标",
+      "以默认路径 ~/.shinehub/device_key.pem 为代表的部署位置细节",
+      "服务端公钥登记与不可修改的代码片段",
+      "关于 TPM、DPAPI、Keychain 等更高强度硬件存储的建议"
+     ],
+     "reason": "保留能够证明设备签名核心工作方式的静态代码结构和可靠约束，丢弃与本 fusion 目标无关的部署位置、实测指标和超出源包范围的进一步加固方案。"
+    },
+    "dependencies": [
+     "cryptography（可选，缺失时进入如实告知的 token-only 降级模式）",
+     "标准库 subprocess、platform、os、pathlib、json、secrets、hashlib、time、argparse"
+    ],
+    "missing": [
+     "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+    ],
+    "coverage": "partial"
+   }
+  ],
+  "candidates": [
+   {
+    "orientation": "A",
+    "direction_id": "c1",
+    "relationship": "derived_from_parents",
+    "disposition": "hypothesis",
+    "expected_outcome": {
+     "outcome_class": "needs_ai_fill",
+     "basis": "本候选的机制复用双方已有代码片段，但目标环境（Windows 平台扫描）在 A 中完全缺失可援引规则，且未提供真实 Windows 机器或测试结果，无法在本阶段声称可观察价值。"
+    },
+    "gaps_to_fill": [
+     "需要补充 Windows 平台上平台扫描器的运行约束或适配层；A 的约束全部围绕 manifest 内容，未提及 Windows。",
+     "需要提供目标场景中 A 的 fs:read 等字段应如何映射到 Windows 路径语义，目前只能推断。"
+    ],
+    "title": "面向 Windows 的包权限清单平台扫描器",
+    "problem": "A 提供 12 字段声明式权限清单及其校验规则，但 collision c1 指出：B 的环境场景 Windows 在 A 的六条硬性约束里一次都没出现，因此 A 在 Windows 环境下的可援引规则是空白的。平台要上架包并扫描 manifest 时，无法沿用 A 的全局假设；例如 A 禁止绝对路径、要求 glob 可展开，这些在 Windows 驱动器与路径分隔符下都没有对应说明。",
+    "contribution_a": {
+     "kind": "capability",
+     "mechanism": "采用 A 的声明式权限清单作为扫描目标：manifest.json 中 12 个字段、路径/网络/进程/环境变量等分类，以及五条校验规则（默认拒绝、glob 合法性、exec 白名单、凭据默认空、能力清单）。",
+     "evidence": [
+      {
+       "parent": "A",
+       "path": "SKILL.md",
+       "start_line": 26,
+       "end_line": 26,
+       "quote": "一个**12 字段声明式权限清单**的设计 + Schema + 校验。",
+       "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+      },
+      {
+       "parent": "A",
+       "path": "SKILL.md",
+       "start_line": 111,
+       "end_line": 111,
+       "quote": "## 校验规则（5 条）",
+       "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+      },
+      {
+       "parent": "A",
+       "path": "SKILL.md",
+       "start_line": 109,
+       "end_line": 109,
+       "quote": "**禁止在声明里写绝对路径** —— 一台机器上的 `/home/alice` 不等于另一台的 `/Users/bob`。",
+       "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+      }
+     ]
+    },
+    "contribution_b": {
+     "kind": "way_of_working",
+     "mechanism": "借用 B 对平台差异的处理方式：它在不同操作系统上用平台判断分支决定安全动作（Windows 用 icacls，其他用 chmod），并保留实测证据说明为何必须如此。新技能并不生成设备密钥，而是把这种'分平台、可检测、如实汇报'的方法移植到 manifest 扫描上。",
+     "evidence": [
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 85,
+       "end_line": 96,
+       "quote": "    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls\n        r = subprocess.run(\n            [\"icacls\", str(pem_path), \"/inheritance:r\",\n             \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"],\n            capture_output=True, text=True\n        )\n        return {\"method\": \"windows-icacls\", \"ok\": r.returncode == 0}\n    else:\n        os.chmod(pem_path, 0o600)\n        return {\"method\": \"posix-600\", \"ok\": True}",
+       "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+      },
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 99,
+       "end_line": 99,
+       "quote": "**实测**：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。",
+       "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+      }
+     ]
+    },
+    "new_mechanism": "引入'平台适配校验器'：在 A 的 validator 之前加一层环境探测，记录当前操作系统、路径分隔符、是否 cygwin/msys、是否允许驱动器盘符，然后把 A 的每条规则按平台拆成具体断言。例如对 fs:read 的 glob 校验：在 Windows 上假设用户传入的是 `C:\\Users\\alice\\...` 还是 `$HOME/...`，不能沿用 A 的'$HOME 可展开、绝对路径禁止'单一语义；扫描器会生成平台特定错误信息，并要求 manifest 作者写明启用平台。",
+    "workflow": [
+     "读取包根目录下的 manifest.json，按 JSON 解析。",
+     "检测当前运行平台（Windows 或 POSIX），记录平台标识。",
+     "在平台上下文中解释变量占位符（$HOME、$INSTALL_DIR、$TMP），尤其是 Windows 下使用用户主目录还是环境变量 USERPROFILE。",
+     "对 fs:read 和 fs:write 的每条 glob 应用 B 风格的平台分支校验：Windows 上优先解析反斜杠路径、盘符，禁止空 glob；POSIX 上沿用 A 的现有规则。",
+     "对 net:out、exec、env 等字段应用 A 的五条规则，但日志中注入平台上下文。",
+     "输出结构化结果：通过项、警告项、平台特定拦截项，并标识哪些规则在该平台只能按推断执行。"
+    ],
+    "artifacts": [
+     {
+      "path": "platform_manifest_validator.py",
+      "purpose": "平台适配的 manifest 校验器，包含 operate_system 分支和错误消息生成。"
+     },
+     {
+      "path": "windows_manifest_rules.md",
+      "purpose": "记录 Windows 环境下的每一条规则调整，供后续审计而非依赖模型记忆。"
+     }
+    ],
+    "blockers": [],
+    "rationale": "本地碰撞 c1 是唯一给出的可锚定落点，其语义是'A 在 B 的环境场景 Windows 下没有被任何硬性约束覆盖'。orientation A 要求把合成引向 A 的领域（权限清单），因此把 c1 转写为 A 的平台扫描场景缺失，并把 B 的分平台安全动作作为方法借用。direction_id 使用 c1 而非 rule_directions 中的 dir-5f5e82a655e01582（面向 B 的反馈回路），因为后者 orientation 是 B，与本地钉死的 orientation A 不一致，这条是证据支持的偏离说明。",
+    "ablation_checks": [
+     {
+      "removed_parent": "A",
+      "task": "模拟包作者提交一个含 fs:read glob 的 manifest，目标环境为 Windows 10。",
+      "expected_loss": "系统失去权限清单的字段定义与五条校验规则，无法判断 manifest 的有效性，也没有可扫描的 12 字段结构。"
+     },
+     {
+      "removed_parent": "B",
+      "task": "同一 manifest 在 Windows 平台被扫描。",
+      "expected_loss": "扫描器会把 UNIX 路径语义直接套在 Windows 上，无法识别反斜杠和盘符，也不会在平台差异上给出实测式提醒；B 的 icacls 式强制动作没有被迁移为 Windows 特定规则。"
+     }
+    ],
+    "evaluation": [
+     {
+      "task": "在仅提供平台名（Windows/POSIX）和 manifest 文本的前提下，检测 fs:read 中是否有 Windows 下不可解析的路径形式。表现用 F1 评分。",
+      "baselines": [
+       "A_only",
+       "B_only",
+       "concatenation",
+       "fusion",
+       "model_only"
+      ],
+      "success_criterion": "对 Windows 盘符路径和反斜杠路径的识别正确率高于 A_only（A 会把它们当成非法绝对路径或空 glob），并至少有理由地报告哪些字段可扫描。"
+     }
+    ]
+   },
+   {
+    "orientation": "B",
+    "direction_id": "c1",
+    "relationship": "derived_from_parents",
+    "disposition": "blocked",
+    "expected_outcome": {
+     "outcome_class": "needs_ai_fill",
+     "basis": "从 B 继承设备密钥签名与防重放的机制，从 A 借用声明式清单的字段结构与校验思想，但当前缺少 Windows 平台包权限审计的实际清单来源和已知程序池边界，无法支撑可验证的端到端价值。"
+    },
+    "gaps_to_fill": [
+     "需要明确 Windows 平台包权限审计的权威清单位置与格式（注册表、本地安全策略或第三方清单）。",
+     "需要补充 Windows 已知程序池（KNOWN_EXECS）的维护来源和更新规则，避免跨平台时 A 的字段校验失效。",
+     "需要说明如何获取设备公钥对应的终端 ID 与权限清单执行者的绑定关系，防止越权扫描。"
+    ],
+    "title": "Windows 设备签名的包权限清单扫描器",
+    "problem": "在 Windows 上扫描包权限清单时，仅依赖声明式清单无法防止终端被冒充或签名被篡改。B 在 Windows 上必须用 icacls 收紧且依赖设备签名，而 A 的声明校验规则在 Windows 场景下没有现成约束。",
+    "contribution_a": {
+     "kind": "way_of_working",
+     "mechanism": "借 A 的声明式权限清单结构与校验规则（默认拒绝、glob 展开、exec 白名单、凭据默认空），用于构建包权限的静态审查层。",
+     "evidence": [
+      {
+       "parent": "A",
+       "path": "SKILL.md",
+       "start_line": 31,
+       "end_line": 31,
+       "quote": "包的作者必须写：\"我要读 $HOME/.ssh/，要连 api.x.com，要起 python 子进程\"。",
+       "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+      },
+      {
+       "parent": "A",
+       "path": "SKILL.md",
+       "start_line": 122,
+       "end_line": 122,
+       "quote": "if k not in ALLOWED_KEYS:",
+       "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+      },
+      {
+       "parent": "A",
+       "path": "SKILL.md",
+       "start_line": 134,
+       "end_line": 134,
+       "quote": "if not g or g in [\".\", \"..\", \"/\"]:",
+       "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+      },
+      {
+       "parent": "A",
+       "path": "SKILL.md",
+       "start_line": 148,
+       "end_line": 148,
+       "quote": "if e.startswith(\"./\") or \"/\" in e or \"\\\\\" in e:",
+       "sha256": "ccbcc6535aa4b09f297dfdcb4b30ae6d7477a39bcb048f9eaad7a15a8253c994"
+      }
+     ]
+    },
+    "contribution_b": {
+     "kind": "capability",
+     "mechanism": "借 B 的 Ed25519 设备签名与防重放机制，在扫描前验证发起方终端身份，防止被冒充或重放扫描请求。",
+     "evidence": [
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 85,
+       "end_line": 85,
+       "quote": "if platform.system() == \"Windows\":",
+       "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+      },
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 87,
+       "end_line": 87,
+       "quote": "# 必须用 icacls",
+       "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+      },
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 159,
+       "end_line": 159,
+       "quote": "if any(n[\"val\"] == nonce for n in self.seen[tid]):",
+       "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+      },
+      {
+       "parent": "B",
+       "path": "SKILL.md",
+       "start_line": 237,
+       "end_line": 237,
+       "quote": "pub.verify(sig, payload.encode(\"ascii\"))",
+       "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+      }
+     ]
+    },
+    "new_mechanism": "将设备签名验证作为扫描器前置握手：终端持有 Ed25519 私钥签名扫描请求，服务端先验证签名与 nonce 再执行 A 的声明校验。同时对 A 的 exec 校验在 Windows 上限定已知程序池，避免路径逃逸。",
+    "workflow": [
+     "终端生成或加载设备密钥，并用 nonce + 扫描请求体计算签名。",
+     "服务端验证签名与 nonce，拒绝重复 nonce。",
+     "通过认证后，服务端加载目标包 manifest.json 并执行 A 的 5 条校验规则。",
+     "对 exec 字段在 Windows 平台额外应用已知程序池检查并输出审计结果。"
+    ],
+    "artifacts": [
+     {
+      "path": "windows_scanner.py",
+      "purpose": "核心扫描器，包含设备签名握手与权限清单校验逻辑。"
+     },
+     {
+      "path": "audit_report_schema.json",
+      "purpose": "定义审计报告结构，记录包 ID、越界项与签名验证状态。"
+     },
+     {
+      "path": "checklist.md",
+      "purpose": "描述 Windows 平台审计时需人工确认的缺项清单。"
+     }
+    ],
+    "blockers": [
+     "缺少 Windows 平台包权限审计的权威清单位置与格式，无法保证校验覆盖真实场景。",
+     "A 的 exec 白名单没有对应 Windows 可执行程序的正式来源，跨平台移植时可能导致误拦或漏拦。",
+     "设备公钥如何绑定到具备扫描权限的终端在 B 中未说明，存在越权扫描风险。"
+    ],
+    "rationale": "采用 c1 碰撞落点：B 的环境场景 Windows 在 A 的硬性约束里未覆盖，因此以 B 为主方向，补上 A 的校验结构。direction_id=c1 来自本地碰撞候选而非规则层建议；规则层两个方向都被过滤或仅可适配，本候选未采用其 id，因它们不直接落在 Windows 场景上。",
+    "ablation_checks": [
+     {
+      "removed_parent": "A",
+      "task": "去掉声明式权限清单校验后，Windows 扫描器无法发现越界字段或非法 glob，只验证终端身份却无法审计包行为。",
+      "expected_loss": "失去对包权限内容的静态检查，扫描器退化为纯设备签名验证，无法输出越界清单。"
+     },
+     {
+      "removed_parent": "B",
+      "task": "去掉设备签名与防重放后，扫描器直接接受无签名的扫描请求，攻击者可以冒充终端重复触发或伪造审计结果。",
+      "expected_loss": "失去对发起方身份的确认与重放保护，扫描结果可被篡改或重放，审计不可信。"
+     }
+    ],
+    "evaluation": [
+     {
+      "task": "在 Windows 模拟环境中，向一个故意包含非法 glob 和未知 exec 的包发起扫描请求，验证扫描器能否同时通过设备签名握手并输出越界项。",
+      "baselines": [
+       "A_only",
+       "B_only",
+       "concatenation",
+       "fusion",
+       "model_only"
+      ],
+      "success_criterion": "扫描器成功验证设备签名，并准确列出包的非法 glob 与未知 exec，且无重复 nonce 被接受。"
+     }
+    ]
+   },
+   {
+    "orientation": "C",
+    "direction_id": "independent",
+    "relationship": "independent_new_skill",
+    "disposition": "hypothesis",
+    "expected_outcome": {
+     "outcome_class": "independent_usable",
+     "basis": "两个母包分别提供权限清单结构与设备签名校验方法，但本候选不借用其中任何能力或工作方式，只从它们的表面交集（证书、密钥、清单）出发设计一个独立的证书透明日志监控技能。该技能有完整的工作流、产物和评估标准，可以作为独立技能使用，其价值仅通过 C_only 基线评估。"
+    },
+    "gaps_to_fill": [],
+    "title": "证书透明日志监控技能",
+    "problem": "用户需要独立监控证书透明日志，以发现未授权证书的签发，但现有两个母包均不涉及证书透明日志监控，无法直接解决该问题。",
+    "contribution_a": {
+     "kind": "not_used",
+     "mechanism": "不借用 A 的权限清单设计、校验规则或工作方式。",
+     "evidence": []
+    },
+    "contribution_b": {
+     "kind": "not_used",
+     "mechanism": "不借用 B 的设备密钥生成、签名、防重放或降级通道机制。",
+     "evidence": []
+    },
+    "new_mechanism": "独立设计一个证书透明日志监控流程：获取证书透明日志记录、解析证书信息、与已知授权列表比对、发现异常时生成报告。该流程不依赖母包的任何机制，只采用通用的日志监控模式。",
+    "workflow": [
+     "从证书透明日志服务获取最新日志记录。",
+     "解析每条记录中的证书信息，包括颁发者、主题、有效期等。",
+     "将解析结果与用户配置的授权 CA 列表进行比对。",
+     "对于不在授权列表中的证书，记录其详细信息并生成告警。",
+     "汇总所有异常证书，输出报告文件。"
+    ],
+    "artifacts": [
+     {
+      "path": "ct_monitor.py",
+      "purpose": "实现证书透明日志监控主逻辑，包括日志获取、解析、比对和告警。"
+     },
+     {
+      "path": "ct_query.py",
+      "purpose": "封装证书透明日志服务器的查询接口。"
+     },
+     {
+      "path": "cert_parser.py",
+      "purpose": "解析证书字段，提取需要比对的信息。"
+     },
+     {
+      "path": "report.md",
+      "purpose": "生成异常证书报告。"
+     }
+    ],
+    "blockers": [],
+    "rationale": "基于规则层无 C 方向建议，且两个母包均未提供任何可借用的能力或工作方式，因此设计独立的证书透明日志监控技能，不引用任何母包证据。该技能属于独立新技能，评估只使用 C_only 基线。",
+    "ablation_checks": [],
+    "evaluation": [
+     {
+      "task": "给定一个模拟的证书透明日志数据源，包含若干正常和异常证书，要求技能输出正确的异常证书列表和报告。",
+      "baselines": [
+       "C_only"
+      ],
+      "success_criterion": "异常证书的识别准确率达到 100%，报告格式正确。"
+     }
+    ]
+   }
+  ],
+  "direction_reviews": [
+   {
+    "direction_id": "dir-5f5e82a655e01582",
+    "decision": "reject",
+    "reason": "反馈回路方向把 A 的校验能力作为 B 的修订信号，但 B 面向设备签名防护而非内容生成；且两边的缺失材料都未覆盖任务，缺少双向文字线索，达不到需要的映射要求。"
+   },
+   {
+    "direction_id": "dir-c125ef4ca1aa5c02",
+    "decision": "adapt",
+    "reason": "带来源约束的内容制作可以借用 B 的生成/验证方法与 A 的权限清单约束，形成独立的机器可读声明与审计任务；但需补充事实审查和失败处理后才可作为候选落点。"
+   }
+  ]
+ },
+ "split_probe": {
+  "ok": true,
+  "segment": "profiles:A",
+  "issues": [],
+  "reanchor_fixed": 1,
+  "reanchor_unfixed": 0,
+  "elapsed_seconds": 11.3
+ }
+}

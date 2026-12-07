@@ -1,0 +1,36 @@
+{
+ "parent_evidence": [
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 60,
+   "end_line": 92,
+   "sha256": "7c4ce14be91c1bf6efa9cfef1fe4c4059babb6e44f1ab5f394f75c0b73d6b191",
+   "quote": "```\n等级不能写\"sandbox: true\" —— 必须来自实测。\n```\n\n```python\ndef canary_probe(env_var_name=\"VOLC_SECRETKEY\") -> dict:\n    \"\"\"在隔离环境下真去探。**没有探过 = 不知道级别**，而不是\"应该是沙箱\"。\"\"\"\n    facts = {\n        \"env_scrubbed\": False,   # env 里看不到 env_var_name\n        \"secret_count\": 0,        # env 里还有多少像密钥的串\n        \"process_killed_on_exit\": False,  # 退出时孙进程被杀\n        \"file_read_blocked\": None,        # 写家目录是否成功\n        \"net_blocked\": None,              # 连外网是否成功\n        \"level\": \"UNKNOWN\",\n    }\n    # 探测 env 净化（实测）\n    env = os.environ.copy()\n    if env_var_name not in env:\n        facts[\"env_scrubbed\"] = True\n    # 探测进程围栏\n    child = subprocess.Popen([\"python\", \"-c\", \"import time; time.sleep(60)\"])\n    # ... 探死后 child 还在不在\n    # 探测文件读\n    try:\n        Path.home().joinpath(\".test-write\").write_text(\"x\")\n        facts[\"file_read_blocked\"] = False\n    except: pass\n    # 综合判定\n    facts[\"level\"] = derive_level(facts)\n    return facts\n```\n\n**实测是唯一可信来源**。声称\"sandbox: true\" 而没探过 = 撒谎。"
+  },
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 94,
+   "end_line": 107,
+   "sha256": "7c4ce14be91c1bf6efa9cfef1fe4c4059babb6e44f1ab5f394f75c0b73d6b191",
+   "quote": "### ② 跨平台原语对照表（每个平台拿什么）\n\n| 原语 | Windows | macOS | Linux | 我们拿到了吗 |\n|---|---|---|---|---|\n| **环境净化** | ✅ SetEnvironmentVariable | ✅ environ | ✅ environ | ✅ |\n| **进程围栏（Job Object）** | ✅ Job Object + KILL_ON_JOB_CLOSE | n/a | ✅ prctl(PR_SET_PDEATHSIG) | ✅ Windows |\n| **低完整性级别（IL）** | ⚠️ CreateProcessAsUser + 特权 | n/a | n/a | ❌ |\n| **文件读白名单** | ⚠️ ACL（复杂） | ✅ sandbox-exec | ✅ Landlock | ❌ |\n| **网络白名单** | ⚠️ WFP（要管理员） | ✅ sandbox network-rule | ✅ seccomp + nftables | ❌ |\n| **AppContainer** | ✅ | n/a | n/a | ❌ |\n\n**Windows 上的实际能力封顶**：`PROCESS_JAIL`（环境净化 + 进程围栏）。\n\n**Linux 上能做到**：环境净化 + prctl + Landlock + seccomp（**才配叫\"沙箱\"**）。"
+  },
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 111,
+   "end_line": 133,
+   "sha256": "7c4ce14be91c1bf6efa9cfef1fe4c4059babb6e44f1ab5f394f75c0b73d6b191",
+   "quote": "### ③ 不静默降级\n\n```\n拿到 PROCESS_JAIL → 报错说\"我给的不够\" → 用户能选\"我用 macOS 跑\"还是\"接受这个降级\"。\n不能：悄悄跑 PROCESS_JAIL 然后告诉用户\"已有沙箱\"。\n```\n\n```python\n# ❌ 错\nreport = {\"sandbox_level\": \"PROCESS_JAIL\", \"claimed\": \"sandbox\"}  # 撒谎\n\n# ✅ 对\nreport = {\n    \"sandbox_level\": \"PROCESS_JAIL\",\n    \"sandbox_desc\": (\"环境净化 + 进程围栏。**这不是沙箱**：\"\n                     \"Windows 上文件读与网络白名单拿不到（要 ACL / WFP）。\"\n                     \"沙箱能力需要 macOS sandbox-exec 或 Linux Landlock。\"),\n    \"downgraded\": False,\n    \"no_better_alternative_on_this_platform\": True,\n}\n```\n\n**降级要明示**。**不让用户以为\"已有保护\"**。"
+  },
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 135,
+   "end_line": 151,
+   "sha256": "7c4ce14be91c1bf6efa9cfef1fe4c4059babb6e44f1ab5f394f75c0b73d6b191",
+   "quote": "### ④ 取各步里最弱的环节上报\n\n```\n整个隔离的强度 = min(各步强度)。\n所以：取最弱一环上报。 拿最强的上报 = 虚报。\n```\n\n```python\ndef report_run(steps: list[dict]) -> dict:\n    levels = [step[\"level\"] for step in steps]\n    overall = min(levels, key=lambda x: LEVEL_ORDER[x])\n    return {\n        \"overall_level\": overall,\n        \"per_step\": steps,\n        \"report_level\": overall,  # 取最弱，不是最强\n    }\n```"
+  }
+ ]
+}

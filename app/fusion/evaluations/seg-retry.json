@@ -1,0 +1,60 @@
+{
+  "when": "2026-10-06",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "rounds": 3,
+  "retries": 1,
+  "baseline": "seg-assembly.txt（无按段重试：accepted 0/3，中位 258s）",
+  "records": [
+    {
+      "round": 1,
+      "stage": "rejected",
+      "retried": [
+        "candidate:B",
+        "profile:B"
+      ],
+      "calls0": 5,
+      "got": {
+        "profiles": 2,
+        "candidates": 2,
+        "direction_reviews": 0
+      },
+      "error": "FusionError: Model returned 2 candidates but the contract requires 3; content cannot be invented locally",
+      "elapsed": 486.5,
+      "calls": 8,
+      "tokens": 29517
+    },
+    {
+      "round": 2,
+      "stage": "rejected",
+      "retried": [
+        "candidate:A"
+      ],
+      "calls0": 5,
+      "got": {
+        "profiles": 4,
+        "candidates": 6,
+        "direction_reviews": 0
+      },
+      "error": "FusionError: Invalid array length at result.profiles[1].retention.keep",
+      "elapsed": 343.4,
+      "calls": 6,
+      "tokens": 21334
+    },
+    {
+      "round": 3,
+      "stage": "rejected",
+      "retried": [],
+      "calls0": 5,
+      "got": {
+        "profiles": 6,
+        "candidates": 7,
+        "direction_reviews": 0
+      },
+      "error": "FusionError: Invalid array length at result.profiles[1].retention.keep",
+      "elapsed": 499.0,
+      "calls": 7,
+      "tokens": 28316
+    }
+  ]
+}

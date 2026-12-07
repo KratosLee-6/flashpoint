@@ -1,0 +1,42 @@
+{
+  "schema": "skill-slice-manifest-v1",
+  "slice": {
+    "id": "booking-merge-window-v1",
+    "kind": "adapter",
+    "problem": "实现单文件会议室预订合并器（独立 C 验证切片）：把任意顺序的预订区间合并为互不重叠的忙时块，并统计忙时分钟与空闲分钟。此切片是完全独立的新 Skill 验证（relationship=independent_new_skill）：不提供任何父包材料，产物只依赖本契约与固定输入。",
+    "success_criterion": "对固定六段预订输入：合并后恰好 3 个忙时块，依次为 [120,260]、[540,660]、[720,840]（分钟）；busy_minutes=380；idle_minutes=340；merged 按 start_min 升序；空输入返回 merged_count=0、busy_minutes=0、idle_minutes=0、merged=[]；输入列表及其元素不得被修改。",
+    "artifact_paths": [
+      "booking_merge.py"
+    ],
+    "interface_contract": {
+      "file": "booking_merge.py",
+      "entrypoint": "merge_bookings(bookings)",
+      "input": "bookings 是 JSON 对象组成的列表；每项含整数分钟字段 start_min、end_min（0 <= start_min < end_min <= 1440），顺序任意。",
+      "output": "返回 dict，含 merged_count（int）、busy_minutes（int）、idle_minutes（int）、merged（列表，每项为 {\"start_min\": int, \"end_min\": int}，按 start_min 升序）。",
+      "rules": [
+        "相互重叠（后段 start_min < 前段 end_min）或首尾相接（后段 start_min == 前段 end_min）的区间必须合并为一块。",
+        "merged 按 start_min 升序排列。",
+        "busy_minutes 等于合并后所有忙时块的时长之和。",
+        "idle_minutes 等于合并后相邻忙时块之间的空闲分钟总数；首块之前与末块之后的空闲不计。",
+        "空输入返回 {\"merged_count\": 0, \"busy_minutes\": 0, \"idle_minutes\": 0, \"merged\": []}。",
+        "不得修改输入列表及其任何元素。"
+      ]
+    },
+    "acceptance_checks": [
+      "merged_count=3",
+      "busy_minutes=380",
+      "idle_minutes=340",
+      "merged_blocks_exact",
+      "merged_sorted",
+      "empty_input_zero",
+      "input_unchanged"
+    ]
+  },
+  "selected_files": [],
+  "parent_evidence": [],
+  "symbol_whitelist": [],
+  "fixture_names": [
+    "slice-independent-c-input.json"
+  ],
+  "manifest_sha256": "0907afc21700b94f56dc26f07f5f147a2aaef08591c2298c614f961930affc84"
+}

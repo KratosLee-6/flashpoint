@@ -1,0 +1,45 @@
+{
+  "when": "2026-10-12 21:50",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "thinking": "disabled",
+  "rounds": 4,
+  "split_segments": false,
+  "segment_retries": 0,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "goal": "把静态分析里的证据链方法用到设备密钥证明上",
+  "note": "两臂唯一变量是 split_segments；验收链完全相同。",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "shape",
+      "elapsed": 85.5,
+      "detail": "FusionError: 方案结构与约定不符（result.profiles[0].capabilities[0].evidence[0]）：缺少 ['sha256', 'start_line']；多出 无。约定必填 ['end_line', 'parent', 'path', 'quote', 'sha256', 'start_line']（完整性：complete；json 判定：必需项数量齐全）"
+    },
+    {
+      "round": 2,
+      "outcome": "accepted",
+      "elapsed": 89.901,
+      "candidates": 3,
+      "reanchor_fixed": 8,
+      "reanchor_unfixed": 0,
+      "blocks": [],
+      "retries": null
+    },
+    {
+      "round": 3,
+      "outcome": "json_syntax",
+      "elapsed": 74.9,
+      "detail": "FusionError: Invalid or ambiguous JSON, and the defect is not one this product repairs (only trailing commas and missing commas between object members are repaired; guesses are refused). See changes for what was tried, if any. json 自己的判定：Expecting property name enclosed in double quotes（第 1 行第 12193 列，字符 12192）。（完整性：incomplete_mid_document；json 判定：Expecting property name enclosed in double quotes）"
+    },
+    {
+      "round": 4,
+      "outcome": "shape",
+      "elapsed": 67.2,
+      "detail": "FusionError: Evidence line range or exact quotation is invalid（引用重锚定：修正 15 处，未能重锚 1 处——未能重锚的引文既不在模型声明的行号区间内，也不能对上真实文件，已按原样交回契约拒绝）修不动的是：A/SKILL.md（avg=0.0 quote='def scan(code: str, declared: set) -> list[Finding]:\\n    findings = []\\n    findings += regex_extract(code)        # 兜底（看'）。相似度低于判据即判为无法归位的引用，与「抄错几个字」不是一回事。（完整性：complete；json 判定：必需项数量齐全）"
+    }
+  ]
+}

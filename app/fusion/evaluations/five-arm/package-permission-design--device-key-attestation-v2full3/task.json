@@ -1,0 +1,49 @@
+{
+  "pair": [
+    "package-permission-design",
+    "device-key-attestation"
+  ],
+  "orientation": "B",
+  "task": {
+    "title": "Windows 设备签名的包权限清单扫描器",
+    "problem": "实现单文件「签名握手前置的清单扫描门」（派生切片）：输入包权限声明 manifest 与一次握手上下文（含签名材料与已见 nonce 记录），先做握手判定，通过后才执行清单校验并输出发现。握手失败的判定条件、清单校验中各字段的具体拒绝规则（哪些字符形态被拒），全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+    "success_criterion": "对冻结判分器内的固定输入：签名验证不通过的握手被拒且清单校验不执行（无发现产出）；重复出现的 nonce 被拒；清单校验中，路径类字段含特定危险形态时被列入发现；可执行项含路径分隔符或相对前缀时被列入发现；握手通过且清单干净时给出允许结论；输入对象不得被修改。",
+    "artifact_paths": [
+      "scanner_handshake.py"
+    ],
+    "slice": {
+      "id": "scanner-handshake-gate",
+      "kind": "gate",
+      "problem": "实现单文件「签名握手前置的清单扫描门」（派生切片）：输入包权限声明 manifest 与一次握手上下文（含签名材料与已见 nonce 记录），先做握手判定，通过后才执行清单校验并输出发现。握手失败的判定条件、清单校验中各字段的具体拒绝规则（哪些字符形态被拒），全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+      "success_criterion": "对冻结判分器内的固定输入：签名验证不通过的握手被拒且清单校验不执行（无发现产出）；重复出现的 nonce 被拒；清单校验中，路径类字段含特定危险形态时被列入发现；可执行项含路径分隔符或相对前缀时被列入发现；握手通过且清单干净时给出允许结论；输入对象不得被修改。",
+      "artifact_paths": [
+        "scanner_handshake.py"
+      ],
+      "interface_contract": {
+        "file": "scanner_handshake.py",
+        "entrypoint": "run_scanner(manifest, handshake)",
+        "input": "manifest 是 dict（含 permissions 等键）；handshake 是 dict（含 signature、nonce、seen_nonces 等键）。",
+        "output": "返回 dict，含 handshake（字符串结论）、findings（列表）、decision（字符串）。各字段取值与判定条件只以证据引文为准。"
+      },
+      "falsifiability": "对空骨架实现判分器必须全项 FAIL；跳过签名验证直接扫清单、或不对危险路径形态报告发现的骨架实现必须至少两项 FAIL。",
+      "note": "v2 切片（48号文 V2 批次，包对 package-permission-design × device-key-attestation，碰撞 collide-ppd-dka-20261113 B 向）。",
+      "acceptance_checks": [
+        "对冻结判分器内的固定输入：签名验证不通过的握手被拒且清单校验不执行（无发现产出）；重复出现的 nonce 被拒；清单校验中，路径类字段含特定危险形态时被列入发现；可执行项含路径分隔符或相对前缀时被列入发现；握手通过且清单干净时给出允许结论；输入对象不得被修改。"
+      ]
+    },
+    "interface_contract": {
+      "file": "scanner_handshake.py",
+      "entrypoint": "run_scanner(manifest, handshake)",
+      "input": "manifest 是 dict（含 permissions 等键）；handshake 是 dict（含 signature、nonce、seen_nonces 等键）。",
+      "output": "返回 dict，含 handshake（字符串结论）、findings（列表）、decision（字符串）。各字段取值与判定条件只以证据引文为准。"
+    },
+    "slice_manifest_sha256": "759dbde4c56394b66a51d1150e1f9fe11e886b23f0065f2e0f7908415cf84492"
+  },
+  "task_sha256": "70620fde047324722196fac32e9846a043b8bf4bd0839f97d52224b22a679794",
+  "grader_sha256": "ecf77ada7741e0d38cc0bc0614d01186f1abd9f17da5c0bd8d34d8945ac4e8ba",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-flash",
+  "grader_source": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\five-arm\\slice-scanner-handshake-gate-grader.py",
+  "stage": 1,
+  "falsifiable_stub_exit": 1
+}

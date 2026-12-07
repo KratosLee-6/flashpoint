@@ -1,0 +1,105 @@
+{
+  "when": "2026-10-03  第二版探针（预算 4000 + 显式关思考）",
+  "note": "逐家实测，不采信文档",
+  "results": [
+    {
+      "provider": "minimax-cn",
+      "label": "MiniMax M3",
+      "model": "MiniMax-M3",
+      "endpoint": "https://api.minimax.cn/v1/chat/completions",
+      "result": {
+        "parses": true,
+        "fenced": false,
+        "top_keys": [
+          "address",
+          "age",
+          "email",
+          "name",
+          "occupation",
+          "phone"
+        ],
+        "keys_match": false,
+        "missing": [
+          "candidates",
+          "direction_reviews",
+          "profiles"
+        ],
+        "extra": [
+          "address",
+          "age",
+          "email",
+          "name",
+          "occupation",
+          "phone"
+        ],
+        "finish": "stop",
+        "chars": 168,
+        "usage": 53
+      }
+    },
+    {
+      "provider": "zhipu",
+      "label": "GLM 通用端点",
+      "model": "glm-4.7",
+      "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "result": {
+        "parses": true,
+        "fenced": true,
+        "top_keys": [
+          "address",
+          "age",
+          "balance",
+          "email",
+          "first_name",
+          "id",
+          "is_active",
+          "last_login",
+          "last_name",
+          "phone",
+          "subscription",
+          "tags",
+          "username"
+        ],
+        "keys_match": false,
+        "missing": [
+          "candidates",
+          "direction_reviews",
+          "profiles"
+        ],
+        "extra": [
+          "address",
+          "age",
+          "balance",
+          "email",
+          "first_name",
+          "id",
+          "is_active",
+          "last_login",
+          "last_name",
+          "phone",
+          "subscription",
+          "tags",
+          "username"
+        ],
+        "finish": "stop",
+        "chars": 539,
+        "usage": 209
+      }
+    },
+    {
+      "provider": "zhipu-coding",
+      "label": "GLM Coding Plan",
+      "model": "glm-4.7",
+      "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+      "result": {
+        "parses": false,
+        "fenced": false,
+        "error": "Expecting value: line 1 column 1 (char 0)",
+        "head": "It looks like no object was included in your message. Please paste the object you'd like me to fill with placeholder values.",
+        "finish": "stop",
+        "chars": 124,
+        "usage": 84
+      }
+    }
+  ]
+}

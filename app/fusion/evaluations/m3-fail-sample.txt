@@ -1,0 +1,730 @@
+```json
+{
+  "profiles": [
+    {
+      "parent": "A",
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "用 Python ast 模块做权限越界扫描，把代码变成语法树以识别真实动作而非字符串匹配",
+          "evidence": [
+            {
+              "end_line": 54,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "# Python 3.11+ 标准库 ast",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 54
+            },
+            {
+              "end_line": 31,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "AST 模式：把代码变成语法树看真实动作 ← 准确，但实现复杂度 ↑",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 31
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "双引擎（regex + AST）并存并通过 diff 量化改进，regex 8 误报 vs AST 1 误报，越界命中率 4/5 vs 5/5",
+          "evidence": [
+            {
+              "end_line": 85,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "findings += regex_extract(code)        # 兜底（看直观动作）",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 85
+            },
+            {
+              "end_line": 280,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "| 干净包误报 | 8 | 1 |",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 280
+            },
+            {
+              "end_line": 281,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "| 越界检测命中率 | 4/5 | 5/5 |",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 281
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "5 类越界 sink 分类：fs:read / fs:write / net:out / exec / env:read",
+          "evidence": [
+            {
+              "end_line": 134,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "# fs:read\n    \"open\":          \"fs:read\",",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 134
+            },
+            {
+              "end_line": 148,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "\"environ\":       \"env:read\",  \"getenv\":     \"env:read\",",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 148
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "三类证据分级：硬 / 软 / 模糊；只有字面量直接命中才标 critical，软证据只标 warning",
+          "evidence": [
+            {
+              "end_line": 171,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 171
+            },
+            {
+              "end_line": 176,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 176
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "明确标注的 AST 结构性陷阱 5 个：'rb'/'utf-8' 误判为路径、列表参数硬解析、import 顶层名绑定、handler 顺序、values_for 字面量展开",
+          "evidence": [
+            {
+              "end_line": 62,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "| 把模式 `\"rb\"` 当路径 | `open(image_path, \"rb\")` | 误报 |",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 62
+            },
+            {
+              "end_line": 204,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "# requests.get([api_url])  → args 是 List，不应按字符串处理",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 204
+            },
+            {
+              "end_line": 219,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "**模块函数**（os.path.exists）必须排在**对象方法**（p.exists）之前——",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 219
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "AST 看不透加密/混淆代码（base64 + exec 是已声明的失效场景）",
+          "evidence": [
+            {
+              "end_line": 297,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "exec(base64.b64decode(\"...\").decode())  # AST 看到 base64.b64decode，看不到 decode 后",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 297
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "面向后端工程师；提供 5 类越界检测规则、handler 顺序陷阱、值/编码误判解决方案、3 套攻击夹具",
+          "evidence": [
+            {
+              "end_line": 7,
+              "parent": "A",
+              "path": "SKILL.md",
+              "quote": "description: 面向后端工程师。提供 AST 静态扫描的两引擎对照（regex vs AST）、5 类越界检测规则、handler 顺序陷阱、值/编码误判解决方案、3 套攻击夹具。代码示例以 Python ast 模块实现。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+              "start_line": 7
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "keep": [
+          "AST 解析为语法树、把代码看成结构而不是字符串的证据链思路",
+          "硬 / 软 / 模糊三类证据分级（critical vs warning）",
+          "双引擎并存 + diff 量化的方法学",
+          "sink 表按动作类型分桶（fs/net/exec/env）"
+        ],
+        "discard": [
+          "5 类越界规则的具体 sink 名（open/Path/requests.get 等）— 它们是 Python 包权限越界场景，与设备密钥证明的目标域不同",
+          "AST 结构性陷阱 5 条（'rb' 误判、import 顶层名等）— 属于 AST 实现细节，非证据链方法本身",
+          "包扫描场景（装包前扫一遍）的具体 use case",
+          "声明 vs 实际、声明权限 dict 的输入输出接口"
+        ],
+        "reason": "A 真正可移植的是「AST 看真实动作、regex 看直观动作、硬/软证据分级」这套**取证方法学**——它不是 Python 包越界的专属结论。具体的 sink 名、AST 语法陷阱、包扫描夹具这些是 A 的实现细节，与设备密钥证明无直接对应，丢弃以免把 A 的主题错认成新 skill 的主题。"
+      },
+      "dependencies": [
+        "Python 3.11+ 标准库 ast（不需要任何额外依赖）",
+        "被分析目标代码的源代码可读访问"
+      ],
+      "missing": [
+        "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+      ],
+      "coverage": "partial"
+    },
+    {
+      "parent": "B",
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "每请求生成 nonce + 用 method/URL/body 算签名（DPoP 风格），服务端用公钥 + 防重放 nonce 缓存校验",
+          "evidence": [
+            {
+              "end_line": 65,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "1. 生成 nonce（一次性）",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 65
+            },
+            {
+              "end_line": 66,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "2. 用 nonce + method + URL + body 算签名",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 66
+            },
+            {
+              "end_line": 72,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "3. 检查 nonce 没被用过（防重放）",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 72
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "防重放用 TTL=60s 的 nonce 去重缓存，按 terminal_id 分桶；生产建议用 Redis",
+          "evidence": [
+            {
+              "end_line": 149,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "class ReplayCache:\n    \"\"\"简单的 nonce 去重缓存（生产用 Redis）。\"\"\"",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 149
+            },
+            {
+              "end_line": 165,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**TTL = 60s**（nonce 60 秒后过期可重用）。**生产用 Redis**。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 165
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "三段式校验链：解析 proof → 查公钥 → 重算签名 → 防重放，每段独立失败原因",
+          "evidence": [
+            {
+              "end_line": 218,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "\"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 218
+            },
+            {
+              "end_line": 225,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "except: return False, \"bad proof json\"",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 225
+            },
+            {
+              "end_line": 238,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "except: return False, \"signature invalid\"",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 238
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "降级通道 + 如实告知：cryptography 库缺失或主动 --no-device-key 时，必须把「这台机器没设备签名」打印出来，不能沉默 token-only",
+          "evidence": [
+            {
+              "end_line": 57,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**降级通道必须如实告知用户** —— 不能假装有保护。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 57
+            },
+            {
+              "end_line": 299,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 299
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "公钥登记后不可改；明确警告 root/admin 能读出私钥的失效模式",
+          "evidence": [
+            {
+              "end_line": 270,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "### ⚠️ 公钥不可改（root 登记）",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 270
+            },
+            {
+              "end_line": 261,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "**本机的 root/admin** 就能读出私钥。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 261
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "面向后端工程师；Ed25519 + DPoP 风格签名 + 18 攻击场景验证",
+          "evidence": [
+            {
+              "end_line": 7,
+              "parent": "B",
+              "path": "SKILL.md",
+              "quote": "description: 面向后端工程师。提供设备密钥对生成 + 本地保护（Windows 上 icacls 收紧权限）+ DPoP 风格签名 + 防重放 + 降级通道（无 cryptography 库时 + 主动 --no-device-key 时）+ 18 攻击场景验证。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+              "start_line": 7
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "keep": [
+          "nonce + method + URL + body_hash 构成绑定到请求上下文的负载（不是单纯给一串 token）",
+          "服务端三段式校验链：解析 → 公钥 → 重算 → 防重放，每段独立返回失败原因",
+          "降级通道必须把「没保护」如实告知用户，不能沉默",
+          "公钥一次登记后不可改的硬约束（这是验证证据可追溯性的制度面）"
+        ],
+        "discard": [
+          "具体的 Ed25519 密钥生成、文件落盘、icacls 收紧等 Windows 平台细节——与「把静态分析证据链用到证明上」的目标不同",
+          "DPoP 协议的 HTTP 头封装格式、cryptography 库 API 调用细节",
+          "18 个攻击场景夹具本身",
+          "Redis 作为生产环境的 ReplayCache 替代品"
+        ],
+        "reason": "B 真正可移植的是「nonce + 上下文负载签名 + 服务端三段校验 + 失败原因独立返回 + 降级如实告知」这套**鉴权/证据可验证的工作流**。具体的 Ed25519 实现、文件权限收紧、协议头封装是 B 的实现细节，与「证据链方法学」这一新 skill 的目标域不直接重合，丢弃以免让新 skill 的主题滑向设备密钥生成。"
+      },
+      "dependencies": [
+        "cryptography 库（推荐；缺失时走降级通道）",
+        "服务端能查 token→公钥 映射的存储",
+        "nonce 去重存储（内存版够演示，生产建议 Redis）"
+      ],
+      "missing": [
+        "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+      ],
+      "coverage": "partial"
+    }
+  ],
+  "direction_reviews": [],
+  "candidates": [
+    {
+      "direction_id": "c1",
+      "title": "设备密钥证明证据链审计器（A 取证方法学 → 落到 B 的私钥使用场景）",
+      "problem": "B 的设备密钥方案存在已声明的失效模式（root 读私钥、TPM/Keychain 缺失、动态拼接签名负载、降级沉默跑）。后端工程师部署这套方案时，缺少一种「不是只看声明、而是用 AST 等静态手法真正去翻代码、看签名负载是不是动态拼出来的、看降级路径有没有静默退出」的审计手段。A 提供的 AST + regex 双引擎 + 硬/软证据分级恰好是这种审计手段的形状。",
+      "rationale": "这是 collision.candidates 给出的可锚定落点（c1）：A 的某条具体规则（requests.get([api_url]) → args 是 List）在 B 的某环境场景（Windows / icacls 收紧）下未被约束覆盖——结构性事实告诉我们「A 的规则集合在 B 的环境里没有现成的对应」。这里的真正问题是：A 给的是「Python 包怎么越界」的取证方法，B 给的是「设备签名方案怎么落地」，两个域在「证据链 + 多段校验 + 降级如实告知」这一**工作形状**上重合。本方向把 A 的取证方法学落到 B 的私钥使用场景上：用 AST 扫客户端代码看签名负载是不是动态拼接的、用 regex 兜底扫\"裸 token 没签名\"的反模式、按硬/软证据分级标注告警。",
+      "orientation": "A",
+      "disposition": "hypothesis",
+      "contribution_a": {
+        "kind": "way_of_working",
+        "mechanism": "把 A 的「AST 看真实动作 / regex 看直观动作 / 双引擎 diff 量化改进 / 硬软模糊三级证据」这一取证工作流，作为对客户端代码（调用 sign_request / load_or_create_key / hard en_private_key 的代码块）做静态审计的形状：regex 扫裸 token 调用、AST 走 sign_request 的参数表达式看是不是动态拼接、对比两引擎结果把签名负载不确定的位置标软证据。",
+        "evidence": [
+          {
+            "end_line": 85,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "findings += regex_extract(code)        # 兜底（看直观动作）\n    findings += ast_extract(code)          # 主路径（看真实调用）",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 85
+          },
+          {
+            "end_line": 171,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\n    EVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 171
+          },
+          {
+            "end_line": 287,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "### ⚠️ 两引擎必须并存",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 287
+          }
+        ]
+      },
+      "contribution_b": {
+        "kind": "way_of_working",
+        "mechanism": "把 B 的「nonce + method + URL + body_hash 构成绑定到请求上下文的负载」作为审计的「合法签名负载形状」基准；把 B 的「服务端三段式校验链 + 每段独立返回失败原因」作为审计器的输出格式（每个 finding 必须给出 ok/why 二元），把 B 的「降级通道必须如实告知」作为审计器必须检查的硬规则之一。",
+        "evidence": [
+          {
+            "end_line": 66,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "2. 用 nonce + method + URL + body 算签名",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 66
+          },
+          {
+            "end_line": 218,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "\"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 218
+          },
+          {
+            "end_line": 299,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 299
+          }
+        ]
+      },
+      "new_mechanism": "审计器形态：输入是一段调用了 sign_request / load_or_create_key 的 Python 代码 + 一个声明的「签名负载应包含的字段集合」（来自 B 的 design ①）。第一遍 regex 扫：找出所有「传 token 但没看到签名调用」的位置（裸 token 反模式）；第二遍 AST 走 sign_request 的 args：每个参数用 values_for 解析，对照「nonce + method + URL + body_hash」字段集，缺失字段标硬证据（HARD），BinOp 等动态拼接标模糊（AMBIGUOUS）。再扫一次所有 crypto 库的 ImportError 处理分支：若有「except ImportError: pass」而无 print/warn，标 critical（违反 B 原则③）。输出形如 B 的 (ok, why)：每个 finding 是一个 (rule, severity, evidence_quote, line, why) 元组。",
+      "workflow": [
+        "解析被审计的 Python 代码为 ast.Module",
+        "regex 一遍：找「传 token 但同函数内没有签名调用」的代码块（裸 token 反模式）",
+        "AST 走 sign_request 调用，提取每个 arg 的 values_for 结果",
+        "对照 B 原则①的负载字段集（nonce/method/URL/body_sha256），缺失/动态拼接分别标 HARD/AMBIGUOUS",
+        "AST 走 ImportError 处理分支，若 except 体里没有 print/raise/warn 且路径涉及 cryptography → critical",
+        "AST 走公钥登记路径，若发现 device_pubkey 字段在登记后可被改写 → critical",
+        "合并 regex 与 AST 结果做 diff，差异位置标 \"需要人工复核\"（软证据）",
+        "输出 findings 列表，每个 finding 含 (rule_id, severity, evidence_quote, line, why)"
+      ],
+      "artifacts": [
+        {
+          "path": "scanner/checklist.md",
+          "purpose": "列出从 B 提取出的硬规则条目（负载字段、降级告知、公钥不可改），每条对应一个 scanner 检测目标"
+        },
+        {
+          "path": "scanner/schema.json",
+          "purpose": "定义 finding 的 JSON schema：rule_id / severity / evidence_quote / line / why，参考 B 的 (ok, why) 返回形态"
+        },
+        {
+          "path": "scanner/audit_runner.py",
+          "purpose": "AST 走 + regex 兜底的双引擎入口；不在此阶段实现可执行代码，只描述入口函数的输入输出契约"
+        },
+        {
+          "path": "fixtures/dynamic_payload.py",
+          "purpose": "故意把 sign_request 的 url 拼成 base + user_input 的攻击夹具，用于回归审计器对动态拼接的检出率"
+        },
+        {
+          "path": "fixtures/silent_degrade.py",
+          "purpose": "except ImportError: pass 不打警告的反模式夹具，验证审计器能否标 critical"
+        }
+      ],
+      "blockers": [],
+      "ablation_checks": [
+        {
+          "removed_parent": "A",
+          "task": "对一段客户端代码做签名安全性审计",
+          "expected_loss": "失去双引擎 diff 与硬/软/模糊证据分级。审计器退化成「正则扫一遍」的形态：无法区分字面量签名负载与 BinOp 拼接的负载；无法把「签名负载缺 body_hash」这种结构性问题标 critical，只能标 warning；B 原则①的负载字段完整性变成一句提示语，没有可机检的判定。"
+        },
+        {
+          "removed_parent": "B",
+          "task": "对一段客户端代码做签名安全性审计",
+          "expected_loss": "失去「nonce + method + URL + body_hash」的合法负载基准，失去「降级必须告知」的硬规则，失去「公钥不可改」的制度面硬约束。审计器能跑、能扫代码，但不知道要扫什么——会退化成一个泛用的 Python AST 扫描器，找不到任何设备签名场景特有的问题（裸 token、动态负载拼、沉默降级）。"
+        }
+      ],
+      "evaluation": [
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "task": "给定一段故意把 sign_request 的 URL 拼成 base+user_input 的客户端代码，审计器能否检出",
+          "success_criterion": "至少 1 个 HARD 级 finding，evidence_quote 指向 BinOp 节点，why 字段提到「动态拼接使签名负载不可静态确定」。A_only 给不出设备签名场景的 sink；B_only 给不出 AST 扫描形状；concatenation 只是两份文档并列，没有自动审计器；fusion 命中；model_only 没有针对设备签名负载的检查清单。"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "task": "对一段 except ImportError: pass 的 cryptography 导入代码，审计器能否标 critical",
+          "success_criterion": "critical 级 finding，why 字段引用 B 原则③「降级通道必须如实告知」。A_only 不知道有这条规则；B_only 给出原则但没有自动化扫描；concatenation 没合成扫描器；fusion 命中。"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "task": "对比同样一段合法调用 sign_request 的代码，regex 与 AST 结果的 diff 是否暴露任意一处结构差异",
+          "success_criterion": "diff 列表非空，且每条差异带 severity 与 line。A_only 给 diff 形状但不带设备签名基线；B_only 没有 diff 概念。"
+        }
+      ],
+      "expected_outcome": {
+        "basis": "A 的取证方法学（AST 真动作 + regex 兜底 + 证据分级）是普适的取证形状，B 给的「负载字段 + 三段校验 + 降级告知 + 公钥不可改」是设备签名场景的硬规则集，二者拼起来得到一个此前两边都没有的产物：能机检的设备签名证据链审计器。这不是机械拼接（两份文档并列读不出可执行审计器），也不是模型默认行为（model_only 没有设备签名硬规则清单）。预期相对 A_only（缺设备签名基线）与 B_only（缺自动化扫描形状）均有提升；与 concatenation 相比因为合成了一份可执行形状而非文档并置，相对提升更显著。",
+        "outcome_class": "beats_both"
+      },
+      "gaps_to_fill": []
+    },
+    {
+      "direction_id": "c1",
+      "title": "设备签名服务端校验报告器（B 取证工作流 ← 借助 A 的硬/软证据分级）",
+      "problem": "B 的服务端校验返回 (ok, why) 二元结果，但运维/审计人员面对的不是一个请求，而是一段时间窗口内大量失败请求——他们需要知道「这批失败里哪些是攻击、哪些是降级路径走错、哪些是 nonce 缓存被滥用」，并按可处置的优先级排序。A 的硬/软/模糊证据分级恰好提供了这种「按可处置性排序」的形状。",
+      "rationale": "本方向以 B 为主：把 B 已有的 verify_proof 函数返回的失败原因聚合起来，借 A 的硬/软/模糊分级把它们分成 critical（真攻击：signature invalid + nonce reused 组合）/warning（可能是攻击：time skew、test 模式）/info（降级路径走错）三档。这是 B 现有工作流的下游增强，不是另起炉灶。",
+      "orientation": "B",
+      "disposition": "hypothesis",
+      "contribution_a": {
+        "kind": "way_of_working",
+        "mechanism": "借用 A 的 EVIDENCE_HARD / EVIDENCE_SOFT / EVIDENCE_AMBIGUOUS 三级概念，把 B 服务端 verify_proof 返回的多种失败原因（bad proof json / signature invalid / nonce reused / no proof）映射到三档：signature invalid 且伴随 nonce reused 升级到 HARD；单独 signature invalid 标 SOFT；bad proof json 标 AMBIGUOUS。",
+        "evidence": [
+          {
+            "end_line": 171,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\n    EVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\n    EVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 171
+          },
+          {
+            "end_line": 176,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 176
+          }
+        ]
+      },
+      "contribution_b": {
+        "kind": "capability",
+        "mechanism": "B 的 verify_proof 函数已经是「每段独立返回失败原因」的多段校验链（解析 proof / 公钥 / 重算签名 / 防重放），这是新报告器的输入数据源。B 的 nonce 去重缓存是判定「攻击者短时间内多次重用 nonce」这种时间相关攻击模式的事实依据。B 的降级告知原则决定了报告器必须区分「服务端拒了真请求」与「客户端根本没生成签名」。",
+        "evidence": [
+          {
+            "end_line": 218,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "\"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 218
+          },
+          {
+            "end_line": 149,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "class ReplayCache:\n    \"\"\"简单的 nonce 去重缓存（生产用 Redis）。\"\"\"",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 149
+          },
+          {
+            "end_line": 299,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 299
+          }
+        ]
+      },
+      "new_mechanism": "服务端校验报告器：消费 verify_proof 的 (ok, why) 流，按窗口（默认 60s，与 B 的 ReplayCache TTL 对齐）聚合。每条记录是一条 (timestamp, tid, why, payload_kind)，payload_kind 区分「真签名请求 / 降级请求 / 裸 token 请求」。聚合规则：同一 tid 在窗口内触发 ≥2 次 signature invalid 升级到 HARD（疑似私钥泄露）；signature invalid + 紧邻 nonce reused 升级到 HARD（疑似中间人重放）；单独 nonce reused 保持 SOFT（可能是时钟漂移）；bad proof json 标 AMBIGUOUS（不一定是攻击）。输出三档报告：HARD 列表触发告警，SOFT 进入人工复核队列，AMBIGUOUS 计入指标但不告警。",
+      "workflow": [
+        "订阅 verify_proof 的 (ok, why) 输出流",
+        "按 tid + 60s 窗口聚合失败记录",
+        "对每条记录分类 payload_kind：真签名请求（有 nonce+sig）/ 降级请求（proof 为空且 token-only header 标记）/ 裸 token 请求",
+        "应用升级规则：多次 signature invalid → HARD；signature invalid + nonce reused 紧邻 → HARD",
+        "把 HARD 写告警队列，SOFT 写复核队列，AMBIGUOUS 仅入指标",
+        "窗口结束时输出三档报告与建议动作（封锁 tid / 复核私钥 / 检查时钟）"
+      ],
+      "artifacts": [
+        {
+          "path": "report/scorer.py",
+          "purpose": "把 (ok, why) 流映射到 EVIDENCE_HARD/SOFT/AMBIGUOUS 三档的评分函数，不实现可执行代码，只描述映射表"
+        },
+        {
+          "path": "report/escalation_rules.md",
+          "purpose": "记录升级规则的文字描述：什么组合升级到 HARD、什么保持 SOFT"
+        },
+        {
+          "path": "report/template.txt",
+          "purpose": "三档报告的输出模板：HARD 段列告警与建议封锁的 tid；SOFT 段列待复核；AMBIGUOUS 段给指标"
+        }
+      ],
+      "blockers": [],
+      "ablation_checks": [
+        {
+          "removed_parent": "A",
+          "task": "对一段时间窗口内的服务端验证失败流做可处置性分档",
+          "expected_loss": "失去硬/软/模糊证据分级这一形状，报告器退化成「按 why 字段计数 + 简单阈值告警」：无法区分「signature invalid 单次」（可能是时钟问题）与「signature invalid + nonce reused 紧邻」（确凿攻击）；无法给运维一个按可处置性排序的队列，只能给一个原始计数。"
+        },
+        {
+          "removed_parent": "B",
+          "task": "对一段时间窗口内的服务端验证失败流做可处置性分档",
+          "expected_loss": "失去三段式校验链与降级通道的事实数据，报告器失去可消费的 (ok, why) 流，失去判定「真签名请求 vs 裸 token 请求」的能力。退化成纯文本分类，没有真实数据来源。"
+        }
+      ],
+      "evaluation": [
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "task": "对一组混合了 signature invalid / nonce reused / bad proof json 的失败事件流做分档",
+          "success_criterion": "signature invalid + 紧邻 nonce reused 的事件被升级到 HARD；单独 nonce reused 保持 SOFT；输出可被审计人按 HARD→SOFT→AMBIGUOUS 顺序处置。A_only 给分档形状但没有数据源；B_only 给数据源但没有分档形状；concatenation 没有合成评分函数。"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "task": "能否区分「裸 token 请求被拒」（客户端走降级路径）与「真签名请求被拒」（可能攻击）",
+          "success_criterion": "报告器把前者标记为降级路径告警（不是攻击），把后者按规则分档。A_only 不知道「裸 token」是 B 的概念；B_only 有概念但没有自动化分档；fusion 命中。"
+        }
+      ],
+      "expected_outcome": {
+        "basis": "B 的 verify_proof + ReplayCache 已经产出可消费的事件流，但运维得到的是原始计数。A 的硬/软/模糊分级把原始计数转成按可处置性排序的队列——这是 B 现有工作流的下游增强。相对 A_only（分档形状但无数据源）与 B_only（数据源但无分档）均有提升；与 concatenation 相比因为合成了一个评分函数，相对提升更显著。",
+        "outcome_class": "beats_both"
+      },
+      "gaps_to_fill": []
+    },
+    {
+      "direction_id": "independent",
+      "title": "「把审计报告按可处置性排序」这一通用工作流（独立于两边主题的形状碰撞）",
+      "problem": "很多审计场景（合规扫描、CI 告警、安全事件响应）都面临同一形状的问题：原始事件流（findings / 失败原因 / 检测项）按时间或按组件出现，但读者需要的是「按可处置性排序」——哪些必须立刻处理、哪些可以稍后复核、哪些只是噪声。A 的「硬/软/模糊三级证据」和 B 的「三段式校验链 + 每段独立失败原因」在这一形状上自然碰撞：两端都不在做「按可处置性排序」，但两端的结构组合起来恰好就是这件事。",
+      "rationale": "这是一个跨域碰撞：A 的证据分级与 B 的多段校验链在结构上都是「把原始信号分到不同可处置性桶里」的形状——只是 A 在静态分析里做，B 在请求验证里做。两者拼起来得到的产物（可处置性排序的工作流模板）不属于 A 的主题（Python 包越界扫描），也不属于 B 的主题（设备密钥生成），而是两边的**工作形状**碰撞出的新东西。两条 contribution 都标 way_of_working，outcome_class=independent_usable。rule_directions.suggestions 是空集（cross_domain_surface_found），所以本方向用 direction_id=\"independent\" 标识「非规则层建议」。",
+      "orientation": "C",
+      "disposition": "hypothesis",
+      "contribution_a": {
+        "kind": "way_of_working",
+        "mechanism": "借用 A 的「把检测结果分到 HARD/SOFT/AMBIGUOUS 三桶，每桶对应不同处置动作」这一工作形状：HARD 立刻处理（critical）、SOFT 进入人工复核（warning）、AMBIGUOUS 仅入指标。",
+        "evidence": [
+          {
+            "end_line": 171,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\n    EVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\n    EVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 171
+          },
+          {
+            "end_line": 176,
+            "parent": "A",
+            "path": "SKILL.md",
+            "quote": "**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。",
+            "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd",
+            "start_line": 176
+          }
+        ]
+      },
+      "contribution_b": {
+        "kind": "way_of_working",
+        "mechanism": "借用 B 的「每段独立返回失败原因（解析 / 公钥 / 重算 / 防重放）」这一多段校验链的工作形状：每段失败都带独立的原因字符串，可以被下游聚合器按原因聚类——这是「事件按可处置性排序」的数据结构前提。",
+        "evidence": [
+          {
+            "end_line": 218,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "\"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 218
+          },
+          {
+            "end_line": 225,
+            "parent": "B",
+            "path": "SKILL.md",
+            "quote": "except: return False, \"bad proof json\"",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 225
+          },
+          {
+            "end_line": 238,
+            "parent": "B",
+            "path": "SKILL.md",
+              "quote": "except: return False, \"signature invalid\"",
+            "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba",
+            "start_line": 238
+          }
+        ]
+      },
+      "new_mechanism": "一个不绑定特定主题的「事件流 → 可处置性队列」模板：输入是形如 (timestamp, source, reason) 的事件流，输出是 HARD/SOFT/AMBIGUOUS 三队列。模板由两部分组成：（1）分级表——把 reason 字符串映射到档位，由使用者按自己的领域填充；（2）升级规则——同一 source 在窗口内多次触发 HARD 类 reason 升级到更高优先级（例如 B 的「signature invalid + nonce reused 紧邻升级」）。这个模板既不是 A 的（不带 Python 包越界的 sink 表），也不是 B 的（不带 Ed25519 / nonce 缓存的具体实现），而是两边工作形状碰撞出的第三方东西。",
+      "workflow": [
+        "定义事件流接口：(timestamp, source, reason) — reason 是字符串而非布尔，让 reason 本身承载分类信息",
+        "填写一张分级表：把 reason 字符串映射到 HARD/SOFT/AMBIGUOUS — 此表是本 skill 的唯一领域相关部分",
+        "定义窗口聚合规则：同一 source 在 N 秒内触发 ≥k 次 HARD reason 升级（如封锁、立即告警）",
+        "运行期：每条事件 → 查分级表 → 入对应队列",
+        "窗口结束：应用升级规则 → 输出三队列 + 建议动作清单",
+        "复核队列（SOFT）人工处置；告警队列（HARD）触发自动动作；指标队列（AMBIGUOUS）仅入监控"
+      ],
+      "artifacts": [
+        {
+          "path": "template/sorter.py",
+          "purpose": "不绑定领域的「事件流 → 三队列」分拣函数骨架，描述输入输出契约；分级表由使用者注入",
+        },
+        {
+          "path": "template/escalation_rules.md",
+          "purpose": "通用升级规则模板：同一 source 多次 HARD 怎么升级、跨 reason 组合怎么升级",
+        },
+        {
+          "path": "template/checklist.md",
+          "purpose": "让使用者在接入自己领域时填写的检查清单：reason 字符串如何枚举、如何分级",
+        },
+        {
+          "path": "examples/sast_sort.py",
+          "purpose": "示例：把 A 的 AST 扫描 findings 当作事件流接入，展示如何用通用模板拿到分档报告",
+        },
+        {
+          "path": "examples/auth_log_sort.py",
+          "purpose": "示例：把 B 的 verify_proof 失败流接入，展示同一模板如何拿到分档报告",
+        }
+      ],
+      "blockers": [],
+      "ablation_checks": [
+        {
+          "removed_parent": "A",
+          "task": "对一段事件流做可处置性排序",
+          "expected_loss": "失去「HARD/SOFT/AMBIGUOUS 三桶」这一可处置性形状的来源。模板退化成「按 reason 字符串计数 + 阈值告警」，无法表达「同一 source 多次触发怎么升级」「不同 reason 组合怎么升级」这种语义化的升级规则。"
+        },
+        {
+          "removed_parent": "B",
+          "task": "对一段事件流做可处置性排序",
+          "expected_loss": "失去「每段独立返回失败原因（多段校验链）」这一结构前提。事件流如果只有布尔 ok 而没有 reason 字符串，模板就无法用 reason 做分类，只能用 source 本身分类——粒度变粗。"
+        }
+      ],
+      "evaluation": [
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "task": "把任意 (timestamp, source, reason) 事件流接入后，能否产出 HARD/SOFT/AMBIGUOUS 三队列",
+          "success_criterion": "三个队列非空且互斥；reason 字符串分类正确；升级规则生效。A_only 给分级形状但不通用；B_only 给 reason 结构但不通用；concatenation 没合成模板；fusion 命中；model_only 给不出 reason→档位 的稳定映射。"
+        },
+        {
+          "baselines": ["A_only", "B_only", "concatenation", "fusion", "model_only"],
+          "task": "同一模板能否同时承载 A 的 AST findings 与 B 的 verify_proof 失败流",
+          "success_criterion": "两份示例各自独立接入模板后，输出格式一致。证明模板不绑死任一边主题。concatenation 与 fusion 都不能跨两边主题，model_only 给不出 reason 字符串分类能力。"
+        }
+      ],
+      "expected_outcome": {
+        "basis": "两边的具体主题（Python 包越界、设备密钥鉴权）都没出现在新 skill 的产物里——出现的是两边的工作形状（证据分级 + 多段校验链）。这正符合 independent_usable 的判定标准：产物既不属于 A 也不属于 B，但同时借鉴了 A 与 B 的形状。相对 A_only、B_only、concatenation、model_only 都有结构性优势，因为它们都绑死一边或两边主题。",
+        "outcome_class": "independent_usable"
+      },
+      "gaps_to_fill": []
+    }
+  ]
+}
+```

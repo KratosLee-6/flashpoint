@@ -1,0 +1,75 @@
+============================================================================================
+契约要求的输出规模（统计，非估算）
+============================================================================================
+数据源：app/fusion/contract.py 的 RESULT_SCHEMA
+
+固定数量的数组（契约钉死的）：
+  (root).profiles                                      恰好 2
+  (root).candidates                                    恰好 3
+  (root).candidates[].ablation_checks                  恰好 2
+  (root).candidates[].evaluation[].baselines           恰好 5
+
+可伸缩的数组（minItems..maxItems）：
+  (root).direction_reviews                             0..6
+  (root).profiles[].capabilities                       1..16
+  (root).profiles[].capabilities[].evidence            1..8
+  (root).profiles[].retention.keep                     1..8
+  (root).profiles[].retention.discard                  1..8
+  (root).profiles[].dependencies                       0..24
+  (root).profiles[].missing                            0..24
+  (root).candidates[].gaps_to_fill                     0..8
+  (root).candidates[].contribution_a.evidence          1..8
+  (root).candidates[].contribution_b.evidence          1..8
+  (root).candidates[].workflow                         0..12
+  (root).candidates[].artifacts                        0..16
+  (root).candidates[].blockers                         0..24
+  (root).candidates[].evaluation                       1..8
+
+--------------------------------------------------------------------------------------------
+叶子槽总数（按 schema 结构，不含数组放大）：54
+其中**没有** maxLength 的字符串槽：14
+其中有 maxLength 的字符串槽：34
+
+maxLength 分布：
+  maxLength=64     出现   3 次
+  maxLength=100    出现   2 次
+  maxLength=200    出现   1 次
+  maxLength=512    出现   4 次
+  maxLength=3000   出现   3 次
+  maxLength=6000   出现  21 次
+
+全部 maxLength 加总（理论天花板）：137640 字符
+
+--------------------------------------------------------------------------------------------
+没有 maxLength 的槽（清单）：
+  (root).direction_reviews[].decision
+  (root).profiles[].parent
+  (root).profiles[].capabilities[].basis
+  (root).profiles[].capabilities[].evidence[].parent
+  (root).profiles[].coverage
+  (root).candidates[].orientation
+  (root).candidates[].disposition
+  (root).candidates[].expected_outcome.outcome_class
+  (root).candidates[].contribution_a.kind
+  (root).candidates[].contribution_a.evidence[].parent
+  (root).candidates[].contribution_b.kind
+  (root).candidates[].contribution_b.evidence[].parent
+  (root).candidates[].ablation_checks[].removed_parent
+  (root).candidates[].evaluation[].baselines[]
+
+============================================================================================
+结论（措辞已按数据更正过一次）
+============================================================================================
+1. **那 14 个「无 maxLength」槽不是问题。** 它们是 parent / orientation /
+   kind / disposition 这类**枚举式短字段**，本来就写不长。
+   第一次表述把它们叫「自由文本槽」并暗示断裂落在这里，是错的。
+
+2. **真正的事实：21 个字段各自允许写到 6000 字符。**
+   断裂的 mechanism / expected_loss / success_criterion / keep **全都在这 21 个里**。
+
+3. **契约里没有任何一处表达「目标长度」。** 长度约束全是 maxLength（上限），
+   作用是「拦住离谱输出」，不是「控制文档规模」。模型在上限内自由发挥，
+   于是产出 24537～42748 字符。
+
+4. 所以控制输出规模**不需要改 schema 语义**，只需要给长度一个目标区间。
+   是否值得改、能降多少失败率——**尚未测量，不要先改默认路径**。

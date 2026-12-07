@@ -1,0 +1,10 @@
+{
+  "bookings": [
+    {"start_min": 540, "end_min": 600},
+    {"start_min": 120, "end_min": 180},
+    {"start_min": 570, "end_min": 660},
+    {"start_min": 720, "end_min": 780},
+    {"start_min": 780, "end_min": 840},
+    {"start_min": 180, "end_min": 260}
+  ]
+}

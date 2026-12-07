@@ -1,0 +1,1502 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 3,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "records": [
+    {
+      "arm": "model_only",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "auto_notify_scan",
+          "purpose": "在执行系统扫描时自动发送通知，解决扫描结果无法及时触达用户的问题"
+        },
+        "directions": [
+          {
+            "title": "扫描完成自动通知",
+            "new_mechanism": "通过 scan_engine.run() 获取扫描结果，并调用 notify_service.send() 将结果作为 message 参数发送",
+            "from_a": "没有",
+            "from_b": "没有",
+            "steps": [
+              "调用 scan_engine.run() 执行扫描并获取 results",
+              "格式化 results 为可读字符串",
+              "调用 notify_service.send(message=formatted_results) 发送通知"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "封装扫描与通知的联动逻辑，作为主入口脚本"
+              }
+            ]
+          },
+          {
+            "title": "异常扫描告警通知",
+            "new_mechanism": "通过 scan_engine.check_health() 监测系统健康度，若返回异常状态则调用 notify_service.send() 触发告警",
+            "from_a": "没有",
+            "from_b": "没有",
+            "steps": [
+              "调用 scan_engine.check_health() 获取 health_status",
+              "判断 health_status 是否为 abnormal",
+              "若是，则调用 notify_service.send(message='Health check failed') 发送告警"
+            ],
+            "artifacts": [
+              {
+                "path": "health_alert.py",
+                "purpose": "定时检测系统健康度并在异常时发送告警通知"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "扫描完成自动通知",
+            "new_ratio": 0.8,
+            "parent_ratio": 0.2,
+            "markers": 5,
+            "specificity": 7.58,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "message",
+              "notify_service",
+              "scan_engine",
+              "send"
+            ]
+          },
+          {
+            "title": "异常扫描告警通知",
+            "new_ratio": 1.0,
+            "parent_ratio": 0.0,
+            "markers": 4,
+            "specificity": 5.63,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "check_health",
+              "notify_service",
+              "scan_engine",
+              "send"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.9,
+        "mean_parent_ratio": 0.1,
+        "mean_specificity": 6.61,
+        "artifacts_ok_rate": 0.0,
+        "name": "auto_notify_scan"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.6
+    },
+    {
+      "arm": "model_only",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "AutoDocSync",
+          "purpose": "自动同步代码变更与项目文档，确保文档始终与最新的代码逻辑保持一致"
+        },
+        "directions": [
+          {
+            "title": "基于变更扫描的文档自动更新",
+            "new_mechanism": "使用函数 git_diff_scan() 获取代码变更差异，并通过字段 changed_modules 映射到对应的文档段落，调用函数 update_doc_section() 覆盖写入",
+            "from_a": "没有",
+            "from_b": "没有",
+            "steps": [
+              "执行 git_diff_scan() 提取最近一次提交的代码差异",
+              "解析差异内容，提取出受影响的模块名称列表 changed_modules",
+              "根据预设的模块-文档映射表，查找每个模块对应的文档文件路径",
+              "调用 update_doc_section() 将变更后的代码逻辑描述更新到对应文档段落"
+            ],
+            "artifacts": [
+              {
+                "path": "diff_doc_sync.py",
+                "purpose": "扫描Git代码差异并自动更新对应的文档段落"
+              }
+            ]
+          },
+          {
+            "title": "基于运行测试的文档断言验证",
+            "new_mechanism": "通过配置键 doc_assert.enabled 启用文档断言，在函数 run_test_suite() 执行后，比对字段 test_output.summary 与文档中描述的预期行为是否一致",
+            "from_a": "没有",
+            "from_b": "没有",
+            "steps": [
+              "在配置文件中设置 doc_assert.enabled 为 true",
+              "触发 run_test_suite() 运行项目的全部测试用例",
+              "收集测试结果并提取 test_output.summary 字段",
+              "对比测试结果摘要与关联文档中的预期行为描述，输出一致或不一致的验证报告"
+            ],
+            "artifacts": [
+              {
+                "path": "doc_assert_validator.py",
+                "purpose": "运行测试用例并验证文档描述与实际代码行为的一致性"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "基于变更扫描的文档自动更新",
+            "new_ratio": 1.0,
+            "parent_ratio": 0.0,
+            "markers": 3,
+            "specificity": 3.45,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "changed_modules",
+              "git_diff_scan",
+              "update_doc_section"
+            ]
+          },
+          {
+            "title": "基于运行测试的文档断言验证",
+            "new_ratio": 0.8,
+            "parent_ratio": 0.2,
+            "markers": 5,
+            "specificity": 5.49,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "doc_assert",
+              "enabled",
+              "run_test_suite",
+              "test_output"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.9,
+        "mean_parent_ratio": 0.1,
+        "mean_specificity": 4.47,
+        "artifacts_ok_rate": 0.5,
+        "name": "AutoDocSync"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 15.0
+    },
+    {
+      "arm": "model_only",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "empty_fallback_generator",
+          "purpose": "处理无输入材料时的默认技能包生成逻辑，提供通用占位与基础构建机制"
+        },
+        "directions": [
+          {
+            "title": "默认占位机制生成",
+            "new_mechanism": "使用 generate_default_config() 函数与 fallback_placeholder 字段，在无材料输入时初始化基础结构",
+            "from_a": "没有",
+            "from_b": "没有",
+            "steps": [
+              "检测输入材料是否为空",
+              "调用 generate_default_config() 生成包含 fallback_placeholder 的默认配置字典",
+              "将默认配置写入目标产物文件"
+            ],
+            "artifacts": [
+              {
+                "path": "default_config.yaml",
+                "purpose": "存储无材料时生成的默认占位配置，供后续流程引用"
+              }
+            ]
+          },
+          {
+            "title": "基础验证机制构建",
+            "new_mechanism": "使用 validate_skill_schema() 函数与 is_valid 布尔字段，校验生成的技能包结构是否符合基础规范",
+            "from_a": "没有",
+            "from_b": "没有",
+            "steps": [
+              "读取上一步生成的默认配置或目标文件",
+              "调用 validate_skill_schema() 对结构进行完整性检查",
+              "输出 is_valid 状态及校验日志"
+            ],
+            "artifacts": [
+              {
+                "path": "schema_validator.py",
+                "purpose": "包含基础校验逻辑的Python脚本，用于确认生成包的结构有效性"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "默认占位机制生成",
+            "new_ratio": 1.0,
+            "parent_ratio": 0.0,
+            "markers": 2,
+            "specificity": 2.99,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "fallback_placeholder",
+              "generate_default_config"
+            ]
+          },
+          {
+            "title": "基础验证机制构建",
+            "new_ratio": 1.0,
+            "parent_ratio": 0.0,
+            "markers": 2,
+            "specificity": 3.39,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "is_valid",
+              "validate_skill_schema"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 1.0,
+        "mean_parent_ratio": 0.0,
+        "mean_specificity": 3.19,
+        "artifacts_ok_rate": 0.0,
+        "name": "empty_fallback_generator"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.0
+    },
+    {
+      "arm": "a_only",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "ast-regex-diff-auditor",
+          "purpose": "通过双引擎（AST与正则）差异化扫描与审计通知机制，量化代码权限越界检测的漏报与误报，并自动分级告警"
+        },
+        "directions": [
+          {
+            "title": "双引擎差异化漏报量化",
+            "new_mechanism": "利用 ast_extract() 与 regex_extract() 的结果集做 diff，找出 regex_extract 漏判而 ast_extract 命中的 'fs:read'/'net:out' 等越界行为，量化正则引擎的漏报率",
+            "from_a": "使用了材料中的 scan() 函数及其内部的 regex_extract() 与 ast_extract() 双引擎并存架构，以及 5 类越界规则映射 map_sink_to_perm()",
+            "from_b": "没有",
+            "steps": [
+              "解析目标代码获取 ast.Module 语法树",
+              "分别调用 regex_extract() 和 ast_extract() 获取两引擎的检测结果",
+              "对比两个结果列表，筛选出仅存在于 ast_extract 结果中的 Finding 作为漏报集",
+              "统计漏报集数量与总检测量，输出量化漏报率报告"
+            ],
+            "artifacts": [
+              {
+                "path": "diff_quantify_report.py",
+                "purpose": "执行双引擎扫描并输出仅被AST引擎检出而正则漏报的越界行为量化报告"
+              }
+            ]
+          },
+          {
+            "title": "三级证据自动告警分发",
+            "new_mechanism": "基于 values_for() 对参数的解析结果，将告警分为 EVIDENCE_HARD(发 critical 通知), EVIDENCE_SOFT(发 warning 通知), EVIDENCE_AMBIGUOUS(记录待人工审计日志)",
+            "from_a": "使用了材料中的三类证据 EVIDENCE_HARD/EVIDENCE_SOFT/EVIDENCE_AMBIGUOUS，以及字面量提取函数 values_for()",
+            "from_b": "没有",
+            "steps": [
+              "在 AST 节点访问中，对提取到的越界调用参数调用 values_for() 解析",
+              "根据返回结果判定证据类型：字面量为 EVIDENCE_HARD，Name引用为 EVIDENCE_SOFT，BinOp为 EVIDENCE_AMBIGUOUS",
+              "对 EVIDENCE_HARD 级别的越界调用触发 critical 级别通知通道",
+              "对 EVIDENCE_SOFT 级别触发 warning 级别通知，EVIDENCE_AMBIGUOUS 写入审计日志"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "执行AST扫描并根据证据硬度分级自动分发告警通知的脚本"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "双引擎差异化漏报量化",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 6,
+            "specificity": 7.41,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "三级证据自动告警分发",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 6,
+            "specificity": 5.45,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.0,
+        "mean_parent_ratio": 1.0,
+        "mean_specificity": 6.43,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-regex-diff-auditor"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 20.5
+    },
+    {
+      "arm": "a_only",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "ast-dual-engine-scanner",
+          "purpose": "利用正则与AST双引擎并存及差异对比，精准识别Python代码中文件、网络、执行等越界行为，消除正则结构性误报并量化改进效果"
+        },
+        "directions": [
+          {
+            "title": "构建双引擎并存与差异量化扫描器",
+            "new_mechanism": "实现 regex_extract() 与 ast_extract() 双引擎并行扫描，并在 diff 阶段对同一段代码的两引擎结果求差集，量化误报漏报改进",
+            "from_a": "使用了材料中的 scan() 函数结构、regex_extract()、ast_extract() 以及 diff 阶段概念",
+            "from_b": "没有",
+            "steps": [
+              "实现 regex_extract(code) 函数，通过正则模式匹配提取代码中的直观动作（如 open, system 等）",
+              "实现 ast_extract(code) 函数，基于 ast.NodeVisitor 的 Extract 类遍历 AST 树，通过 visit_Call 和 _qualified_name 提取真实调用",
+              "在主扫描函数中分别调用两个引擎，收集 findings，并对比同段代码两者结果差异以暴露漏判",
+              "编写单元测试，使用提供的 3 套攻击夹具验证双引擎命中情况"
+            ],
+            "artifacts": [
+              {
+                "path": "dual_engine_scanner.py",
+                "purpose": "包含 regex_extract, ast_extract 及主扫描函数，实现双引擎并存与结果对比的核心逻辑"
+              }
+            ]
+          },
+          {
+            "title": "实现AST提取核心与越界规则映射",
+            "new_mechanism": "基于 Extract.visit_Call 和 _qualified_name 解析函数调用，通过 SINKS 字典和 map_sink_to_perm 映射 5 类越界规则，并结合 is_path_like 与 values_for 提取硬/软/模糊证据",
+            "from_a": "使用了材料中的 Extract 类、visit_Call、_qualified_name、SINKS 字典、map_sink_to_perm、is_path_like 及 values_for 机制",
+            "from_b": "没有",
+            "steps": [
+              "实现 Extract 类及 visit_Call 方法，调用 _qualified_name 解析如 a.b.c 的链式调用，注意处理 import a.b.c 绑顶层 a 的陷阱",
+              "实现 _resolve_args 方法，结合 values_for 只解析字面量与 Name 引用，将 BinOp 等标记为 ambiguous（模糊证据）",
+              "实现 is_path_like 函数，剔除 SAFE_MODE 和 SAFE_ENC 中的 'rb'/'utf-8' 等非路径参数，避免误报",
+              "构建 SINKS 字典覆盖 fs:read, fs:write, net:out, exec, env:read 5 类规则，实现 map_sink_to_perm 并确保 os.path.exists 等模块函数优先于对象方法匹配"
+            ],
+            "artifacts": [
+              {
+                "path": "ast_rule_mapper.py",
+                "purpose": "实现 AST 节点访问、链式调用解析、5 类 sink 映射及路径/证据判定逻辑"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "构建双引擎并存与差异量化扫描器",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 3,
+            "specificity": 2.82,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "实现AST提取核心与越界规则映射",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 7,
+            "specificity": 7.02,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.0,
+        "mean_parent_ratio": 1.0,
+        "mean_specificity": 4.92,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-dual-engine-scanner"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 22.1
+    },
+    {
+      "arm": "a_only",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "ast-regex-diff-auditor",
+          "purpose": "通过并存运行正则与AST双引擎并量化差异，自动发现并审计权限越界的漏报与误报，降低安全审计成本"
+        },
+        "directions": [
+          {
+            "title": "双引擎差异扫描与证据分级",
+            "new_mechanism": "结合 regex_extract 和 ast_extract 生成 findings_diff，利用 EVIDENCE_HARD/EVIDENCE_SOFT/EVIDENCE_AMBIGUOUS 对差异结果分级，只把硬证据升级为 critical",
+            "from_a": "两引擎并存架构（regex_extract + ast_extract）及三类证据（EVIDENCE_HARD/EVIDENCE_SOFT/EVIDENCE_AMBIGUOUS）",
+            "from_b": "没有",
+            "steps": [
+              "实现 regex_extract 与 ast_extract 两个扫描函数并跑同一份源码",
+              "对比两边 findings，挑出 regex 有而 AST 无的（疑似误报）以及 AST 有而 regex 无的（疑似漏报）作为 findings_diff",
+              "对 findings_diff 调用 values_for 提取参数，依据字面量/变量名/复杂表达式分别打上 EVIDENCE_HARD/EVIDENCE_SOFT/EVIDENCE_AMBIGUOUS 标签",
+              "仅将 EVIDENCE_HARD 标记为 critical 输出，EVIDENCE_SOFT 标为 warning 供人工复核"
+            ],
+            "artifacts": [
+              {
+                "path": "dual_engine_diff_scanner.py",
+                "purpose": "执行双引擎扫描、差异比对及证据分级，输出最终的 critical 与 warning 审计清单"
+              }
+            ]
+          },
+          {
+            "title": "高误判陷阱参数过滤与 Sink 优先路由",
+            "new_mechanism": "在 AST 引擎的 _resolve_args 中注入 is_path_like 与 SAFE_MODE/SAFE_ENC 过滤，并在 map_sink_to_perm 中按模块函数优先于对象方法的顺序匹配 SINKS 表",
+            "from_a": "is_path_like 函数、SAFE_MODE/SAFE_ENC 集合、SINKS 表的模块函数与对象方法匹配顺序陷阱",
+            "from_b": "没有",
+            "steps": [
+              "在 _resolve_args 解析 ast.Constant 时，先检查值是否在 SAFE_MODE 或 SAFE_ENC 中，若是则直接跳过该参数",
+              "对剩余字符串参数调用 is_path_like 判定，仅将返回 True 的参数作为路径传入 usages",
+              "在 map_sink_to_perm 函数中，调整 SINKS 字典的匹配逻辑，确保 os.path.exists 这类完整模块函数路径优先匹配，再回退匹配 p.exists 等对象方法",
+              "将过滤与路由后的精确 usages 传回主扫描流"
+            ],
+            "artifacts": [
+              {
+                "path": "ast_safe_resolve_handler.py",
+                "purpose": "提供去误判的参数解析器与优先级正确的 Sink 路由器，供 AST 引擎接入"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "双引擎差异扫描与证据分级",
+            "new_ratio": 0.143,
+            "parent_ratio": 0.857,
+            "markers": 7,
+            "specificity": 5.22,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "findings_diff"
+            ]
+          },
+          {
+            "title": "高误判陷阱参数过滤与 Sink 优先路由",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 7,
+            "specificity": 7.07,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.071,
+        "mean_parent_ratio": 0.928,
+        "mean_specificity": 6.14,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-regex-diff-auditor"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 22.3
+    },
+    {
+      "arm": "b_only",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "dpop-tpm-hardened-attestation",
+          "purpose": "解决设备私钥被本机root/admin读取导致DPoP鉴权失效的问题，通过集成硬件级保护与跨平台凭证隔离，确保即使本机被攻破也无法提取非挥发性的签名私钥"
+        },
+        "directions": [
+          {
+            "title": "TPM 封印私钥替代 icacls 纯软件权限",
+            "new_mechanism": "使用 tpm2_tools 的 `tpm2_create` 和 `tpm2_load` 将 Ed25519 私钥封印(Seal)到 TPM 中，每次调用 `sign_request()` 时通过 `tpm2_sign` 硬件签名，替代原 `harden_private_key()` 中的 icacls 纯文件权限收紧机制",
+            "from_a": "没有",
+            "from_b": "使用了 `harden_private_key()` 中的 icacls 机制、`load_or_create_key()` 中的私钥生成逻辑、以及 `sign_request()` 中的签名逻辑",
+            "steps": [
+              "检测系统是否具备 TPM 2.0 设备及 tpm2_tools 命令行工具",
+              "若支持 TPM，则调用 `tpm2_create` 在 TPM 内部生成或封印 Ed25519 私钥，私钥不再以 PEM 文件形式落盘",
+              "重构 `sign_request()` 函数：当 TPM 可用时，将 payload 传入 `tpm2_sign` 获取硬件级签名，而非从本地 PEM 文件读取私钥",
+              "若 TPM 不可用，降级回原有的 `harden_private_key()` (icacls/posix-600) 机制，并通过 `HAVE_CRYPTO=False` 逻辑如实告知用户降级原因"
+            ],
+            "artifacts": [
+              {
+                "path": "tpm_sealed_signer.py",
+                "purpose": "封装 TPM 硬件私钥生成、加载与签名逻辑，提供对 sign_request 的安全替代实现"
+              }
+            ]
+          },
+          {
+            "title": "操作系统密钥库隔离与公钥指纹绑定防篡改",
+            "new_mechanism": "通过 `keyring` 库将私钥存入 OS Keychain (macOS) / DPAPI (Windows)，并在服务端 `verify_proof()` 校验时增加 `pubkey_fingerprint` 绑定校验字段，防止拥有 root 权限的攻击者读取 PEM 文件后篡改替换公钥",
+            "from_a": "没有",
+            "from_b": "使用了 `verify_proof()` 中的防重放与公钥校验逻辑、`harden_private_key()` 的 Windows 权限控制逻辑、以及公钥不可改（root登记）的说明逻辑",
+            "steps": [
+              "引入 `keyring` 库作为依赖，重构 `load_or_create_key()`，生成私钥后优先调用 `keyring.set_password()` 存入系统密钥库，删除本机明文 PEM 文件",
+              "在客户端 `sign_request()` 请求头中新增 `X-Device-PubKey-Fingerprint` 字段，值为公钥的 SHA-256 哈希",
+              "在服务端 `verify_proof()` 校验通过后，增加对 `X-Device-PubKey-Fingerprint` 的校验：与初次 root 登记的公钥指纹比对，不一致则返回 403",
+              "完善降级通道：当 OS 密钥库不可用时，回退至原 icacls 文件权限保护，并如实告知用户当前保护等级降级"
+            ],
+            "artifacts": [
+              {
+                "path": "os_keyring_attest.py",
+                "purpose": "实现基于系统密钥库的私钥安全存取，以及带公钥指纹绑定的请求签名与校验逻辑"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "TPM 封印私钥替代 icacls 纯软件权限",
+            "new_ratio": 0.5,
+            "parent_ratio": 0.5,
+            "markers": 10,
+            "specificity": 6.99,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "Seal",
+              "tpm2_create",
+              "tpm2_load",
+              "tpm2_sign",
+              "tpm2_tools"
+            ]
+          },
+          {
+            "title": "操作系统密钥库隔离与公钥指纹绑定防篡改",
+            "new_ratio": 0.222,
+            "parent_ratio": 0.778,
+            "markers": 9,
+            "specificity": 6.87,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "keyring",
+              "pubkey_fingerprint"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.361,
+        "mean_parent_ratio": 0.639,
+        "mean_specificity": 6.93,
+        "artifacts_ok_rate": 0.5,
+        "name": "dpop-tpm-hardened-attestation"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.6
+    },
+    {
+      "arm": "b_only",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "device-proof-bound-session",
+          "purpose": "防止攻击者在偷到 token 后通过重放或伪造请求冒充终端，结合设备私钥签名与请求指纹实现双重绑定与防重放"
+        },
+        "directions": [
+          {
+            "title": "请求指纹绑定防重放",
+            "new_mechanism": "使用 sign_request(method, url, body) 生成 DPoP 风格签名，并将 proof 中的 nonce 与 method+url+sha256(body) 绑定，通过 ReplayCache.is_fresh(tid, nonce) 校验防重放，实现请求级指纹绑定",
+            "from_a": "没有",
+            "from_b": "使用了 sign_request 函数的 DPoP 风格签名生成机制、ReplayCache 的 nonce 去重与 TTL 过期机制",
+            "steps": [
+              "在请求拦截器中对每个出站请求调用 sign_request，提取 method, url, body",
+              "将返回的 nonce, sig, ts 组装为 X-Device-Proof 请求头",
+              "服务端通过 verify_proof 校验签名，并调用 ReplayCache.is_fresh 验证 nonce 未被重用且在 TTL 内"
+            ],
+            "artifacts": [
+              {
+                "path": "fingerprint_bound_client.py",
+                "purpose": "客户端请求拦截器，自动为每个请求附加设备签名与请求指纹"
+              },
+              {
+                "path": "fingerprint_bound_verifier.py",
+                "purpose": "服务端校验器，验签并检查 nonce 防重放"
+              }
+            ]
+          },
+          {
+            "title": "降级环境下的可信度宣告",
+            "new_mechanism": "在 load_or_create_key 返回空密钥时，通过 HAVE_CRYPTO 标志位与 --no-device-key 参数检测降级，并在响应头 X-Proof-Level 与日志中注入 proof_level: 'token_only' 的如实告知，绝不伪装为受保护状态",
+            "from_a": "没有",
+            "from_b": "使用了 load_or_create_key 的降级返回机制、HAVE_CRYPTO 标志、--no-device-key 参数及如实告知原则",
+            "steps": [
+              "启动时调用 load_or_create_key 获取密钥与收紧方式",
+              "若返回私钥为空或设置 --no-device-key，将全局 proof_level 设为 'token_only'",
+              "在所有发出的请求头中附加 X-Proof-Level: token_only，并在终端打印带有 [!] 的如实警告",
+              "服务端识别到 X-Proof-Level: token_only 时，按低信任度会话处理（如限制敏感操作）"
+            ],
+            "artifacts": [
+              {
+                "path": "proof_level_declare.py",
+                "purpose": "降级检测与可信度宣告模块，管理 proof_level 状态与警告输出"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "请求指纹绑定防重放",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 11,
+            "specificity": 11.45,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "降级环境下的可信度宣告",
+            "new_ratio": 0.5,
+            "parent_ratio": 0.5,
+            "markers": 8,
+            "specificity": 6.2,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "Level",
+              "Proof",
+              "proof_level",
+              "token_only"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.25,
+        "mean_parent_ratio": 0.75,
+        "mean_specificity": 8.82,
+        "artifacts_ok_rate": 0.5,
+        "name": "device-proof-bound-session"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 21.9
+    },
+    {
+      "arm": "b_only",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "hybrid-attestation-gateway",
+          "purpose": "防止令牌窃取冒充与本地沙箱越权：结合设备密钥签名与沙箱运行时监控，提供网络层与主机层的双重防冒充保护"
+        },
+        "directions": [
+          {
+            "title": "请求级沙箱隔离签名",
+            "new_mechanism": "在函数 sandboxed_sign_request() 中，先调用 sign_request() 生成 DPoP 风格签名，随后将 nonce 与 signature 注入受 icacls 或 posix-600 严格权限保护的 proof.lock 文件，并启用 Landlock 限制当前进程网络写权限仅允许发往目标 API，防止私钥被同机恶意进程越权读出后外发",
+            "from_a": "没有",
+            "from_b": "sign_request(), harden_private_key(), icacls 收紧机制",
+            "steps": [
+              "调用 load_or_create_key() 加载私钥并用 harden_private_key() 收紧文件权限",
+              "执行 sign_request(pem, method, url, body) 获取包含 nonce, sig, ts 的签名字典",
+              "将签名结果写入 proof.lock 文件并再次对其调用 harden_private_key() 确保仅当前用户可读",
+              "配置 Linux Landlock 规则或 Windows AppContainer 隔离，仅放行对目标 URL 域名的出站请求",
+              "发送带有签名头部的请求，完成后即时擦除 proof.lock 文件内容"
+            ],
+            "artifacts": [
+              {
+                "path": "sandboxed_sign_request.py",
+                "purpose": "封装沙箱隔离与请求签名逻辑，产出受严格文件权限保护的临时签名证明文件"
+              }
+            ]
+          },
+          {
+            "title": "防重放双因子校验网关",
+            "new_mechanism": "在 verify_dual_factor_proof() 中，对请求同时校验 DPoP 设备签名与本地沙箱监控签发的执行凭证，并依赖 ReplayCache.is_fresh() 拒绝任何被重放的 nonce，实现网络窃取与同机越权双向防御",
+            "from_a": "没有",
+            "from_b": "verify_proof(), ReplayCache.is_fresh(), 降级通道如实告知机制",
+            "steps": [
+              "解析请求中的 proof JSON，分离出设备签名 proof_device 与沙箱执行凭证 proof_sandbox",
+              "使用 verify_proof(pub_hex, proof_device, method, url, cache) 校验设备密钥签名并利用 ReplayCache.is_fresh() 防重放",
+              "校验 proof_sandbox 中的进程特征哈希与 Landlock/AppContainer 状态是否合法且未被篡改",
+              "若任一校验失败或降级模式下缺少任一凭证，按降级通道如实告知机制返回显式警告拒绝",
+              "校验通过后，将 nonce 记入 Redis 生产缓存并放行请求"
+            ],
+            "artifacts": [
+              {
+                "path": "dual_factor_gateway.py",
+                "purpose": "服务端双因子网关逻辑，整合设备密钥防重放校验与沙箱执行凭证核验"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "请求级沙箱隔离签名",
+            "new_ratio": 0.364,
+            "parent_ratio": 0.636,
+            "markers": 11,
+            "specificity": 6.67,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "API",
+              "Landlock",
+              "lock",
+              "sandboxed_sign_request"
+            ]
+          },
+          {
+            "title": "防重放双因子校验网关",
+            "new_ratio": 0.2,
+            "parent_ratio": 0.8,
+            "markers": 5,
+            "specificity": 4.42,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "verify_dual_factor_proof"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.282,
+        "mean_parent_ratio": 0.718,
+        "mean_specificity": 5.54,
+        "artifacts_ok_rate": 0.0,
+        "name": "hybrid-attestation-gateway"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 21.4
+    },
+    {
+      "arm": "concatenation",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "ast-device-attestation-scan",
+          "purpose": "在装包/跑码前，结合 AST 静态扫描与设备密钥鉴权，确保只有经过设备签名验证的终端才能执行未越界的代码，防止恶意包窃取本地私钥或伪造请求"
+        },
+        "directions": [
+          {
+            "title": "AST 预检阻断私钥越界读取",
+            "new_mechanism": "利用 AST 引擎的 Extract.visit_Call 扫描 SINKS 中 fs:read 类调用（如 open, read_text），拦截对 harden_private_key 生成的 device_key.pem 路径的越界读取。若包内代码尝试读取私钥文件且无声明，在终端执行前直接阻断，避免设备私钥泄露",
+            "from_a": "AST 引擎的 Extract.visit_Call、SINKS 表(fs:read)、values_for 解析与硬/软证据判定",
+            "from_b": "harden_private_key 生成的 device_key.pem 路径与权限收紧逻辑",
+            "steps": [
+              "在 AST 扫描器的 SINKS 中新增专门针对设备密钥路径的 fs:read 规则",
+              "改写 scan_file，在 findings 中增加对 device_key.pem 的越界读取专项检测",
+              "若发现硬证据（字面量为密钥路径）直接抛出阻断异常，软证据则降级为警告",
+              "在终端启动 load_or_create_key 前，先跑 AST 扫描确保待执行包无越界读私钥行为"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_private_key_guard.py",
+                "purpose": "AST 扫描器扩展，专检并阻断未授权代码读取本地 Ed25519 设备私钥"
+              }
+            ]
+          },
+          {
+            "title": "请求签名注入 AST 真实行为校验",
+            "new_mechanism": "在 sign_request 生成 DPoP 风格签名时，将 AST 扫描判定的真实行为（sink 列表与证据等级）写入签名 payload 的 body_sha256 关联元数据中。服务端 verify_proof 验签时，对比请求声称行为与 AST 扫描真实行为，防止正则误报或动态拼接导致的隐匿越界",
+            "from_a": "AST 提取的 usages 列表（含 sink, args, line）、硬/软/模糊三类证据及误判解决方案",
+            "from_b": "sign_request 的 payload 拼接逻辑(method|url|nonce|hash)与 verify_proof 验签及防重放逻辑",
+            "steps": [
+              "扩展 sign_request 函数，在算 hashlib.sha256(body) 前插入 ast_usages 字段",
+              "将 AST 扫描出的 usages 与证据等级序列化后混入 body 或哈希前缀",
+              "服务端 verify_proof 解开 proof 后，提取 ast_usages 并与该终端声明的权限做交叉比对",
+              "若 AST 真实行为含越界 sink（如 exec 或 fs:write）但请求未声明，即使签名合法也按越界拒签"
+            ],
+            "artifacts": [
+              {
+                "path": "sign_with_ast_proof.py",
+                "purpose": "改造后的签名与验签模块，将代码真实行为绑定入设备签名以防隐匿越界"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "AST 预检阻断私钥越界读取",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 10,
+            "specificity": 6.9,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "请求签名注入 AST 真实行为校验",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 7,
+            "specificity": 5.84,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.0,
+        "mean_parent_ratio": 1.0,
+        "mean_specificity": 6.37,
+        "artifacts_ok_rate": 0.5,
+        "name": "ast-device-attestation-scan"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.8
+    },
+    {
+      "arm": "concatenation",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "ast-scan-with-device-binding",
+          "purpose": "结合 AST 静态扫描与设备密钥绑定，确保只有通过越界检测的干净代码包，才能在受保护的具体终端设备上执行，防止恶意代码在受信终端静默运行"
+        },
+        "directions": [
+          {
+            "title": "AST越界阻断触发设备签名降级警告",
+            "new_mechanism": "将 Extract.visit_Call 扫描出的 5类越界行为（fs:read, fs:write, net:out, exec, env:read）作为阻断条件，若命中则调用 harden_private_key(icacls/posix-600) 强制失效，并触发 HAVE_CRYPTO=False 分支的如实降级告知机制",
+            "from_a": "Extract.visit_Call 与 5类 SINKS 映射 (fs:read, fs:write, net:out, exec, env:read)",
+            "from_b": "harden_private_key (icacls/posix-600) 与 HAVE_CRYPTO=False 时的如实告知降级机制",
+            "steps": [
+              "使用 AST 引擎的 Extract.visit_Call 扫描目标代码，收集越界 usages 列表",
+              "对比 declared_perms，若存在越界 finding，则判定当前包为恶意/越界包",
+              "若判定越界，调用 harden_private_key 将终端私钥文件权限收紧为 000（Windows 用 icacls 移除所有继承和权限，Linux 用 chmod 000）",
+              "将 HAVE_CRYPTO 状态置为 False，使后续所有请求默认进入降级通道",
+              "在终端输出如实告知：[!] 代码包存在 AST 越界行为，本机设备私钥已锁定，当前请求退化为 token-only 模式，不受设备签名保护"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_gate_with_key_lock.py",
+                "purpose": "实现 AST 越界扫描门控与设备私钥锁定/降级告知的联动逻辑"
+              }
+            ]
+          },
+          {
+            "title": "防重放签名校验注入软证据审计",
+            "new_mechanism": "将 AST 扫描产生的 EVIDENCE_SOFT（软证据）自动关联到 ReplayCache.is_fresh 校验逻辑中，当请求携带软证据相关 sink 调用且 ReplayCache 防重放校验失败时，将软证据提升为 EVIDENCE_HARD 并记录硬证据审计日志",
+            "from_a": "软证据 EVIDENCE_SOFT 与硬证据 EVIDENCE_HARD 分类机制",
+            "from_b": "ReplayCache.is_fresh 防重放 nonce 校验机制",
+            "steps": [
+              "在 AST 扫描阶段，提取所有标记为 EVIDENCE_SOFT 的 finding（如变量名暗示的敏感路径）",
+              "在服务端 verify_proof 校验请求时，同时执行 ReplayCache.is_fresh 检查 nonce",
+              "若 is_fresh 返回 False（发生重放），且当前请求的 sink 目标命中之前的 EVIDENCE_SOFT 集合，则判定为恶意重放探测",
+              "将此次软证据强制提升为 EVIDENCE_HARD，写入 critical 级别的安全审计日志",
+              "依据硬证据直接阻断该终端后续所有请求，并吊销对应的 Ed25519 公钥"
+            ],
+            "artifacts": [
+              {
+                "path": "replay_soft_evidence_promoter.py",
+                "purpose": "实现防重放校验与软证据提升联动的审计与阻断逻辑"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "AST越界阻断触发设备签名降级警告",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 13,
+            "specificity": 9.09,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "防重放签名校验注入软证据审计",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 6,
+            "specificity": 4.8,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.0,
+        "mean_parent_ratio": 1.0,
+        "mean_specificity": 6.95,
+        "artifacts_ok_rate": 0.5,
+        "name": "ast-scan-with-device-binding"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 29.2
+    },
+    {
+      "arm": "concatenation",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "ast-device-proof-scanner",
+          "purpose": "在装包/运行前，扫描代码是否试图窃取或篡改本地设备私钥，并利用设备密钥签名证明扫描结果未被中间人篡改"
+        },
+        "directions": [
+          {
+            "title": "设备密钥越界提取检测",
+            "new_mechanism": "在 SINKS 表中新增 `device_key_leak` 类别，将 `open`、`read_text`、`read_bytes` 的参数与硬编码路径 `~/.shinehub/device_key.pem` 进行交叉匹配；使用 AST 引擎的 `visit_Call` 结合 `_resolve_args` 与 `is_path_like` 函数过滤掉 mode/encoding 误报，精准识别针对设备私钥文件的非法读取",
+            "from_a": "使用了 AST 引擎架构中的 SINKS 表、`visit_Call`、`_resolve_args`、`is_path_like` 以及硬/软证据判定机制",
+            "from_b": "使用了设备密钥对鉴权中私钥的默认存储路径 `~/.shinehub/device_key.pem`",
+            "steps": [
+              "在 AST 引擎的 SINKS 映射中，保留原有的 fs:read 映射，并在提取到参数后增加针对特定路径 `~/.shinehub/device_key.pem` 的后置判定",
+              "在 `visit_Call` 提取到 `open`/`read_text` 等 sink 的参数后，调用 `is_path_like` 并追加匹配逻辑：如果解析出的字面量或变量名包含 `device_key.pem`，则将该 finding 的权限升级为 `device_key_leak`",
+              "利用 AST 的字面量解析能力（`ast.Constant`），确认硬证据（如直接写出私钥路径字符串）标为 critical，变量拼接标为 warning",
+              "输出包含越界访问私钥行为的扫描结果集"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_device_key_leak.py",
+                "purpose": "执行针对设备私钥文件越界读取行为的 AST 静态扫描脚本"
+              }
+            ]
+          },
+          {
+            "title": "扫描结果防篡改证明",
+            "new_mechanism": "每次扫描完成后，将扫描结果 JSON 的 SHA256 哈希作为 body，调用 `sign_request` 函数使用本地 Ed25519 私钥生成 DPoP 风格签名，将签名附加到扫描报告尾部；校验方通过预先登记的公钥与 `verify_proof` 验证报告未被篡改",
+            "from_a": "使用了 AST 引擎架构中的 `scan_file` 最终输出的 findings JSON 数据作为签名载荷",
+            "from_b": "使用了设备密钥对鉴权中的 `sign_request`、`verify_proof`、Ed25519 签名机制以及 ReplayCache 防重放逻辑",
+            "steps": [
+              "运行 AST 扫描获取 findings 列表，将其序列化为 JSON 字节流",
+              "调用 `sign_request(pem, method='REPORT', url='internal://scan-result', body=_bytes)` 对扫描结果哈希进行 Ed25519 签名，获取 nonce、sig 与 ts",
+              "将签名证明字典追加到扫描结果 JSON 的 `proof` 字段中并持久化报告",
+              "下游消费者加载报告时，提取 `proof` 并调用 `verify_proof` 结合登记公钥与 ReplayCache 校验签名有效性与 nonce 新鲜度，防止扫描结果被中间人篡改或重放"
+            ],
+            "artifacts": [
+              {
+                "path": "notarized_scan_report.py",
+                "purpose": "生成附带设备密钥防篡改签名的 AST 扫描报告，并提供验证接口"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "设备密钥越界提取检测",
+            "new_ratio": 0.071,
+            "parent_ratio": 0.929,
+            "markers": 14,
+            "specificity": 6.12,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "device_key_leak"
+            ]
+          },
+          {
+            "title": "扫描结果防篡改证明",
+            "new_ratio": 0.143,
+            "parent_ratio": 0.857,
+            "markers": 7,
+            "specificity": 5.69,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "SHA256"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.107,
+        "mean_parent_ratio": 0.893,
+        "mean_specificity": 5.91,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-device-proof-scanner"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 26.2
+    },
+    {
+      "arm": "fusion",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "evidenced_device_key_security",
+          "purpose": "解决设备密钥实现代码缺乏静态安全约束自动审查，以及服务端校验失败缺乏证据强度分级导致无法精准响应与审计的问题"
+        },
+        "directions": [
+          {
+            "title": "引入降级告知的AST静态扫描",
+            "new_mechanism": "在AST引擎提取节点并分类为EVIDENCE_AMBIGUOUS时，强制调用降级告知通道附加一条记录，生成带有[!]提示的显式警告文本，使用notice_schema.结构化输出，防止模糊证据被误读为安全通过",
+            "from_a": "AST节点提取与硬/软/模糊证据分类的静态扫描能力",
+            "from_b": "降级通道必须如实告知用户——不能假装有保护的约束形态",
+            "steps": [
+              "AST扫描提取代码节点并分类为硬/软/模糊证据",
+              "对模糊证据附加降级告知标记，生成显式警告文本",
+              "输出扫描报告，模糊项不再沉默漏报而是带[!]提示"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "融合降级告知约束的AST扫描器实现"
+              },
+              {
+                "path": "notice_schema.",
+                "purpose": "降级告知警告的结构化输出格式"
+              }
+            ]
+          },
+          {
+            "title": "基于证据链的设备密钥鉴权校验",
+            "new_mechanism": "校验失败时，签名无效映射为hard_evidence，nonce重放映射为soft_evidence，无proof/降级映射为ambiguous_evidence，返回结构化校验结果(bool, evidence_class, reason)替代扁平字符串",
+            "from_a": "硬/软/模糊三级证据分类形态",
+            "from_b": "设备密钥签名校验、防重放nonce检查与降级通道告知能力",
+            "steps": [
+              "执行设备密钥签名校验与防重放检查",
+              "校验失败时按失败类型映射到硬/软/模糊证据等级",
+              "返回结构化校验结果，包含证据等级与精准原因"
+            ],
+            "artifacts": [
+              {
+                "path": "verify_with_evidence.py",
+                "purpose": "融合证据链分级的设备密钥校验实现"
+              },
+              {
+                "path": "evidence_class.md",
+                "purpose": "校验失败证据等级分类说明文档"
+              }
+            ]
+          },
+          {
+            "title": "设备密钥实现代码的静态安全证据链提取",
+            "new_mechanism": "定义设备密钥域SINKS表(如harden_private_key->perm:harden, sign_request->perm:sign, 降级路径->perm:degrade)，复用AST提取骨架与sink映射机制提取调用链，按硬/软/模糊证据分类自动审查是否违反安全约束",
+            "from_a": "AST提取骨架与sink映射机制",
+            "from_b": "设备密钥实现结构(生成/签名/校验/权限/降级)作为被扫描的目标域",
+            "steps": [
+              "定义设备密钥域SINKS表与安全约束规则",
+              "AST扫描设备密钥实现代码，提取密钥相关调用链",
+              "按硬/软/模糊分类证据，检查是否违反约束(如生成后未harden)",
+              "输出设备密钥安全证据链报告"
+            ],
+            "artifacts": [
+              {
+                "path": "device_key_sinks.py",
+                "purpose": "设备密钥域专用SINKS表与约束规则定义"
+              },
+              {
+                "path": "device_key_evidence_scan.py",
+                "purpose": "设备密钥实现代码的AST安全证据链扫描器"
+              },
+              {
+                "path": "evidence_report_schema.md",
+                "purpose": "设备密钥安全证据链报告的输出格式"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "引入降级告知的AST静态扫描",
+            "new_ratio": 0.0,
+            "parent_ratio": 0.0,
+            "markers": 0,
+            "specificity": 2.88,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "基于证据链的设备密钥鉴权校验",
+            "new_ratio": 0.667,
+            "parent_ratio": 0.333,
+            "markers": 3,
+            "specificity": 6.35,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "evidence_class",
+              "reason"
+            ]
+          },
+          {
+            "title": "设备密钥实现代码的静态安全证据链提取",
+            "new_ratio": 0.2,
+            "parent_ratio": 0.8,
+            "markers": 5,
+            "specificity": 8.7,
+            "artifacts_ok": false,
+            "artifact_count": 3,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "degrade"
+            ]
+          }
+        ],
+        "direction_count": 3,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.333,
+        "mean_new_ratio": 0.289,
+        "mean_parent_ratio": 0.378,
+        "mean_specificity": 5.98,
+        "artifacts_ok_rate": 0.0,
+        "name": "evidenced_device_key_security"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 24.9
+    },
+    {
+      "arm": "fusion",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "ast_evidence_device_key_security",
+          "purpose": "解决设备密钥实现代码缺乏静态安全证据链自动审查以及校验失败原因缺乏证据分级导致的精准响应与审计困难问题"
+        },
+        "directions": [
+          {
+            "title": "方向 A · 引入降级告知的AST静态扫描",
+            "new_mechanism": "在AST扫描引擎中引入evidence_class字段与降级告知机制：当AST节点提取与硬/软/模糊证据分类逻辑将发现标为EVIDENCE_AMBIGUOUS时，强制附加一条降级告知记录(包含notice_type与explicit_warning字段)，调用B的降级通道如实告知约束，生成显式警告文本，防止模糊被误读为安全",
+            "from_a": "AST节点提取及sink映射机制；硬/软/模糊证据分类逻辑",
+            "from_b": "降级通道及如实告知约束",
+            "steps": [
+              "使用AST节点提取及sink映射机制解析代码，提取exec(base64.b64decode(...))等节点",
+              "调用硬/软/模糊证据分类逻辑对提取节点进行分类",
+              "对分类为EVIDENCE_AMBIGUOUS的节点，触发降级通道及如实告知约束，附加降级告知标记与显式警告文本",
+              "输出扫描报告，模糊项带[!]提示不再沉默漏报"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "融合降级告知约束的AST扫描器实现"
+              },
+              {
+                "path": "notice_schema.",
+                "purpose": "降级告知警告的结构化输出格式定义"
+              }
+            ]
+          },
+          {
+            "title": "方向 B · 基于证据链的设备密钥鉴权校验",
+            "new_mechanism": "在校验函数verify_proof中返回结构化结果(bool, evidence_class, reason)，引入evidence_class字段：签名无效映射为hard_evidence，nonce重放映射为soft_evidence，无proof或降级映射为ambiguous_evidence，借用A的硬/软/模糊三级证据分类形态替代扁平字符串原因",
+            "from_a": "硬/软/模糊证据分类逻辑",
+            "from_b": "设备密钥生成及本地签名机制；防重放及服务端校验流程；降级通道及如实告知约束",
+            "steps": [
+              "服务端接收请求，执行设备密钥签名校验与防重放nonce检查",
+              "校验失败时，按失败类型借用硬/软/模糊证据分类逻辑映射到hard_evidence/soft_evidence/ambiguous_evidence等级",
+              "若触发降级，调用降级通道及如实告知约束返回显式告知",
+              "返回结构化校验结果(bool, evidence_class, reason)供精准响应与审计"
+            ],
+            "artifacts": [
+              {
+                "path": "verify_with_evidence.py",
+                "purpose": "融合证据链分级的设备密钥校验实现"
+              },
+              {
+                "path": "evidence_class.md",
+                "purpose": "校验失败证据等级分类说明文档"
+              }
+            ]
+          },
+          {
+            "title": "方向 C · 设备密钥实现代码的静态安全证据链提取",
+            "new_mechanism": "定义设备密钥域专用SINKS表(如harden_private_key->perm:harden, sign_request->perm:sign, 降级路径->perm:degrade)，使用AST节点提取及sink映射机制扫描设备密钥实现代码，按硬/软/模糊分类证据，自动审查是否违反B的设备密钥生成及本地签名机制与降级通道及如实告知约束",
+            "from_a": "AST节点提取及sink映射机制；硬/软/模糊证据分类逻辑；参数解析与误判排除逻辑",
+            "from_b": "设备密钥生成及本地签名机制；降级通道及如实告知约束；防重放及服务端校验流程",
+            "steps": [
+              "针对设备密钥生成及本地签名机制与降级通道定义专用SINKS表与安全约束规则",
+              "使用AST节点提取及sink映射机制扫描设备密钥实现代码，提取密钥相关调用链",
+              "使用硬/软/模糊证据分类逻辑对调用链分类，使用参数解析与误判排除逻辑排误",
+              "检查是否违反约束(如生成后未harden、降级路径未告知)，输出设备密钥安全证据链报告"
+            ],
+            "artifacts": [
+              {
+                "path": "device_key_sinks.py",
+                "purpose": "设备密钥域专用SINKS表与约束规则定义"
+              },
+              {
+                "path": "device_key_evidence_scan.py",
+                "purpose": "设备密钥实现代码的AST安全证据链扫描器"
+              },
+              {
+                "path": "evidence_report_schema.md",
+                "purpose": "设备密钥安全证据链报告的输出格式"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "方向 A · 引入降级告知的AST静态扫描",
+            "new_ratio": 0.0,
+            "parent_ratio": 0.0,
+            "markers": 0,
+            "specificity": 3.7,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "方向 B · 基于证据链的设备密钥鉴权校验",
+            "new_ratio": 0.667,
+            "parent_ratio": 0.333,
+            "markers": 3,
+            "specificity": 6.25,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "evidence_class",
+              "reason"
+            ]
+          },
+          {
+            "title": "方向 C · 设备密钥实现代码的静态安全证据链提取",
+            "new_ratio": 0.2,
+            "parent_ratio": 0.8,
+            "markers": 5,
+            "specificity": 7.1,
+            "artifacts_ok": false,
+            "artifact_count": 3,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "degrade"
+            ]
+          }
+        ],
+        "direction_count": 3,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.333,
+        "mean_new_ratio": 0.289,
+        "mean_parent_ratio": 0.378,
+        "mean_specificity": 5.68,
+        "artifacts_ok_rate": 0.0,
+        "name": "ast_evidence_device_key_security"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 30.2
+    },
+    {
+      "arm": "fusion",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "evidence_driven_key_security",
+          "purpose": "解决设备密钥实现代码缺乏静态自动审查（仅靠人肉测试），以及AST扫描遇到exec(base64.b64decode())等模糊证据时沉默漏报、校验失败原因扁平无法精准响应的问题"
+        },
+        "directions": [
+          {
+            "title": "引入降级告知的AST静态扫描",
+            "new_mechanism": "当AST引擎将发现标为EVIDENCE_AMBIGUOUS时，强制附加一条降级告知记录(类似B的[!]通知)，明确提示'此处静态扫描能力不足，需人工或运行时审查'，防止模糊被误读为安全",
+            "from_a": "AST节点提取与硬/软/模糊证据分类的静态扫描能力",
+            "from_b": "借用B的'降级通道必须如实告知用户——不能假装有保护'约束形态",
+            "steps": [
+              "AST扫描提取代码节点并分类为硬/软/模糊证据",
+              "对模糊证据附加降级告知标记，生成显式警告文本",
+              "输出扫描报告，模糊项不再沉默漏报而是带[!]提示"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "融合降级告知约束的AST扫描器实现"
+              },
+              {
+                "path": "notice_schema.",
+                "purpose": "降级告知警告的结构化输出格式"
+              }
+            ]
+          },
+          {
+            "title": "基于证据链的设备密钥鉴权校验",
+            "new_mechanism": "校验失败时，签名无效映射为hard_evidence(密钥级硬证据)，nonce重放映射为soft_evidence(时序软证据)，无proof/降级映射为ambiguous_evidence(模糊证据需人工介入)，返回(bool, evidence_class, reason)",
+            "from_a": "借用A的硬/软/模糊三级证据分类形态",
+            "from_b": "提供设备密钥签名校验、防重放nonce检查与降级通道告知能力",
+            "steps": [
+              "执行设备密钥签名校验与防重放检查",
+              "校验失败时按失败类型映射到硬/软/模糊证据等级",
+              "返回结构化校验结果，包含证据等级与精准原因"
+            ],
+            "artifacts": [
+              {
+                "path": "verify_with_evidence.py",
+                "purpose": "融合证据链分级的设备密钥校验实现"
+              },
+              {
+                "path": "evidence_class.md",
+                "purpose": "校验失败证据等级分类说明文档"
+              }
+            ]
+          },
+          {
+            "title": "设备密钥实现代码的静态安全证据链提取",
+            "new_mechanism": "定义设备密钥域SINKS表(如harden_private_key->perm:harden, sign_request->perm:sign, 降级路径->perm:degrade)，用AST提取该域代码的调用链，按硬/软/模糊证据分类，自动审查是否违反B的安全约束(如密钥生成后未harden、降级路径未告知)",
+            "from_a": "借用A的AST提取骨架与sink映射机制，将SINKS表替换为设备密钥域的专用sink",
+            "from_b": "借用B的设备密钥实现结构(生成/签名/校验/权限/降级)作为被扫描的目标域，定义该域的专用sink表与约束规则",
+            "steps": [
+              "定义设备密钥域SINKS表与安全约束规则",
+              "AST扫描设备密钥实现代码，提取密钥相关调用链",
+              "按硬/软/模糊分类证据，检查是否违反约束(如生成后未harden)",
+              "输出设备密钥安全证据链报告"
+            ],
+            "artifacts": [
+              {
+                "path": "device_key_sinks.py",
+                "purpose": "设备密钥域专用SINKS表与约束规则定义"
+              },
+              {
+                "path": "device_key_evidence_scan.py",
+                "purpose": "设备密钥实现代码的AST安全证据链扫描器"
+              },
+              {
+                "path": "evidence_report_schema.md",
+                "purpose": "设备密钥安全证据链报告的输出格式"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "引入降级告知的AST静态扫描",
+            "new_ratio": 0.0,
+            "parent_ratio": 0.0,
+            "markers": 0,
+            "specificity": 2.17,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "基于证据链的设备密钥鉴权校验",
+            "new_ratio": 0.667,
+            "parent_ratio": 0.333,
+            "markers": 3,
+            "specificity": 5.8,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "evidence_class",
+              "reason"
+            ]
+          },
+          {
+            "title": "设备密钥实现代码的静态安全证据链提取",
+            "new_ratio": 0.2,
+            "parent_ratio": 0.8,
+            "markers": 5,
+            "specificity": 7.74,
+            "artifacts_ok": false,
+            "artifact_count": 3,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "degrade"
+            ]
+          }
+        ],
+        "direction_count": 3,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.333,
+        "mean_new_ratio": 0.289,
+        "mean_parent_ratio": 0.378,
+        "mean_specificity": 5.24,
+        "artifacts_ok_rate": 0.0,
+        "name": "evidence_driven_key_security"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 25.7
+    }
+  ],
+  "material_fingerprint": "4406bceda9c6e31be19d7f4982d89ee764ac25c4c342c66d8b624035738bb68a"
+}

@@ -1,0 +1,62 @@
+{
+  "arm": "derived_NE",
+  "when": "2026-11-03 22:53:34",
+  "fix_rounds_used": 1,
+  "grader_rounds_used": 0,
+  "relationship": "novel_extension",
+  "calls": 3,
+  "generation_diagnostics": [
+    {
+      "path": "signal_delivery_audit.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 4872,
+          "tool_calls": false
+        }
+      ]
+    },
+    {
+      "path": "selftest.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 4963,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "fix_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "signal_delivery_audit.py"
+      ]
+    }
+  ],
+  "selftest_exit": 1,
+  "outcome": "graded",
+  "score": 1.0,
+  "grader_exit": 0,
+  "grader_detail": "",
+  "grader_failed": 0,
+  "elapsed": 42.9,
+  "wall_elapsed": 42.9
+}

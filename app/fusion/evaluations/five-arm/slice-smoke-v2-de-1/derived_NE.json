@@ -1,0 +1,76 @@
+{
+  "arm": "derived_NE",
+  "when": "2026-11-03 22:52:12",
+  "fix_rounds_used": 1,
+  "grader_rounds_used": 1,
+  "relationship": "novel_extension",
+  "calls": 4,
+  "generation_diagnostics": [
+    {
+      "path": "signal_delivery_audit.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 7070,
+          "tool_calls": false
+        }
+      ]
+    },
+    {
+      "path": "selftest.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 8842,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "fix_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "signal_delivery_audit.py"
+      ]
+    }
+  ],
+  "selftest_exit": 1,
+  "grader_patches": [
+    {
+      "applied": true,
+      "paths": [
+        "signal_delivery_audit.py"
+      ],
+      "failed_before": [
+        "[CHECK] FAIL counts_exact",
+        "[CHECK] FAIL veto_rules_apply",
+        "[CHECK] FAIL verification_gate",
+        "[CHECK] FAIL publishable_exact"
+      ]
+    }
+  ],
+  "outcome": "graded",
+  "score": 1.0,
+  "grader_exit": 0,
+  "grader_detail": "",
+  "grader_failed": 0,
+  "elapsed": 79.9,
+  "wall_elapsed": 79.9
+}

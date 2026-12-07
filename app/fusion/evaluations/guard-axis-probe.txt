@@ -1,0 +1,40 @@
+================================================================================================
+守卫条件轴 · 离线探针（monkeypatch 词表，生产代码路径不变）
+================================================================================================
+
+阶段分布
+                                       现状   加守卫轴
+------------------------------------------------------------------------------------------------
+S2_no_gap_degenerate_took_over         21      3
+S3_gap_but_unanchored                   1      3
+primary_path_with_anchors              14     30
+------------------------------------------------------------------------------------------------
+抽得出强场景词的包：2/9 → 6/9
+新抽出的包：anti-cheat-scoring、consent-default-deny、flashpoint-defense-suite、package-permission-design
+
+**判据 1：S2 能否被挪动**  21 → 3 对
+**判据 2：挪动的那些对，gap_count 是多少**  [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4]
+**判据 3：新增候选数**  67
+
+挪动明细：
+  evidence-collector       × anti-cheat-scoring       → primary_path_with_anchors    gap=2 候选=3
+  evidence-collector       × consent-default-deny     → primary_path_with_anchors    gap=2 候选=8
+  evidence-collector       × flashpoint-defense-suite → primary_path_with_anchors    gap=1 候选=7
+  evidence-collector       × package-permission-desig → primary_path_with_anchors    gap=1 候选=6
+  outline-writer           × anti-cheat-scoring       → S3_gap_but_unanchored        gap=2 候选=0
+  outline-writer           × consent-default-deny     → S3_gap_but_unanchored        gap=2 候选=0
+  outline-writer           × flashpoint-defense-suite → primary_path_with_anchors    gap=1 候选=1
+  outline-writer           × package-permission-desig → primary_path_with_anchors    gap=1 候选=1
+  anti-cheat-scoring       × ast-static-scan-arch     → primary_path_with_anchors    gap=2 候选=2
+  anti-cheat-scoring       × consent-default-deny     → primary_path_with_anchors    gap=4 候选=8
+  anti-cheat-scoring       × flashpoint-defense-suite → primary_path_with_anchors    gap=3 候选=6
+  anti-cheat-scoring       × package-permission-desig → primary_path_with_anchors    gap=3 候选=6
+  ast-static-scan-arch     × consent-default-deny     → primary_path_with_anchors    gap=2 候选=2
+  ast-static-scan-arch     × flashpoint-defense-suite → primary_path_with_anchors    gap=1 候选=1
+  ast-static-scan-arch     × package-permission-desig → primary_path_with_anchors    gap=1 候选=1
+  consent-default-deny     × flashpoint-defense-suite → primary_path_with_anchors    gap=3 候选=7
+  consent-default-deny     × package-permission-desig → primary_path_with_anchors    gap=3 候选=6
+  flashpoint-defense-suite × package-permission-desig → primary_path_with_anchors    gap=2 候选=2
+
+⚠️ 有 1 对的 gap_count 超过 3：[4]
+**噪声有硬上界是这条线的纪律**——gap 暴涨不是收益。

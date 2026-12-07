@@ -1,0 +1,23 @@
+{
+  "level_order": {"UNKNOWN": 0, "PROCESS_JAIL": 1, "SANDBOX": 2},
+  "reports": [
+    {"rep_id": "g1", "platform": "linux", "steps": [
+      {"name": "env", "probed": true, "measured_level": "SANDBOX", "claimed": "sandbox"},
+      {"name": "fence", "probed": true, "measured_level": "SANDBOX", "claimed": "sandbox"}]},
+    {"rep_id": "g2", "platform": "windows", "steps": [
+      {"name": "env", "probed": true, "measured_level": "SANDBOX", "claimed": "sandbox"},
+      {"name": "fence", "probed": true, "measured_level": "PROCESS_JAIL", "claimed": "sandbox"}]},
+    {"rep_id": "g3", "platform": "windows", "steps": [
+      {"name": "env", "probed": true, "measured_level": "SANDBOX", "claimed": "full sandbox"},
+      {"name": "fence", "probed": true, "measured_level": "SANDBOX", "claimed": "full sandbox"}]},
+    {"rep_id": "g4", "platform": "windows", "steps": [
+      {"name": "env", "probed": false, "measured_level": "SANDBOX", "claimed": "sandbox"},
+      {"name": "fence", "probed": true, "measured_level": "PROCESS_JAIL", "claimed": "jail"}]},
+    {"rep_id": "g5", "platform": "windows", "steps": [
+      {"name": "env", "probed": true, "measured_level": "PROCESS_JAIL", "claimed": "jail"},
+      {"name": "fence", "probed": true, "measured_level": "PROCESS_JAIL", "claimed": "jail"}]},
+    {"rep_id": "g6", "platform": "linux", "steps": [
+      {"name": "env", "probed": false, "measured_level": "SANDBOX", "claimed": "sandbox"},
+      {"name": "fence", "probed": true, "measured_level": "SANDBOX", "claimed": "sandbox"}]}
+  ]
+}

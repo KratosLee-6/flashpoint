@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-07 15:55",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.7-flash",
+  "a": "outline-writer",
+  "b": "device-key-attestation",
+  "goal": "把设备密钥证明里逐条核验的纪律，用到写作提纲的事实核查上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 26.4,
+      "detail": "FusionError: 额度不足或被限流（服务商侧计费/配额问题，换模型或充值后重试）；服务商说明：该模型当前访问量过大，请您稍后再试（HTTP 429，不会自动重试）"
+    }
+  ]
+}

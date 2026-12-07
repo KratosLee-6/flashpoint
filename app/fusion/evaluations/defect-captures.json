@@ -1,0 +1,111 @@
+{
+  "rounds_run": 8,
+  "parsed_ok_sizes": [
+    27118,
+    18031
+  ],
+  "failures": [
+    {
+      "round": 1,
+      "elapsed": 157.8,
+      "chars": 25908,
+      "finish": "stop",
+      "completion_tokens": 10520,
+      "outcome": "syntax",
+      "error_pos": 13213,
+      "message": "Expecting ',' delimiter",
+      "in_string": false,
+      "depth": 6,
+      "unclosed": "{[{{[{",
+      "escape_density": 2,
+      "from_end": 12695,
+      "raw_file": "defect-captures-r01.txt"
+    },
+    {
+      "round": 2,
+      "elapsed": 144.6,
+      "chars": 24891,
+      "finish": "stop",
+      "completion_tokens": 10116,
+      "outcome": "syntax",
+      "error_pos": 17917,
+      "message": "Expecting property name enclosed in double quotes",
+      "in_string": false,
+      "depth": 3,
+      "unclosed": "{[{",
+      "escape_density": 4,
+      "from_end": 6974,
+      "raw_file": "defect-captures-r02.txt"
+    },
+    {
+      "round": 3,
+      "elapsed": 166.6,
+      "chars": 27674,
+      "finish": "stop",
+      "completion_tokens": 10488,
+      "outcome": "syntax",
+      "error_pos": 27672,
+      "message": "Extra data",
+      "in_string": false,
+      "depth": 0,
+      "unclosed": "",
+      "escape_density": 2,
+      "from_end": 2,
+      "raw_file": "defect-captures-r03.txt"
+    },
+    {
+      "round": 5,
+      "elapsed": 154.1,
+      "chars": 24537,
+      "finish": "stop",
+      "completion_tokens": 9985,
+      "outcome": "syntax",
+      "error_pos": 24534,
+      "message": "Expecting ',' delimiter",
+      "in_string": false,
+      "depth": 4,
+      "unclosed": "{[{[",
+      "escape_density": 0,
+      "from_end": 3,
+      "raw_file": "defect-captures-r05.txt"
+    },
+    {
+      "round": 6,
+      "elapsed": 184.6,
+      "chars": 42748,
+      "finish": "stop",
+      "completion_tokens": 15728,
+      "outcome": "syntax",
+      "error_pos": 17658,
+      "message": "Expecting ',' delimiter",
+      "in_string": false,
+      "depth": 3,
+      "unclosed": "{[{",
+      "escape_density": 28,
+      "from_end": 25090,
+      "raw_file": "defect-captures-r06.txt"
+    },
+    {
+      "round": 8,
+      "elapsed": 161.4,
+      "chars": 29366,
+      "finish": "stop",
+      "completion_tokens": 12050,
+      "outcome": "syntax",
+      "error_pos": 29366,
+      "message": "Expecting ',' delimiter",
+      "in_string": false,
+      "depth": 2,
+      "unclosed": "{[",
+      "escape_density": 0,
+      "from_end": 0,
+      "raw_file": "defect-captures-r08.txt"
+    }
+  ],
+  "provenance": {
+    "generated_at": "2026-10-05T11:01:26+00:00",
+    "git_commit": "0741961",
+    "git_dirty": true,
+    "algorithm_fingerprint": "45798d2f8161dd42"
+  }
+}

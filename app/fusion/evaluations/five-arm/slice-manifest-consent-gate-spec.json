@@ -1,0 +1,15 @@
+{
+ "id": "manifest-consent-gate",
+ "kind": "gate",
+ "problem": "实现单文件「安装确认人话门禁」（派生切片）：输入一个包的权限声明 manifest（含声明的权限字段、可选的负面断言 claims_neg）与可选的静态扫描结果 scan，产出面向用户的安装确认人话行、风险字段清单与安装门禁决策。人话行的逐字标注格式、负面断言的三态标注文案、权限字段的合法集合、未知字段的处理规则、以及无用户同意时的默认决策，全部只存在于所附父包证据引文中；本契约与接口约定故意不包含这些内容。未附证据时本任务不可完成。",
+ "success_criterion": "对冻结判分器内的固定 manifest 与 scan 输入：每个已声明为非空的权限字段都有一条正面人话行，标注格式与证据引文一致；负面断言按扫描核验与否呈现两种不同标注（文案逐字与证据引文一致）；manifest 中不属于合法字段集合的键被列入风险清单；无扫描结果且无用户同意输入时门禁决策为拒绝；输入对象不得被修改。",
+ "artifact_paths": ["manifest_consent_gate.py"],
+ "interface_contract": {
+  "file": "manifest_consent_gate.py",
+  "entrypoint": "render_install_consent(manifest, scan=None)",
+  "input": "manifest 是 dict（含 name/version/permissions/claims_neg 等键）；scan 是 dict 或 None。",
+  "output": "返回 dict，含 lines（字符串列表）、decision（字符串）、risk_fields（列表）。decision 的取值集合与判定条件只以证据引文为准。"
+ },
+ "falsifiability": "对空骨架实现（返回空 dict 或空行）判分器必须全项 FAIL；删掉负面断言分支或默认拒绝分支的骨架实现也必须至少两项 FAIL。",
+ "note": "v1 切片（48号文 V1 批次，包对 consent-default-deny × package-permission-design，碰撞 collide-cdp-ppd-20261112 A 向）。"
+}

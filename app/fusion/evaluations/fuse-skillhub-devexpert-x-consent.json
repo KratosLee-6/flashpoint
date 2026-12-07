@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-07 19:30",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "dev-expert",
+  "b": "consent-default-deny",
+  "goal": "把默认拒绝的授权纪律，用到 AI 编码助手的操作权限上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 0.4,
+      "detail": "FusionError: Collision candidates changed; prepare and review again"
+    }
+  ]
+}

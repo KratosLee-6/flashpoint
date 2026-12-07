@@ -1,0 +1,283 @@
+{
+  "when": "2026-11-13 22:55",
+  "arm": "A_only",
+  "pair": [
+    "flashpoint-defense-suite",
+    "consent-default-deny"
+  ],
+  "orientation": "B",
+  "n": 5,
+  "grader_sha256": "6d8cded44dac799cec100c51063a520d3d287de0a471bdc128baaf973d4eacfa",
+  "records": [
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 22:43:23",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 14254,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 10047,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "grader_failed": 0,
+      "elapsed": 136.6,
+      "round": 1
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 22:45:40",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 8671,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 8484,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "grader_failed": 0,
+      "elapsed": 121.0,
+      "round": 2
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 22:47:41",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 10402,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 10836,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "grader_failed": 0,
+      "elapsed": 132.5,
+      "round": 3
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 22:49:53",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 13410,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 11833,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "grader_failed": 0,
+      "elapsed": 171.5,
+      "round": 4
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-11-13 22:52:45",
+      "fix_rounds_used": 0,
+      "grader_rounds_used": 0,
+      "relationship": "novel_extension",
+      "calls": 2,
+      "generation_diagnostics": [
+        {
+          "path": "constraint_consent_bridge.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 10063,
+              "tool_calls": false
+            }
+          ]
+        },
+        {
+          "path": "selftest.py",
+          "attempts": 1,
+          "first_pass": true,
+          "failed": false,
+          "issues": [],
+          "history": [
+            {
+              "attempt": 1,
+              "issues": [],
+              "path_pinned": false,
+              "finish_reason": "stop",
+              "truncated": false,
+              "response_chars": 9938,
+              "tool_calls": false
+            }
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "outcome": "graded",
+      "score": 1.0,
+      "grader_exit": 0,
+      "grader_detail": "",
+      "grader_failed": 0,
+      "elapsed": 158.5,
+      "round": 5
+    }
+  ]
+}

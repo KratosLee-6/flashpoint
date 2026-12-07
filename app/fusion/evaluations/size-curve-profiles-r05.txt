@@ -1,0 +1,115 @@
+{"profiles":[
+  {"parent":"A",
+   "capabilities":[
+    {"basis":"observed",
+     "claim":"提供 Python ast.NodeVisitor 子类 Extract，对 ast.Call 做 visit，按链式调用拼出限定名（urllib / urllib.request 这种 import 绑顶层的坑已处理）",
+     "evidence":[{"end_line":97,"parent":"A","path":"SKILL.md","quote":"class Extract(ast.NodeVisitor):","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":97},{"end_line":101,"parent":"A","path":"SKILL.md","quote":"def visit_Call(self, node):","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":101},{"end_line":112,"parent":"A","path":"SKILL.md","quote":"def _qualified_name(self, node) -> str:","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":112}]},
+    {"basis":"observed",
+     "claim":"把代码里的 sink 调用分类为 fs:read / fs:write / net:out / exec / env:read 五类，用 SINKS 字典做 sink→perm 映射",
+     "evidence":[{"end_line":133,"parent":"A","path":"SKILL.md","quote":"SINKS = {","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":133},{"end_line":151,"parent":"A","path":"SKILL.md","quote":"def map_sink_to_perm(sink: str) -> str | None:","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":151}]},
+    {"basis":"observed",
+     "claim":"用「硬 / 软 / 模糊」三档证据分类：ast.Constant 字面量 = 硬证据；ast.Name 变量名 = 软证据；BinOp / Lambda 动态结构 = 模糊",
+     "evidence":[{"end_line":170,"parent":"A","path":"SKILL.md","quote":"EVIDENCE_HARD = \"硬证据\"","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":170},{"end_line":171,"parent":"A","path":"SKILL.md","quote":"EVIDENCE_SOFT = \"软证据\"","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":171},{"end_line":172,"parent":"A","path":"SKILL.md","quote":"EVIDENCE_AMBIGUOUS = \"模糊\"","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":172},{"end_line":225,"parent":"A","path":"SKILL.md","quote":"def values_for(arg) -> list[str]:","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":225}]},
+    {"basis":"observed",
+     "claim":"按「regex + ast」双引擎并行扫，把两边结果 diff，regex 误报 8 处压到 AST 1 处",
+     "evidence":[{"end_line":83,"parent":"A","path":"SKILL.md","quote":"def scan(code: str, declared: set) -> list[Finding]:","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":83},{"end_line":67,"parent":"A","path":"SKILL.md","quote":"干净包被正则误报 8 处（5 个是上面这类）；AST 引擎下误报 = 1 处。","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":67}]},
+    {"basis":"observed",
+     "claim":"is_path_like() 区分「真路径」与「模式 / 编码名」，SAFE_MODE 和 SAFE_ENC 两张白名单 + 前缀路径前缀才计入 sink",
+     "evidence":[{"end_line":185,"parent":"A","path":"SKILL.md","quote":"SAFE_MODE = {\"r\",\"w\",\"rb\",\"wb\",\"a\",\"ab\",\"r+\",\"w+\",\"a+\"}","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":185},{"end_line":186,"parent":"A","path":"SKILL.md","quote":"SAFE_ENC = {\"utf-8\",\"utf-16\",\"ascii\",\"latin-1\",\"gbk\",\"gb2312\",\"gb18030\"}","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":186},{"end_line":188,"parent":"A","path":"SKILL.md","quote":"def is_path_like(s: str) -> bool:","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":188}]},
+    {"basis":"observed",
+     "claim":"scan_file() 对一份代码 + 声明的权限集合跑一遍，越界调用产出 Finding 列表（perm / actual / declared / 行号）",
+     "evidence":[{"end_line":242,"parent":"A","path":"SKILL.md","quote":"def scan_file(path: str, declared_perms: dict) -> list[dict]:","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":242},{"end_line":257,"parent":"A","path":"SKILL.md","quote":"findings.append({\"perm\": perm, \"actual\": u[\"args\"], \"declared\": allowed, \"line\": u[\"line\"]})","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":257}]},
+    {"basis":"declared",
+     "claim":"明确声明：不解决加密 / 混淆代码（AST 拿到的是加密字符串）；运行时真实动作拦截靠 sandbox，不在本 skill",
+     "evidence":[{"end_line":44,"parent":"A","path":"SKILL.md","quote":"运行时**真实动作**拦截（要靠 sandbox）","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":44},{"end_line":45,"parent":"A","path":"SKILL.md","quote":"加密 / 混淆代码（AST 拿到的是加密字符串）","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":45},{"end_line":295,"parent":"A","path":"SKILL.md","quote":"exec(base64.b64decode(\"...\").decode())","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":295}]},
+    {"basis":"observed",
+     "claim":"SINKS 表按「模块函数 → 对象方法」顺序匹配；写代码时已实测踩坑：处理顺序错了会把 os.path.exists 误判",
+     "evidence":[{"end_line":158,"parent":"A","path":"SKILL.md","quote":"\"Path\":        \"fs:read\",","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":158},{"end_line":219,"parent":"A","path":"SKILL.md","quote":"**模块函数**（os.path.exists）必须排在**对象方法**（p.exists）之前","sha256":"ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd","start_line":219}]}
+   ],
+   "coverage":"partial",
+   "dependencies":[
+     "Python 3.11+ 标准库 ast（声明见 SKILL.md)",
+     "无网络外调用、仅 Python 后端（声明见 SKILL.md)"
+   ],
+   "missing":[
+     "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+     "icon.png 未解析（unparsed），不能用作能力证据"
+   ],
+   "retention":{
+    "keep":[
+     "AST NodeVisitor + 限定名解析 + is_path_like 的「值-形态-白名单」三档判定，作为静态证据链方法",
+     "硬 / 软 / 模糊三档证据分类（evidence 来自字面量 = 硬，Name 变量名 = 软，BinOp = 模糊）",
+     "双引擎（regex + ast）并存并 diff 的工作方式，用来量化「regex 漏 / AST 中」的差距",
+     "SINKS 表按 sink 名 → perm 分类（fs:read / fs:write / net:out / exec / env:read）的形状",
+     "scan_file(declared_perms) 接口的形状：声明权限集合 vs 实际调用 diff 出 Finding"
+    ],
+    "discard":[
+     "扫描器本身的 5 类越界规则（fs/net/exec/env）——是 A 的专属主题，与设备密钥无关",
+     "Python 攻击夹具（evil-fixture、clean-pack 等）与 python3 -m scan / python3 -m compare 的命令包装",
+     "icon.svg 中的可视化叙事（放大镜扫代码）——非方法论资产",
+     "regex 兜底引擎在设备密钥场景下的具体规则——A 的 regex 是为「路径 / 模式名」服务的，这里机器对格式不是话题"
+    ],
+    "reason":"A 的核心资产是「对一段代码做静态证据链（硬/软/模糊）」的工作方式，和「按 sink 表把动作分类」+「双引擎 diff」的形状。主题（权限越界扫描 / fs 路径解析）不能迁移到设备密钥鉴权。"
+   }
+   ]
+  ,
+  {"parent":"B",
+   "capabilities":[
+    {"basis":"observed",
+     "claim":"load_or_create_key() 加载或生成 Ed25519 私钥，落到本地 PEM 文件，返回 (私钥, 公钥, 收紧方式)",
+     "evidence":[{"end_line":104,"parent":"B","path":"SKILL.md","quote":"def load_or_create_key(pem_path: Path) -> tuple[str, str, str]:","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":104},{"end_line":116,"parent":"B","path":"SKILL.md","quote":"priv = ed25519.Ed25519PrivateKey.generate()","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":116}]},
+    {"basis":"observed",
+     "claim":"harden_private_key() 在 Windows 上走 icacls /inheritance:r + /grant:r，在 POSIX 上 chmod 0o600；实测 Windows 上 chmod 不真限制读取",
+     "evidence":[{"end_line":83,"parent":"B","path":"SKILL.md","quote":"def harden_private_key(pem_path: Path) -> dict:","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":83},{"end_line":85,"parent":"B","path":"SKILL.md","quote":"if platform.system() == \"Windows\":","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":85},{"end_line":99,"parent":"B","path":"SKILL.md","quote":"实测：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":99}]},
+    {"basis":"observed",
+     "claim":"sign_request() 走 DPoP 风格：生成 nonce + 用 method | url | nonce | body_sha256 拼 payload + 私钥签名 + 返回 (nonce, sig, ts)",
+     "evidence":[{"end_line":194,"parent":"B","path":"SKILL.md","quote":"def sign_request(pem: str, method: str, url: str, body: bytes = b\"\") -> dict:","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":194},{"end_line":202,"parent":"B","path":"SKILL.md","quote":"nonce = secrets.token_hex(16)","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":202},{"end_line":205,"parent":"B","path":"SKILL.md","quote":"sig = priv.sign(payload.encode(\"ascii\"))","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":205}]},
+    {"basis":"observed",
+     "claim":"verify_proof() 走「查公钥 → 重算签名 → nonce 防重放」三步校验；防重放由 ReplayCache.is_fresh() 用 TTL=60s 维护",
+     "evidence":[{"end_line":216,"parent":"B","path":"SKILL.md","quote":"def verify_proof(pub_hex: str, proof_str: str, method: str, url: str, cache: ReplayCache) -> tuple[bool, str]:","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":216},{"end_line":237,"parent":"B","path":"SKILL.md","quote":"pub.verify(sig, payload.encode(\"ascii\"))","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":237},{"end_line":241,"parent":"B","path":"SKILL.md","quote":"if not cache.is_fresh(tid, nonce):","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":241}]},
+    {"basis":"observed",
+     "claim":"降级通道在 cryptography 没装 / --no-device-key 时如实告知用户「这台机器没设备签名保护」，不假装有保护",
+     "evidence":[{"end_line":57,"parent":"B","path":"SKILL.md","quote":"**降级通道必须如实告知用户** —— 不能假装有保护。","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":57},{"end_line":109,"parent":"B","path":"SKILL.md","quote":"return (\"\", \"\", \"no-cryptography-lib\")","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":109},{"end_line":299,"parent":"B","path":"SKILL.md","quote":"**HAVE_CRYPTO=False 不能默默跑 token-only 模式**","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":299}]},
+    {"basis":"observed",
+     "claim":"调用流程三段：终端启动时 load_or_create → sign_request() 输出（nonce, sig, ts） → verify_proof() 三步校验",
+     "evidence":[{"end_line":167,"parent":"B","path":"SKILL.md","quote":"## 调用流程","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":167},{"end_line":169,"parent":"B","path":"SKILL.md","quote":"### 1) 终端启动时加载/生成","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":169},{"end_line":189,"parent":"B","path":"SKILL.md","quote":"### 2) 每请求带签名","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":189},{"end_line":213,"parent":"B","path":"SKILL.md","quote":"### 3) 服务端校验","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":213}]},
+    {"basis":"declared",
+     "claim":"明确声明：「本机 root/admin 就能读出私钥」是这套方案的失效模式，要靠 Keychain / DPAPI / TPM / 沙箱补救",
+     "evidence":[{"end_line":259,"parent":"B","path":"SKILL.md","quote":"**设备私钥泄露**是这套方案的失效模式","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":259},{"end_line":261,"parent":"B","path":"SKILL.md","quote":"**本机的 root/admin** 就能读出私钥。","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":261},{"end_line":264,"parent":"B","path":"SKILL.md","quote":"macOS Keychain / Windows DPAPI 加密私钥","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":264}]},
+    {"basis":"observed",
+     "claim":"私钥生成位置在 ~/.shinehub/device_key.pem；服务端第一次登记 device_pubkey 后永远不许改",
+     "evidence":[{"end_line":255,"parent":"B","path":"SKILL.md","quote":"`~/.shinehub/device_key.pem`（不传任何地方）","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":255},{"end_line":274,"parent":"B","path":"SKILL.md","quote":"device_pubkey = rec.get(\"device_pubkey\") or pub_or_input","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":274},{"end_line":278,"parent":"B","path":"SKILL.md","quote":"**允许改 = 偷 token 的人换成自己的公钥 → 这套机制白做**","sha256":"e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba","start_line":278}]}
+   ],
+   "coverage":"partial",
+   "dependencies":[
+     "cryptography（推荐；声明见 SKILL.md）",
+     "无 cryptography 也能跑（降级模式 + 如实告知；声明见 SKILL.md）",
+     "POSIX chmod 0o600 / Windows icacls（声明见 SKILL.md）"
+   ],
+   "missing":[
+     "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+     "icon.png 未解析（unparsed），不能用作能力证据",
+     "18 个攻击场景的具体清单没有逐条列在 SKILL.md 里，只能从「结果展示」表的概述反推（观察到的支持：'攻击场景 | 18 个（含重放 / 换密钥 / 篡改 / 偷 token / 超上限 / 退役）'）"
+   ],
+   "retention":{
+    "keep":[
+     "「硬 / 软 / 模糊」分级的精神（这里表现为：硬证据 = 字面私钥路径 / 软证据 = 变量名 / 模糊 = 动态拼接）—— A 的三档分类被 B 借用为「私钥读取点的证据强度」",
+     "「声明 vs 实际」diff 的工作方式（声明 device_pubkey vs 实际签出的 signature 链）",
+     "SINKS 表的形状迁移：把 B 的动作表换成「fs:read 私钥 / net:out 请求 / exec 工具 / env:read 密钥 / net:in 验证」",
+     "is_path_like() 的方法迁移：把「路径形态判定」换成「私钥路径形态判定」（排除 encoding / mode 名）",
+     "双引擎 diff 的工作方式（regex 兜底 vs AST 主力）：在 B 里改造为「manifest 声明 vs 代码实际调用」的双轨比对"
+    ],
+    "discard":[
+     "Ed25519 密钥生成 / 签名 / 校验的密码学细节（A 不需要做加密学，A 的工作是「看代码里会不会有奇怪动作」）",
+     "cryptography 库的 import / PEM 编码 / Raw 公钥格式（与静态扫描无关）",
+     "DPoP payload 拼接（method | url | nonce | body_sha256）（A 的工作不在请求拼装层）",
+     "ReplayCache + TTL=60s 的具体实现（A 不做运行时拦截，A 声明是 dist/channel 层）",
+     "服务端 verify_proof 的「查公钥 → 重算签名 → nonce 防重放」三步（B 的运行时行为，A 是 dist 静态扫描视角）",
+     "icon.svg 中的双设备 + 指纹可视化叙事"
+    ],
+    "reason":"B 的核心资产是「设备密钥对 + 私钥本地 + 防重放 + 降级如实告知」的工作方式，和「端侧启动 → 每请求签名 → 服务端校验」的流程形状。密码学具体实现 / PEM 编码 / ReplayCache 是 B 的专属主题，不能直接嫁接到 A 的静态扫描话题。"
+   }
+   }
+  ]
+ }
+}

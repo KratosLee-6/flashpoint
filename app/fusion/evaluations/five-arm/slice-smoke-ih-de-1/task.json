@@ -1,0 +1,19 @@
+{
+  "when": "2026-11-03 23:40:08",
+  "arm": "derived_NE",
+  "relationship": "novel_extension",
+  "slice_id": "isolation-honesty-report-v1",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "max_tokens": 32768,
+  "json_mode": true,
+  "grader_sha256": "aa891e457ee97ff3f68a8028a8515bbd3da582192d1666e87efb2a4f4adaa920",
+  "manifest_sha256": "57de262bbb8feda98177851bd475270dbabc59198d70a27827172f9ab2901138",
+  "parent_evidence_count": 4,
+  "parent_pair": [
+    "flashpoint-defense-suite",
+    "sandbox-design-discipline"
+  ],
+  "parent_roots_passed": true,
+  "note": "a_root/b_root 传入真实父包根；derived_NE 的唯一材料差异是 plan 内证据引文"
+}

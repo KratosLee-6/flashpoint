@@ -1,0 +1,26 @@
+{
+  "when": "2026-10-07 16:09",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "outline-writer",
+  "b": "device-key-attestation",
+  "goal": "把设备密钥证明里逐条核验的纪律，用到写作提纲的事实核查上",
+  "rounds": 2,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 91.3,
+      "detail": "FusionError: Model returned 1 direction_reviews but the contract requires 2; content cannot be invented locally（完整性：incomplete_too_few_items；json 判定：数量不够：direction_reviews(1<2)）"
+    },
+    {
+      "round": 2,
+      "outcome": "rejected",
+      "elapsed": 73.9,
+      "detail": "FusionError: Model returned 1 direction_reviews but the contract requires 2; content cannot be invented locally（完整性：incomplete_too_few_items；json 判定：数量不够：direction_reviews(1<2)）"
+    }
+  ]
+}

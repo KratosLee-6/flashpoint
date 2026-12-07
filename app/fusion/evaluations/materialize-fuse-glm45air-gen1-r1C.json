@@ -1,0 +1,134 @@
+{
+  "when": "2026-10-07 17:46",
+  "model": "glm-4.5-air",
+  "evidence": "fuse-glm45air-gen1.json",
+  "round": 1,
+  "pick": "C",
+  "title": "信号增强的事实核查提纲生成器",
+  "diag": {
+    "calls": 11,
+    "retries": 6,
+    "blocks": [
+      {
+        "path": "evidence_schema.json",
+        "attempts": 3,
+        "first_pass": false,
+        "failed": true,
+        "issues": [
+          "返回的 path 是 'evidence_schema.'，要求 'evidence_schema.json'"
+        ],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [
+              "返回的 path 是 'evidence_schema.'，要求 'evidence_schema.json'"
+            ]
+          },
+          {
+            "attempt": 2,
+            "issues": [
+              "返回的 path 是 'evidence_schema.'，要求 'evidence_schema.json'"
+            ]
+          },
+          {
+            "attempt": 3,
+            "issues": [
+              "返回的 path 是 'evidence_schema.'，要求 'evidence_schema.json'"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "outline_template.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "path": "signal_outline_generator.py",
+        "attempts": 3,
+        "first_pass": false,
+        "failed": true,
+        "issues": [
+          "Python 语法错误：Expected one or more names after 'import'（第 1 行）"
+        ],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [
+              "Python 语法错误：Expected one or more names after 'import'（第 1 行）"
+            ]
+          },
+          {
+            "attempt": 2,
+            "issues": [
+              "Python 语法错误：Expected one or more names after 'import'（第 1 行）"
+            ]
+          },
+          {
+            "attempt": 3,
+            "issues": [
+              "Python 语法错误：Expected one or more names after 'import'（第 1 行）"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "validation_report.md",
+        "attempts": 1,
+        "first_pass": true,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "path": "selftest.py",
+        "attempts": 3,
+        "first_pass": false,
+        "failed": false,
+        "issues": [],
+        "history": [
+          {
+            "attempt": 1,
+            "issues": [
+              "Python 语法错误：Expected one or more names after 'import'（第 1 行）"
+            ]
+          },
+          {
+            "attempt": 2,
+            "issues": [
+              "Python 语法错误：Expected one or more names after 'import'（第 2 行）"
+            ]
+          },
+          {
+            "attempt": 3,
+            "issues": []
+          }
+        ]
+      }
+    ]
+  },
+  "files": {
+    "outline_template.md": 1731,
+    "validation_report.md": 3140,
+    "selftest.py": 3705
+  },
+  "selftest": {
+    "exit_code": 1,
+    "stdout_tail": "",
+    "stderr_tail": "Traceback (most recent call last):\n  File \"E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\materialize\\materialize-fuse-glm45air-gen1-r1C\\selftest.py\", line 1, in <module>\n    import signal_outline_generator\nModuleNotFoundError: No module named 'signal_outline_generator'\n"
+  },
+  "runnable": false
+}

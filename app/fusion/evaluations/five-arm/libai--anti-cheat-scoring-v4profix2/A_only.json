@@ -1,0 +1,142 @@
+{
+  "when": "2026-10-19 11:27",
+  "arm": "A_only",
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "n": 5,
+  "grader_sha256": "de52e1402fdac7941515e4a2976fd1c89c1a97d81e6191c9e1465fdfad24d439",
+  "records": [
+    {
+      "arm": "A_only",
+      "when": "2026-10-19 11:15:56",
+      "fix_rounds_used": 2,
+      "calls": 6,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 147.5,
+      "round": 1
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-19 11:18:24",
+      "fix_rounds_used": 2,
+      "calls": 7,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 166.8,
+      "round": 2
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-19 11:21:11",
+      "fix_rounds_used": 2,
+      "calls": 6,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 1,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 165.3,
+      "round": 3
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-19 11:23:56",
+      "fix_rounds_used": 2,
+      "calls": 6,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        },
+        {
+          "applied": true,
+          "paths": [
+            "qc_signal_ledger.py"
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 114.1,
+      "round": 4
+    },
+    {
+      "arm": "A_only",
+      "when": "2026-10-19 11:25:50",
+      "fix_rounds_used": 1,
+      "calls": 5,
+      "fix_patches": [
+        {
+          "applied": true,
+          "paths": [
+            "selftest.py"
+          ]
+        }
+      ],
+      "selftest_exit": 0,
+      "outcome": "graded",
+      "score": 0.0,
+      "grader_exit": 1,
+      "grader_detail": "",
+      "elapsed": 107.2,
+      "round": 5
+    }
+  ]
+}

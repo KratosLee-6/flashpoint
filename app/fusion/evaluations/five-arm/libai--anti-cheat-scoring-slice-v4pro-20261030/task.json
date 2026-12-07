@@ -1,0 +1,61 @@
+{
+  "pair": [
+    "libai",
+    "anti-cheat-scoring"
+  ],
+  "orientation": "B",
+  "task": {
+    "title": "可追溯的信号审计路由：未验证或哈希缺失的信号不得进入防刷排序",
+    "problem": "实现单文件信号事件审计路由：只有证据来源有效且 payload 哈希匹配的 VERIFIED 事件可以进入排序；缺失/错误哈希和显式 UNVERIFIED 必须阻断。此切片仅验证候选方向中的事件路由行为，不代表完整 Skill 融合或产品验收。",
+    "success_criterion": "对固定四事件输入，正确哈希 VERIFIED 恰好 1 条进入排序；缺失哈希 VERIFIED、错误哈希 VERIFIED 和显式 UNVERIFIED 均不得进入排序；输出 rankable_count=1、blocked_count=3。",
+    "artifact_paths": [
+      "signal_audit.py"
+    ],
+    "slice": {
+      "id": "signal-route-hash-gate-v1",
+      "problem": "实现单文件信号事件审计路由：只有证据来源有效且 payload 哈希匹配的 VERIFIED 事件可以进入排序；缺失/错误哈希和显式 UNVERIFIED 必须阻断。此切片仅验证候选方向中的事件路由行为，不代表完整 Skill 融合或产品验收。",
+      "success_criterion": "对固定四事件输入，正确哈希 VERIFIED 恰好 1 条进入排序；缺失哈希 VERIFIED、错误哈希 VERIFIED 和显式 UNVERIFIED 均不得进入排序；输出 rankable_count=1、blocked_count=3。",
+      "artifact_paths": [
+        "signal_audit.py"
+      ],
+      "interface_contract": {
+        "file": "signal_audit.py",
+        "entrypoint": "evaluate_events(events)",
+        "input": "events 是由 JSON 对象组成的列表；每项字段为 pack_id、terminal_id、owner、claim、evidence_source、payload_hash、payload。",
+        "output": "返回 dict，含 rankable_count、blocked_count、rankable_events、audit_summary。",
+        "rules": [
+          "VERIFIED 只有 evidence_source 属于实现支持的验证来源且 payload_hash 与 pack_id\\0terminal_id\\0owner\\0repr(payload) 的 SHA-256 匹配时才可排序。",
+          "哈希缺失或不匹配的 VERIFIED 必须阻断。",
+          "UNVERIFIED 必须阻断。",
+          "输入不能被修改。"
+        ]
+      },
+      "acceptance_checks": [
+        "rankable_count=1",
+        "blocked_count=3",
+        "input_unchanged"
+      ],
+      "kind": "gate"
+    },
+    "interface_contract": {
+      "file": "signal_audit.py",
+      "entrypoint": "evaluate_events(events)",
+      "input": "events 是由 JSON 对象组成的列表；每项字段为 pack_id、terminal_id、owner、claim、evidence_source、payload_hash、payload。",
+      "output": "返回 dict，含 rankable_count、blocked_count、rankable_events、audit_summary。",
+      "rules": [
+        "VERIFIED 只有 evidence_source 属于实现支持的验证来源且 payload_hash 与 pack_id\\0terminal_id\\0owner\\0repr(payload) 的 SHA-256 匹配时才可排序。",
+        "哈希缺失或不匹配的 VERIFIED 必须阻断。",
+        "UNVERIFIED 必须阻断。",
+        "输入不能被修改。"
+      ]
+    },
+    "slice_manifest_sha256": "2e8f2da97cdc6721f39457a0125a7161b7e5d6c29f6c86962d587fbfab3caff4"
+  },
+  "task_sha256": "a6a0f5a89d814fcbd711d1213bb9fdaa2eda8300fda85a33b8e881db2e619872",
+  "grader_sha256": "326bfcaf11a3cd8c43701212c8511f8bd5d8e21038debc8f1440b6571609ce38",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-v4-pro",
+  "grader_source": "E:\\工作\\01_业务\\【汐构科技】\\客户跟进\\AI闪光点\\app\\fusion\\evaluations\\five-arm\\slice-signal-route-grader.py",
+  "stage": 0,
+  "falsifiable_stub_exit": 1
+}

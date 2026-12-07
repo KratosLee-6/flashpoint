@@ -1,0 +1,20 @@
+{
+  "when": "2026-10-10 21:13",
+  "endpoint": "https://api.minimax.cn/v1/chat/completions",
+  "model": "MiniMax-M3",
+  "a": "tencent-docs",
+  "b": "outline-writer",
+  "goal": "把在线文档的协作与版本纪律，用到提纲协作上",
+  "rounds": 1,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "rejected",
+      "elapsed": 330.7,
+      "detail": "FusionError: 分段未通过本地确定性校验的块：candidates:B(4 次)：candidates[candidates:B].contribution_a.evidence[0]：缺少必填字段 ['sha256', 'start_lin；candidates[candidates:B].contribution_a.evidence[1]：缺少必填字段 ['sha256', 'start_lin；candidates[candidates:B].contribution_a.evidence[2]：缺少必填字段 ['sha256', 'start_lin | candidates:C(4 次)：响应里没有可取的本段条目（candidates:C）"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "calls": 1,
+  "retries": 0,
+  "blocks": [
+    {
+      "path": "signal_audit.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 3455,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "path_pinned": 0,
+  "json_mode": true,
+  "elapsed_seconds": 105.19
+}

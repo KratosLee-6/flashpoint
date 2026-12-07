@@ -1,0 +1,54 @@
+{
+  "arm": "model_only",
+  "when": "2026-11-02 20:59:41",
+  "fix_rounds_used": 0,
+  "grader_rounds_used": 0,
+  "relationship": "legacy_unclassified",
+  "calls": 2,
+  "generation_diagnostics": [
+    {
+      "path": "version_gate.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 3349,
+          "tool_calls": false
+        }
+      ]
+    },
+    {
+      "path": "selftest.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 3572,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "selftest_exit": 0,
+  "outcome": "graded",
+  "score": 1.0,
+  "grader_exit": 0,
+  "grader_detail": "",
+  "grader_failed": 0,
+  "elapsed": 21.9,
+  "wall_elapsed": 21.9
+}

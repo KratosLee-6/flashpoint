@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "entry_id": "5bf0570e92ba4c55b7801945824eb061",
+      "task_id": "persist_pkg",
+      "pack_id": "persist_pkg",
+      "terminal_id": "persist_term",
+      "owner": "persist_owner",
+      "level": "VERIFIED",
+      "reported_score": 6,
+      "computed_score": 1.0,
+      "weight_source": "default",
+      "evidence": {
+        "run_hash": "persist_hash",
+        "rerun_count": 1
+      },
+      "created_at": "2026-10-24T15:38:25.742312+00:00"
+    }
+  ],
+  "installed": {
+    "persist_term": [
+      "persist_pkg"
+    ]
+  },
+  "cashed_tasks": {
+    "persist_pkg": true
+  },
+  "weights": {
+    "verified": 1.0,
+    "like": 0.0,
+    "save": 0.0,
+    "comment": 0.0,
+    "share": 0.0,
+    "self_report": 0.0
+  },
+  "weight_source": "default",
+  "version": 1
+}

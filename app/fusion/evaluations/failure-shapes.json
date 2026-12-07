@@ -1,0 +1,141 @@
+{
+  "samples": 10,
+  "parsed_ok": 5,
+  "parsed_ok_sizes": [
+    32347,
+    47659,
+    34093,
+    33808,
+    36725
+  ],
+  "failed_sizes": [
+    25963,
+    34374,
+    34755,
+    31348,
+    28339,
+    30137,
+    27093,
+    31307,
+    34441,
+    22951
+  ],
+  "shape_counts": {
+    "C_中段断裂（离结尾 >3000）": 10
+  },
+  "from_end_distribution": [
+    8409,
+    13897,
+    27719,
+    4422,
+    4088,
+    18590,
+    3108,
+    15676,
+    17507,
+    8451
+  ],
+  "verdict": "形态一致 → 可定点修的 bug",
+  "rows": [
+    {
+      "round": 1,
+      "chars": 25963,
+      "error_pos": 17554,
+      "from_end": 8409,
+      "completion_tokens": 10883,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 2,
+      "chars": 34374,
+      "error_pos": 20477,
+      "from_end": 13897,
+      "completion_tokens": 13520,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 3,
+      "chars": 34755,
+      "error_pos": 7036,
+      "from_end": 27719,
+      "completion_tokens": 13538,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 6,
+      "chars": 31348,
+      "error_pos": 26926,
+      "from_end": 4422,
+      "completion_tokens": 12939,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 8,
+      "chars": 28339,
+      "error_pos": 24251,
+      "from_end": 4088,
+      "completion_tokens": 11428,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 9,
+      "chars": 30137,
+      "error_pos": 11547,
+      "from_end": 18590,
+      "completion_tokens": 12420,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 10,
+      "chars": 27093,
+      "error_pos": 23985,
+      "from_end": 3108,
+      "completion_tokens": 11251,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 11,
+      "chars": 31307,
+      "error_pos": 15631,
+      "from_end": 15676,
+      "completion_tokens": 10999,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 12,
+      "chars": 34441,
+      "error_pos": 16934,
+      "from_end": 17507,
+      "completion_tokens": 13108,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    },
+    {
+      "round": 15,
+      "chars": 22951,
+      "error_pos": 14500,
+      "from_end": 8451,
+      "completion_tokens": 9379,
+      "finish": "stop",
+      "shape": "C_中段断裂（离结尾 >3000）",
+      "message": "Invalid or ambiguous JSON, and the defect is not one this pr"
+    }
+  ]
+}

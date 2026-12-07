@@ -1,0 +1,54 @@
+{
+  "arm": "derived_NE",
+  "when": "2026-11-03 23:43:55",
+  "fix_rounds_used": 0,
+  "grader_rounds_used": 0,
+  "relationship": "novel_extension",
+  "calls": 2,
+  "generation_diagnostics": [
+    {
+      "path": "isolation_honesty.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 4713,
+          "tool_calls": false
+        }
+      ]
+    },
+    {
+      "path": "selftest.py",
+      "attempts": 1,
+      "first_pass": true,
+      "failed": false,
+      "issues": [],
+      "history": [
+        {
+          "attempt": 1,
+          "issues": [],
+          "path_pinned": false,
+          "finish_reason": "stop",
+          "truncated": false,
+          "response_chars": 10337,
+          "tool_calls": false
+        }
+      ]
+    }
+  ],
+  "selftest_exit": 0,
+  "outcome": "graded",
+  "score": 1.0,
+  "grader_exit": 0,
+  "grader_detail": "",
+  "grader_failed": 0,
+  "elapsed": 43.5,
+  "wall_elapsed": 43.5
+}

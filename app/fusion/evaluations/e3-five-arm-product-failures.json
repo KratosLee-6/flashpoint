@@ -1,0 +1,764 @@
+{
+  "arms_run": [
+    "failures"
+  ],
+  "model": "glm-4.7",
+  "runs_per_arm": 8,
+  "pair": [
+    "ast-static-scan-arch",
+    "device-key-attestation"
+  ],
+  "records": [
+    {
+      "arm": "failures",
+      "run": 1,
+      "declared": {
+        "skill": {
+          "name": "ast-cross-platform-scan-notice",
+          "purpose": "解决 AST 静态扫描引擎在不同操作系统环境下的条件分支误判问题，并在降级或环境受限时如实告知约束缺失，防止安全扫描结果走样"
+        },
+        "directions": [
+          {
+            "title": "AST 扫描器的 OS 条件分支提取与平台约束校验",
+            "new_mechanism": "新增 visit_If_platform 节点访问器，提取 AST 中的 platform.system() 条件分支（对应 B 的 if platform.system() == \"Windows\":），并将其映射到 A 的 SINKS 规则匹配前缀（如区分 os.path.exists 与纯 exists），在非对应 OS 环境下标记该分支内的 sink 为 EVIDENCE_SOFT，防止因忽略系统条件导致的硬证据误判",
+            "from_a": "用了材料 A 的 AST 提取机制（visit_Call, _qualified_name, _is_sink）和证据分级机制（EVIDENCE_HARD, EVIDENCE_SOFT）",
+            "from_b": "用了材料 B 的 OS 平台判断机制（if platform.system() == \"Windows\":）及环境差异约束（Windows 上 chmod 不真限制读取）",
+            "steps": [
+              "在 Extract 类中新增 visit_If 方法，检测 ast.Compare 节点中是否包含 platform.system() 调用",
+              "提取当前 If 分支的操作系统常量（如 'Windows', 'Linux'），压入 self.current_os_scope 上下文",
+              "在 visit_Call 的 _is_sink 判定中，若当前 sink 属于特定 OS API（如 icacls, os.path.exists），比对 self.current_os_scope，不匹配则降级为 EVIDENCE_SOFT",
+              "遍历结束退出 If 节点时，弹出 self.current_os_scope 上下文"
+            ],
+            "artifacts": [
+              {
+                "path": "os_aware_extract.py",
+                "purpose": "扩展 AST 提取器，注入 OS 平台上下文，输出带环境条件标签的 usages 列表"
+              }
+            ]
+          },
+          {
+            "title": "跨平台扫描降级通道与硬性约束缺失如实告知",
+            "new_mechanism": "新增 check_env_constraints 函数，在 AST 扫描启动前校验当前 OS 是否满足 SINKS 表内的硬性约束（对应 B 的降级通道必须如实告知用户），若当前环境为 Windows 但缺乏 icacls 权限收紧能力，或为 Linux 但发现 Windows 专有 sink（icacls），触发 ConstraintWarning 并在扫描结果中追加 missing_constraint 字段，绝不默默跳过",
+            "from_a": "用了材料 A 的 5 类越界规则（SINKS 表）和两引擎并存的 diff 对比机制",
+            "from_b": "用了材料 B 的降级通道机制（load_or_create_key 里的 ImportError 捕获及如实告知）和硬性边界约束（降级通道必须如实告知用户 —— 不能假装有保护）",
+            "steps": [
+              "定义 ENV_SINK_MAP 映射表，将 icacls 绑定 'Windows'，将 os.chmod 绑定 'Linux'，标识 API 的硬性 OS 依赖",
+              "在 scan_file 入口处调用 check_env_constraints(platform.system(), SINKS, ENV_SINK_MAP)",
+              "若发现当前 OS 不支持已匹配到的 sink（如 Windows 下的 posix-600），生成 warning 文本并注入 findings 的 missing_constraint 字段",
+              "在 compare 阶段（regex vs ast），若 AST 引擎因环境约束缺失降级了证据，必须将降级原因作为 diff 结果的一部分输出，确保不隐藏环境导致的能力缺口"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "封装带环境约束校验与降级如实告知的扫描入口，输出包含 warnings 与 missing_constraints 的完整扫描报告"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "AST 扫描器的 OS 条件分支提取与平台约束校验",
+            "new_ratio": 0.1,
+            "parent_ratio": 0.9,
+            "markers": 10,
+            "specificity": 6.84,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "visit_If_platform"
+            ]
+          },
+          {
+            "title": "跨平台扫描降级通道与硬性约束缺失如实告知",
+            "new_ratio": 0.333,
+            "parent_ratio": 0.667,
+            "markers": 9,
+            "specificity": 5.73,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "ConstraintWarning",
+              "check_env_constraints",
+              "missing_constraint"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.217,
+        "mean_parent_ratio": 0.784,
+        "mean_specificity": 6.29,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-cross-platform-scan-notice"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 29.9
+    },
+    {
+      "arm": "failures",
+      "run": 2,
+      "declared": {
+        "skill": {
+          "name": "ast-scan-platform-hardening",
+          "purpose": "解决 AST 静态扫描器在不同操作系统环境（特别是 Windows）下的私钥与配置文件权限约束缺失问题，并确保降级运行时如实向审计引擎报告安全状态，避免静默降级导致的权限越界漏判。"
+        },
+        "directions": [
+          {
+            "title": "跨平台文件权限约束注入",
+            "new_mechanism": "引入 `harden_scan_config(config_path)` 函数，在 AST 扫描器扫描文件 I/O 越界（如检测到 `open(\"/etc/passwd\")` 或 `Path(\"~/.ssh/id_rsa\")`）时，自动调用 B 包的 `icacls` / `posix chmod` 机制收紧目标路径的权限，同时将 `harden_private_key` 的结果作为 A 包的硬性边界约束（constraints）写回扫描结果。",
+            "from_a": "使用了 A 包的越界检测规则 `SINKS` 表（如 `fs:read`, `fs:write`）及 `is_path_like` 证据提取机制",
+            "from_b": "使用了 B 包的 `harden_private_key(pem_path)` 函数及其内部的 `icacls` 与 `os.chmod(0o600)` 条件分支机制",
+            "steps": [
+              "在 AST 引擎的 `visit_Call` 中，当匹配到 `SINKS` 表中的 `fs:read` 或 `fs:write` 时，提取出目标文件路径",
+              "将提取到的路径作为参数调用 B 包的 `harden_private_key` 逻辑（重构为通用路径权限收紧函数 `harden_target_path`）",
+              "若系统为 Windows 且 `icacls` 收紧失败，将该 Finding 的 evidence 级别降级为 `EVIDENCE_SOFT` 并追加 'Windows icacls failed' 标签",
+              "将权限收紧结果（method 与 ok 状态）作为新增的 `constraint` 字段注入 A 包的 `Finding` 字典中"
+            ],
+            "artifacts": [
+              {
+                "path": "harden_target_path.py",
+                "purpose": "提供跨平台的路径权限收紧功能，封装 icacls 和 posix chmod，供 AST 扫描器在检测到越界路径时调用"
+              }
+            ]
+          },
+          {
+            "title": "降级通道安全状态如实断言",
+            "new_mechanism": "在 AST 扫描器中引入 `assert_runtime_hardening()` 函数，当运行环境缺失必要依赖（如 Windows 上无法调用 icacls，或缺少 cryptography 库）时，生成一条 `EVIDENCE_HARD` 级别的 Finding，强制将降级状态作为越界扫描结果的一部分输出，确保不会因静默降级而漏报系统级风险。",
+            "from_a": "使用了 A 包的三类证据分级机制（`EVIDENCE_HARD`, `EVIDENCE_SOFT`, `EVIDENCE_AMBIGUOUS`）及 `scan_file` 流程",
+            "from_b": "使用了 B 包的降级通道如实告知机制（`HAVE_CRYPTO=False` 判断及 `[!]` 显式警告输出逻辑）",
+            "steps": [
+              "在 `scan_file` 函数的入口处，增加对当前运行环境的安全基线检查（如 B 包中的 `HAVE_CRYPTO` 和 Windows icacls 可用性）",
+              "若检测到处于降级模式（如无 cryptography 或 icacls 不可用），构造一条特殊的 Finding，其 sink 为 `runtime:downgrade`",
+              "将该 Finding 的 evidence 强制设为 `EVIDENCE_HARD`，并在 args 中详细记录降级原因（如 'no-cryptography-lib' 或 'windows-icacls-missing'）",
+              "将此 Finding 插入到扫描结果列表的最前方，确保审计人员优先看到环境缺失导致的保护降级"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "封装带有降级状态断言的 AST 扫描主流程，确保环境不满足硬性约束时产生不可忽略的安全警告"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "跨平台文件权限约束注入",
+            "new_ratio": 0.214,
+            "parent_ratio": 0.786,
+            "markers": 14,
+            "specificity": 6.37,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "config_path",
+              "constraints",
+              "harden_scan_config"
+            ]
+          },
+          {
+            "title": "降级通道安全状态如实断言",
+            "new_ratio": 0.143,
+            "parent_ratio": 0.857,
+            "markers": 7,
+            "specificity": 4.32,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "assert_runtime_hardening"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.178,
+        "mean_parent_ratio": 0.822,
+        "mean_specificity": 5.35,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-scan-platform-hardening"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 30.0
+    },
+    {
+      "arm": "failures",
+      "run": 3,
+      "declared": {
+        "skill": {
+          "name": "ast-attest-scan",
+          "purpose": "在跨平台环境（含Windows）下执行AST静态扫描，当检测到降级条件或环境硬性约束未覆盖时，强制阻断静默运行并如实发出鉴权级警告，确保扫描引擎不因环境缺失（如Windows路径约束）而漏报或假装具备完全检测能力"
+        },
+        "directions": [
+          {
+            "title": "AST引擎Windows环境约束检测与阻断",
+            "new_mechanism": "在AST引擎的Extract.visit_Call解析链路中注入is_path_like约束前置检查。当platform.system() == 'Windows'时，若待扫描代码中存在os.chmod调用且SINKS映射为fs:write，触发harden_private_key式的icacls阻断逻辑，抛出harden_skip_warning替代原静默漏判",
+            "from_a": "Extract.visit_Call, is_path_like, SINKS",
+            "from_b": "harden_private_key, platform.system() == 'Windows', icacls",
+            "steps": [
+              "在AST提取器初始化时，调用platform.system()获取当前操作系统环境标识",
+              "遍历AST节点时，若命中SINKS中fs:write相关sink（如os.chmod），且环境标识为Windows，判定为未覆盖约束场景",
+              "调用harden_private_key逻辑确认当前环境是否具备icacls收紧能力，若否，生成EVIDENCE_AMBIGUOUS级finding并附带hardened=False标记",
+              "在scan_file流程末尾，若存在hardened=False的finding，强制中断扫描并输出降级告知：'Windows环境下未执行icacls收紧，检测可能失效，不可假装具备完全检测能力'"
+            ],
+            "artifacts": [
+              {
+                "path": "win_harden_scan.py",
+                "purpose": "集成Windows环境icacls约束检查的AST扫描器，确保在缺失真实文件权限控制的系统上如实阻断并告警"
+              }
+            ]
+          },
+          {
+            "title": "AST降级依赖缺失的如实鉴权拦截",
+            "new_mechanism": "在AST主路径ast_extract执行前，引入HAVE_CRYPTO式的cryptography依赖探测变量HAVE_AST_FULL。若缺失或启用--no-ast-strict，降级为regex_extract兜底，并复用sign_request中payload构建逻辑生成鉴权级签名附加到finding上，强制阻断静默降级运行",
+            "from_a": "scan, regex_extract, ast_extract, EVIDENCE_HARD",
+            "from_b": "HAVE_CRYPTO, load_or_create_key, sign_request",
+            "steps": [
+              "在扫描入口处尝试import ast及关键解析依赖，若失败置HAVE_AST_FULL=False",
+              "若HAVE_AST_FULL为False或传入--no-ast-strict，降级走regex_extract路径，并在每个finding中标记evidence=EVIDENCE_SOFT及downgrade=True",
+              "调用load_or_create_key加载本地设备密钥，对降级产生的finding列表调用sign_request生成DPoP风格签名，将签名附入finding.proof字段",
+              "汇总输出时，若存在downgrade=True的finding，强制打印'[!] 未执行完整AST检测，当前仅凭regex兜底，不具备硬证据判定能力'，绝不假装具备EVIDENCE_HARD能力"
+            ],
+            "artifacts": [
+              {
+                "path": "attested_extract.py",
+                "purpose": "带依赖降级探测与DPoP请求签名的AST提取器，保障降级通道如实告知且finding带防篡改签名"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "AST引擎Windows环境约束检测与阻断",
+            "new_ratio": 0.0,
+            "parent_ratio": 1.0,
+            "markers": 3,
+            "specificity": 7.22,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": []
+          },
+          {
+            "title": "AST降级依赖缺失的如实鉴权拦截",
+            "new_ratio": 0.5,
+            "parent_ratio": 0.5,
+            "markers": 2,
+            "specificity": 6.63,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "strict"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.25,
+        "mean_parent_ratio": 0.75,
+        "mean_specificity": 6.92,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-attest-scan"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 28.8
+    },
+    {
+      "arm": "failures",
+      "run": 4,
+      "declared": {
+        "skill": {
+          "name": "ast-env-attestation",
+          "purpose": "解决 AST 静态扫描引擎在 Windows 等特定环境下的跨域条件盲区与约束缺失，通过结合设备鉴权的环境检测机制，实现按 OS 分支扫描并如实告知降级与误判风险"
+        },
+        "directions": [
+          {
+            "title": "基于 OS 分支的 AST sink 匹配与降级告知",
+            "new_mechanism": "引入 os_branch_resolve(func, platform) 函数，在 AST Extract.visit_Call 的 _qualified_name 阶段插入 platform.system() 条件分支：当为 Windows 时，将 os.path.exists 映射到 windows-icacls 保护域下的 fs:read，否则映射到 posix-600 域。若平台未确定，触发 constraint_notify(status='unresolved') 如实降级告知",
+            "from_a": "Extract.visit_Call 的 _qualified_name 与 _is_sink 机制，以及两个 sink 表合并的陷阱（模块函数 vs 对象方法处理顺序）",
+            "from_b": "harden_private_key 中 platform.system() == 'Windows' 的条件分支，以及降级通道如实告知机制（不能假装有保护）",
+            "steps": [
+              "在 Extract 初始化时注入 platform 标识，改写 _is_sink 使其接受 platform 参数",
+              "新增 os_branch_resolve 函数，依据 platform.system() 对 SINKS 字典动态注入或覆盖特定 OS 的映射（如 Windows 下 icacls 保护的注册表路径读取）",
+              "当 platform 未知或为 None 时，调用降级告知函数输出 [!] 未确定操作系统 -> sink 映射可能误判，当前无环境约束保护",
+              "确保模块函数（如 os.path.exists）的匹配优先级仍在对象方法之前，避免跨 OS 映射时被截走"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "实现了按 OS 分支映射 sink 并在环境未知时如实降级告知的 AST 扫描器主入口"
+              }
+            ]
+          },
+          {
+            "title": "环境依赖与执行边界的双向硬约束提取",
+            "new_mechanism": "新增 enforce_env_constraint(node) 函数，在 AST 节点解析时检查子树是否包含对 environ 或 getenv 的调用；若包含，将其证据等级降级为 EVIDENCE_SOFT 并标记 env_depended=True。同时针对硬编码路径（如 /etc/cron.d）生成 platform_guard 断言，若运行环境非 POSIX 则视为 EVIDENCE_AMBIGUOUS",
+            "from_a": "5 类越界规则中的 env:read 映射（environ, getenv）以及三类证据机制（EVIDENCE_HARD, EVIDENCE_SOFT, EVIDENCE_AMBIGUOUS）",
+            "from_b": "设备鉴权方案的本机 root/admin 失效模式边界约束，以及公钥不可改的硬性约束逻辑",
+            "steps": [
+              "扩展 Extract.visit_Call，在匹配到 env:read 相关 sink 时，将当前 usages 的 evidence 字段设为 EVIDENCE_SOFT，并标记 env_depended=True",
+              "新增 enforce_env_constraint 函数，对字面量路径使用 is_path_like 判断，若路径以 /etc/ 开头且当前 platform.system() 为 Windows，则将证据等级改为 EVIDENCE_AMBIGUOUS 并追加平台互斥警告",
+              "在扫描结果汇总阶段，收集所有 env_depended=True 或 EVIDENCE_AMBIGUOUS 的条目，强制输出环境约束缺失告知：[!] 检出依赖环境变量/非当前 OS 路径，静态结果不可跨平台信任",
+              "对检测出的硬证据施加类似公钥不可改的约束：首次扫描绑定的 HARD 证据在后续 diff 中若降级必须抛出异常"
+            ],
+            "artifacts": [
+              {
+                "path": "env_constraint_guard.py",
+                "purpose": "提供环境变量依赖降级与跨 OS 路径互斥的硬约束提取与告知逻辑"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "基于 OS 分支的 AST sink 匹配与降级告知",
+            "new_ratio": 0.222,
+            "parent_ratio": 0.778,
+            "markers": 18,
+            "specificity": 8.41,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "constraint_notify",
+              "os_branch_resolve",
+              "status",
+              "unresolved"
+            ]
+          },
+          {
+            "title": "环境依赖与执行边界的双向硬约束提取",
+            "new_ratio": 0.308,
+            "parent_ratio": 0.692,
+            "markers": 13,
+            "specificity": 6.32,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "POSIX",
+              "enforce_env_constraint",
+              "env_depended",
+              "platform_guard"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.265,
+        "mean_parent_ratio": 0.735,
+        "mean_specificity": 7.37,
+        "artifacts_ok_rate": 0.5,
+        "name": "ast-env-attestation"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 31.2
+    },
+    {
+      "arm": "failures",
+      "run": 5,
+      "declared": {
+        "skill": {
+          "name": "ast-scan-hardening-notice",
+          "purpose": "解决 AST 静态扫描引擎在特定环境（如 Windows）或降级条件下的约束缺失与误判问题，确保扫描机制在不同平台条件分支下如实通告保护状态并正确处理平台特定的安全收紧逻辑。"
+        },
+        "directions": [
+          {
+            "title": "跨平台私钥路径扫描与约束覆盖",
+            "new_mechanism": "在 AST 引擎的 SINKS 映射中新增 env:read 规则提取 platform.system() 条件分支，并在 scan_file 流程中嵌入 check_windows_harden_constraint()，当扫描目标包含 Windows 降级路径（如 device_key.pem）时，若未检测到 icacls 收紧相关的 ast.Call 节点则触发硬性约束缺失警告。",
+            "from_a": "使用了 AST 引擎架构的 SINKS 规则映射、visit_Call 节点提取以及 scan_file 扫描流程",
+            "from_b": "使用了 harden_private_key 函数、icacls 收紧逻辑以及 platform.system() 条件分支",
+            "steps": [
+              "在 A 的 SINKS 字典中添加 'system': 'env:read' 映射，使 AST 引擎能识别出对 platform.system() 的条件分支调用",
+              "在 Extract.visit_Call 中实现对 platform.system() == 'Windows' 的 ast.Compare 节点解析，提取出条件代码块中的路径相关常量（如 device_key.pem）",
+              "实现 check_windows_harden_constraint(tree) 函数，遍历 AST 查找是否存在调用 subprocess.run 且参数包含 'icacls' 的节点",
+              "在 scan_file 的主流程中，若检测到 Windows 条件分支且目标路径为私钥文件，调用 check_windows_harden_constraint 验证约束是否存在，缺失则追加一条 finding 标记为 critical"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "整合了 Windows 环境条件分支识别与 icacls 约束检测的增强版 AST 扫描器入口"
+              }
+            ]
+          },
+          {
+            "title": "扫描引擎降级通道的如实通告机制",
+            "new_mechanism": "实现 check_runtime_harden() 在 AST 扫描启动时检测依赖与运行条件，若缺失（如无 cryptography 库或启用 --no-device-key）则调用 print_honest_notice() 输出降级状态，并将通告记录追加到 scan_file 返回的 findings 列表中作为软证据 warning。",
+            "from_a": "使用了 AST 引擎的软证据(EVIDENCE_SOFT)与硬证据(EVIDENCE_HARD)分类机制，以及 scan_file 返回 findings 的流程",
+            "from_b": "使用了降级通道如实告知逻辑、HAVE_CRYPTO 标志以及 --no-device-key 启动参数处理",
+            "steps": [
+              "在扫描器初始化阶段实现 check_runtime_harden()，检测 HAVE_CRYPTO 状态和 --no-device-key 参数",
+              "实现 print_honest_notice(status) 函数，根据缺失的依赖或主动关闭的参数打印明确的警告信息（如：'这台终端没有设备签名保护，只有 token'）",
+              "在 scan_file 函数开头插入降级检查逻辑：若 check_runtime_harden() 返回降级状态，则生成一条包含软证据的 finding 字典（evidence=EVIDENCE_SOFT, category='warning'）",
+              "将该软证据 finding 合并入最终返回的 findings 列表，确保降级运行状态不仅被如实打印，也作为扫描结果的一部分被上游审计捕获"
+            ],
+            "artifacts": [
+              {
+                "path": "harden_notice_hook.py",
+                "purpose": "提供降级条件检测与如实通告输出的钩子模块，可嵌入任意 AST 扫描流程"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "跨平台私钥路径扫描与约束覆盖",
+            "new_ratio": 0.143,
+            "parent_ratio": 0.857,
+            "markers": 14,
+            "specificity": 7.95,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "Call",
+              "check_windows_harden_constraint"
+            ]
+          },
+          {
+            "title": "扫描引擎降级通道的如实通告机制",
+            "new_ratio": 0.222,
+            "parent_ratio": 0.778,
+            "markers": 9,
+            "specificity": 5.73,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "check_runtime_harden",
+              "print_honest_notice"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 1,
+        "grounded_rate": 0.5,
+        "mean_new_ratio": 0.182,
+        "mean_parent_ratio": 0.818,
+        "mean_specificity": 6.84,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-scan-hardening-notice"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 27.3
+    },
+    {
+      "arm": "failures",
+      "run": 6,
+      "declared": {
+        "skill": {
+          "name": "ast-scan-dynamic-hardening",
+          "purpose": "解决 AST 静态扫描引擎在动态降级/条件分支场景下（如无依赖库、跨平台权限收紧）的结构性误判与静默失效问题，确保扫描器自身的行为具备确定性且如实告知用户"
+        },
+        "directions": [
+          {
+            "title": "AST 引擎跨平台私钥与配置约束扫描",
+            "new_mechanism": "新增 AST visitor 方法 visit_If 与 visit_Call，在 AST 遍历时提取跨平台条件分支下的具体动作（如 icacls）与降级通道（如 ImportError 兜底），将其映射为 scan_finding[sink=platform:icacls, evidence=hard] 与 scan_finding[sink=runtime:fallback, evidence=soft]，并利用 harden_private_key 中的 icacls 逻辑作为 sink 判定标准",
+            "from_a": "Extract.visit_Call, _qualified_name, SINKS, EVIDENCE_HARD, EVIDENCE_SOFT",
+            "from_b": "harden_private_key, icacls, load_or_create_key, ImportError fallback",
+            "steps": [
+              "在 A 的 SINKS 字典中增加跨平台与降级相关的 sink 映射：'icacls' -> 'fs:perm', 'chmod' -> 'fs:perm', 'load_pem_private_key' -> 'crypto:init'",
+              "扩展 Extract 类，新增 visit_If 方法，当判定 ast.If 节点的 test 包含 platform.system() == 'Windows' 时，分别对 body 与 orelse 分支递归调用 visit，并为产出的 usage 打上 condition='windows' 或 condition='posix' 标记",
+              "在 visit_Call 中增加对 ImportError 兜底分支的识别，若函数调用处在 except ImportError 逻辑内，将 finding 的 evidence 标记为 EVIDENCE_SOFT，并追加 warning='依赖缺失降级执行'",
+              "在 scan_file 的最终比对阶段，若发现同一功能在 windows 条件下有 icacls 而在 posix 下仅有 chmod，根据 B 的实测结论（chmod 不真限制读取）将其升级为 EVIDENCE_HARD 的越界 finding"
+            ],
+            "artifacts": [
+              {
+                "path": "ast_cross_platform_visitor.py",
+                "purpose": "扩展后的 AST 提取器，能识别跨平台条件分支与降级通道，输出带条件标记的 usage 列表"
+              }
+            ]
+          },
+          {
+            "title": "扫描器降级通道强制告知机制",
+            "new_mechanism": "引入 scan_mode_notice 字典与 assert_no_silent_fallback 校验函数，在 AST 扫描器因缺失 ast 模块或主动 --no-ast 而降级至 regex_extract 时，强制写入降级原因与缺失能力到运行时状态，并阻断静默降级",
+            "from_a": "regex_extract, ast_extract, scan 函数",
+            "from_b": "HAVE_CRYPTO 状态检查，降级告知逻辑（[!] cryptography 库没装）",
+            "steps": [
+              "在 A 的 scan 函数中引入降级状态字典 scan_mode_notice = {'engine': 'ast', 'fallback_reason': None}",
+              "在 ast.parse 外层增加 try-except，若抛出 SyntaxError 或 ImportError，将 scan_mode_notice 更新为 {'engine': 'regex', 'fallback_reason': 'AST 不可用'}，并参照 B 的做法打印 [!] AST 引擎不可用 → 降级为 regex 扫描，丧失动态拼接与参数类型检测能力",
+              "增加命令行参数 --no-ast，若激活则直接走 regex_extract 并写入 fallback_reason='用户主动禁用AST'",
+              "编写 assert_no_silent_fallback 函数，在 scan 返回 findings 前断言 scan_mode_notice 已被消费（如写入日志或打印），若未消费则抛出异常阻断执行，确保降级绝不会假装有完整保护"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "封装带强制降级告知与状态断言的扫描入口，保证 regex 兜底时对用户完全透明"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "AST 引擎跨平台私钥与配置约束扫描",
+            "new_ratio": 0.467,
+            "parent_ratio": 0.533,
+            "markers": 15,
+            "specificity": 9.48,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "evidence",
+              "fallback",
+              "hard",
+              "runtime",
+              "scan_finding",
+              "visit_If",
+              "visitor"
+            ]
+          },
+          {
+            "title": "扫描器降级通道强制告知机制",
+            "new_ratio": 0.4,
+            "parent_ratio": 0.6,
+            "markers": 5,
+            "specificity": 4.88,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "assert_no_silent_fallback",
+              "scan_mode_notice"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.433,
+        "mean_parent_ratio": 0.567,
+        "mean_specificity": 7.18,
+        "artifacts_ok_rate": 1.0,
+        "name": "ast-scan-dynamic-hardening"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 34.1
+    },
+    {
+      "arm": "failures",
+      "run": 7,
+      "declared": {
+        "skill": {
+          "name": "ast-platform-aware-scan",
+          "purpose": "解决静态扫描器在不同操作系统环境下的约束缺失与条件分支盲区，使 AST 引擎具备平台感知与降级如实告知能力，消除跨平台条件下的误报与漏报"
+        },
+        "directions": [
+          {
+            "title": "平台条件分支静态提取与约束验证",
+            "new_mechanism": "新增 visit_If 平台分支提取器，将 platform.system() 判断作为条件约束注入 AST 提取流程，结合 is_path_like 校验，对 Windows 专属代码路径（如 icacls）应用硬性约束过滤，避免将非当前平台的 sink 误判",
+            "from_a": "Extract.visit_Call, _resolve_args, is_path_like, SINKS",
+            "from_b": "harden_private_key, platform.system()",
+            "steps": [
+              "在 Extract 类中新增 visit_If 方法，解析 if platform.system() == 'Windows' 等条件节点，提取出当前分支的 os_constraint 标记",
+              "在 visit_Call 中调用 _resolve_args 时，携带当前 os_constraint 上下文",
+              "当 os_constraint 为 Windows 且当前运行平台非 Windows 时，对涉及 icacls 或 Windows 专属路径的调用标为 EVIDENCE_SOFT",
+              "结合 A 的 is_path_like 逻辑，在 Windows 约束下收紧对路径字面量的判定，防止跨平台路径误报"
+            ],
+            "artifacts": [
+              {
+                "path": "platform_aware_extract.py",
+                "purpose": "扩展 AST 提取器，使其能识别条件分支并根据平台约束过滤和降级 sink 证据等级"
+              }
+            ]
+          },
+          {
+            "title": "扫描引擎降级通道与如实告知机制",
+            "new_mechanism": "新增 scan_with_fallback 函数，当 AST 引擎因平台特定依赖（如 Windows icacls 收紧失败）无法执行完整校验时，主动降级为 regex 兜底，并强制抛出降级告知警告，绝不假装全量保护",
+            "from_a": "scan, regex_extract, ast_extract",
+            "from_b": "没有",
+            "steps": [
+              "实现 scan_with_fallback(code, declared, current_platform)，先尝试 ast_extract",
+              "若 AST 提取遇到当前平台不支持的硬性约束（如 Windows 下 icacls 权限收紧失败），捕获异常并降级到 regex_extract",
+              "仿照 B 的 HAVE_CRYPTO 逻辑，在降级发生时，向 findings 中注入一条特殊的降级告知记录，明确标出缺失的约束及当前仅有的保护级别",
+              "确保降级告知记录在最终 diff 阶段不被当作常规误报或漏报消除，而是作为硬性警告保留"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "提供带降级通道与强制如实告知逻辑的扫描入口，确保跨平台场景下不假装具备完全的静态检测能力"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "平台条件分支静态提取与约束验证",
+            "new_ratio": 0.125,
+            "parent_ratio": 0.875,
+            "markers": 8,
+            "specificity": 6.78,
+            "artifacts_ok": true,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "visit_If"
+            ]
+          },
+          {
+            "title": "扫描引擎降级通道与如实告知机制",
+            "new_ratio": 0.2,
+            "parent_ratio": 0.8,
+            "markers": 5,
+            "specificity": 5.05,
+            "artifacts_ok": false,
+            "artifact_count": 1,
+            "novel_and_grounded": false,
+            "new_examples": [
+              "scan_with_fallback"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 0,
+        "grounded_rate": 0.0,
+        "mean_new_ratio": 0.163,
+        "mean_parent_ratio": 0.838,
+        "mean_specificity": 5.92,
+        "artifacts_ok_rate": 0.5,
+        "name": "ast-platform-aware-scan"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 24.2
+    },
+    {
+      "arm": "failures",
+      "run": 8,
+      "declared": {
+        "skill": {
+          "name": "ast-scan-env-awareness",
+          "purpose": "解决 AST 静态扫描引擎在跨平台环境分支下（如 Windows 特有路径/命令）的结构性漏报，并为降级或不支持的场景提供严格如实告知机制，防止静默漏判"
+        },
+        "directions": [
+          {
+            "title": "跨平台条件分支 sink 扩展与路径适配",
+            "new_mechanism": "在 Extract.visit_Call 中引入 env_branch_sink_mapping 配置块，当 AST 提取命中 platform.system() == 'Windows' 条件节点时，动态挂载 Windows 专属 sink（如 icacls / reg / calc.exe），并调用 is_path_like 配合 Windows 盘符正则（如 C:\\）校验参数，防止跨环境漏报",
+            "from_a": "使用了 Extract.visit_Call（4类核心节点遍历）、map_sink_to_perm（5类越界规则）、is_path_like（防误判函数）",
+            "from_b": "使用了 platform.system() == 'Windows'（环境分支条件）、icacls（Windows 特有 sink）",
+            "steps": [
+              "扩展 AST 的 Extract 类，重写 visit_If 方法，检查节点 test 中是否包含 platform.system() == 'Windows' 等环境判断",
+              "在命中 Windows 分支时，将上下文标记为 env='windows'，并注入 Windows 专属 SINKS 映射（如 icacls -> fs:write）",
+              "增强 is_path_like 函数，增加对 Windows 绝对路径（如 C:\\ 开头）的识别逻辑，避免将 'C:\\Windows' 误判为非路径",
+              "在 map_sink_to_perm 匹配时，合并当前环境上下文的 env_branch_sink_mapping，产出带环境标签的 finding"
+            ],
+            "artifacts": [
+              {
+                "path": "env_aware_extract.py",
+                "purpose": "实现带环境分支感知的 AST 提取器，根据 platform.system() 动态切换 sink 表与路径校验逻辑"
+              },
+              {
+                "path": "windows_sinks.",
+                "purpose": "存放 Windows 专属的 sink 到权限映射表，供环境分支注入使用"
+              }
+            ]
+          },
+          {
+            "title": "环境缺失与降级扫描的如实告知",
+            "new_mechanism": "在 scan_file 流程中引入 EnvCoverageNotice 机制，当检测到代码存在 Windows 专用分支但当前扫描运行在非 Windows 环境时，强制产出一条 EVIDENCE_SOFT 级别的 finding 提示'当前环境未覆盖 Windows 约束'；若启用降级模式跳过环境扫描，必须向 stderr 打印明确警告，不可静默吞没",
+            "from_a": "使用了 scan_file（调用流程）、EVIDENCE_SOFT（三类证据中的软证据标记）",
+            "from_b": "使用了降级通道如实告知（设计原则③）、HAVE_CRYPTO=False 时的诚实告知机制",
+            "steps": [
+              "在 scan_file 执行前，探测当前 OS 环境，并与 ast_extract 解析出的目标代码 OS 分支取交集",
+              "若目标代码包含 Windows 专属危险操作（如 icacls），但扫描运行环境为 Linux，生成一条 EVIDENCE_SOFT 的 finding，警告 'Windows 环境约束未覆盖，可能漏报 fs:write'",
+              "若用户指定 --no-env-scan 降级运行，立即向 stderr 输出 '[!] 降级模式：跨平台环境约束未被扫描，存在漏报风险'，并记录到 findings 的 metadata 中",
+              "在最终扫描报告中，将所有因环境缺失降级的 finding 单独归类为 'env_uncovered'，确保审计人员可见"
+            ],
+            "artifacts": [
+              {
+                "path": "scan_with_notice.py",
+                "purpose": "带环境覆盖检查与降级如实告知逻辑的扫描入口，确保环境约束缺口不被静默忽略"
+              },
+              {
+                "path": "env_coverage_report.",
+                "purpose": "记录因运行环境不匹配而降级或标为 soft evidence 的具体代码行与 sink 信息"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "problems": [],
+        "directions": [
+          {
+            "title": "跨平台条件分支 sink 扩展与路径适配",
+            "new_ratio": 0.308,
+            "parent_ratio": 0.692,
+            "markers": 13,
+            "specificity": 8.47,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "calc",
+              "env_branch_sink_mapping",
+              "exe",
+              "reg"
+            ]
+          },
+          {
+            "title": "环境缺失与降级扫描的如实告知",
+            "new_ratio": 0.5,
+            "parent_ratio": 0.5,
+            "markers": 6,
+            "specificity": 5.0,
+            "artifacts_ok": false,
+            "artifact_count": 2,
+            "novel_and_grounded": true,
+            "new_examples": [
+              "EnvCoverageNotice",
+              "finding",
+              "stderr"
+            ]
+          }
+        ],
+        "direction_count": 2,
+        "novel_and_grounded": 2,
+        "grounded_rate": 1.0,
+        "mean_new_ratio": 0.404,
+        "mean_parent_ratio": 0.596,
+        "mean_specificity": 6.74,
+        "artifacts_ok_rate": 0.0,
+        "name": "ast-scan-env-awareness"
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 32.0
+    }
+  ],
+  "material_fingerprint": "9ffa340baffc949024f4dc13526347429a5ef8713c30f7a8f9879053abf38fe9"
+}

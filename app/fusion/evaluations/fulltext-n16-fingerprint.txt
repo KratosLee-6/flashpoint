@@ -1,0 +1,33 @@
+====================================================================================================
+断点指纹 · 真实失败全文验证（16 份）
+====================================================================================================
+
+fulltext-n16-r01.full.txt    trailing_junk              总22527  断点前6454   断点后16073   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r02.full.txt    incomplete_mid_document    总47137  断点前11831  断点后35306   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r03.full.txt    incomplete_mid_document    总20442  断点前11835  断点后8607    got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r04.full.txt    incomplete_mid_document    总18188  断点前12424  断点后5764    got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r05.full.txt    incomplete_mid_document    总35816  断点前14113  断点后21703   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r06.full.txt    trailing_junk              总26733  断点前15083  断点后11650   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r07.full.txt    incomplete_mid_document    总21842  断点前16292  断点后5550    got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r08.full.txt    incomplete_mid_document    总24144  断点前9082   断点后15062   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r09.full.txt    incomplete_at_tail         总23280  断点前23280  断点后0       got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r10.full.txt    incomplete_mid_document    总29625  断点前8412   断点后21213   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r11.full.txt    incomplete_mid_document    总24966  断点前1568   断点后23398   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r12.full.txt    incomplete_mid_document    总25843  断点前17291  断点后8552    got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r13.full.txt    incomplete_mid_document    总19654  断点前7419   断点后12235   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r14.full.txt    incomplete_mid_document    总32886  断点前14637  断点后18249   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r15.full.txt    incomplete_mid_document    总24434  断点前375    断点后24059   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+fulltext-n16-r16.full.txt    incomplete_mid_document    总34315  断点前21558  断点后12757   got={'direction_reviews': 0, 'profiles': 0, 'candidates': 0}
+
+----------------------------------------------------------------------------------------------------
+判据分布：{'trailing_junk': 2, 'incomplete_mid_document': 13, 'incomplete_at_tail': 1}
+seam_key 分布：{None: 16}
+
+**注意 seam_key 全是 None。** 扫描器是从**文首**开始逐字符推进的，而这 16 份的文首就在一个未闭合的结构里（文档从头就没成形），所以栈状态一开始就是错的。
+**这正是「拿不到就报 None，不许编」的意义**——
+它如实暴露了「不能从坏文档的头部推出字段路径」这个事实，
+而不是编一个看起来很像的路径出来。
+真要 seam_key，得改用**局部**判据：断点前后若干 token 里的最后一个 `"字段名":`，代价是它只覆盖局部、不保证正确。
+这一条留作 P7 的实现前置，**不在本轮擅自决定**。
+
+本轮验到的是：指纹的**其余部分**（判据、字数、got 计数）在真实样本上全部自洽，且 summarize() 不夹带原文。

@@ -1,0 +1,28 @@
+{
+ "parent_evidence": [
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 90,
+   "end_line": 110,
+   "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+   "quote": "\n```python\ndef on_install_request(pack_id: str, auto_yes: bool = False):\n    # 1. 跑扫描\n    scan = static_scan(pack_id)  # → 5 类越界\n    # 2. 任何 critical 越界 = 拒绝（auto_yes 都不能绕过）\n    if scan[\"critical\"]:\n        return {\"status\": \"DENIED\",\n                \"why\": \"scan found \" + scan[\"critical\"][0][\"desc\"],\n                \"no_override\": True}\n    # 3. 没有越界，等用户同意\n    if not auto_yes:\n        return {\"status\": \"WAITING_USER\",\n                \"prompt\": render_consent(pack_id, scan)}\n    # 4. 用户同意过（同意记录在 consents.json）\n    if user_already_consented(pack_id, pack_hash()):\n        return {\"status\": \"OK\"}\n    return {\"status\": \"WAITING_USER\"}\n```\n\n**没有 `--force` 参数**。**有 `--yes` 参数**（自动通过所有未越界检查），**但有 critical 越界时一律拒，不接受绕过**。"
+  },
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 112,
+   "end_line": 128,
+   "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+   "quote": "### ④ 同意绑内容哈希，不绑包名\n\n```\n❌ 错：用户同意了 pack_id=\"your-app\" → 装新版（带后门的\"升级版\"）→ 不再问\n✅ 对：同意记录存的是用户同意时的 manifest 内容哈希 + 包名\n       装新版时哈希变了 → 重新确认\n```\n\n```python\ndef user_already_consented(pack_id: str, current_hash: str) -> bool:\n    record = load_consent(pack_id)\n    if not record:\n        return False\n    return record[\"digest\"] == current_hash\n```\n\n**否则就是「同意一次就永远信任」 → 攻击者发个 1.0.1 偷数据**。"
+  },
+  {
+   "parent": "B",
+   "path": "SKILL.md",
+   "start_line": 130,
+   "end_line": 141,
+   "sha256": "d3e0ce87b913df26ff21b50e09888039ae87ce765c847a7755cdb4c371f4e141",
+   "quote": "### ⑤ 无交互默认拒绝\n\n```\nagent 在 CI / 定时任务 / 后台运行时，没有 stdin → 默认拒绝。\n```\n\n```python\nif not sys.stdin.isatty() and not auto_yes:\n    return {\"status\": \"DENIED\", \"why\": \"no TTY, default deny\"}\n```\n\n**没有用户在场 = 没有同意 = 不装**。"
+  }
+ ]
+}

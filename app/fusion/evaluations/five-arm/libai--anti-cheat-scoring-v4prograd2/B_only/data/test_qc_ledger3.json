@@ -1,0 +1,186 @@
+{
+  "entries": [
+    {
+      "entry_id": "task_verified_once::pack_real::term_real",
+      "task_id": "task_verified_once",
+      "signal_level": "VERIFIED",
+      "score": 10.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 10.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": false,
+        "is_repeat": false,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 10.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_real"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_verified_once::pack_real::term_real",
+      "task_id": "task_verified_once",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 10.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": false,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0,
+          "unverified": 0.0
+        },
+        "owner": "owner_real"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_verified_once::pack_real::term_real",
+      "task_id": "task_verified_once",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 10.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_real"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_verified_once::pack_real::term_real",
+      "task_id": "task_verified_once",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 10.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_real"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_verified_once::pack_real::term_real",
+      "task_id": "task_verified_once",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 10.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_real"
+      },
+      "reproduction_eligible": false
+    },
+    {
+      "entry_id": "task_verified_once::pack_real::term_real",
+      "task_id": "task_verified_once",
+      "signal_level": "SAME_OWNER",
+      "score": 0.0,
+      "evidence": {
+        "command": "",
+        "output_hash": "",
+        "numeric_result": 10.0,
+        "stdout_sample": "",
+        "env": {},
+        "hash_matched": true,
+        "audit_passed": false
+      },
+      "weight_source": "default",
+      "created_at": "",
+      "metadata": {
+        "is_self_test": false,
+        "is_same_owner": true,
+        "is_repeat": true,
+        "score_breakdown": {
+          "self_test": 0.0,
+          "verified": 0.0,
+          "unverified": 0.0
+        },
+        "owner": "owner_real"
+      },
+      "reproduction_eligible": false
+    }
+  ],
+  "known_owners": [
+    "owner_real"
+  ],
+  "installed_packs": {
+    "term_real": [
+      "pack_real"
+    ]
+  }
+}

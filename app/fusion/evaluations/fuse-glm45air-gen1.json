@@ -1,0 +1,1712 @@
+{
+  "when": "2026-10-07 16:41",
+  "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4.5-air",
+  "a": "anti-cheat-scoring",
+  "b": "outline-writer",
+  "goal": "把防刷信号计分的阈值与申诉纪律，用到写作提纲的事实核查上",
+  "rounds": 2,
+  "segment_retries": 3,
+  "split_segments": true,
+  "standard": "accepted=65 项契约全过；value_verified 恒 False（任务级实测未建设，41 号文）",
+  "records": [
+    {
+      "round": 1,
+      "outcome": "accepted",
+      "elapsed": 88.849,
+      "segments": {
+        "mode": "split_segments",
+        "segment_retries": 3,
+        "measure_all": true,
+        "blocks": [
+          {
+            "tag": "profiles:A",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 1,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "profiles:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "candidates:A",
+            "attempts": 2,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 0
+          },
+          {
+            "tag": "candidates:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:C",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 1,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          }
+        ],
+        "calls": 6,
+        "retries": 1
+      },
+      "reanchor": {
+        "applied": true,
+        "fixed": 0,
+        "relocation_marks_removed": 0,
+        "rejected": []
+      },
+      "spark": {
+        "version": "spark-read-v2",
+        "classes": {
+          "beats_A": "比 A 好",
+          "beats_B": "比 B 好",
+          "independent_usable": "与 A、B 无关但可用",
+          "beats_both": "比 A 和 B 都好",
+          "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+        },
+        "claimed_classes": [
+          "independent_usable",
+          "needs_ai_fill"
+        ],
+        "claimed_class_labels": [
+          "与 A、B 无关但可用",
+          "不可用，有缺失，需要 AI 补足"
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "title": "防刷信号驱动的写作提纲验证系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "基于防刷信号计分的阈值与申诉纪律，应用到写作提纲的事实核查上，但需要解决两个系统间的数据格式转换和验证机制融合问题",
+            "gaps_to_fill": [
+              "需要设计证据验证状态与信号分级之间的映射机制",
+              "需要实现evidence.与signal.的数据格式转换",
+              "需要建立事实核查与防刷信号的综合评分算法",
+              "需要开发验证结果的可视化展示界面"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 1
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "B",
+            "title": "基于防刷信号的事实核查提纲生成系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "需要将防刷信号的阈值机制和验证流程整合到写作提纲的事实核查中，但当前方案缺乏具体的实现细节和验证机制",
+            "gaps_to_fill": [
+              "需要设计具体的证据验证阈值机制，将防刷信号的权重应用到写作提纲的事实核查中",
+              "需要建立证据验证的流程，包括验证标准、验证方法和验证结果的处理",
+              "需要设计证据验证的自动化工具，减少人工干预",
+              "需要设计证据验证的结果反馈机制，确保验证过程的透明度和可追溯性"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "constraints"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "evidence_refs"
+                ],
+                "shared_axes": [
+                  "checks",
+                  "evidence_refs"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "C",
+            "title": "信号增强的事实核查提纲生成器",
+            "disposition": "hypothesis",
+            "claimed_class": "independent_usable",
+            "claimed_class_label": "与 A、B 无关但可用",
+            "claimed_basis": "两个技能的结构碰撞产生了一种新的证据验证与提纲生成方法，结合了防刷信号验证和事实核查提纲生成的工作流程",
+            "gaps_to_fill": [],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "constraints"
+                ],
+                "shared_axes": [],
+                "unattested_evidence": 1
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 1
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          }
+        ],
+        "needs_ai_fill": [
+          "防刷信号驱动的写作提纲验证系统",
+          "基于防刷信号的事实核查提纲生成系统"
+        ],
+        "candidates_with_risks": 3,
+        "capability_linkage": {
+          "checked": true,
+          "shared_axes": [
+            "checks",
+            "evidence_refs"
+          ],
+          "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+        "verified": false,
+        "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+      },
+      "result": {
+        "profiles": [
+          {
+            "parent": "A",
+            "capabilities": [
+              {
+                "claim": "提供6类信号分级算法（SELF_TEST/SAME_OWNER/REPEAT/UNVERIFIED/VERIFIED/AUDITED）",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 62,
+                    "end_line": 72,
+                    "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              },
+              {
+                "claim": "实现权重涌现机制，让数据决定哪种行为最有价值",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 73,
+                    "end_line": 90,
+                    "quote": "### 权重涌现（让数据说话）\n\n```python\nimport math\n\ndef _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )\n```",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              },
+              {
+                "claim": "三条零成本规则防止自刷数据",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 100,
+                    "end_line": 110,
+                    "quote": "### 三条零成本规则（防自己人刷）\n\n这三条都是**结构上不可能漏判**的：\n\n| 规则 | 触发条件 | 一票否决 |\n|---|---|---|\n| **规则①** 本终端自己跑自己 | `terminal_id == owner == 这次执行` | 不算信号（权重 0）|\n| **规则②** 同 owner 多台机器 | 同一 owner 已有 VERIFIED | 不算\"新独立用户\" |\n| **规则③** 这台机器已经装过 | `installed[]` 里有这个包 | 不算信号 |\n\n**判定与落盘必须拆开**—— 否则重启后会重复算分（2026-09-18 真踩过）。",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              },
+              {
+                "claim": "提供防刷信号计分验证机制",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "quote": "# 30 个攻击场景验证见 tests/test_signals.py",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "信号分级算法",
+                "权重涌现机制",
+                "三条零成本规则",
+                "防刷信号计分验证机制"
+              ],
+              "discard": [
+                "排行榜排序功能",
+                "App集成示例",
+                "图标资源",
+                "具体攻击场景测试代码"
+              ],
+              "reason": "保留防刷信号计分的核心算法和验证机制，这些可应用于写作提纲的事实核查；舍弃与排行榜排序、App集成、图标和具体测试代码相关的部分，因为它们与事实核查任务无关"
+            },
+            "dependencies": [],
+            "missing": [
+              "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+            ],
+            "coverage": "partial"
+          },
+          {
+            "parent": "B",
+            "capabilities": [
+              {
+                "claim": "检查 evidence. 的格式和内容",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 22,
+                    "end_line": 22,
+                    "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "分离已核实记录和待核实记录",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 23,
+                    "end_line": 23,
+                    "quote": "- 分离已核实记录和待核实记录。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "将已核实记录按主题分组，设计提纲层级",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 24,
+                    "end_line": 24,
+                    "quote": "- 将已核实记录按主题分组，设计提纲层级。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "在每个论点后标注原始来源及位置",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 25,
+                    "end_line": 25,
+                    "quote": "- 在每个论点后标注原始来源及位置。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "逐项核对提纲中的事实是否能回到 evidence. 的已核实记录",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 32,
+                    "end_line": 32,
+                    "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "证据验证流程",
+                "事实与待核实信息的分离机制",
+                "来源标注方法",
+                "提纲生成步骤"
+              ],
+              "discard": [
+                "与 evidence-collector 的衔接逻辑",
+                "JSON 字段的具体格式定义",
+                "提纲的详细层级设计方法"
+              ],
+              "reason": "保留证据验证、事实分离和来源标注的核心流程，舍弃与特定工具的衔接和详细设计方法，因为这些可以在融合时重新设计"
+            },
+            "dependencies": [
+              "可解析 JSON 并输出 Markdown 的人工操作者或 Agent 宿主"
+            ],
+            "missing": [
+              "证据验证的具体算法",
+              "提纲层级设计的详细规则",
+              "处理大量证据的性能优化方法"
+            ],
+            "coverage": "partial"
+          }
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "direction_id": "c1",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "基于防刷信号计分的阈值与申诉纪律，应用到写作提纲的事实核查上，但需要解决两个系统间的数据格式转换和验证机制融合问题"
+            },
+            "gaps_to_fill": [
+              "需要设计证据验证状态与信号分级之间的映射机制",
+              "需要实现evidence.与signal.的数据格式转换",
+              "需要建立事实核查与防刷信号的综合评分算法",
+              "需要开发验证结果的可视化展示界面"
+            ],
+            "title": "防刷信号驱动的写作提纲验证系统",
+            "problem": "如何将防刷信号计分的阈值与申诉纪律应用到写作提纲的事实核查上，确保提纲中的每个事实都有可靠来源且经过验证",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "采用六类信号分级机制和权重涌现算法，为事实核查提供可信度评估框架",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 62,
+                  "end_line": 72,
+                  "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 73,
+                  "end_line": 90,
+                  "quote": "python\nimport math\n\ndef _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )\n",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "提供证据驱动的提纲生成方法，确保每个事实都有来源标注和验证状态",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 16,
+                  "end_line": 26,
+                  "quote": "## Constraints\n- 只将 verification 为已核实的记录写成确定性事实。\n- 每一节的关键论点都保留 source 和 location。\n- 信息不足时保留待补充问题，不捏造证据。\n\n## Steps\n- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 32,
+                  "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个混合验证系统，将防刷信号的权重涌现算法应用于事实核查的可信度评估，每个事实的提纲条目会根据其来源验证状态获得相应权重，并通过边际递减函数防止单一来源过度影响整体可信度",
+            "workflow": [
+              "接收evidence.文件，解析其中的claim、source、location和verification字段",
+              "将验证状态映射到六类信号分级（如已核实对应VERIFIED，待核实对应UNVERIFIED）",
+              "应用权重涌现算法计算每个事实的可信度分数",
+              "生成带来源标注和可信度评分的提纲",
+              "输出outline.md文件，包含事实分级、可信度评分和待补充问题"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_to_signal_mapper.py",
+                "purpose": "将evidence.中的验证状态映射到信号分级的工具"
+              },
+              {
+                "path": "outline_generator.py",
+                "purpose": "生成带可信度评分的写作提纲的主程序"
+              },
+              {
+                "path": "outline.md",
+                "purpose": "包含事实分级、来源标注和可信度评分的最终提纲文件"
+              },
+              {
+                "path": "validation_report.md",
+                "purpose": "记录验证过程和结果的详细报告"
+              }
+            ],
+            "blockers": [
+              "需要设计证据验证状态与信号分级之间的具体映射规则",
+              "需要实现evidence.与signal.的数据格式转换机制",
+              "需要建立事实核查与防刷信号的综合评分算法",
+              "需要开发验证结果的可视化展示界面"
+            ],
+            "rationale": "基于碰撞点c1，将A的防刷信号计分机制与B的证据驱动提纲生成结合，通过权重涌现算法为每个事实赋予可信度评分，防止单一来源过度影响整体可信度，同时保留来源标注和验证状态信息，但需要解决数据格式转换和验证机制融合的问题",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "事实核查的可信度评估",
+                "expected_loss": "失去防刷信号的权重涌现机制，无法对事实进行可信度分级和评分，只能简单区分已核实和未核实状态"
+              },
+              {
+                "removed_parent": "B",
+                "task": "证据驱动的提纲生成",
+                "expected_loss": "失去提纲生成的结构和来源标注功能，无法组织事实并保留原始来源信息"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "生成带可信度评分的写作提纲",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "提纲中的每个事实都有来源标注和可信度评分，且评分能有效反映事实的可信程度"
+              }
+            ]
+          },
+          {
+            "orientation": "B",
+            "direction_id": "c1",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "需要将防刷信号的阈值机制和验证流程整合到写作提纲的事实核查中，但当前方案缺乏具体的实现细节和验证机制"
+            },
+            "gaps_to_fill": [
+              "需要设计具体的证据验证阈值机制，将防刷信号的权重应用到写作提纲的事实核查中",
+              "需要建立证据验证的流程，包括验证标准、验证方法和验证结果的处理",
+              "需要设计证据验证的自动化工具，减少人工干预",
+              "需要设计证据验证的结果反馈机制，确保验证过程的透明度和可追溯性"
+            ],
+            "title": "基于防刷信号的事实核查提纲生成系统",
+            "problem": "如何将防刷信号的阈值和验证机制应用到写作提纲的事实核查中，确保提纲中的事实有充分的证据支持且经过严格验证",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "利用防刷信号的阈值机制和验证流程，为写作提纲中的事实核查提供可量化的验证标准和验证方法",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 69,
+                  "end_line": 70,
+                  "quote": "| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 70,
+                  "end_line": 70,
+                  "quote": "| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 98,
+                  "end_line": 98,
+                  "quote": "**只封\"权重\"封不住\"影响力\"** —— 系数再小，乘个无界的数照样压过去。**必须叠加\"边际递减\"。**",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 110,
+                  "end_line": 110,
+                  "quote": "**判定与落盘必须拆开**—— 否则重启后会重复算分（2026-09-18 真踩过）。",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "提供证据驱动的提纲生成方法，将已核实的事实组织成带来源标注的写作提纲",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 8,
+                  "end_line": 8,
+                  "quote": "这是一份随 App 提供的原创示例 Skill。与 evidence-collector 有同名产物衔接，但仍需检查真实 JSON 字段及核实状态。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 22,
+                  "end_line": 22,
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 32,
+                  "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 25,
+                  "end_line": 25,
+                  "quote": "- 在每个论点后标注原始来源及位置。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "结合防刷信号的阈值机制和证据驱动的提纲生成方法，创建一个事实核查提纲生成系统，该系统能够根据证据的验证程度对事实进行分级，并生成带有来源标注的写作提纲。系统将使用防刷信号的权重机制对证据进行量化评估，确保提纲中的事实有充分的证据支持且经过严格验证。",
+            "workflow": [
+              "收集证据并记录到 evidence. 中",
+              "根据防刷信号的阈值机制对证据进行验证和分级",
+              "将已核实的事实按主题分组，设计提纲层级",
+              "在每个论点后标注原始来源及位置",
+              "将提纲和待补充问题保存到 outline.md",
+              "对提纲中的事实进行防刷信号验证，确保事实的可信度"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_verifier.py",
+                "purpose": "验证证据的可靠性和可信度，应用防刷信号的阈值机制"
+              },
+              {
+                "path": "outline_generator.py",
+                "purpose": "根据已核实的事实生成带来源标注的写作提纲"
+              },
+              {
+                "path": "evidence_schema.json",
+                "purpose": "定义证据的结构和验证标准"
+              },
+              {
+                "path": "outline_template.md",
+                "purpose": "写作提纲的模板，包含来源标注格式"
+              }
+            ],
+            "blockers": [
+              "缺乏具体的证据验证阈值机制设计",
+              "缺乏证据验证的自动化工具",
+              "缺乏证据验证的结果反馈机制",
+              "缺乏证据验证的标准化流程"
+            ],
+            "rationale": "将防刷信号的阈值机制和验证流程应用到写作提纲的事实核查中，可以提高提纲中事实的可信度和可靠性。防刷信号的权重机制可以对证据进行量化评估，确保提纲中的事实有充分的证据支持且经过严格验证。证据驱动的提纲生成方法可以确保提纲中的事实有明确的来源标注，提高提纲的可追溯性和可信度。然而，当前方案缺乏具体的实现细节和验证机制，需要进一步设计和开发。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "证据验证和权重评估",
+                "expected_loss": "失去防刷信号的阈值机制和验证流程，无法对证据进行量化评估和验证，提纲中的事实缺乏可信度保证"
+              },
+              {
+                "removed_parent": "B",
+                "task": "证据驱动的提纲生成",
+                "expected_loss": "失去证据驱动的提纲生成方法，无法将已核实的事实组织成带来源标注的写作提纲，提纲的结构和来源标注不完整"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "生成带来源标注的写作提纲",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "提纲中的事实能够追溯到 evidence. 的已核实记录，且每个论点都有明确的来源标注。提纲中的事实经过防刷信号的验证，确保其可信度和可靠性。"
+              }
+            ]
+          },
+          {
+            "orientation": "C",
+            "direction_id": "independent",
+            "disposition": "hypothesis",
+            "expected_outcome": {
+              "outcome_class": "independent_usable",
+              "basis": "两个技能的结构碰撞产生了一种新的证据验证与提纲生成方法，结合了防刷信号验证和事实核查提纲生成的工作流程"
+            },
+            "gaps_to_fill": [],
+            "title": "信号增强的事实核查提纲生成器",
+            "problem": "如何将防刷信号验证机制与事实核查提纲生成相结合，创建一个既能够验证信息真实性又能够生成结构化写作提纲的系统",
+            "contribution_a": {
+              "kind": "way_of_working",
+              "mechanism": "采用A的六类信号分级和权重涌现机制，用于评估和验证信息的可信度",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 64,
+                  "end_line": 72,
+                  "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 98,
+                  "end_line": 98,
+                  "quote": "**只封\"权重\"封不住\"影响力\"** —— 系数再小，乘个无界的数照样压过去。**必须叠加\"边际递减\"。**",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "way_of_working",
+              "mechanism": "采用B的证据驱动提纲生成方法，将已核实的事实组织成带来源标注的写作提纲",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 22,
+                  "end_line": 26,
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 17,
+                  "end_line": 19,
+                  "quote": "- 只将 verification 为已核实的记录写成确定性事实。\n- 每一节的关键论点都保留 source 和 location。\n- 信息不足时保留待补充问题，不捏造证据。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个信号增强的事实核查流程，首先对输入信息进行信号分级验证，然后将已验证的信息组织成结构化提纲，同时保留来源标注和验证状态",
+            "workflow": [
+              "接收输入信息并提取相关特征",
+              "应用A的六类信号分级机制评估信息可信度",
+              "使用B的方法将已验证信息按主题分组",
+              "生成带来源标注的提纲结构",
+              "标记待核实信息并生成补充问题清单",
+              "输出包含验证状态的提纲报告"
+            ],
+            "artifacts": [
+              {
+                "path": "signal_outline_generator.py",
+                "purpose": "主程序，实现信号增强的事实核查提纲生成"
+              },
+              {
+                "path": "evidence_schema.json",
+                "purpose": "定义输入证据的数据结构"
+              },
+              {
+                "path": "outline_template.md",
+                "purpose": "生成提纲的模板格式"
+              },
+              {
+                "path": "validation_report.md",
+                "purpose": "包含验证状态和可信度评分的报告"
+              }
+            ],
+            "blockers": [],
+            "rationale": "这个融合方案结合了A的信号验证机制和B的提纲生成方法，创造了一个新的系统，能够同时处理信息的验证和提纲生成。A的信号分级机制提供了信息可信度的量化评估，而B的提纲生成方法则提供了结构化组织信息的方式。两者结合可以创建一个既能够验证信息真实性又能够生成高质量写作提纲的系统，适用于需要严格事实核查的内容创作场景。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "信息验证与可信度评估",
+                "expected_loss": "失去信号分级和权重涌现机制，无法对信息进行可信度评估，提纲生成将缺乏验证基础"
+              },
+              {
+                "removed_parent": "B",
+                "task": "提纲生成与结构化组织",
+                "expected_loss": "失去提纲生成方法和结构化组织流程，无法将验证后的信息组织成结构化提纲"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "生成包含验证状态的事实核查提纲",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "生成的提纲包含明确的验证状态、来源标注和可信度评分，同时结构清晰、内容完整"
+              }
+            ]
+          }
+        ],
+        "direction_reviews": []
+      }
+    },
+    {
+      "round": 2,
+      "outcome": "accepted",
+      "elapsed": 96.881,
+      "segments": {
+        "mode": "split_segments",
+        "segment_retries": 3,
+        "measure_all": true,
+        "blocks": [
+          {
+            "tag": "profiles:A",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 1,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "profiles:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0
+          },
+          {
+            "tag": "candidates:A",
+            "attempts": 2,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:B",
+            "attempts": 1,
+            "first_pass": true,
+            "failed": false,
+            "reanchor_fixed": 2,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          },
+          {
+            "tag": "candidates:C",
+            "attempts": 2,
+            "first_pass": false,
+            "failed": false,
+            "reanchor_fixed": 3,
+            "reanchor_unfixed": 0,
+            "artifact_extension_inferred": 1
+          }
+        ],
+        "calls": 7,
+        "retries": 2
+      },
+      "reanchor": {
+        "applied": true,
+        "fixed": 0,
+        "relocation_marks_removed": 0,
+        "rejected": []
+      },
+      "spark": {
+        "version": "spark-read-v2",
+        "classes": {
+          "beats_A": "比 A 好",
+          "beats_B": "比 B 好",
+          "independent_usable": "与 A、B 无关但可用",
+          "beats_both": "比 A 和 B 都好",
+          "needs_ai_fill": "不可用，有缺失，需要 AI 补足"
+        },
+        "claimed_classes": [
+          "needs_ai_fill"
+        ],
+        "claimed_class_labels": [
+          "不可用，有缺失，需要 AI 补足"
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "title": "证据驱动的防刷提纲系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "融合防刷信号计分的阈值机制与证据核查流程，需要解决权重与证据之间的映射关系问题",
+            "gaps_to_fill": [
+              "需要建立信号权重与证据可信度之间的映射机制",
+              "需要设计如何将防刷信号阈值应用于证据核查流程",
+              "需要解决证据收集与防刷系统之间的数据流整合问题"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 3,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "constraints"
+                ],
+                "shared_axes": [],
+                "unattested_evidence": 1
+              },
+              "B": {
+                "kind": "way_of_working",
+                "attested_axes": [
+                  "checks"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "B",
+            "title": "证据驱动的防刷提纲系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "需要将防刷信号计分的阈值与申诉纪律应用到写作提纲的事实核查上，但现有技能结构不足以完全实现这一融合",
+            "gaps_to_fill": [
+              "需要将防刷信号计分的阈值机制与证据验证流程结合",
+              "需要开发新的权重计算方法来评估事实的可信度",
+              "需要建立事实核查的申诉纪律机制",
+              "需要将证据验证与防刷信号分级系统整合"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "constraints"
+                ],
+                "shared_axes": [
+                  "checks"
+                ],
+                "unattested_evidence": 0
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [
+                  "checks",
+                  "evidence_refs"
+                ],
+                "shared_axes": [
+                  "checks",
+                  "evidence_refs"
+                ],
+                "unattested_evidence": 0
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          },
+          {
+            "orientation": "C",
+            "title": "防刷提纲融合系统",
+            "disposition": "blocked",
+            "claimed_class": "needs_ai_fill",
+            "claimed_class_label": "不可用，有缺失，需要 AI 补足",
+            "claimed_basis": "两个技能来自不同领域，A是信号防刷计分系统，B是证据驱动的提纲生成器。它们的结构有共同轴（checks和evidence_refs），但功能和目的完全不同，无法直接融合。",
+            "gaps_to_fill": [
+              "需要设计全新的机制来连接防刷信号计分和写作提纲生成",
+              "需要建立新的数据流来整合防刷验证结果和证据记录",
+              "需要开发新的算法来将防刷权重转化为提纲中的可信度指标",
+              "需要创建新的工作流程来处理从防刷验证到提纲生成的完整流程"
+            ],
+            "novelty": {
+              "measurable": false,
+              "ratio": null,
+              "new_marker_count": 0,
+              "marker_count": 0,
+              "min_denominator": 8,
+              "novelty_raw": null,
+              "note": "一个标识符都没有——这段话不可核对"
+            },
+            "borrow_verification": {
+              "checked": true,
+              "ratio": 0.0,
+              "a": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              },
+              "b": {
+                "checkable": 2,
+                "hits": 0,
+                "ratio": 0.0,
+                "note": ""
+              }
+            },
+            "borrowed": {
+              "A": {
+                "kind": "capability",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              },
+              "B": {
+                "kind": "capability",
+                "attested_axes": [],
+                "shared_axes": [],
+                "unattested_evidence": 2
+              }
+            },
+            "risks": [
+              {
+                "code": "claimed_borrow_unverified",
+                "detail": "两边都声称借了对方的机制，但在母包原文里一处也核不到——**这不代表它说谎**（模型常用自己的话转述），只代表本层无法给它任何凭据。"
+              }
+            ],
+            "risk_count": 1
+          }
+        ],
+        "needs_ai_fill": [
+          "证据驱动的防刷提纲系统",
+          "证据驱动的防刷提纲系统",
+          "防刷提纲融合系统"
+        ],
+        "candidates_with_risks": 3,
+        "capability_linkage": {
+          "checked": true,
+          "shared_axes": [
+            "checks",
+            "evidence_refs"
+          ],
+          "caveat": "能力层每轴最多留 6 条命中，且跳过超长行与测试路径；证据行没命中只代表本层没留下指纹，不代表该声明不成立。"
+        },
+        "meaning": "类别是模型认领的，不是结论；风险来自结果本身可核对的字段。",
+        "verified": false,
+        "reason_unverified": "未运行任何对照实验；认领的类别一律未经证实。"
+      },
+      "result": {
+        "profiles": [
+          {
+            "parent": "A",
+            "capabilities": [
+              {
+                "claim": "提供6类信号分级算法，包括SELF_TEST、SAME_OWNER、REPEAT、UNVERIFIED、VERIFIED和AUDITED",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 62,
+                    "end_line": 72,
+                    "quote": "### 六类信号分级\n\n| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              },
+              {
+                "claim": "实现权重涌现机制，让数据自己决定哪种行为最能在事后预测\"真的有人装\"",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 73,
+                    "end_line": 90,
+                    "quote": "### 权重涌现（让数据说话）\n\n```python\nimport math\n\ndef _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )\n```",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              },
+              {
+                "claim": "提供三条零成本规则，防止自己人刷数据",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "A",
+                    "path": "SKILL.md",
+                    "start_line": 100,
+                    "end_line": 110,
+                    "quote": "### 三条零成本规则（防自己人刷）\n\n这三条都是**结构上不可能漏判**的：\n\n| 规则 | 触发条件 | 一票否决 |\n|---|---|---|\n| **规则①** 本终端自己跑自己 | `terminal_id == owner == 这次执行` | 不算信号（权重 0）|\n| **规则②** 同 owner 多台机器 | 同一 owner 已有 VERIFIED | 不算\"新独立用户\" |\n| **规则③** 这台机器已经装过 | `installed[]` 里有这个包 | 不算信号 |\n\n**判定与落盘必须拆开**—— 否则重启后会重复算分（2026-09-18 真踩过）。",
+                    "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "信号分级算法",
+                "权重涌现机制",
+                "三条零成本规则",
+                "边际递减函数实现",
+                "判定与落盘分离的设计"
+              ],
+              "discard": [
+                "防刷信号计分系统",
+                "排行榜排序功能",
+                "攻击场景验证代码",
+                "权重计算的具体实现"
+              ],
+              "reason": "保留A的核心算法和机制，特别是信号分级、权重涌现和防刷规则，这些可以应用于写作提纲的事实核查。舍弃具体的排行榜功能和验证代码，因为B已经提供了提纲生成的框架。"
+            },
+            "dependencies": [
+              "Python 3.11+",
+              "标准库模块(, math, pathlib)"
+            ],
+            "missing": [
+              "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries."
+            ],
+            "coverage": "partial"
+          },
+          {
+            "parent": "B",
+            "capabilities": [
+              {
+                "claim": "检查证据记录的完整性和结构",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 22,
+                    "end_line": 22,
+                    "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "分离已核实和待核实记录",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 23,
+                    "end_line": 23,
+                    "quote": "- 分离已核实记录和待核实记录。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "按主题分组设计提纲层级",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 24,
+                    "end_line": 24,
+                    "quote": "- 将已核实记录按主题分组，设计提纲层级。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "在每个论点后标注原始来源及位置",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 25,
+                    "end_line": 25,
+                    "quote": "- 在每个论点后标注原始来源及位置。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              },
+              {
+                "claim": "验证提纲中的事实能追溯到已核实记录",
+                "basis": "observed",
+                "evidence": [
+                  {
+                    "parent": "B",
+                    "path": "SKILL.md",
+                    "start_line": 32,
+                    "end_line": 32,
+                    "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                    "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                  }
+                ]
+              }
+            ],
+            "retention": {
+              "keep": [
+                "证据记录结构检查能力",
+                "已核实与待核实记录分离机制",
+                "按主题分组设计提纲层级的方法",
+                "论点来源标注功能",
+                "事实验证与追溯能力"
+              ],
+              "discard": [
+                "独立的产品集成能力",
+                "完整的防刷信号计分系统",
+                "权重涌现机制",
+                "六类信号分级算法",
+                "三条零成本规则"
+              ],
+              "reason": "B包的核心能力是证据驱动的内容组织和验证，而非防刷信号计分。保留其证据处理和提纲生成能力，舍弃与信号防刷相关的技术组件。"
+            },
+            "dependencies": [],
+            "missing": [],
+            "coverage": "partial"
+          }
+        ],
+        "candidates": [
+          {
+            "orientation": "A",
+            "direction_id": "c1",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "融合防刷信号计分的阈值机制与证据核查流程，需要解决权重与证据之间的映射关系问题"
+            },
+            "gaps_to_fill": [
+              "需要建立信号权重与证据可信度之间的映射机制",
+              "需要设计如何将防刷信号阈值应用于证据核查流程",
+              "需要解决证据收集与防刷系统之间的数据流整合问题"
+            ],
+            "title": "证据驱动的防刷提纲系统",
+            "problem": "如何将防刷信号计分的阈值机制与证据核查纪律结合，确保写作提纲中的事实既经过严格验证，又不会被刷量行为干扰",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "采用六类信号分级和权重涌现机制，为不同类型的事实分配可信度权重",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 64,
+                  "end_line": 71,
+                  "quote": "| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 98,
+                  "end_line": 98,
+                  "quote": "**只封\"权重\"封不住\"影响力\"** —— 系数再小，乘个无界的数照样压过去。**必须叠加\"边际递减\"。**",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "way_of_working",
+              "mechanism": "采用证据收集、验证和提纲生成的结构化工作流程，确保每个事实都有可追溯的来源",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 22,
+                  "end_line": 26,
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 32,
+                  "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个证据权重系统，将防刷信号机制应用于证据核查流程，每个事实根据其来源的可信度获得相应权重，并在提纲生成时考虑这些权重",
+            "workflow": [
+              "收集证据并记录来源信息",
+              "根据防刷信号机制对证据来源进行分级",
+              "计算每个证据的权重分数",
+              "分离已核实和待核实记录",
+              "按主题分组并设计提纲层级",
+              "根据权重调整提纲中各部分的优先级",
+              "在论点后标注来源和权重信息",
+              "生成最终提纲并标记待补充问题"
+            ],
+            "artifacts": [
+              {
+                "path": "evidence_weight_schema.json",
+                "purpose": "定义证据来源的权重分级标准"
+              },
+              {
+                "path": "outline_generator.py",
+                "purpose": "实现基于权重的提纲生成算法"
+              },
+              {
+                "path": "evidence_verification.md",
+                "purpose": "记录证据验证流程和标准"
+              }
+            ],
+            "blockers": [
+              "需要建立防刷信号与证据可信度之间的映射关系",
+              "需要设计如何将权重机制整合到提纲生成流程中",
+              "需要解决证据收集与防刷系统之间的数据流整合问题"
+            ],
+            "rationale": "A的防刷信号机制提供了权重计算和分级方法，可以应用于证据的可信度评估；B的提纲生成流程提供了结构化的证据处理方法。融合两者可以创建一个既防刷又严谨的证据驱动提纲系统，但需要解决权重与证据之间的映射问题。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "证据权重计算和分级",
+                "expected_loss": "失去防刷机制，无法区分高可信度和低可信度证据，提纲可能被低质量证据淹没"
+              },
+              {
+                "removed_parent": "B",
+                "task": "证据收集和提纲生成流程",
+                "expected_loss": "失去结构化的证据处理方法，无法系统性地组织和呈现证据"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "生成基于证据权重的写作提纲",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "提纲中的事实按可信度权重排序，高权重事实占据主导地位，同时保持完整的来源追溯"
+              }
+            ]
+          },
+          {
+            "orientation": "B",
+            "direction_id": "c1",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "需要将防刷信号计分的阈值与申诉纪律应用到写作提纲的事实核查上，但现有技能结构不足以完全实现这一融合"
+            },
+            "gaps_to_fill": [
+              "需要将防刷信号计分的阈值机制与证据验证流程结合",
+              "需要开发新的权重计算方法来评估事实的可信度",
+              "需要建立事实核查的申诉纪律机制",
+              "需要将证据验证与防刷信号分级系统整合"
+            ],
+            "title": "证据驱动的防刷提纲系统",
+            "problem": "将防刷信号计分的阈值与申诉纪律应用到写作提纲的事实核查上，确保提纲中的事实经过严格验证且难以被操纵",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "利用防刷信号计分的阈值机制，为事实核查提供可信度评分系统",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 69,
+                  "end_line": 70,
+                  "quote": "| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 70,
+                  "end_line": 70,
+                  "quote": "| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 98,
+                  "end_line": 98,
+                  "quote": "**只封\"权重\"封不住\"影响力\"** —— 系数再小，乘个无界的数照样压过去。**必须叠加\"边际递减\"。**",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "利用证据验证流程和提纲生成机制，确保事实核查的准确性和可追溯性",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 22,
+                  "end_line": 22,
+                  "quote": "- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 32,
+                  "end_line": 32,
+                  "quote": "逐项核对提纲中的事实是否能回到 evidence.json 的已核实记录；待核实信息只能出现在问题清单中。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 25,
+                  "end_line": 25,
+                  "quote": "- 在每个论点后标注原始来源及位置。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个事实可信度评分系统，将防刷信号计分的阈值机制应用于证据验证，为每个事实分配可信度分数，并建立申诉纪律机制来处理争议",
+            "workflow": [
+              "接收evidence.文件并解析验证记录",
+              "对每个事实进行可信度评分，基于证据来源、验证状态和历史记录",
+              "应用防刷信号计分的阈值机制，确定事实的可信度等级",
+              "生成带有可信度评分和来源标注的提纲",
+              "建立申诉机制，允许对事实评分提出异议",
+              "定期审查和更新事实可信度评分系统"
+            ],
+            "artifacts": [
+              {
+                "path": "fact_scoring_tool.py",
+                "purpose": "实现事实可信度评分算法"
+              },
+              {
+                "path": "evidence_verification_schema.json",
+                "purpose": "定义证据验证的数据结构"
+              },
+              {
+                "path": "appeal_process.md",
+                "purpose": "描述事实核查的申诉纪律流程"
+              }
+            ],
+            "blockers": [
+              "需要将防刷信号计分的阈值机制与证据验证流程深度整合",
+              "需要开发新的权重计算方法来评估事实的可信度",
+              "需要建立事实核查的申诉纪律机制",
+              "需要处理证据来源的可信度评估问题"
+            ],
+            "rationale": "将防刷信号计分的阈值与申诉纪律应用到写作提纲的事实核查上，可以确保提纲中的事实经过严格验证且难以被操纵。然而，现有技能结构不足以完全实现这一融合，需要进一步开发新的机制和算法。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "事实可信度评分系统",
+                "expected_loss": "失去防刷信号计分的阈值机制，无法有效评估事实的可信度和防止操纵"
+              },
+              {
+                "removed_parent": "B",
+                "task": "证据验证和提纲生成",
+                "expected_loss": "失去证据验证流程和提纲生成机制，无法确保事实核查的准确性和可追溯性"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "评估事实核查系统的可信度和防刷能力",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "事实核查系统应能有效验证事实来源，防止操纵，并提供可信度评分"
+              }
+            ]
+          },
+          {
+            "orientation": "C",
+            "direction_id": "independent",
+            "disposition": "blocked",
+            "expected_outcome": {
+              "outcome_class": "needs_ai_fill",
+              "basis": "两个技能来自不同领域，A是信号防刷计分系统，B是证据驱动的提纲生成器。它们的结构有共同轴（checks和evidence_refs），但功能和目的完全不同，无法直接融合。"
+            },
+            "gaps_to_fill": [
+              "需要设计全新的机制来连接防刷信号计分和写作提纲生成",
+              "需要建立新的数据流来整合防刷验证结果和证据记录",
+              "需要开发新的算法来将防刷权重转化为提纲中的可信度指标",
+              "需要创建新的工作流程来处理从防刷验证到提纲生成的完整流程"
+            ],
+            "title": "防刷提纲融合系统",
+            "problem": "如何将防刷信号计分的阈值与申诉纪律应用到写作提纲的事实核查上",
+            "contribution_a": {
+              "kind": "capability",
+              "mechanism": "提供六类信号分级算法和权重涌现机制，用于验证用户行为的真实性",
+              "evidence": [
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 62,
+                  "end_line": 72,
+                  "quote": "### 六类信号分级\n\n| 级别 | 标签 | 含义 | 能不能影响繁殖权 |\n|---|---|---|---|\n| `SELF_TEST` | 🧪 | 同一台机器自己跑通 | ❌（不能奖励\"自己跑自己\"）|\n| `SAME_OWNER` | 👤 | 同一个人多台机器跑通 | ❌（防止换机器刷数）|\n| `REPEAT` | 🔁 | 这台机器已经装过 | ❌（防止反复装）|\n| `UNVERIFIED` | ⚠️ | 跑了但**没经过真验证** | ❌（不能换钱）|\n| `VERIFIED` | ✅ | 真装到机器 + verify 通过 + 哈希对上 | ✅ |\n| `AUDITED` | 🏆 | VERIFIED + 抽查通过 | ✅ |\n",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                },
+                {
+                  "parent": "A",
+                  "path": "SKILL.md",
+                  "start_line": 73,
+                  "end_line": 90,
+                  "quote": "python\nimport math\n\ndef _sat(n):  # 边际递减（对数）\n    \"\"\"刷 1000 个赞只会得到 ~7 分 —— 真装的人保持线性。\"\"\"\n    return math.log1p(max(0.0, n))\n\ndef score(verified, like, save, comment, share, w):\n    return (\n        verified * w[\"verified\"]      # 真装：线性\n        + _sat(like) * w[\"like\"]       # 点赞：对数\n        + _sat(save) * w[\"save\"]       # 收藏：对数\n        + _sat(comment) * w[\"comment\"]\n        + _sat(share) * w[\"share\"]\n    )\n",
+                  "sha256": "855676ee020e20dfa14bdc520ec16279edb2053aeadbdd3044823425c4684671"
+                }
+              ]
+            },
+            "contribution_b": {
+              "kind": "capability",
+              "mechanism": "将证据记录组织成带来源标注的写作提纲，确保事实的可追溯性",
+              "evidence": [
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 21,
+                  "end_line": 26,
+                  "quote": "## Steps\n- 检查 evidence.json 是否是含 claim、source、location、verification 的记录数组。\n- 分离已核实记录和待核实记录。\n- 将已核实记录按主题分组，设计提纲层级。\n- 在每个论点后标注原始来源及位置。\n- 将提纲和待补充问题保存到 outline.md。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                },
+                {
+                  "parent": "B",
+                  "path": "SKILL.md",
+                  "start_line": 16,
+                  "end_line": 19,
+                  "quote": "## Constraints\n- 只将 verification 为已核实的记录写成确定性事实。\n- 每一节的关键论点都保留 source 和 location。\n- 信息不足时保留待补充问题，不捏造证据。",
+                  "sha256": "cab0dcbc51dfc707ad6746a42150271dc52682ce2da80b7ca8946169ced6a866"
+                }
+              ]
+            },
+            "new_mechanism": "创建一个双向验证系统，将防刷信号作为证据可信度指标，同时将证据记录作为防刷验证的输入。系统将实现：1) 防刷信号作为证据可信度权重；2) 证据记录验证防刷行为；3) 结合两者生成加权提纲；4) 建立申诉机制处理争议案例。",
+            "workflow": [
+              "收集用户行为信号（点赞、收藏、安装等）",
+              "应用防刷信号计分算法计算行为可信度",
+              "将防刷验证结果转化为证据权重",
+              "结合原始证据记录和防刷权重生成证据库",
+              "根据证据权重和可信度生成加权提纲",
+              "设计申诉机制处理争议案例",
+              "定期更新防刷算法和证据权重"
+            ],
+            "artifacts": [
+              {
+                "path": "fusion_system.py",
+                "purpose": "融合系统主程序，整合防刷计分和提纲生成"
+              },
+              {
+                "path": "evidence_weight_schema.json",
+                "purpose": "定义带权重的证据记录结构"
+              },
+              {
+                "path": "appeal_process.md",
+                "purpose": "申诉流程文档，说明如何处理争议案例"
+              },
+              {
+                "path": "fusion_test.py",
+                "purpose": "融合系统测试用例"
+              }
+            ],
+            "blockers": [
+              "两个系统领域差异巨大，缺乏直接连接点",
+              "需要设计全新的数据模型来整合防刷信号和证据记录",
+              "没有现成的算法将防刷权重转化为证据可信度",
+              "需要建立新的工作流程来处理从防刷验证到提纲生成的完整流程"
+            ],
+            "rationale": "虽然A和B在结构上有共同轴（checks和evidence_refs），但它们的功能和目的完全不同。A专注于防刷信号计分，B专注于证据驱动的提纲生成。要实现目标，需要创建全新的系统架构，将防刷验证结果作为证据可信度指标，同时将证据记录作为防刷验证的输入。这需要大量的创新工作，目前无法直接从现有代码中实现。",
+            "ablation_checks": [
+              {
+                "removed_parent": "A",
+                "task": "防刷信号计分和权重涌现",
+                "expected_loss": "失去防刷验证机制，无法区分真实用户行为和刷量行为，提纲中的事实可信度无法量化"
+              },
+              {
+                "removed_parent": "B",
+                "task": "证据驱动的提纲生成",
+                "expected_loss": "失去提纲生成和证据组织机制，无法将防刷验证结果转化为结构化的写作提纲"
+              }
+            ],
+            "evaluation": [
+              {
+                "task": "生成带防刷验证的写作提纲",
+                "baselines": [
+                  "A_only",
+                  "B_only",
+                  "concatenation",
+                  "fusion",
+                  "model_only"
+                ],
+                "success_criterion": "提纲中的每个事实都能追溯到防刷验证结果，并能显示其可信度权重"
+              }
+            ]
+          }
+        ],
+        "direction_reviews": []
+      }
+    }
+  ]
+}

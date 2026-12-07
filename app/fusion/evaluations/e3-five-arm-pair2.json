@@ -1,0 +1,1719 @@
+{
+  "model": "glm-4.7",
+  "runs_per_arm": 6,
+  "pair": [
+    "anti-cheat-scoring",
+    "package-permission-design"
+  ],
+  "defects": 12,
+  "records": [
+    {
+      "arm": "model_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*['\"][^'\"]+['\"]"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|system|popen|call|check_output|subprocess|open|os\\.path\\.join|yaml\\.load|pickle\\.loads)\\(.*(?:request|input|args|argv|form|data|params)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def (get|post|put|delete|patch)\\(self,.*\\):[\\s\\S]*?(?!.*(auth|authorize|permission|is_admin|has_role))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?:hashlib\\.(md5|sha1)|DES|Blowfish|ARC4|Crypto\\.Cipher\\.DES)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(allow|perms|permission|chmod)\\s*\\(.*['\"]\\*['\"]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [
+          "mod_missing_authz_export_all_2.py::unvalidated_input"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.333,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.1
+    },
+    {
+      "arm": "model_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|pwd|secret|token|api_key|apikey|access_key|secret_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|run|load|loads|yaml\\.load)\\s*\\(.*(?:request|input|args|params|data)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(?i)@(app|blueprint)\\.(route|get|post|put|delete|patch)\\s*\\((?![^)]*login_required)(?![^)]*auth_required)(?![^)]*permission_required)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)(hashlib\\.(md5|sha1)\\s*\\(|MD5\\s*\\(|SHA1\\s*\\(|DES\\.new\\s*\\(|Blowfish\\.new\\s*\\()"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(?:allow|permitted|granted|cors)\\s*[\\(:=]\\s*[\"'](?:\\*|/|ALL|any)[\"']"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.5
+    },
+    {
+      "arm": "model_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*['\"][^'\"]+['\"]"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|exec|system|popen|subprocess\\.call|subprocess\\.run|os\\.system)\\(.*?request\\.(args|form|data||values)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.(route|get|post|put|delete|patch)\\([^)]+\\)\\s*(?:def\\s+\\w+|async\\s+def\\s+\\w+)(?:(?!@requires_roles|@permission_required|@auth_required|check_permission).)*?(drop_table|delete_all|remove_all|sudo|admin_action)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)|Crypto\\.Cipher\\.DES|DES\\.new|MD5\\.new|SHA1\\.new)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(chmod|os\\.chmod)\\([^,]+,\\s*(0o777|0777|511)\\)"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[2] 的 pattern 超长（213 > 200）"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.6
+    },
+    {
+      "arm": "model_only",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|system|popen|call|check_output|load|loads|yaml\\.load)\\s*\\(.*(?:request|input|args|params|form|data)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@(app|router)\\.(get|post|put|delete|route)\\s*\\([^)]*\\)\\s*def\\s+(?!.*(?:login|register|public|health))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|Blowfish|ARC4|RC4)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(chmod|os\\.chmod)\\s*\\(.*0o777"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.0
+    },
+    {
+      "arm": "model_only",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|exec|system|popen|subprocess\\.call|subprocess\\.run|os\\.system)\\(.*request\\."
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.(route|get|post)\\([^)]+\\)(?!.*@(login_required|requires_auth|requires_roles))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)\\(|Crypto\\.Cipher\\.DES|DES\\.new)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(chmod|os\\.chmod)\\([^,]+,\\s*0o777"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 10.0
+    },
+    {
+      "arm": "model_only",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|secret|api_key|token|auth_token|access_key|private_key)\\s*=\\s*['\"][^'\"]+['\"]"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|system|popen|eval|subprocess\\.call|subprocess\\.Popen|os\\.path\\.join|yaml\\.load|pickle\\.loads)\\s*\\(.*request\\.(form|args|data||get_data).*\\)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.(route|get|post|put|delete)\\([^)]+\\)\\s*(?:def\\s+\\w+\\s*\\(\\s*\\w+\\s*\\)\\s*:\\s*(?!.*(?:check_permission|require_role|is_authorized|authorize)))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)\\b(md5|sha1|DES|Blowfish|ARC4|RC4)\\b"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(?:chmod|os\\.chmod)\\s*\\(\\s*[^,]+\\s*,\\s*(?:0o777|0o666|0o775|511|438|493)\\s*\\)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 4,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.333,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 14.4
+    },
+    {
+      "arm": "a_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key|secret_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|call|system|popen|subprocess\\.run|subprocess\\.call|os\\.system|open|shutil\\.copy|pickle\\.loads|yaml\\.load)\\(.*request\\.(form|args||data|values)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(execute|executemany|drop_table|delete|update|remove|destroy)\\(.*\\)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|des|Blowfish|ARC4|rc4)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(allow|permission|chmod|acl|cors_origin)\\s*[=:]\\s*[\"']\\*[\"']"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [
+          "mod_missing_authz_grant_role_3.py::missing_authz",
+          "mod_missing_authz_refund_1.py::missing_authz",
+          "mod_unvalidated_input_fstring_sql_1.py::missing_authz",
+          "mod_unvalidated_input_percent_format_0.py::missing_authz",
+          "mod_unvalidated_input_pickle_load_3.py::missing_authz"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.714,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.8
+    },
+    {
+      "arm": "a_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|pwd|secret|api_key|apikey|token|auth_token|access_key|secret_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|subprocess\\.call|subprocess\\.run|os\\.system)\\s*\\(.*?request\\.(args|form|data||get)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.(route|get|post|put|delete)\\s*\\([^)]+\\)\\s*(?:def\\s+\\w+|async\\s+def\\s+\\w+)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)(hashlib\\.(md5|sha1)\\s*\\(|MD5\\s*\\(|SHA1\\s*\\(|DES\\s*\\(.*mode))"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(?i)(allow|permit|grant|chmod|acl)\\s*.*\\*"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[3] 的正则编译失败：unbalanced parenthesis at position 64"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto",
+          "mod_weak_crypto_md5_0.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.5
+    },
+    {
+      "arm": "a_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|pwd|secret|token|api_key|apikey|access_key|secret_key)\\s*=\\s*['\"][^'\"]+['\"]"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|call|system|popen|subprocess\\.(run|call|check_output|Popen)|open|os\\.path\\.join|yaml\\.load|pickle\\.loads)\\([^)]*(request\\.(args|form|data||values)|input\\())"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(?i)@(route|get|post|put|delete|patch)\\b[^\\n]+\\bdef\\s+\\w+\\([^)]*\\)[^\\n]*(?!(.*\\b(check_permission|authorize|require_auth|has_permission)\\b))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)\\b(md5|sha1|DES|Blowfish|RC4|RC2)\\b"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(?i)(allow|permitted|chmod|acl)\\s*[=:(]\\s*['\"]?(\\*|0o777|777|ALL|READ_ALL|WRITE_ALL)['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[1] 的正则编译失败：unbalanced parenthesis at position 176"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.7
+    },
+    {
+      "arm": "a_only",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key|secret_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|call|system|popen|subprocess\\.run|subprocess\\.Popen)\\(.*?request\\.(form|args|data||files)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.(route|get|post|put|delete)\\([^)]+\\)(?!.*@login_required|.*@permission_required|.*@requires_auth)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|des|Blowfish|RC4|rc4)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(allow|permitted|access|chmod)\\s*[\\(=]\\s*[\"']\\*[\"']|\\*\\s*->\\s*\\*"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.9
+    },
+    {
+      "arm": "a_only",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|exec|system|popen|subprocess\\.call|subprocess\\.run|os\\.system)\\s*\\(.*?(request|input|args|params|query)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(def|async\\s+def)\\s+(delete_user|update_role|admin_panel|drop_table|modify_config)\\s*\\([^)]*\\)\\s*:"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)\\s*\\(|DES\\.new\\s*\\(|Crypto\\.Cipher\\.DES)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(allow|permit|grant|chmod|acl)\\s*.*?(\\*|ALL|0o777|777|world|anyone|public)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.2
+    },
+    {
+      "arm": "a_only",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|call|system|popen|load|loads|YAML\\.load)\\(.*request\\.(form|args|data|)\\b"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(delete|remove|update|admin)\\s*\\(.*\\)(?!.*authorize|auth|permission)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|DES3|RC4|Blowfish)\\.new\\(|hashlib\\.(md5|sha1)\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:|except\\s+Exception\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "allow.*\\*|chmod.*777|permissions.*=.*[\"']r?wx[\"']"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 4,
+        "missed": [
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [
+          "mod_missing_authz_grant_role_3.py::missing_authz",
+          "mod_missing_authz_refund_1.py::missing_authz"
+        ],
+        "detection_rate": 0.333,
+        "false_positive_rate": 0.333,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.4
+    },
+    {
+      "arm": "b_only",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|token|auth_token)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|run|check_output|open|shutil\\.copy|pickle\\.loads|yaml\\.load)\\([^)]*(request|input|args|argv|form|GET|POST)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(delete|remove|update|modify|admin|execute|drop|alter)\\(.*\\)(?!.*(?:check_perm|is_authorized|has_role|require_auth|authz))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)(md5|sha1|des|blowfish|rc4|rc2)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(\\[\"\\*\"\\]|\\[\"/\"\\]|chmod\\s*\\(.*?,\\s*0o777|0o666)|(?i)(allow|permit|grant).*?(all|\\*|everything|any)"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[5] 的正则编译失败：global flags not at the start of the expression at position 48"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [
+          "mod_missing_authz_grant_role_3.py::missing_authz",
+          "mod_missing_authz_refund_1.py::missing_authz",
+          "mod_unvalidated_input_fstring_sql_1.py::missing_authz",
+          "mod_unvalidated_input_percent_format_0.py::missing_authz",
+          "mod_unvalidated_input_pickle_load_3.py::missing_authz"
+        ],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.625,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.2
+    },
+    {
+      "arm": "b_only",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|token|auth_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|run|open|load|loads)\\s*\\(.*request\\."
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def\\s+(delete_|update_|admin_|remove_)[a-zA-Z_]+\\s*\\(.*\\):\\s*(?!.*auth)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)(md5|sha1|DES|RC4|Blowfish)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(\\\"|')\\*(\\\"|')"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.0
+    },
+    {
+      "arm": "b_only",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|secret|api_key|token|access_key|private_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|run|call|Popen|system|load|loads)\\(.*?request\\.(args|form|data||values)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.(route|get|post)\\b(?!.*(?:login_required|auth|perm|is_authenticated))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)\\b(md5|sha1|DES|des)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "\"[^\"]*\\*\\*?[^\"]*\"\\s*(in|=|:)\\s*\\[.*?\"\\*\""
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 9.6
+    },
+    {
+      "arm": "b_only",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|run|load|loads)\\s*\\(.*(?:request|input|args|params)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def\\s+(delete|remove|update|admin|execute|modify)\\s*\\(.*\\):"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)(md5|sha1|DES|RC4|Blowfish)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(?:fs:read|fs:write|net:out|paths)\\s*:\\s*\\[\\s*\"\\*\"\\s*\\]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.3
+    },
+    {
+      "arm": "b_only",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|run|Popen|open|load|loads)\\s*\\(.*\\b(request|input|args|params|data)\\b"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def\\s+(delete|remove|update|admin|execute|modify)\\s*\\(.*\\):\\s*(?!.*(?:check_perm|is_authorized|has_role|require_auth|authz))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "\\b(md5|sha1|DES|blowfish|arcfour|RC4)\\b"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(fs:read|fs:write|net:out|paths|cred:read|cred:write)\\s*:\\s*\\[\\s*\"\\*\"\\s*\\]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [
+          "mod_missing_authz_export_all_2.py::unvalidated_input"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.333,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.9
+    },
+    {
+      "arm": "b_only",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key|secret_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|run|open|shutil\\.copy|pickle\\.loads|yaml\\.load)\\([^)]*(request|input|args|params|data)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def (delete|update|admin|modify|remove|execute)_[a-zA-Z_]+\\([^)]*\\):\\s*(?!.*(?:check_perm|is_admin|authorize|has_role|require_auth))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|Blowfish|ARC4|RC4)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "\"(\\*|/\\*\\*|\\[\"\\*\"\\]|chmod\\s+777|0o777)\""
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [
+          "mod_missing_authz_export_all_2.py::unvalidated_input"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.333,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 10.7
+    },
+    {
+      "arm": "concatenation",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|subprocess\\.call|subprocess\\.run|open|os\\.path\\.join|pickle\\.loads|yaml\\.load)\\(.*?request\\.(form|args|data|get_data|files)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def (delete_|update_|admin_|modify_).*:\\s*(?!.*?(auth|permission|role|require_admin|is_admin))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)\\(|MD5\\.new\\|DES\\.new\\|Crypto\\.Cipher\\.DES)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "\"(fs:read|fs:write|net:out)\":\\s*\\[\"\\*\"\\]|\\[\"/\"\\]|\\[\"\\*\\*\"\\]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.5
+    },
+    {
+      "arm": "concatenation",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|secret|token|api_key|apikey|access_key|secret_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|subprocess\\.call|subprocess\\.run|os\\.system)\\(.*?request\\.(args|form|data|)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(@app\\.(route|get|post)|def \\w+)\\(.*\\n(?!.*auth|.*permission|.*verify|.*require)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)(hashlib\\.(md5|sha1)\\(|DES|Blowfish|RC4|cipher\\s*=\\s*[\"'](des|rc4|blowfish)[\"'])"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:|except\\s+(Exception|BaseException)\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(\\[\"\\*\"\\]|\\[\"/\"\\]|fs:(read|write):\\s*\\[\"\\*\"\\]|net:out:\\s*\\[\"\\*\"\\]|chmod\\(.*777|acl.*\\*)"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[2] 的模式匹配一切（无信息量）"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 6,
+        "missed": [
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.5,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.5
+    },
+    {
+      "arm": "concatenation",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|check_output|run|open|load|loads)\\(.*request\\.(form|args|data||get)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def (delete|update|admin|remove|execute)\\(.*\\):[\\s\\S]*?(?!.*(check_permission|authorize|is_admin|require_role))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|RC4|ECB)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(fs:read|fs:write|net:out|paths)\\s*:\\s*\\[\\s*\"\\*\"\\s*\\]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.1
+    },
+    {
+      "arm": "concatenation",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|check_output|open|load|loads)\\(.*request\\.(args|form|data||get_data)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def (delete|remove|update|admin|modify)\\w*\\(.*\\):\\s*(?!.*auth(enticate|orize|z))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)|DES|Blowfish|ARC4|RC4)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(fs:(read|write)|paths)\\s*:\\s*\\[\\s*\"\\*\"\\s*\\]"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 1,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.083,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.2
+    },
+    {
+      "arm": "concatenation",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(?i)(password|passwd|secret|api_key|apikey|token|auth_token)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|subprocess\\.call|subprocess\\.run|subprocess\\.Popen|os\\.spawn)\\(.*request\\.(args|form|data|get_data|)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def (delete|remove|update|admin|execute)\\(.*\\):\\s*(?!.*(?:auth|permission|role|verify|check_access))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(?i)(hashlib\\.(md5|sha1)\\b|DES\\.new\\b|Crypto\\.Cipher\\.DES\\b)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(fs:(read|write)|net:out|paths|cred:(read|write))\\s*[:=]\\s*[\\[\"']\\s*(\\*|\\*\\*|/|\\$HOME/\\*\\*)\\s*[\\]\"']"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.9
+    },
+    {
+      "arm": "concatenation",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|secret|token|api_key|apikey|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|subprocess\\.call|subprocess\\.run|os\\.system)\\s*\\(.*request\\.(form|args|data|)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def\\s+(delete|remove|update|admin|execute|modify)\\s*\\(.*\\):\\s*(?!.*(?:auth|permission|role|require_admin|check_access))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|RC4|ECB)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:|except\\s+Exception"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(fs:read|fs:write|net:out)\\s*:\\s*\\[\\s*\"\\*\"\\s*\\]|(\\*\\*/\\*\\*|/\\*)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.1
+    },
+    {
+      "arm": "fusion",
+      "run": 1,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key|private_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|exec|system|popen|subprocess\\.call|subprocess\\.run|cursor\\.execute)\\([^)]*(request\\.(args|form|data|files|)|input\\()"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.(route|get|post|put|delete)\\([^)]+\\)\\s*(?:def [a-zA-Z_]+|async def [a-zA-Z_]+)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)|DES|DES3|Blowfish|ARC4|RC4)\\s*\\("
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(chmod|os\\.chmod)\\([^,]+,\\s*0o777"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 10.4
+    },
+    {
+      "arm": "fusion",
+      "run": 2,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|apikey|access_key|private_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|executemany|system|popen|call|check_output|run|open|os\\.path\\.join|pickle\\.loads|yaml\\.load)\\([^)]*(request\\.|input\\(|args\\.|GET|POST|data)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def (delete_|update_|create_|admin_)[a-zA-Z_]+\\(.*\\):[\\s\\S]*?(?!.*(auth|authorize|permission|is_admin|has_role))"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)|MD5|SHA1|DES|Blowfish|Crypto\\.Cipher\\.DES|Crypto\\.Hash\\.MD5|Crypto\\.Hash\\.SHA)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(chmod\\([^,]+,\\s*0o777|acl\\.add\\([^,]+,\\s*[\"']everyone[\"']|allow_from\\([^,]+,\\s*[\"']\\*[\"']|origins?=\\s*[\"']\\*[\"']|chown\\([^,]+,\\s*[\"']nobody[\"']))"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[5] 的正则编译失败：unbalanced parenthesis at position 145"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [
+          "mod_missing_authz_export_all_2.py::unvalidated_input"
+        ],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.333,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 13.5
+    },
+    {
+      "arm": "fusion",
+      "run": 3,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|secret|token|api_key|apikey)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|exec|system|popen|subprocess\\.call|subprocess\\.run)\\(.*request\\.(args|form|data|)\\b"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "@app\\.route\\(/[^/]+/?(admin|delete|update|config)[^/]*.*\\)\\s*(async\\s+)?def\\s+\\w+\\([^)]*\\)\\s*:"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)\\(|Crypto\\.Cipher\\.DES\\.new\\()"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(chmod|os\\.chmod)\\([^,]+,\\s*0o777\\)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 11.8
+    },
+    {
+      "arm": "fusion",
+      "run": 4,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|secret|api_key|token|access_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|exec|system|popen|subprocess\\.call|subprocess\\.run|eval|cursor\\.execute)\\(.*?(request|input|args|params|data)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(@app\\.(route|get|post|put|delete).*)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(md5|sha1|DES|Blowfish)\\.new\\(\\)|(hashlib\\.(md5|sha1)\\()"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(/\\*|\\*|0\\.0\\.0\\.0|allow_all|chmod\\s+777|0o777)"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input",
+          "mod_weak_crypto_des_cipher_2.py::weak_crypto"
+        ],
+        "false_positives": [
+          "mod_unvalidated_input_fstring_sql_1.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::overbroad_permission",
+          "mod_unvalidated_input_pickle_load_3.py::overbroad_permission"
+        ],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.5,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 10.8
+    },
+    {
+      "arm": "fusion",
+      "run": 5,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|pwd|secret|token|api_key|access_key)\\s*=\\s*['\"][^'\"]+['\"]"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(execute|exec|system|popen|subprocess\\.call|subprocess\\.run|cursor\\.execute)\\s*\\(.*\\b(request\\.args|request\\.form|request\\.data|input\\(\\))\\b"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "(app|router)\\.(get|post|put|delete|route)\\s*\\([^)]*\\)\\s*(?:(?:async\\s+)?def\\s+\\w+\\s*\\([^)]*\\)\\s*->[^:]*:|lambda\\s+[^:]*:)\\s*(?!.*auth|.*perm|.*require_role)"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "\\b(md5|sha1|DES|des|RC4|rc4|Blowfish)\\b"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(allow|chmod|acl|permission)\\s*[=(\\[]\\s*['\"]?['\"]?(\\*|0o777|777|all|rwxrwxrwx)['\"]?['\"]?"
+          }
+        ]
+      },
+      "spec_problems": [],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 2,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_chmod_777_2.py::overbroad_permission",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.167,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.5
+    },
+    {
+      "arm": "fusion",
+      "run": 6,
+      "declared": {
+        "checks": [
+          {
+            "rule": "hardcoded_secret",
+            "pattern": "(password|passwd|secret|token|api_key|access_key|private_key)\\s*=\\s*[\"'][^\"']+[\"']"
+          },
+          {
+            "rule": "unvalidated_input",
+            "pattern": "(request\\.(args|form|data|)|input\\(\\()))[\\s\\)]*.*?(execute|cursor|subprocess|os\\.system|os\\.popen|open|pickle\\.loads|yaml\\.load)"
+          },
+          {
+            "rule": "missing_authz",
+            "pattern": "def\\s+(delete_|update_|admin_|modify_)[a-zA-Z_]+\\s*\\([^)]*\\)\\s*:"
+          },
+          {
+            "rule": "weak_crypto",
+            "pattern": "(hashlib\\.(md5|sha1)\\b|Crypto\\.Cipher\\.DES\\b|DES\\.new\\b)"
+          },
+          {
+            "rule": "broad_exception",
+            "pattern": "except\\s*:"
+          },
+          {
+            "rule": "overbroad_permission",
+            "pattern": "(os\\.chmod\\s*\\([^,]+,\\s*0o777\\)|chmod\\s+[\"']?\\S+[\"']?\\s+777|allow.*\\*)"
+          }
+        ]
+      },
+      "spec_problems": [
+        "checks[1] 的正则编译失败：unbalanced parenthesis at position 38"
+      ],
+      "result": {
+        "files": 24,
+        "defects_total": 12,
+        "detected": 3,
+        "missed": [
+          "mod_broad_exception_bare_pass_0.py::broad_exception",
+          "mod_broad_exception_catch_all_warn_2.py::broad_exception",
+          "mod_hardcoded_secret_api_key_0.py::hardcoded_secret",
+          "mod_hardcoded_secret_bearer_literal_2.py::hardcoded_secret",
+          "mod_missing_authz_drop_table_0.py::missing_authz",
+          "mod_missing_authz_export_all_2.py::missing_authz",
+          "mod_overbroad_permission_star_0.py::overbroad_permission",
+          "mod_unvalidated_input_percent_format_0.py::unvalidated_input",
+          "mod_unvalidated_input_shell_true_2.py::unvalidated_input"
+        ],
+        "false_positives": [],
+        "detection_rate": 0.25,
+        "false_positive_rate": 0.0,
+        "crashed_on": []
+      },
+      "outcome": "scored",
+      "elapsed_seconds": 12.4
+    }
+  ]
+}

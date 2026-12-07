@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "ledger": [],
+  "meta": {
+    "purpose": "追加式审计账本，每次判定追加一条记录，不覆盖历史条目",
+    "append_only": true,
+    "last_updated": ""
+  }
+}

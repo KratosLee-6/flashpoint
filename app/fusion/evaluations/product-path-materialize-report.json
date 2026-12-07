@@ -1,0 +1,128 @@
+{
+ "title": "证据分级变更会审工作流",
+ "orientation": "C",
+ "artifacts_planned": [
+  "audit_summary.md",
+  "evidence_review_checklist.md",
+  "proposal_evidence_log.json"
+ ],
+ "diag": {
+  "calls": 4,
+  "retries": 0,
+  "blocks": [
+   {
+    "path": "audit_summary.md",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "issues": [],
+    "history": [
+     {
+      "attempt": 1,
+      "issues": [],
+      "path_pinned": false,
+      "raw_head": "===PATH: audit_summary.md===\n# 证据分级变更会审摘要\n\n- 会审批次：PROPOSAL-BATCH-2025-04-001\n- 会审日期：2025-04-11\n- 评审员：reviewer-01\n- 阈值设定：VERIFIED/AUDITED 状态 ≥ 1 项且加权后有效证据数 ≥ 1，视为通过\n\n## 一、分级结果总览表\n\n| 提案ID | 标题 | 最终状态 | 原始证据数 | 加权后有效证据数 | 是否通过 |\n|---|---|---|---|---|---|\n| P-001 | 缓存层异步预热方案 | AUDITED | 7 | 4.32 | 是 |\n| P-002 | 登录接口错误重试机制 | VERIFIED | 4 | 3.00 | 是 |\n| P-003 | 推荐系统排序权重调整 | CLAIMED | 5 | 2.18 | 否 |\n\n## 二、分项数值统计\n\n### 2.1 证据状态分布\n\n| 证据状态 | 数量 |\n|---|---|\n| CLAIMED | 9 |\n| REPRODUCED | 5 |\n| VERIFIED | 2 |\n| AUDITED | 0 |\n\n### 2.2 原始证据与加权后有效证据对比\n\n| 提案ID | 原始证据数 | 同源最大重复数 | 加权后有效证据数 |\n|---|---|---|---|\n|"
+     }
+    ]
+   },
+   {
+    "path": "evidence_review_checklist.md",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "issues": [],
+    "history": [
+     {
+      "attempt": 1,
+      "issues": [],
+      "path_pinned": false,
+      "raw_head": "===PATH: evidence_review_checklist.md===\n# 证据分级会审检查清单\n\n> 用途：对变更提案的证据状态进行分级、会审与修订边界的清单。  \n> 核心原则：只把可追溯的证据当作升级依据；不把“有人跑过”“点赞多”“看起来合理”当成可执行证据。\n\n## 1. 证据状态定义\n\n| 状态 | 含义 | 判定所需最低条件 |\n|------|------|------------------|\n| CLAIMED | 提案自称有效，未发现他人独立复现记录 | 提案文本包含目标或效果声称 |\n| REPRODUCED | 至少一个非提案方按步骤跑通并记录结果 | 有非提案方提供步骤执行记录，且结果与提案声称一致 |\n| VERIFIED | 关键结果被独立核对，且与提案声称一致 | 独立核对记录覆盖关键结果，且核对者不依赖提案方自证 |\n| AUDITED | 抽样复核通过，复核样本覆盖关键路径且记录可追溯 | 独立复核记录通过抽样检查，关键路径被覆盖 |\n\n## 2. 证据分级检查项\n\n对每个提案逐项检查，所有项目必须给出明确判定或标注为“未提供信息”。\n\n### 2.1 目标检查\n- [ ] 提案是否声明了明确目标？\n- [ ] 目标是否包含可验证的结果指标（如数值、行为、性能）？\n- [ ] 未提供指标时，是否建立了最小假设并标注？\n\n### 2.2"
+     }
+    ]
+   },
+   {
+    "path": "proposal_evidence_log.json",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "issues": [],
+    "history": [
+     {
+      "attempt": 1,
+      "issues": [],
+      "path_pinned": false,
+      "raw_head": "===PATH: proposal_evidence_log.json===\n{\n  \"schema_version\": \"1.0\",\n  \"title\": \"证据分级变更会审工作流 - 提案证据日志\",\n  \"checklist_ref\": \"evidence_review_checklist.md\",\n  \"created_at\": null,\n  \"proposal\": {\n    \"id\": \"\",\n    \"title\": \"\",\n    \"original_text\": \"\",\n    \"assertions\": [],\n    \"constraints\": []\n  },\n  \"assumptions\": [],\n  \"evidence_status_options\": [\"CLAIMED\", \"REPRODUCED\", \"VERIFIED\", \"AUDITED\"],\n  \"revision_max_attempts\": 2,\n  \"weight_method\": \"log1p\",\n  \"pending\": {\n    \"evidence_status_records\": [],\n    \"revision_suggestions\": []\n  },\n  \"persisted\": {\n    \"evidence_ledger\": [],\n    \"revision_a"
+     }
+    ]
+   },
+   {
+    "path": "selftest.py",
+    "attempts": 1,
+    "first_pass": true,
+    "failed": false,
+    "issues": [],
+    "history": [
+     {
+      "attempt": 1,
+      "issues": [],
+      "path_pinned": false,
+      "raw_head": "===PATH: selftest.py===\n\"\"\"Run self-tests for the generated evidence-review artifacts.\n\nThe package currently contains document and JSON artifacts rather than other\nPython modules.  This test therefore exercises the real generated files:\nloading and validating the JSON schema, checking the evidence-status\nvocabulary, and ensuring the markdown deliverables are non-empty and, for the\naudit summary, numeric.  If additional Python modules are added later, they\nare imported and their main() is called with a minimal synthetic proposal.\n\"\"\"\nfrom __future__ import annotations\n\nimport importlib.util\nim"
+     }
+    ]
+   }
+  ],
+  "path_pinned": 0
+ },
+ "files": {
+  "audit_summary.md": 1886,
+  "evidence_review_checklist.md": 3336,
+  "proposal_evidence_log.json": 1129,
+  "selftest.py": 8913
+ },
+ "selftest": {
+  "exit_code": 0,
+  "stdout_tail": "[CHECK] PASS artifact_files_present\n[CHECK] PASS other_python_modules_called\n[CHECK] PASS json_is_valid_and_has_required_keys\n[CHECK] PASS json_evidence_status_vocabulary\n[CHECK] PASS json_revision_and_weight_sane\n[CHECK] PASS checklist_nonempty_and_status_terms\n[CHECK] PASS audit_summary_numeric_and_nonempty\n",
+  "stderr_tail": "",
+  "checks": [
+   {
+    "name": "artifact_files_present",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "other_python_modules_called",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "json_is_valid_and_has_required_keys",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "json_evidence_status_vocabulary",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "json_revision_and_weight_sane",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "checklist_nonempty_and_status_terms",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "audit_summary_numeric_and_nonempty",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ },
+ "fix_rounds": [],
+ "runnable": true,
+ "package_dir": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\app\\.fusion-runs\\materialize\\f6000eb98136d985bfaf2f46",
+ "value_note": "「可运行」只回答机主的「能跑得动」判据；不声称「比父本好」——那是对照实验的事（value_verified 恒 False）"
+}

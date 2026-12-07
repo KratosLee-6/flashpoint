@@ -1,0 +1,265 @@
+{
+  "direction_reviews": [],
+  "profiles": [
+    {
+      "parent": "A",
+      "coverage": "partial",
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "用 Python ast 模块把源码解析为 AST，按 5 类 sink（fs:read / fs:write / net:out / exec / env:read）收集调用点和参数",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 97,
+              "end_line": 128,
+              "quote": "class Extract(ast.NodeVisitor):\n    def __init__(self):\n        self.usages = []   # 收集到的所有\"动作\"\n\n    def visit_Call(self, node):\n        # open(...) / Path(...) / urllib... / requests.get(...) / subprocess.run(...)\n        # 1. 解析 func 名（处理 a.b.c 这种链式调用）\n        f = self._qualified_name(node.func)",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd"
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 132,
+              "end_line": 149,
+              "quote": "SINKS = {\n    # fs:read\n    \"open\":          \"fs:read\",   \"Path\":       \"fs:read\",\n    \"read_text\":     \"fs:read\",   \"read_bytes\": \"fs:read\",\n    # fs:write\n    \"write_text\":    \"fs:write\",  \"write_bytes\":\"fs:write\",",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "区分硬 / 软 / 模糊三类证据：只有字面量直接命中才算 critical 硬证据，变量名提示算软证据 warning",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 170,
+              "end_line": 176,
+              "quote": "EVIDENCE_HARD = \"硬证据\"     # 字面量直接是 SSH 密钥路径\nEVIDENCE_SOFT = \"软证据\"     # 变量名提示，但不绝对\nEVIDENCE_AMBIGUOUS = \"模糊\"  # 表达式拼接，无法静态判定\n\n**只有硬证据算 critical**。**软证据标 warning**（让审计人去查）。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd"
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 302,
+              "end_line": 306,
+              "quote": "**只有字面量直接命中**（比如代码里写 `\"/root/.ssh/id_rsa\"`）才算硬证据 critical。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8bf63d440dd"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "regex 引擎与 AST 引擎并存，diff 阶段暴露 regex 漏判；按声明权限集做越界比对（declared vs actual）",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 82,
+              "end_line": 89,
+              "quote": "def scan(code: str, declared: set) -> list[Finding]:\n    findings = []\n    findings += regex_extract(code)        # 兜底（看直观动作）\n    findings += ast_extract(code)          # 主路径（看真实调用）\n    # diff 阶段：同一段代码两引擎结果不同 = 一方漏判\n    return findings",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8f05"
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 242,
+              "end_line": 259,
+              "quote": "def scan_file(path: str, declared_perms: dict) -> list[dict]:\n    ...\n    for u in ex.usages:\n        perm = map_sink_to_perm(u[\"sink\"])\n        ...\n        allowed = declared_perms.get(perm, [])\n        if u[\"args\"] and not in_any(u[\"args\"], allowed):\n            findings.append({\"perm\": perm, \"actual\": u[\"args\"],\n                              \"declared\": allowed, \"line\": u[\"line\"]})",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8f05"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "列举 5 类 AST 静态分析的结构性陷阱：参数模式被误当路径、列表参数、import 顶层绑定、handler 顺序、字面量展开",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 178,
+              "end_line": 232,
+              "quote": "## 5 个核心陷阱（实测）\n\n### ① 别把\"rb\" / \"utf-8\" 当路径\n... \n### ② 别把列表参数当路径硬解析\n... \n### ③ `import a.b.c` 绑顶层 `a`\n... \n### ④ handler 顺序\n... \n### ⑤ values_for 字面量展开",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8f05"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "明示不解决运行时真实动作拦截（要靠 sandbox）和加密/混淆代码（AST 拿到的是加密字符串）",
+          "evidence": [
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 43,
+              "end_line": 45,
+              "quote": "**不解决**：\n- 运行时**真实动作**拦截（要靠 sandbox）\n- 加密 / 混淆代码（AST 拿到的是加密字符串）",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8f05"
+            },
+            {
+              "parent": "A",
+              "path": "SKILL.md",
+              "start_line": 293,
+              "end_line": 300,
+              "quote": "### ⚠️ AST 看不透加密/混淆\n\n```python\nimport base64\nexec(base64.b64decode(\"...\").decode())  # AST 看到 base64.b64decode，看不到 decode 后\n```\n\n要对付这种，靠**运行时检测**（sandbox）而不是静态扫描。",
+              "sha256": "ecba4d3fb131f3eaf9a1c3d2ba7c3a1d1011fab181922afbf705a8f05"
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "keep": [
+          "AST 提取与 5 类 sink 分类（fs:read / fs:write / net:out / exec / env:read）",
+          "硬 / 软 / 模糊三类证据分级",
+          "declared vs actual 越界比对流程",
+          "regex + AST 双引擎并存与 diff 暴露漏判的工作方式",
+          "字面量 vs 变量名 vs 动态拼接的参数解析规则"
+        ],
+        "discard": [
+          "5 类越界规则的具体 sink 名（这些是 A 自身领域的「SSH 密钥 / evil-collector / cron.d」越界，对设备密钥场景无直接复用价值）",
+          "攻击夹具（evil-fixture）的具体内容（属于包安装前的静态审计场景）",
+          "package-permission-design 留下的「声明 vs 实际」鸿沟这一场景背景（不属于鉴权/签名领域）",
+          "icon.svg 中关于「扫描」的图形语义（属于 A 的视觉表达）"
+        ],
+        "reason": "A 的核心方法学（AST 提取、sink 映射、硬/软证据分级、declared vs actual 比对、字面量展开策略）是结构化的「证据链方法」，可作为新方案的「如何把代码变成可核证据」工作方式移植。但 A 的具体领域（Python 静态扫描、pypi 包越界、SSH 密钥路径扫描）和具体 sink 表与 B 的设备密钥场景不重叠，应丢弃。"
+      },
+      "dependencies": [
+        "Python 3.11+ 标准库 ast（声明依赖：A 第 54 行 `python3 -c \"import ast; print('ok')\"`）"
+      ],
+      "missing": [
+        "Context coverage A: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+        "A 的 icon.png 未解析（39 KB 二进制，不影响方案结构但视觉素材不可用）",
+        "A 没有显式的「如何把已读文件当成证据登记」接口：只给出 scan_file 返回 findings，没有给出从 findings → 审计结论的报告/分类结构（须在新方案中补）",
+        "A 未提及 Windows 环境下 AST 路径解析的差异（path 模块行为差异）；按 A 第 219 行 `os.path.exists` 的 handler 顺序规则隐含支持跨平台但未明示"
+      ]
+    },
+    {
+      "parent": "B",
+      "coverage": "partial",
+      "capabilities": [
+        {
+          "basis": "observed",
+          "claim": "Ed25519 密钥对在终端本地生成，私钥永不出机器；服务端用公钥 + nonce + 签名做 DPoP 风格鉴权",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 28,
+              "end_line": 36,
+              "quote": "光凭 token 鉴权 = 偷到 token 的人能冒充该终端。\n解决：每台终端有 Ed25519 私钥（**只在本机**），每个请求带签名（DPoP 风格）。\n\n偷到 token = 拿到钥匙。\n偷到 token + 签名 = 拿到本机。\n本机不让别人进 = 偷不到签名 = 冒充失败。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 60,
+              "end_line": 73,
+              "quote": "### ① 私钥只在本机，不传\n\n```\n每次请求：\n    1. 生成 nonce（一次性）\n    2. 用 nonce + method + URL + body 算签名\n    3. 把 nonce + signature + token 一起发\n\n服务端校验：\n    1. 查 token 对应的公钥\n    2. 验证签名\n    3. 检查 nonce 没被用过（防重放）\n```",
+              "sha256": "e42aaf410804ded4ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "私钥权限按平台收紧：Windows 用 icacls /inheritance:r + /grant:r:USERNAME:(R)，POSIX 用 chmod 0o600；并明示 chmod 在 Windows 上不真限制读取",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 77,
+              "end_line": 99,
+              "quote": "### ② Windows 上 icacls 收紧\n\n```python\nimport subprocess, platform, os\nfrom pathlib import Path\n\ndef harden_private_key(pem_path: Path) -> dict:\n    \"\"\"收紧私钥文件权限 —— 谁都读得到 = 全部白做。\"\"\"\n    if platform.system() == \"Windows\":\n        # Windows 上 os.chmod(0o600) 不真限制读取\n        # 必须用 icacls\n        r = subprocess.run(\n            [\"icacls\", str(pem_path), \"/inheritance:r\",\n             \"/grant:r\", f\"{os.environ['USERNAME']}:(R)\"],\n            capture_output=True, text=True\n        )\n        return {\"method\": \"windows-icacls\", \"ok\": r.returncode == 0}\n    else:\n        os.chmod(pem_path, 0o600)\n        return {\"method\": \"posix-600\", \"ok\": True}\n```\n\n**实测**：Windows 上 `chmod(0o600)` 后文件仍 `-rw-r--r--`。**必须用 icacls**。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "降级通道明示：cryptography 库缺失或 --no-device-key 时，**必须如实告知用户「没有设备签名保护」**，不能默默跑 token-only 模式",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 55,
+              "end_line": 57,
+              "quote": "# 不安装也能跑（降级模式 + 如实告知）\n\n**降级通道必须如实告知用户** —— 不能假装有保护。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 297,
+              "end_line": 299,
+              "quote": "**HAVE_CRYPTO=False 不能默默跑 token-only 模式**——必须告诉用户\"这台机器没设备签名\"。",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "observed",
+          "claim": "服务端用 ReplayCache 做 nonce 去重，TTL=60s；解析 proof JSON 后重算 payload 验签，失败原因分级（no proof / bad proof json / signature invalid / nonce reused）",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 144,
+              "end_line": 163,
+              "quote": "### ④ 防重放 nonce + 短 TTL\n\n```python\nimport time\nfrom collections import defaultdict\n\nclass ReplayCache:\n    \"\"\"简单的 nonce 去重缓存（生产用 Redis）。\"\"\"\n    def __init__(self, ttl_sec=60):\n        self.seen = defaultdict(set)   # terminal_id -> set(nonce)\n        self.ttl = ttl_sec\n\n    def is_fresh(self, tid: str, nonce: str) -> bool:\n        now = time.time()\n        # 清掉过期的\n        self.seen[tid] = {n for n in self.seen[tid] if n[\"ts\"] > now - self.ttl}\n        if any(n[\"val\"] == nonce for n in self.seen[tid]):\n            return False\n        self.seen[tid].add({\"val\": nonce, \"ts\": now})\n        return True\n```",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            },
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 213,
+              "end_line": 244,
+              "quote": "def verify_proof(pub_hex: str, proof_str: str, method: str, url: str,\n                 cache: ReplayCache) -> tuple[bool, str]:\n    \"\"\"验证 + 防重放。返回 (ok, why)。\"\"\"\n    if not proof_str:\n        return False, \"no proof\"\n    ...\n    return True, \"ok\"",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "claim": "明示失效模式：本地 root/admin 可读出私钥，需要 sandbox + 文件权限；公钥在服务端首次登记后不可改；测试模式不可沉默跳过签名",
+          "evidence": [
+            {
+              "parent": "B",
+              "path": "SKILL.md",
+              "start_line": 258,
+              "end_line": 287,
+              "quote": "### ⚠️ 「设备私钥泄露」是这套方案的失效模式\n\n**本机的 root/admin** 就能读出私钥。\n\n要挡：\n- macOS Keychain / Windows DPAPI 加密私钥\n- TPM 硬件存储（Linux + Windows 11+）\n- 沙箱 + 不可写用户文件系统\n\n**这套方案**只挡**网络上的攻击者**（偷了 token 也签不出 signature）。\n\n### ⚠️ 公钥不可改（root 登记）\n\n```python\n# 服务端：第一次登记公钥后永远不许改\ndevice_pubkey = rec.get(\"device_pubkey\") or pub_or_input  # 第一次登记\n# ... 后面的注册请求里 device_pubkey 字段被忽略\n```\n\n**允许改 = 偷 token 的人换成自己的公钥 → 这套机制白做**。\n\n### ⚠️ 测试模式与生产模式区分\n\n```python\nif \"test\" in server_url:\n    # 测试模式：可能用弱签名或无签名\n    # 但**不能沉默** —— 要让用户知道\n    print(\"[!] 测试模式：签名可能被跳过\")\n```",
+              "sha256": "e42aaf410804ded4f55f12db564ab182ddf59892323c0c308ce26e1450d873ba"
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "keep": [
+          "「降级通道必须如实告知用户」这一约束（B 第 57 行、第 299 行）",
+          "硬性约束分类：Windows 用 icacls、POSIX 用 chmod 0o600、chmod 在 Windows 不真生效（B 第 85-99 行）",
+          "nonce + 签名 + 防重放 + 失败原因分级（no proof / bad proof json / signature invalid / nonce reused）的服务端校验工作流（B 第 213-244 行）",
+          "服务端公钥首次登记后不可改的不可变性约束（B 第 273-278 行）",
+          "「测试模式不可沉默跳过签名」的诚实告知原则（B 第 282-287 行）"
+        ],
+        "discard": [
+          "Ed25519 + DPoP 的具体加密流程本身（这是 B 自身领域的能力；新方案不直接照搬，但保留「降级告知 / 平台分支 / 防重放 / 不可变登记」这些约束形状）",
+          "cryptography 库的具体调用方式（属 B 的外部依赖，与新方案无关）",
+          "ReplayCache 用 defaultdict(set) 的实现（生产用 Redis——属 B 的运维选择）",
+          "攻击夹具 18 个场景的具体内容（属 B 自身的攻击建模）",
+          "icon.svg 中关于「设备鉴权」的图形语义（属 B 的视觉表达）",
+          "私钥文件路径 `~/.shinehub/device_key.pem`（属 B 的具体实现选择）"
+      ],
+      "reason": "B 的核心约束工作流——降级通道 + 如实告知 + 平台分支收紧 + 防重防 + 不可变登记 + 测试模式诚实告知——是一组「安全姿势」的硬性边界，正是 A 的「静态分析越界」之外的「运行时约束」。这些约束形状可移植到新方案的「证据归位 / 校验链 / 降级告知」中。但 B 自身的 Ed25519 加密、cryptography 库调用、具体 ReplayCache 数据结构与新方案无复用价值，应丢弃。"
+      ,
+      "dependencies": [
+        "cryptography 库（B 第 53 行 pip install cryptography；降级模式下不强制）"
+      ],
+      "missing": [
+        "Context coverage B: 0 omitted text files, 1 unparsed files, 0 excluded entries.",
+        "B 的 icon.p<<<HERE>>>],
+  "candidates": [
+    {
+      "orientation": "A",
+      "direction_id": "c1",
+      "title": "把 A 的 AST 证据链方法套到设备密钥场景：扫客户端鉴权代码 + 出审计报告",
+      "problem": "设备密钥方案的代码散落在客户端加载 / 签名 / 收紧 / 同步多处，开发者想知道「这段鉴权代码到底做了什么、有没有偷偷读私钥文件 / 把私钥外发 / 跳过签名」——这是 A 的 AST 静态证据链方法本
