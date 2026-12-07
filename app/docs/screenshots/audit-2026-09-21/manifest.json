@@ -1,0 +1,64 @@
+{
+  "content": "Synthetic fixtures and local mock model only; no customer sources",
+  "capture": "Real browser screenshots; locator crops on desktop; viewport on mobile; no pixel editing",
+  "playwright": "1.63.0",
+  "browser": "153.0.8010.52",
+  "platform": "win32",
+  "node": "v24.15.0",
+  "ci_commit": null,
+  "sources": {
+    "app/fusion-ui.js": "cd73923e9affe89a056b6f100cb3dc475a14bc0dfb19fc1a48ea85e1833b70a8",
+    "app/tests/fusion/fusion.spec.cjs": "f50900f7cb3e8ed5a2f8fda7f6b979dbc488a6a9885509867d669d87ab908844",
+    "app/tests/fusion/host.py": "eadd73b8126a2e3b8bfcaa00b9db5d7dad8faacd8aa8d573f47c13be089b8f8d"
+  },
+  "screenshots": [
+    {
+      "file": "directions-desktop.png",
+      "width": 1120,
+      "height": 682,
+      "sha256": "55adf435d5e2e0bf4ed70fe95129d1d7674f0b03909e4f48b965c068d5330510",
+      "captured_at": "2026-09-21T13:41:47.198Z",
+      "test": "complete package-to-model flow saves a reviewed proposal and exports JSON without credentials",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "directions-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "0b88702805b9b2d571e28527b393ea321dc3847abd70e019c4b01c4559a12769",
+      "captured_at": "2026-09-21T13:41:58.243Z",
+      "test": "mobile material entry has no horizontal overflow and respects reduced motion",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "model-review-desktop.png",
+      "width": 1120,
+      "height": 628,
+      "sha256": "1de5f55ecef66e7d11707e77c58f2f6fec9b60413968f8209bcbe418ae1ef57e",
+      "captured_at": "2026-09-21T13:41:47.325Z",
+      "test": "complete package-to-model flow saves a reviewed proposal and exports JSON without credentials",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "proposals-desktop.png",
+      "width": 1120,
+      "height": 1220,
+      "sha256": "7277a27a0c9933cf02ac82843c6c105df5fa4099b8cf40b03c52afc06ac68cdd",
+      "captured_at": "2026-09-21T13:41:49.066Z",
+      "test": "complete package-to-model flow saves a reviewed proposal and exports JSON without credentials",
+      "viewport": {
+        "width": 1440,
+        "height": 1500
+      }
+    }
+  ]
+}

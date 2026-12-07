@@ -1,0 +1,21 @@
+{
+  "content": "Synthetic fixtures only; no customer sources, real responses or credentials",
+  "capture": "Unedited Playwright screenshots from the full fusion browser regression; desktop answer-pair crop and 390x844 mobile viewport",
+  "playwright": "1.63.0",
+  "browser": "153.0.4234.48",
+  "platform": "win32",
+  "ci_commit": null,
+  "test": "desktop comparison and mobile source windows stay readable and inert",
+  "screenshots": [
+    {
+      "file": "review-pair-desktop.png",
+      "sha256": "04097737C63F1018A77AFA011070DCD17CB17E3BC70DDE462285D52E32EE7232",
+      "source": "app\\.test-workspace\\human-review-fusion-results\\reviews-desktop-comparison-e1b8f-ows-stay-readable-and-inert\\review-pair-desktop.png"
+    },
+    {
+      "file": "review-sources-mobile.png",
+      "sha256": "B8F976E4FAFC1F22D468724A996E42D8639A0E974D060B6AA52C9EED36FA4775",
+      "source": "app\\.test-workspace\\human-review-fusion-results\\reviews-desktop-comparison-e1b8f-ows-stay-readable-and-inert\\review-sources-mobile.png"
+    }
+  ]
+}

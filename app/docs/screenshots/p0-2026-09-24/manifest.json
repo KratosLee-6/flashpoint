@@ -1,0 +1,100 @@
+{
+  "content": "Synthetic fixtures and local mock model only; no customer sources",
+  "capture": "Real browser screenshots; desktop viewport enlarged to fit panels before locator crops; viewport on mobile; no pixel editing",
+  "playwright": "1.63.0",
+  "browser": "153.0.4234.48",
+  "platform": "win32",
+  "node": "v24.15.0",
+  "ci_commit": null,
+  "sources": {
+    "app/fusion-ui.js": "216516388a4b0f5ee1e4be1d6a3ae6ab292e69c3c2fa1a5726ba94d598eec8c6",
+    "app/tests/fusion/fusion.spec.cjs": "d423672beca36cb8d3bb3fd53a9fe68abdb3796e29e5d51dee54f69db5c86032",
+    "app/tests/fusion/host.py": "ddd2b6251f6bba97c2ecb85484434d682d625cd916585145af2743524603fb28"
+  },
+  "screenshots": [
+    {
+      "file": "directions-desktop.png",
+      "width": 1120,
+      "height": 682,
+      "sha256": "d9e864ee10f29137ff0d29928e739a59ad965f40477a5f95672b5ce2f5637acc",
+      "captured_at": "2026-09-24T04:06:39.352Z",
+      "test": "complete package-to-model flow saves a reviewed proposal and exports JSON without credentials",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "directions-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "043903465bb453758dc156c974a07141b755f6ee8e68516dddbba35d70a05ff9",
+      "captured_at": "2026-09-24T04:06:51.869Z",
+      "test": "mobile material entry has no horizontal overflow and respects reduced motion",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "model-review-desktop.png",
+      "width": 1120,
+      "height": 1009,
+      "sha256": "2536378cc7d9a5f8caaa02a6814b06b54aee9fdba038aaeda6b6bf89d1aabe07",
+      "captured_at": "2026-09-24T04:06:39.542Z",
+      "test": "complete package-to-model flow saves a reviewed proposal and exports JSON without credentials",
+      "viewport": {
+        "width": 1440,
+        "height": 1188
+      }
+    },
+    {
+      "file": "p0-connection-check.png",
+      "width": 1062,
+      "height": 265,
+      "sha256": "9292bb6dd1e03601fc74d22437b151eaaf3a14bdfaa87ca83506fa7f22ace4a2",
+      "captured_at": "2026-09-24T04:07:40.921Z",
+      "test": "P1 readiness probe requires billable consent and does not authorize source submission",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "p0-context-desktop.png",
+      "width": 1120,
+      "height": 3303,
+      "sha256": "d82386427d0c9ddcbffd71b839be69ba62a7c34dd29b45aaebb9b7b316834296",
+      "captured_at": "2026-09-24T04:07:37.446Z",
+      "test": "P0 full inventory survives excess budget and explicit omission sends metadata only",
+      "viewport": {
+        "width": 1440,
+        "height": 3482
+      }
+    },
+    {
+      "file": "p0-context-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "bd3282713aa7884179b3bf06a6743681baf8c8a9d1a9bff307f490e680463c4a",
+      "captured_at": "2026-09-24T04:07:42.087Z",
+      "test": "P0 material coverage fits a mobile viewport without hiding omitted files",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "proposals-desktop.png",
+      "width": 1120,
+      "height": 1220,
+      "sha256": "874295f29e2c2f3a970e655204015d0b86d7433eff215b9c8b3d31966b99e100",
+      "captured_at": "2026-09-24T04:06:41.176Z",
+      "test": "complete package-to-model flow saves a reviewed proposal and exports JSON without credentials",
+      "viewport": {
+        "width": 1440,
+        "height": 1500
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "content": "Synthetic Skill sources and loopback mock provider only; not real fusion value evidence",
+  "test": "backend candidates visibly explain direction, new mechanism, workflow and acceptance",
+  "captured_at": "2026-09-24T05:18:44.530Z",
+  "screenshots": [
+    {
+      "file": "collision-entry-desktop.png",
+      "width": 1440,
+      "height": 1504,
+      "sha256": "6338c3a75ca8c604ce1a43063c3d4f3371f3b54e8297ac7fb718a737a6a80532",
+      "test": "three principal screens fit 1440px and stay silent"
+    },
+    {
+      "file": "skill-plan-desktop.png",
+      "width": 1032,
+      "height": 1137,
+      "sha256": "ca3b10823d0f26ec8523e30c62915103bbcbbda0ba9e75394a56e70ccf65111c",
+      "test": "backend candidates visibly explain direction, new mechanism, workflow and acceptance"
+    },
+    {
+      "file": "skill-plan-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "e3183b9ae3b82da141f1b38ffaae8016a78f6c47f3fa3f7d90134bffd85f67bf",
+      "test": "backend candidates visibly explain direction, new mechanism, workflow and acceptance"
+    }
+  ],
+  "capture": "Unedited real browser screenshots; desktop candidate viewport enlarged to fit; synthetic fixtures only",
+  "build_cache": "a715cf4674bf6938",
+  "ci_commit": null,
+  "sources": {
+    "app/app.js": "9159c033c3d8422e1ffb77f00a12455085664d7cf6480912a3cc0a0c6e3d2740",
+    "app/fusion-ui.js": "a81bfa7647175fe9230dc8ddcfc0ba2155ae661ad4a809a805d57d3b0aa658e5",
+    "app/styles.css": "bcd14735ecd1cdf53c0c4f14f033ed74e2d0ba1dbd996472e9909f491e259938",
+    "app/fusion/server.py": "be87a4bd877f2c296075a8146559495136f80755f9af50786bab72a0346fa3bc",
+    "app/fusion/engine.py": "4c0308ca3196a3e55ddddf80fa792266d8782daa387f33c968f83c31b54b9e4b",
+    "app/fusion/packages.py": "0ba1a0088724ad32bc2c6b01d24f0a3d39d674a87fb05369719fb967343bbb8d",
+    "app/tests/fusion/collision.spec.cjs": "6b6adc39b2b876c849ea59e6ba364a78b425ac02d5e89839c71b305fbd7e1f34",
+    "app/tests/ui/design.spec.cjs": "d0ba049be7d08fb6bdb1b34c655958ccad49788feadff48ac2114eadb04222a7"
+  }
+}

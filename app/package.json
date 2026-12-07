@@ -1,0 +1,15 @@
+{
+ "name": "ai-flashpoint-app",
+ "version": "0.7.2",
+ "private": true,
+ "scripts": {
+  "test": "node --test runtime.test.cjs app.test.cjs storage.test.cjs skills.test.cjs core.test.cjs csp.test.cjs fusion-ui.test.cjs",
+  "test:ui": "playwright test",
+  "verify:build": "python verify_build.py",
+  "test:fusion-ui": "playwright test --config playwright.fusion.config.cjs"
+ },
+ "devDependencies": {
+  "@playwright/test": "1.63.0",
+  "esbuild": "0.25.0"
+ }
+}
