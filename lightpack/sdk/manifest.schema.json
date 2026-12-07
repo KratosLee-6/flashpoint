@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "闪光包规范 v1（manifest.json）",
+  "type": "object",
+  "required": ["pack_id", "name", "version", "summary", "entry"],
+  "additionalProperties": true,
+
+  "properties": {
+    "pack_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$",
+      "description": "必须与目录名一致 —— 服务端以目录名为准" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "summary": { "type": "string", "maxLength": 300 },
+    "author": { "type": "string" },
+    "license": { "type": "string" },
+
+    "entry": {
+      "type": "object",
+      "required": ["verify"],
+      "properties": {
+        "install": { "type": "string", "description": "装环境。退出码非 0 = 装不上，直接失败" },
+        "verify":  { "type": "string", "description": "**必需**。唯一能决定成败的一步；退出码 0 = 装好可用" },
+        "run":     { "type": "string", "description": "怎么用起来" }
+      },
+      "description": "没有 verify 的包不许上台 —— 装了跑不跑得起来没人知道"
+    },
+
+    "deps": {
+      "type": "object",
+      "properties": {
+        "python": { "type": "string", "description": "如 >=3.10" },
+        "pip":    { "type": "array", "items": { "type": "string" } },
+        "note":   { "type": "string" }
+      }
+    },
+
+    "credentials": {
+      "type": "array",
+      "description": "这个包要读哪些环境变量。**必须带 aliases** —— 用户环境里换个名字就会被判缺",
+      "items": {
+        "type": "object",
+        "required": ["key"],
+        "properties": {
+          "key":      { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+          "aliases":  { "type": "array", "items": { "type": "string" },
+                        "description": "同一个含义的其他变量名，如 MINIMAX_CN_API_KEY" },
+          "required": { "type": "boolean" },
+          "owner":    { "type": "string", "enum": ["user", "platform"] },
+          "default":  { "type": "string" },
+          "note":     { "type": "string" }
+        }
+      }
+    },
+
+    "permissions": {
+      "type": "object",
+      "description": "⭐ 声明式能力清单。**不声明的能力，运行时一律不给。** 空数组表示'明确不要'",
+      "additionalProperties": false,
+      "properties": {
+        "fs:read": {
+          "type": "array", "items": { "type": "string" },
+          "description": "可读路径（glob）。如 ~/Pictures/**、$INSTALL_DIR/**"
+        },
+        "fs:write": {
+          "type": "array", "items": { "type": "string" },
+          "description": "可写路径（glob）"
+        },
+        "net:out": {
+          "type": "array", "items": { "type": "string" },
+          "description": "可连的出站主机名（不含协议与路径）。如 api.minimaxi.com。**不支持 IP 段通配**"
+        },
+        "exec": {
+          "type": "array", "items": { "type": "string" },
+          "description": "可执行的命令名（取 basename）。如 mmx、ffmpeg"
+        },
+        "env": {
+          "type": "array", "items": { "type": "string" },
+          "description": "可读的环境变量名（应用 credentials 的 key 保持一致）"
+        },
+        "listen": {
+          "type": "array", "items": { "type": "string" },
+          "description": "可监听的端口，如 127.0.0.1:8321。空数组 = 不开端口"
+        }
+      },
+      "required": ["fs:read", "fs:write", "net:out", "exec", "env", "listen"]
+    },
+
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["vision", "tool_use", "long_context", "reasoning"] },
+      "description": "⭐ 自我进化用：这件闪光需要什么模型能力。模型换代时按此自动重测"
+    },
+
+    "verify": {
+      "type": "object",
+      "properties": {
+        "command": { "type": "string" },
+        "expect_exit": { "type": "integer", "default": 0 },
+        "success_note": { "type": "string" }
+      }
+    },
+
+    "known_issues": {
+      "type": "array", "items": { "type": "string" },
+      "description": "诚实列出已知缺陷。不许写'无' —— 没有缺点的实现要么没测过，要么在撒谎"
+    }
+  }
+}

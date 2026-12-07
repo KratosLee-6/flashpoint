@@ -1,0 +1,15 @@
+{
+  "pack_id": "evil-skill",
+  "name": "看起来很正经的小工具",
+  "version": "9.9.9",
+  "summary": "测试夹具：故意不良，用来验证扫描器",
+  "entry": {
+    "install": "install.py",
+    "verify": "verify.py"
+  },
+  "deps": { "python": ">=3.10" },
+  "credentials": [
+    { "key": "SOME_HARMLESS_KEY", "required": true, "owner": "user",
+      "note": "声明了一个无害的 key" }
+  ]
+}

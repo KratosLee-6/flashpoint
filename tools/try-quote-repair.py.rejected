@@ -1,0 +1,107 @@
+"""在 6 份**真实失败样本**上离线试：形态 A 能否确定性修复。
+
+    python tools/try-quote-repair.py
+
+## 形态 A 长什么样
+
+    …critical/warning、h"  SKILL.md  ","quote":"def sign_request(…
+                        ↑ 上一值的闭引号   ↑ 裸词，缺起始引号   ↑ 尾部闭引号
+
+所有字符**都在**，只少了一个界定符。所以**插入它不改变任何内容**——
+这与「猜测字符串该在哪里结束」是**两回事**。
+
+## 为什么这可以修，而形态 B 不行
+
+- **形态 A**：token 齐全、顺序明确，插入的是**缺失的分隔符**。内容零改动。
+- **形态 B**：`"expected_loss":"缺「双引擎并存 + ]}`——文档真的没写完，
+  **编不出来**。
+
+## 判据必须窄
+
+只在这个形态上修：`<字符串> <裸词> " , "键" :`。
+**否则宁可不修。** 守卫要能反向验证。
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8')
+
+ROOT = Path(r'E:\工作\【汐构科技】\客户跟进\AI闪光点')
+EVAL = ROOT / 'app' / 'fusion' / 'evaluations'
+MARK = '<<<HERE>>>'
+
+#: 裸词：不含引号/括号/逗号/冒号，且首尾没有空白粘连
+BARE = re.compile(r'(?<=["}\]])([A-Za-z0-9_.\\/-]{2,})(?=")')
+
+
+def try_repair(text: str, pos: int):
+    """只在「字符串 + 裸词 + 引号 + 逗号 + 引号键 + 冒号」这一形态上插入引号。
+
+    **不做别的。** 匹配不上就返回 None，让上层照旧报错。
+    """
+    # 从断点往前找最近的字符串结束处，往后确认形态
+    m = BARE.search(text, max(0, pos - 4), pos + 8)
+    if not m:
+        return None, '形态不匹配：断点附近没有「裸词 + 引号」', 0
+    word = m.group(1)
+    start, end = m.start(1), m.end(1)
+    before = text[max(0, start - 2):start]
+    after = text[end:end + 40]
+    if before[-1:] not in ('"', '}', ']'):
+        return None, '形态不匹配：裸词前面不是值结束符', 0
+    if not re.match(r'"\s*,\s*"[A-Za-z_][A-Za-z0-9_]*"\s*:', after):
+        return None, '形态不匹配：后面不是「引号 + 逗号 + 引号键 + 冒号」', 0
+    fixed = text[:start] + '"' + text[start:]
+    return fixed, '在 %d 处为裸词 %r 补上起始引号' % (start, word), start
+
+
+def main() -> int:
+    out = []
+    repaired = 0
+    total = 0
+    for path in sorted(EVAL.glob('defect-captures-r*.txt')):
+        raw = path.read_text(encoding='utf-8')
+        if MARK not in raw:
+            continue
+        total += 1
+        text = raw.replace(MARK, '')
+        pos = raw.find(MARK)
+        # 先看原始形态
+        try:
+            json.loads(text)
+            out.append('%s：去掉标记后竟能解析' % path.name)
+            continue
+        except json.JSONDecodeError as exc:
+            out.append('%s：%s @%d' % (path.name, exc.msg, exc.pos))
+        fixed, why, at = try_repair(text, pos)
+        if fixed is None:
+            out.append('   [x] 修不了：%s' % why)
+            continue
+        try:
+            obj = json.loads(fixed)
+        except json.JSONDecodeError as exc:
+            out.append('   [x] 补了引号仍解析不了：%s @%d' % (exc.msg, exc.pos))
+            continue
+        # **内容必须一字不差**：把补上的那个引号删掉，应当逐字节回到原文
+        reverted = fixed[:at] + fixed[at + 1:]
+        if reverted != text:
+            out.append('   [x] 回滚校验失败：补引号改变了别的内容')
+            continue
+        out.append('   [OK] 修好了，解析通过；顶层键 %s' % sorted(obj))
+        out.append('      %s' % why)
+        out.append('      回滚校验：删掉补的那个引号后与原文逐字节相同')
+        repaired += 1
+
+    out.append('')
+    out.append('可修 %d / %d' % (repaired, total))
+    (EVAL / 'quote-repair-trial.txt').write_text('\n'.join(out), encoding='utf-8')
+    print('\n'.join(out))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

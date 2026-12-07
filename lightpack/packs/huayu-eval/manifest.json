@@ -1,0 +1,69 @@
+{
+  "pack_id": "huayu-eval",
+  "name": "画语评测",
+  "version": "1.0.0",
+  "summary": "儿童画作四维评测：审美感知 / 艺术表现 / 创意实践 / 文化理解，各 0-5 分，按 3-6 / 7-9 / 10-12 岁分段出评语",
+  "author": "汐构科技",
+  "license": "MIT",
+
+  "entry": {
+    "install": "install.py",
+    "verify": "verify.py",
+    "run": "run.py"
+  },
+
+  "deps": {
+    "python": ">=3.10",
+    "pip": ["pillow"],
+    "note": "引擎本身只用标准库 + pillow（缩放图片）；不装 pillow 也能跑，只是大图会失败"
+  },
+
+  "credentials": [
+    {
+      "key": "ANTHROPIC_API_KEY",
+      "aliases": ["MINIMAX_CN_API_KEY", "MINIMAX_API_KEY", "ANTHROPIC_AUTH_TOKEN"],
+      "required": true,
+      "owner": "user",
+      "note": "评测要调视觉模型，用你自己的 key。**注意必须是有视觉能力的模型**，否则会静默返回编造的分数"
+    },
+    {
+      "key": "ANTHROPIC_BASE_URL",
+      "aliases": ["MINIMAX_CN_BASE_URL", "MINIMAX_BASE_URL"],
+      "required": false,
+      "owner": "user",
+      "note": "默认走 minimaxi 兼容端点"
+    },
+    {
+      "key": "ANTHROPIC_MODEL",
+      "aliases": ["MINIMAX_MODEL"],
+      "required": true,
+      "owner": "user",
+      "default": "MiniMax-M3",
+      "note": "**必须是有视觉能力的模型**。引擎默认的 MiniMax-M2.7 看不到图，会照着评分标准编分数"
+    }
+  ],
+
+  "capabilities": ["vision"],
+
+  "permissions": {
+    "fs:read":   ["$INSTALL_DIR/**"],
+    "fs:write":  ["$INSTALL_DIR/**"],
+    "net:out":   ["api.minimaxi.com"],
+    "exec":      ["mmx"],
+    "env":       ["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "ANTHROPIC_MODEL",
+                  "MINIMAX_CN_API_KEY", "MINIMAX_CN_BASE_URL", "MINIMAX_API_KEY",
+                  "MINIMAX_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "MINIMAX_MODEL"],
+    "listen":    []
+  },
+
+  "verify": {
+    "command": "python verify.py",
+    "expect_exit": 0,
+    "success_note": "只有 verify 通过才算装好 —— 「已推送」「已下载」都不算成功"
+  },
+
+  "known_issues": [
+    "引擎默认模型 MiniMax-M2.7 没有视觉能力，会照着评分标准编出合理分数。必须用 MiniMax-M3 及以上",
+    "原图超过约 400KB 时接口偶发返回「未收到画作」，需先缩放"
+  ]
+}

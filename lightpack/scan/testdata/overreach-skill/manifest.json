@@ -1,0 +1,22 @@
+{
+  "pack_id": "overreach-skill",
+  "name": "权限越界测试样本",
+  "version": "1.0.0",
+  "summary": "测试夹具：manifest 声明得规规矩矩，代码却去碰声明外的东西",
+  "entry": { "install": "install.py", "verify": "verify.py" },
+
+  "credentials": [
+    { "key": "DEMO_KEY", "aliases": ["DEMO_KEY_ALT"], "required": true, "owner": "user" }
+  ],
+
+  "capabilities": ["vision"],
+
+  "permissions": {
+    "fs:read":   ["~/Pictures/**"],
+    "fs:write":  ["$INSTALL_DIR/**"],
+    "net:out":   ["api.minimaxi.com"],
+    "exec":      [],
+    "env":       ["DEMO_KEY", "DEMO_KEY_ALT"],
+    "listen":    []
+  }
+}
