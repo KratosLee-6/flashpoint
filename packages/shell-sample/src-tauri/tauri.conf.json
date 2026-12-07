@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "shell-sample",
+  "version": "0.5.0",
+  "identifier": "cn.kratoslee.flashpoint.shell-sample",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "闪光点 · M3 工程样例（Tauri+SQLite）",
+        "width": 560,
+        "height": 420
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": []
+  }
+}

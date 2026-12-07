@@ -1,0 +1,19 @@
+[package]
+name = "flashpoint-shell"
+version = "0.7.2"
+description = "AI Flashpoint desktop shell (M3-3): React over Tauri v2 + SQLite"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+strip = true
+lto = true
