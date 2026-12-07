@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 闪光点 · Skill 碰撞台</title>
+<meta name="description" content="选两个 Skill 包，碰撞出一个新能力。本地优先、逐字引文可核、能跑得动才算数。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/flashpoint/">
+      <img src="assets/logo.png" alt="AI 闪光点">
+      <span class="ver">v<span data-fp-version></span></span>
+    </a>
+    <nav class="nav">
+      <a href="/flashpoint/" class="on">产品</a>
+      <a href="/flashpoint/pricing/">付费说明</a>
+      <a href="/flashpoint/download/">下载</a>
+      <a href="https://github.com/KratosLee-6/flashpoint" target="_blank" rel="noopener">源码</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>选两个 Skill 包，<br>碰撞出一个新能力。</h1>
+    <p class="lede">
+      AI 闪光点把两份 SKILL.md 放在一起做语义融合，产出一份带证据链的新技能包。
+      逐句引文可回查，跑不动的方案不算数，缺口自己列出来。
+    </p>
+    <div class="cta">
+      <a class="btn" href="/flashpoint/download/">下载 Windows 版</a>
+      <a class="btn ghost" href="/flashpoint/pricing/">免费额度与解锁规则</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">What it does</p>
+      <h2>它解决什么</h2>
+      <p>Skill 包写多了以后，真正的问题不是写不出来，是「两份写在一起会互相打架」。AI 闪光点做的是把这类冲突提前暴露出来。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>逐句引文可核</h3>
+        <p>融合结论里每条判断都挂着原文出处。点开就能看是哪一句支撑的，不是「模型说它觉得」。</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>能跑得动才算数</h3>
+        <p>生成的技能包会被物化成真实文件并自测，退出码判定通过与否。跑不通的方案不会伪装成成品。</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>缺口自己列</h3>
+        <p>两份 Skill 的约束打架时，不强行揉成一个。冲突点被单独列出来，交给你决定取舍。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">How it works</p>
+      <h2>怎么用</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h4>选两个 Skill 包</h4>
+          <p>导入两个包含 SKILL.md 的文件夹。工具读结构、读约束、读它们各自声明的边界。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h4>跑一次碰撞</h4>
+          <p>规则引擎先做确定性比对，模型只做它擅长的语义部分。离线可用，模型可选增强。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h4>看证据，再决定</h4>
+          <p>输出是带引用的方案，附带自测结果和缺口清单。采纳哪部分由你判断。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Interface</p>
+      <h2>界面</h2>
+    </div>
+    <div class="grid g2">
+      <figure class="shot">
+        <div class="shot-body">
+          <img src="assets/screenshot-home.png" alt="AI 闪光点 桌面版首页">
+        </div>
+        <figcaption>桌面版首页 · 灵感花园</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-body">
+          <img src="assets/screenshot-collision.png" alt="AI 闪光点 碰撞台">
+        </div>
+        <figcaption>碰撞台 · 两个 Skill 包融合</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Boundary</p>
+      <h2>边界，先说清楚</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>模型由你提供</h3>
+        <p>应用不内置任何模型密钥。你自己填接口地址与密钥。内置预设含国内厂商、境外厂商与本地模型（Ollama / LM Studio / vLLM）三类。</p>
+      </div>
+      <div class="card">
+        <h3>输出需要人核</h3>
+        <p>碰撞结果是候选方案，不是结论。证据链给你判断依据，但取舍仍然由人来做。</p>
+      </div>
+      <div class="card">
+        <h3>本地优先</h3>
+        <p>融合引擎在本机运行，文件读写都在本地目录。模型调用只在你主动使用增强模式时发生。</p>
+      </div>
+      <div class="card">
+        <h3>开源可查</h3>
+        <p>核心引擎与插件源码公开，测试用例一并公开。审阅、复现、改写都可以。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-fp-year></span> AI 闪光点 · flashpoint</span>
+    <a href="https://github.com/KratosLee-6/flashpoint" target="_blank" rel="noopener">源码仓库</a>
+    <span class="icp" data-fp-icp></span>
+  </div>
+</footer>
+
+<script src="assets/site-config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

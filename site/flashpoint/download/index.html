@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载 · AI 闪光点</title>
+<meta name="description" content="下载 AI 闪光点 Windows 桌面版。">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/flashpoint/">
+      <img src="../assets/logo.png" alt="AI 闪光点">
+      <span class="ver">v<span data-fp-version></span></span>
+    </a>
+    <nav class="nav">
+      <a href="/flashpoint/">产品</a>
+      <a href="/flashpoint/pricing/">付费说明</a>
+      <a href="/flashpoint/download/" class="on">下载</a>
+      <a href="https://github.com/KratosLee-6/flashpoint" target="_blank" rel="noopener">源码</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>下载</h1>
+    <p class="lede">Windows 桌面版。安装后本地运行，不需要服务器。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Windows installer</p>
+      <h2>Windows x64</h2>
+    </div>
+
+    <div class="dl">
+      <div>
+        <div class="fname" data-fp-pkg-file>—</div>
+        <p class="meta">版本 <span data-fp-version></span> · <span data-fp-pkg-size></span> · Windows x64</p>
+      </div>
+      <div>
+        <a class="btn" data-fp-pkg-href href="#">下载安装包</a>
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <table>
+        <tbody>
+          <tr>
+            <td style="width:22%">SHA-256</td>
+            <td><span class="mono" data-fp-sha256>—</span></td>
+          </tr>
+          <tr>
+            <td>校验文件</td>
+            <td><a data-fp-sha256-href href="#">下载 .sha256</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Verify</p>
+      <h2>验证下载完整性</h2>
+      <p>Windows PowerShell 里执行：</p>
+    </div>
+    <div class="card">
+      <p class="mono" style="margin:0;white-space:pre-wrap">Get-FileHash .\flashpoint_0.7.2_x64-setup.exe -Algorithm SHA256</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Note</p>
+      <h2>运行前请知</h2>
+    </div>
+    <div class="note" style="margin-bottom:14px">
+      <strong>安装包未做代码签名。</strong>Windows 首次运行会弹 SmartScreen「已保护你的电脑」提示，
+      这是未签名程序的常规提示，不是文件损坏。点「更多信息」→「仍要运行」即可。
+    </div>
+    <div class="note">
+      <strong>模型密钥由你自己提供。</strong>应用不内置任何模型密钥，首次使用需在设置里填写接口地址与密钥。
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Archive</p>
+      <h2>历史版本</h2>
+      <p>需要回退到旧版本时从这里下载。每个包的 SHA-256 一并列出，可自行核对。</p>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:12%">版本</th><th style="width:34%">安装包</th><th>SHA-256</th></tr>
+      </thead>
+      <tbody data-fp-archive-body></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Also available</p>
+      <h2>其他形态</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>离线单文件网页版</h3>
+        <p>单文件 HTML，可直接在浏览器里打开。只支持离线导入两个技能包做声明比对，不含需要本机服务的碰撞生成。</p>
+        <p style="margin-top:10px"><a href="/flashpoint/web/">打开网页版</a></p>
+      </div>
+      <div class="card">
+        <h3>源码</h3>
+        <p>核心引擎、插件与测试用例全部公开。可以自己跑、自己审、自己改。</p>
+        <p style="margin-top:10px"><a href="https://github.com/KratosLee-6/flashpoint" target="_blank" rel="noopener">打开源码仓库</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-fp-year></span> AI 闪光点 · flashpoint</span>
+    <a href="https://github.com/KratosLee-6/flashpoint" target="_blank" rel="noopener">源码仓库</a>
+    <span class="icp" data-fp-icp></span>
+  </div>
+</footer>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

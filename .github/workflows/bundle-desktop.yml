@@ -1,0 +1,106 @@
+name: Bundle desktop (NSIS setup.exe)
+
+# M3-3：Windows 安装包 CI 产出——每次 push 到 packages/shell|core 时重建并上传 artifact。
+# 发布登记（Release 附件）由维护者在里程碑节点手动执行。
+#
+# 2026-09-29：桌面壳与 Web 是同一套产品的两种形式（机主裁定），因此安装包也必须走
+# 与 Web 相同的公开构建通道 + 脱敏断言。此前本 workflow 从不运行 build.py/verify_build，
+# 装进安装包的 app/seed.js 是「某位机主最后一次本地构建」留下的文件——它是被 git 跟踪的
+# 构建产物，本地用 `python app/build.py`（无参数）会把私有会话与调研文档灌进去。
+# 触发路径也因此加入 app/**：只改前端资产的 push 同样要让桌面侧重新核验。
+
+on:
+  push:
+    branches: [master]
+    paths: ['packages/**', 'app/**', '.github/workflows/bundle-desktop.yml']
+  pull_request:
+    paths: ['packages/**', 'app/**', '.github/workflows/bundle-desktop.yml']
+
+permissions:
+  contents: read
+
+
+jobs:
+  bundle:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: packages/shell/src-tauri
+      - name: Build core package (typecheck + tests)
+        working-directory: packages/core
+        run: |
+          npm install
+          npm run typecheck
+          npm test
+      - name: Release config must not open a debug port
+        # 2026-09-30 事故：为了能在壳内做实机验收，曾把 --remote-debugging-port 写进
+        # tauri.conf.json 的窗口配置，结果它被打进了安装包。绑定在 127.0.0.1 的 CDP
+        # **没有来源校验**——用户访问的任意网页都可能连上去，在应用上下文里执行代码，
+        # 连 store_get / store_set（资料库）都能调。调试口只能靠本地构建配置开
+        # （tauri.local-debug.json），绝不能进发布版。
+        working-directory: packages/shell
+        run: |
+          node -e "const c=require('./src-tauri/tauri.conf.json');const w=c.app?.windows||[];const bad=w.filter(x=>JSON.stringify(x).includes('remote-debugging'));if(bad.length){console.error('发布配置不得开启 CDP 调试口:',JSON.stringify(bad));process.exit(1)}console.log('发布配置未开启调试口 ✓')"
+      - name: Public build channel (same assets the offline Web build ships)
+        # 桌面装的是同一份前端资产，所以走同一个公开构建通道；--public 断言会在
+        # app/seed.js 被某次本地私有构建污染时当场失败，而不是把私有内容打进安装包。
+        run: |
+          python -m pip install Pillow==12.3.0
+          python app/build.py --public-seed
+          python app/verify_build.py --public
+      - name: Build shell frontend
+        working-directory: packages/shell
+        run: |
+          npm install
+          npm run build
+      - name: Build fusion sidecar from source
+        # sidecar 必须每次从当前源码重建：仓库里那个 exe 曾长期落后于 server.py
+        # （0c3dcca 的 origin 放行没进二进制，壳内一律 403），打进安装包就成了死代码。
+        working-directory: packages/shell
+        shell: pwsh
+        run: |
+          python -m pip install pyinstaller==6.22.3
+          npm run sidecar
+          Copy-Item src-tauri/binaries/flashpoint-fusion.exe src-tauri/binaries/flashpoint-fusion-x86_64-pc-windows-msvc.exe -Force
+          (Get-FileHash src-tauri/binaries/flashpoint-fusion-x86_64-pc-windows-msvc.exe -Algorithm SHA256).Hash.ToLower() |
+            Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Sidecar smoke (shell origin + CORS preflight, foreign origin refused)
+        working-directory: packages/shell
+        run: npm run sidecar:smoke
+      - name: Rust tests (migrate rollback etc.)
+        working-directory: packages/shell/src-tauri
+        run: cargo test --release
+      - name: Bundle NSIS installer
+        working-directory: packages/shell
+        shell: pwsh
+        run: |
+          npx tauri build
+          $f = Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe | Select-Object -First 1
+          $hash = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
+          $sums = Join-Path $f.DirectoryName 'SHA256SUMS.txt'
+          "$hash  $($f.Name)" | Out-File -FilePath $sums -Encoding ascii
+          "installer=$($f.Name) sha256=$hash" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: 壳必须真的重新嵌入当前 ui-dist（少了 --release 的 cargo clean 不算数）
+        # 2026-10-11 修复：此前本步被误嵌进 Upload 步骤的定义里（一个 step 同时
+        # 带 run 与 uses，且上面悬着一个没有主体的 name）——GitHub 解析直接拒绝，
+        # 表现为 0 秒「workflow file issue」，打包管线自 09-30 起从未真正运行。
+        working-directory: .
+        run: python tools/check-shell-bundle.py
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flashpoint-desktop-setup
+          path: |
+            packages/shell/src-tauri/target/release/bundle/nsis/*.exe
+            packages/shell/src-tauri/target/release/bundle/nsis/SHA256SUMS.txt
+          if-no-files-found: error

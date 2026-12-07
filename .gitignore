@@ -1,37 +1,107 @@
-# Python
+# ── 已撤回 / 历史项目（不入版本）──────────────────────────────
+# huayu-mcp：画语评测 MCP 子项目（9-17 撤回，不进版本）
+#   只保留 README.md 作为历史标记
+huayu-mcp/*
+!huayu-mcp/README.md
+!huayu-mcp/.gitkeep
+
+# shanguangdian：早期同名项目（不是当前 AI 闪光点）
+#   只保留 README.md
+shanguangdian/*
+!shanguangdian/README.md
+!shanguangdian/.gitkeep
+
+# ── 运行时状态（会被跑动改写，不该进版本）──────────────────────────
+# lightpack 的平台状态：终端/任务/信号/环境指纹/快照/重测记录
+lightpack/data/
+# reset_demo.py 的自动备份（每次清理都生成一份）
+lightpack/data/_backup-*/
+huayu-mcp/data/
+
+# ── 生成物（有脚本能重建，进版本只会制造巨大无意义的 diff）────────
+# collect.py  → data/lightpoints.json + data/shanguangdian.db
+# build_page.py 读 lightpoints.json → board.html（数据内嵌进 HTML，2MB+）
+shanguangdian/data/
+shanguangdian/board.html
+
+# ── Python 常规 ──────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
 
-# Node
-node_modules/
+# ── 凭据 / 本机私有 ──────────────────────────────────────────────
+# 设备私钥**永远不进版本**（它在 ~/.shinehub/ 里，这里兜个底）
+*.pem
+.env
+device_key.pem
+terminal.json
+consents.json
 
-# IDE
+# ── 杂项 ─────────────────────────────────────────────────────────
+*.log
+.DS_Store
+Thumbs.db
+
+# 注意：以下两个是**故意保留**的，别手贱加进来 ——
+#   lightpack/packs/evil-fixture/payload/tool.exe        （49 字节假 PE）
+#   lightpack/scan/testdata/evil-skill/payload/*.py      （越界检测夹具）
+# 它们是扫描器的**测试样本**：没有"看起来恶意"的包，就没法证明扫描器会拦。
+
+# SkillHub 发布产物（每次发布重新生成）
+skillhub-skill/*/flashpoint-defense-suite.zip
+
+# ── 跑动期产物（2026-10-21 新增）──────────────────────────────────
+# Temp/：本轮跑的临时目录——截图、模型返回 JSON、请求体、探测输出。
+#   都是**能重跑出来的中间物**，进版本只会制造无意义 diff。
+Temp/
+# .archify/：archify CLI 的本地安装副本（与本项目代码无关）
+.archify/
+# KratosLee小红书/：另一个项目的发布物料，不属于本仓
+KratosLee小红书/
+
+# Main App development dependencies and synthetic test artifacts
+app/node_modules/
+app/test-results/
+app/playwright-report/
+app/.test-workspace/
+
+# Private package snapshots, request previews, and model results
+app/.fusion-runs/
+
+# Local tool state and private working folders (2026-09-25 M1-4)
+# 用户私有内容与本地工具状态不入库；确需入库时 git add -f 显式覆盖
+.mimosa/
+.zcode/
+人工测试/
+B账号稿-v2/
+push-log.txt
+app/dist/
+
+# Rust/Tauri build artifacts (M3)
+packages/shell-sample/src-tauri/target/
+# 调试构建的隔离产物（2026-10-02 新增，tauri.local-debug 走 CARGO_TARGET_DIR）
+packages/shell/target-debug/
+
+# PyInstaller 构建目录（packaging/ 与 build/ 都是产物，不入库）
+build/
+
+# 本地重打的安装包（2026-10-04）。
+# 它**不进 git**：11 MB 的二进制不该进版本历史，而且按 38 号文批次 E2，
+# 安装包的正式归宿是 GitHub Release 的 desktop-* 附件 + SHA256SUMS。
+# 本目录只是「重打之后先放这儿、别丢」的中转。
+releases/
+
+# ── 公开仓补充（2026-12-08 完整项目导入时，并入原门面仓的规则）──────────
+# 注意：不并入 `*.exe` 全局忽略——侧车程序（packages/shell/src-tauri/binaries/）
+# 与扫描器测试样本是**有意入库**的（见上文）。
 .idea/
 .vscode/
 *.swp
-
-# OS
-.DS_Store
-Thumbs.db
 desktop.ini
-
-# Build artifacts
 dist/
 target/
-*.exe
-
-# Runtime
-.fusion-runs/
-*.log
-
-# Private (never commit)
-.env
-*.pem
 api-key*
 credentials*
-.archify/
-.archify/
 marketing/

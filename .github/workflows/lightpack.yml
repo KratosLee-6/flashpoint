@@ -1,0 +1,38 @@
+name: Verify lightpack
+# lightpack 9 套件场景测试（34 号文 M0-5：把 230+ 断言纳入 CI）。
+# Windows 优先：sandbox/devicekey 的 PROCESS_JAIL、icacls 等原语只在 Windows 实测过；
+# 非 Windows 平台跑通后再扩矩阵（见 lightpack/README 平台降级说明）。
+on:
+  push:
+    branches: [master]
+    paths: ['lightpack/**', '.github/workflows/lightpack.yml']
+  pull_request:
+    paths: ['lightpack/**', '.github/workflows/lightpack.yml']
+permissions:
+  contents: read
+jobs:
+  suites:
+    runs-on: windows-latest
+    env:
+      # Windows runner 的 Python stdout 默认 cp1252，测试输出含中文/═ 等字符
+      # 会直接 UnicodeEncodeError（本地 Git Bash 是 UTF-8 所以看不到）。
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      # Ed25519 设备签名测试需要真密钥运算（缺库时测试按设计显式失败而非静默跳过）
+      - run: python -m pip install cryptography
+      # 顺序即依赖：signals/ranking 是其余套件的口径基础，gate_regressions 是
+      # 2026-09-25 审查修复的回归锁（并发扫描/口径/~/owner_missing）。
+      - run: python lightpack/tests/test_signals.py
+      - run: python lightpack/tests/test_ranking.py
+      - run: python lightpack/tests/test_retest.py
+      - run: python lightpack/tests/test_jobs.py
+      - run: python lightpack/tests/test_auth.py
+      - run: python lightpack/tests/test_consent.py
+      - run: python lightpack/tests/test_devicekey.py
+      - run: python lightpack/tests/test_sandbox.py
+      - run: python lightpack/tests/test_gate_regressions.py
+      - run: python lightpack/scan/selftest.py

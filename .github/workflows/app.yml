@@ -1,0 +1,104 @@
+name: Verify standalone App
+on:
+  push:
+    branches: [master]
+    paths: ['app/**', '.github/workflows/app.yml']
+  pull_request:
+    paths: ['app/**', '.github/workflows/app.yml']
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install Pillow==12.3.0
+      # 39 号文迁移B：app/core.js 与 app/skills.js 是 packages/core 的构建产物。
+      # 先重新生成再对比——手改产物、或改了 packages/core 忘了重建，都在这里当场变红。
+      - run: npm ci --prefix app --ignore-scripts
+      - run: python app/build.py --core-only
+      - run: git diff --exit-code -- app/core.js app/skills.js
+      - run: node --test app/runtime.test.cjs app/app.test.cjs app/storage.test.cjs app/skills.test.cjs app/core.test.cjs app/csp.test.cjs app/fusion-ui.test.cjs
+      # packages/core 是机主裁定的「单一来源」目标架构（39 号文 R2）。它与 Web 现役实现
+      # 必须保持行为等价，否则迁移会悄悄改变产品行为；core 一改就能立刻发现。
+      - run: node tools/core-parity.mjs
+      # 备份/恢复闭环：迁移 A 改了存储形状之后，「重置→恢复」这条产品核心承诺必须仍成立。
+      - run: node tools/backup-roundtrip.mjs
+      # 新旧两层在**真实包**上的对照：能力结构层必须持续补得上跨域组合，
+      # 且不得反过来吃掉旧层独有的那几对（两层是互补，不是替代）。
+      - run: python app/fusion/evaluations/layer_contrast.py
+      # 产出预算：schema 变胖时模型会先被长度上限截断，而那看起来像「模型弱」，很难排查。
+      - run: python app/fusion/evaluations/budget_check.py
+      # 2026-09-30：补足闭环（test_fill / test_fill_route）、能力结构层（test_capability）、
+      # 五类火花读数（test_spark）、连通检查诊断（test_probe）此前未列入本清单，等于
+      # 在 CI 里不存在。列全，宁可长，不要漏。
+      - name: Every fusion test module must be registered in this workflow
+        run: python tools/check-test-registration.py
+      - name: Workflow files must stay valid YAML (a bad indent breaks CI silently)
+        run: python tools/check-workflows.py
+      # 2026-10-02：14 个文件带着 U+FFFD 入库，全程不报错、测试全绿——
+      # 坏掉的正好是给用户看的厂商目录文案。PowerShell 写 UTF-8 的老问题。
+      - name: No U+FFFD in source or docs (silently corrupted Chinese)
+        run: python tools/check-source-encoding.py
+      - run: python -m unittest app.fusion.test_fusion app.fusion.test_directions app.fusion.test_server app.fusion.test_context app.fusion.test_collision app.fusion.test_uploads app.fusion.test_reviews app.fusion.test_launcher app.fusion.test_deliverables app.fusion.test_session_experiment app.fusion.test_session_review app.fusion.test_preread app.fusion.test_jev_agent app.fusion.test_capability app.fusion.test_spark app.fusion.test_fill app.fusion.test_fill_route app.fusion.test_probe app.fusion.test_contract_diag app.fusion.test_evidence_reanchor app.fusion.test_engine_reanchor app.fusion.test_invariants app.fusion.test_artifact_names app.fusion.test_relocate -v app.fusion.test_e3_arms app.fusion.test_bridge_failures app.fusion.test_collide app.fusion.test_collision_distance app.fusion.test_providers app.fusion.test_collision_gold app.fusion.test_json_schema app.fusion.test_skeleton app.fusion.test_json_repair app.fusion.test_collision_path app.fusion.test_environment_lexicon app.fusion.test_claims app.fusion.test_completeness app.fusion.test_false_error_regressions app.fusion.test_materialize_route app.fusion.test_quick_mode app.fusion.test_segments app.fusion.test_skillhub app.fusion.test_tool_carrier app.fusion.test_wire_schema app.fusion.test_slices app.fusion.test_jail
+      # 公开构建通道（34号文 M0-4/M0-5）：CI 产物 = 可对外分发的合成 seed 版本，
+      # verify --public 断言产物不含私有目录/本机路径。
+      - run: python app/build.py --public-seed
+      - run: python app/verify_build.py --public
+      - name: Upload distributable offline app (ubuntu only)
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-app-public
+          path: |
+            app/闪光点-离线版.html
+            app/manifest.webmanifest
+            app/icon-192.png
+            app/icon-512.png
+            app/icon.ico
+            app/sw.js
+            app/启动闪光点.cmd
+            app/启动闪光点.ps1
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install Pillow==12.3.0
+      # 39 号文迁移B：build.py 现在会用 esbuild 从 packages/core 重新生成 core/skills，
+      # 依赖必须在构建前就位（顺序不能反）。
+      - run: npm ci --ignore-scripts
+      - run: python build.py --public-seed
+      - run: python verify_build.py --public
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:ui
+      - run: npm run test:fusion-ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-browser-evidence
+          path: |
+            app/playwright-report/
+            app/test-results/
+            app/docs/screenshots/
+
