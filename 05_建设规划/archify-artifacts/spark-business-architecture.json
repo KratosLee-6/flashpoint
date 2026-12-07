@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "五条业务线与系统骨架",
+    "locale": "zh-CN",
+    "output": "spark-business-architecture.html",
+    "viewBox": [1240, 700],
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "capture-pack", "label": "①② 采集 + 封装（缺口所在）", "focus": ["work", "collect", "pack"], "note": "第二半是现在最缺的：光点抄下来了，但没被做成「拿来就能跑」的东西。" },
+      { "id": "collide-verify", "label": "③④ 碰撞 + 实测（质量闸门）", "focus": ["stranger", "collide", "verify", "repro"], "note": "碰撞只换摘要、在本地跑；产物要被陌生人复现过才算数。" },
+      { "id": "flow-back", "label": "⑤ 流转 + 繁殖权回路", "focus": ["verify", "graph", "adopt", "breed"], "note": "被真用过的闪光拿到繁殖权，回去继续碰——多代碰撞的复利全在这条回路上。" }
+    ]
+  },
+  "components": [
+    { "id": "work", "type": "external", "label": "agent 干活", "sublabel": "产出真正发生的地方", "pos": [40, 120], "size": [170, 60] },
+    { "id": "stranger", "type": "external", "label": "陌生人", "sublabel": "带着他自己的库", "pos": [460, 120], "size": [170, 60] },
+    { "id": "repro", "type": "external", "label": "对方复现", "sublabel": "在他自己机器上跑", "pos": [670, 120], "size": [170, 60] },
+    { "id": "adopt", "type": "external", "label": "别人搜到 / 装 / 用", "sublabel": "被真用过才算活", "pos": [880, 120], "size": [170, 60] },
+
+    { "id": "collect", "type": "messagebus", "label": "① 采集", "sublabel": "只读，不动原文件", "pos": [40, 280], "size": [170, 64] },
+    { "id": "pack", "type": "security", "label": "② 封装", "sublabel": "本体/说明/依赖/凭据", "pos": [250, 280], "size": [170, 64], "tag": "缺一不上台" },
+    { "id": "collide", "type": "backend", "label": "③ 碰撞台", "sublabel": "摘要 × 摘要", "pos": [460, 280], "size": [170, 64], "tag": "产物 C" },
+    { "id": "verify", "type": "security", "label": "④ 实测", "sublabel": "陌生人真能跑通吗", "pos": [670, 280], "size": [170, 64], "tag": "发实测章" },
+    { "id": "graph", "type": "database", "label": "⑤ 图谱", "sublabel": "双链：谁碰了谁", "pos": [880, 280], "size": [170, 64] },
+
+    { "id": "breed", "type": "backend", "label": "繁殖权", "sublabel": "拿到才能再碰一次", "pos": [880, 440], "size": [170, 60] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "闪光站 · 公共层（只放摘要与信誉，不碰原始库）", "wraps": ["pack", "collide", "verify", "graph"] },
+    { "kind": "security-group", "label": "原始库永不出门（碰撞在各自本地跑）", "wraps": ["collide"] }
+  ],
+  "connections": [
+    { "id": "work-collect", "from": "work", "to": "collect", "label": "抄下来", "variant": "default", "fromSide": "bottom", "toSide": "top", "labelAt": [125, 235] },
+    { "id": "collect-pack", "from": "collect", "to": "pack", "variant": "emphasis" },
+    { "id": "pack-collide", "from": "pack", "to": "collide", "label": "只放摘要", "variant": "emphasis", "labelAt": [440, 366] },
+    { "id": "stranger-collide", "from": "stranger", "to": "collide", "label": "只给可碰切片", "variant": "security", "fromSide": "bottom", "toSide": "top", "labelAt": [590, 235] },
+    { "id": "collide-verify", "from": "collide", "to": "verify", "label": "产物 C", "variant": "default", "labelAt": [650, 366] },
+    { "id": "verify-repro", "from": "verify", "to": "repro", "label": "发去复现", "variant": "default", "fromSide": "top", "toSide": "bottom", "labelAt": [800, 235] },
+    { "id": "verify-graph", "from": "verify", "to": "graph", "label": "盖章才入谱", "variant": "emphasis", "labelAt": [860, 366] },
+    { "id": "graph-adopt", "from": "graph", "to": "adopt", "label": "被搜到", "variant": "default", "fromSide": "top", "toSide": "bottom", "labelAt": [1010, 235] },
+    { "id": "graph-breed", "from": "graph", "to": "breed", "label": "发繁殖权", "variant": "emphasis", "fromSide": "bottom", "toSide": "top", "labelAt": [1010, 395] },
+    { "id": "breed-collide", "from": "breed", "to": "collide", "label": "有繁殖权 → 回去继续碰", "variant": "emphasis", "fromSide": "left", "toSide": "bottom", "via": [[420, 470], [420, 560], [545, 560]], "labelAt": [200, 470] }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "缺口就在 ② 和 ④",
+      "items": [
+        "① 采集：已有 1121 个光点、97 个项目",
+        "② 封装：**还没有**——光点没被做成「拿来就能跑」的东西",
+        "④ 实测：**还没有**——没人验证过产物是否真能跑",
+        "所以现在发布没意义：发出去的东西别人用不了"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "碰撞换的是摘要，不是家底",
+      "items": [
+        "上台只带「可碰撞切片」，原始库不出门",
+        "碰撞在各自本地跑，平台不碰内容",
+        "产物 C 自带两种血统，归因可查"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "繁殖权 = 多代碰撞的复利开关",
+      "items": [
+        "被真跑通 → 拿繁殖权 → 再和 D 碰出 E",
+        "没被跑通 → 拿不到繁殖权，从图谱上剪掉",
+        "**这条回路就是「目录树 / 双链」能长大而不炸的唯一原因**"
+      ]
+    }
+  ]
+}

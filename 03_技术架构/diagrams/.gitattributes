@@ -1,0 +1,7 @@
+# Preserve the exact bytes bound by Archify delivery receipts on every platform.
+*.html -text
+*.json -text whitespace=cr-at-eol
+*.svg -text
+*.png binary
+# Browser-exported SVG contains upstream CSS trailing spaces; retain export bytes.
+skill-fusion.export.svg whitespace=-blank-at-eol,cr-at-eol

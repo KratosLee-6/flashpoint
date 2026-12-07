@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI--boom · 规则引导的 Skill 融合架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "offline-workspace",
+      "type": "frontend",
+      "label": "离线工作台",
+      "sublabel": "已实现：现有 Web UI",
+      "tag": "当前",
+      "pos": [
+        345,
+        45
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "browser-storage",
+      "type": "database",
+      "label": "本地资料库",
+      "sublabel": "已实现：浏览器本地存储",
+      "tag": "当前",
+      "pos": [
+        55,
+        45
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "source-packages",
+      "type": "external",
+      "label": "Skill 与相关资料",
+      "sublabel": "目录、ZIP、引用与资源",
+      "tag": "输入",
+      "pos": [
+        55,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "source-snapshot",
+      "type": "backend",
+      "label": "资料快照与证据",
+      "sublabel": "全文、哈希、行号、缺口",
+      "tag": "已实现",
+      "pos": [
+        345,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "direction-planner",
+      "type": "backend",
+      "label": "规则方向层",
+      "sublabel": "策略匹配 · 解释排序",
+      "tag": "本轮实现",
+      "pos": [
+        635,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "model-reasoning",
+      "type": "external",
+      "label": "模型综合判断",
+      "sublabel": "采纳、调整、否决与新方案",
+      "tag": "适配已实现·待实测",
+      "pos": [
+        925,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "proposal-check",
+      "type": "backend",
+      "label": "方案与来源校验",
+      "sublabel": "A/B/C · 引文 · 规则回应",
+      "tag": "本轮更新",
+      "pos": [
+        925,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "task-evaluation",
+      "type": "backend",
+      "label": "任务与贡献评测",
+      "sublabel": "五组基线 · 去除父能力对照",
+      "tag": "规划",
+      "pos": [
+        345,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "package-builder",
+      "type": "backend",
+      "label": "候选新包构建",
+      "sublabel": "脚本、模板、资料、测试",
+      "tag": "规划",
+      "pos": [
+        635,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "verified-release",
+      "type": "external",
+      "label": "可交付的新能力",
+      "sublabel": "限定任务验收后发布",
+      "tag": "规划",
+      "pos": [
+        55,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "workspace-storage",
+      "from": "offline-workspace",
+      "to": "browser-storage",
+      "label": "保存"
+    },
+    {
+      "id": "workspace-fusion-future",
+      "from": "offline-workspace",
+      "to": "source-snapshot",
+      "label": "待接入",
+      "variant": "dashed",
+      "labelDy": 70
+    },
+    {
+      "id": "read-package",
+      "from": "source-packages",
+      "to": "source-snapshot"
+    },
+    {
+      "id": "extract-directions",
+      "from": "source-snapshot",
+      "to": "direction-planner"
+    },
+    {
+      "id": "model-input",
+      "from": "direction-planner",
+      "to": "model-reasoning",
+      "label": "供判断"
+    },
+    {
+      "id": "structured-output",
+      "from": "model-reasoning",
+      "to": "proposal-check",
+      "label": "待评审方案",
+      "labelDy": 75
+    },
+    {
+      "id": "build-candidate",
+      "from": "proposal-check",
+      "to": "package-builder",
+      "variant": "dashed"
+    },
+    {
+      "id": "evaluate-task",
+      "from": "package-builder",
+      "to": "task-evaluation",
+      "variant": "dashed"
+    },
+    {
+      "id": "release-verified",
+      "from": "task-evaluation",
+      "to": "verified-release",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "当前能力",
+      "items": [
+        "包读取与规则线索均在本地计算",
+        "已有模型适配器，尚未接入工作台"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "规则是探索建议",
+      "items": [
+        "分值不代表成功概率",
+        "模型可否决；不强制制造新能力"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "后续交付条件",
+      "items": [
+        "虚线表示尚未实现的接续",
+        "真实模型、候选执行与价值评测待验收"
+      ]
+    }
+  ]
+}

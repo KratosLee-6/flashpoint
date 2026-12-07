@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-09-24",
+  "scope": "Frozen diagram specifications, validated immediately before handoff",
+  "diagrams": [
+    {
+      "id": "runtime-architecture",
+      "type": "architecture",
+      "specification_sha256": "7732e1624245fa668562203153c30cff75db642adaa27818431fabfc161cdef4",
+      "ok": true,
+      "checks_passed": 9,
+      "quality": "showcase",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "id": "skill-collision-workflow",
+      "type": "workflow",
+      "specification_sha256": "628c9d03b295bd6939c035d991165bc4226b7821616d603d30f48285147c5f0e",
+      "ok": true,
+      "checks_passed": 9,
+      "quality": "showcase",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "id": "evidence-review-sequence",
+      "type": "sequence",
+      "specification_sha256": "b2b5a293d91fce4de82ec755cc08ed0d086a1b19df3604d01d0dedfd4e412daf",
+      "ok": true,
+      "checks_passed": 9,
+      "quality": "showcase",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "id": "data-boundaries",
+      "type": "dataflow",
+      "specification_sha256": "c357fdc5602cb34e537c7191e56b9a70d4d2136ddf860eaa7a91d7742c77eeec",
+      "ok": true,
+      "checks_passed": 9,
+      "quality": "showcase",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "id": "fusion-acceptance-lifecycle",
+      "type": "lifecycle",
+      "specification_sha256": "a30d54be0bb6d2989cd57179b18abc45cbf3bbe90213fe43e12820da2e6132c1",
+      "ok": true,
+      "checks_passed": 9,
+      "quality": "showcase",
+      "errors": 0,
+      "warnings": 0
+    }
+  ]
+}

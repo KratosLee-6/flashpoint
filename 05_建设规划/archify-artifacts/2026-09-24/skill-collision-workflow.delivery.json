@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\skill-collision-workflow.json",
+  "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\skill-collision-workflow.html",
+  "specification": {
+    "sha256": "628c9d03b295bd6939c035d991165bc4226b7821616d603d30f48285147c5f0e",
+    "bytes": 4218
+  },
+  "artifact": {
+    "sha256": "5a0aa4a86bf775240c0cd05d994ee37360609d526f4698d64e82156603631843",
+    "bytes": 816006
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

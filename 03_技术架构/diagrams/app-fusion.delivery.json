@@ -1,0 +1,22 @@
+{
+  "recorded_from": "Archify deliver stdout, 2026-09-21",
+  "command": "deliver",
+  "type": "architecture",
+  "ok": true,
+  "specification": {
+    "sha256": "ebd5caff94c8516b2a308ea3aa4bfb93fffda97840060ea64c719ca9eda624a1",
+    "bytes": 5087
+  },
+  "artifact": {
+    "sha256": "a246e073c0e5040f52f8524f38d83a32b411bf86cb570b34d43481148a14ba94",
+    "bytes": 810500
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

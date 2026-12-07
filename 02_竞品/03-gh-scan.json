@@ -1,0 +1,5500 @@
+{
+ "cats": {
+  "1_community": {
+   "Discourse/discourse": {
+    "full_name": "discourse/discourse",
+    "stars": 47844,
+    "forks": 9017,
+    "open_issues": 215,
+    "pushed_at": "2026-09-16T14:57:13Z",
+    "created_at": "2013-01-12T00:25:55Z",
+    "language": "Ruby",
+    "license": "GPL-2.0",
+    "description": "A platform for community discussion. Free, open, simple.",
+    "topics": [
+     "discourse",
+     "ember",
+     "forum",
+     "javascript",
+     "postgresql",
+     "rails",
+     "ruby"
+    ],
+    "archived": false,
+    "homepage": "https://www.discourse.org",
+    "default_branch": "main",
+    "subscribers": 880,
+    "size_kb": 1163944
+   },
+   "flarum/flarum": {
+    "full_name": "flarum/flarum",
+    "stars": 16398,
+    "forks": 1667,
+    "open_issues": 1,
+    "pushed_at": "2026-08-27T20:34:24Z",
+    "created_at": "2014-12-30T11:13:08Z",
+    "language": "PHP",
+    "license": "MIT",
+    "description": "Simple forum software for building great communities.",
+    "topics": [
+     "flarum",
+     "forum",
+     "laravel",
+     "php"
+    ],
+    "archived": false,
+    "homepage": "https://flarum.org",
+    "default_branch": "2.x",
+    "subscribers": 503,
+    "size_kb": 756
+   },
+   "NodeBB/NodeBB": {
+    "full_name": "NodeBB/NodeBB",
+    "stars": 15219,
+    "forks": 2990,
+    "open_issues": 134,
+    "pushed_at": "2026-09-16T14:25:51Z",
+    "created_at": "2013-04-22T16:49:40Z",
+    "language": "JavaScript",
+    "license": "GPL-3.0",
+    "description": "Node.js based forum software built for the modern web",
+    "topics": [
+     "community",
+     "forum",
+     "javascript",
+     "mongodb",
+     "node",
+     "nodebb",
+     "nodejs",
+     "postgresql",
+     "redis",
+     "socket-io",
+     "websockets"
+    ],
+    "archived": false,
+    "homepage": "https://nodebb.org",
+    "default_branch": "master",
+    "subscribers": 359,
+    "size_kb": 111749
+   },
+   "LemmyNet/lemmy": {
+    "full_name": "LemmyNet/lemmy",
+    "stars": 14597,
+    "forks": 965,
+    "open_issues": 124,
+    "pushed_at": "2026-09-16T11:24:40Z",
+    "created_at": "2019-02-14T17:17:17Z",
+    "language": "Rust",
+    "license": "AGPL-3.0",
+    "description": "🐀 A decentralised discussion platform for communities.",
+    "topics": [
+     "activitypub",
+     "chat",
+     "fediverse",
+     "lemmy",
+     "link-aggregator",
+     "reddit",
+     "rust"
+    ],
+    "archived": false,
+    "homepage": "https://join-lemmy.org",
+    "default_branch": "main",
+    "subscribers": 118,
+    "size_kb": 40153
+   },
+   "misskey-dev/misskey": {
+    "full_name": "misskey-dev/misskey",
+    "stars": 11325,
+    "forks": 1616,
+    "open_issues": 2533,
+    "pushed_at": "2026-09-16T07:28:56Z",
+    "created_at": "2016-12-25T13:16:07Z",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "description": "🌎 A completely free and open interplanetary-microblogging platform 🚀",
+    "topics": [
+     "activitypub",
+     "federation",
+     "fediverse",
+     "microblog",
+     "misskey"
+    ],
+    "archived": false,
+    "homepage": "https://misskey-hub.net/",
+    "default_branch": "develop",
+    "subscribers": 100,
+    "size_kb": 392419
+   },
+   "humhub/humhub": {
+    "full_name": "humhub/humhub",
+    "stars": 6746,
+    "forks": 1680,
+    "open_issues": 818,
+    "pushed_at": "2026-09-16T13:31:01Z",
+    "created_at": "2014-02-10T05:31:03Z",
+    "language": "PHP",
+    "license": "NOASSERTION",
+    "description": "HumHub is an Open Source Enterprise Social Network. Easy to install, intuitive to use and extendable with countless freely available modules.",
+    "topics": [
+     "awesome",
+     "enterprise-social-networks",
+     "humhub",
+     "ldap",
+     "php",
+     "social-network",
+     "social-networking",
+     "social-networks",
+     "yii2"
+    ],
+    "archived": false,
+    "homepage": "https://www.humhub.com",
+    "default_branch": "master",
+    "subscribers": 297,
+    "size_kb": 156708
+   },
+   "TryGhost/Ghost": {
+    "full_name": "TryGhost/Ghost",
+    "stars": 55321,
+    "forks": 11966,
+    "open_issues": 182,
+    "pushed_at": "2026-09-16T15:08:43Z",
+    "created_at": "2013-05-04T11:09:13Z",
+    "language": "TypeScript",
+    "license": "MIT",
+    "description": "Independent technology for modern publishing, memberships, subscriptions and newsletters.",
+    "topics": [
+     "blogging",
+     "cms",
+     "ghost",
+     "javascript",
+     "journalism",
+     "nodejs",
+     "publishing",
+     "web-application"
+    ],
+    "archived": false,
+    "homepage": "https://ghost.org",
+    "default_branch": "main",
+    "subscribers": 1015,
+    "size_kb": 598336
+   },
+   "nostr-protocol/nostr": {
+    "full_name": "nostr-protocol/nostr",
+    "stars": 12037,
+    "forks": 421,
+    "open_issues": 64,
+    "pushed_at": "2025-06-27T20:23:51Z",
+    "created_at": "2020-11-09T03:17:41Z",
+    "language": null,
+    "license": null,
+    "description": "a truly censorship-resistant alternative to Twitter that has a chance of working",
+    "topics": [
+     "nostr"
+    ],
+    "archived": false,
+    "homepage": "",
+    "default_branch": "master",
+    "subscribers": 237,
+    "size_kb": 481
+   },
+   "bluesky-social/social-app": {
+    "full_name": "bluesky-social/social-app",
+    "stars": 18291,
+    "forks": 2835,
+    "open_issues": 2415,
+    "pushed_at": "2026-09-16T09:16:45Z",
+    "created_at": "2022-06-07T22:50:27Z",
+    "language": "TypeScript",
+    "license": "MIT",
+    "description": "The Bluesky Social application for Web, iOS, and Android",
+    "topics": [],
+    "archived": false,
+    "homepage": "https://bsky.app",
+    "default_branch": "main",
+    "subscribers": 111,
+    "size_kb": 351975
+   },
+   "mastodon/mastodon": {
+    "full_name": "mastodon/mastodon",
+    "stars": 50297,
+    "forks": 7497,
+    "open_issues": 4550,
+    "pushed_at": "2026-09-16T15:11:13Z",
+    "created_at": "2016-02-22T15:01:25Z",
+    "language": "Ruby",
+    "license": "AGPL-3.0",
+    "description": "Your self-hosted, globally interconnected microblogging community",
+    "topics": [
+     "activity-stream",
+     "activitypub",
+     "docker",
+     "fediverse",
+     "mastodon",
+     "microblog",
+     "social-network",
+     "social-web",
+     "webfinger"
+    ],
+    "archived": false,
+    "homepage": "https://joinmastodon.org",
+    "default_branch": "main",
+    "subscribers": 711,
+    "size_kb": 404971
+   },
+   "forem/forem": {
+    "full_name": "forem/forem",
+    "stars": 22775,
+    "forks": 4180,
+    "open_issues": 133,
+    "pushed_at": "2026-09-15T23:15:32Z",
+    "created_at": "2016-11-13T23:02:13Z",
+    "language": "Ruby",
+    "license": "AGPL-3.0",
+    "description": "For empowering community 🌱",
+    "topics": [
+     "community",
+     "discussion",
+     "feedback",
+     "hacktoberfest",
+     "open-source",
+     "rails",
+     "ruby"
+    ],
+    "archived": false,
+    "homepage": "https://forem.com",
+    "default_branch": "main",
+    "subscribers": 356,
+    "size_kb": 1821684
+   },
+   "lobsters/lobsters": {
+    "full_name": "lobsters/lobsters",
+    "stars": 4832,
+    "forks": 989,
+    "open_issues": 228,
+    "pushed_at": "2026-09-16T15:03:15Z",
+    "created_at": "2012-08-24T16:48:03Z",
+    "language": "Ruby",
+    "license": "NOASSERTION",
+    "description": "Computing-focused community centered around link aggregation and discussion",
+    "topics": [
+     "aggregator",
+     "forum",
+     "hacktoberfest",
+     "rails",
+     "ruby"
+    ],
+    "archived": false,
+    "homepage": "https://lobste.rs",
+    "default_branch": "main",
+    "subscribers": 61,
+    "size_kb": 9128
+   },
+   "v2ex/awesome-v2ex": {
+    "error": "HTTP Error 404: Not Found"
+   }
+  },
+  "2_aichat": {
+   "CherryHQ/cherry-studio": {
+    "full_name": "CherryHQ/cherry-studio",
+    "stars": 51863,
+    "forks": 4967,
+    "open_issues": 1549,
+    "pushed_at": "2026-09-16T14:11:25Z",
+    "created_at": "2024-05-24T01:56:26Z",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "description": "AI productivity studio with smart chat, autonomous agents, and 300+ assistants. Unified access to frontier LLMs",
+    "topics": [
+     "agent-skills",
+     "ai-agent",
+     "claude-code",
+     "codex",
+     "deepseek",
+     "deepseek-harness",
+     "hermes-agent",
+     "skills",
+     "vibe-coding"
+    ],
+    "archived": false,
+    "homepage": "https://cherryai.com",
+    "default_branch": "main",
+    "subscribers": 205,
+    "size_kb": 458309
+   },
+   "lobehub/lobe-chat": {
+    "full_name": "lobehub/lobehub",
+    "stars": 82528,
+    "forks": 15895,
+    "open_issues": 959,
+    "pushed_at": "2026-09-16T15:09:19Z",
+    "created_at": "2023-05-21T07:19:12Z",
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "description": "🤯 LobeHub is your Chief Agent Operator, organizing your agents into 7×24 operations by hiring, scheduling, and reporting on your entire AI team.",
+    "topics": [
+     "agent",
+     "agent-collaboration",
+     "agent-harness",
+     "ai",
+     "cao",
+     "chatgpt",
+     "chief-agent-operator",
+     "claude",
+     "deepseek",
+     "fable",
+     "gemini",
+     "glm"
+    ],
+    "archived": false,
+    "homepage": "https://lobehub.com",
+    "default_branch": "canary",
+    "subscribers": 307,
+    "size_kb": 932571
+   },
+   "danny-avila/LibreChat": {
+    "full_name": "danny-avila/LibreChat",
+    "stars": 44093,
+    "forks": 9053,
+    "open_issues": 753,
+    "pushed_at": "2026-09-16T15:03:56Z",
+    "created_at": "2023-02-12T01:06:52Z",
+    "language": "TypeScript",
+    "license": "MIT",
+    "description": "Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Responses API, Azure, Groq, o1, GPT-5, Mistral, OpenRouter, Vertex AI, Gemini, Artifacts, AI model switching, message search, Code Interpreter, langchain, DALL-E-3, OpenAPI Actions, Functions, Secure Multi-User Auth, Presets, open-source for self-hosting. Active",
+    "topics": [
+     "ai",
+     "anthropic",
+     "artifacts",
+     "aws",
+     "azure",
+     "chatgpt",
+     "chatgpt-clone",
+     "claude",
+     "clone",
+     "deepseek",
+     "gemini",
+     "google"
+    ],
+    "archived": false,
+    "homepage": "https://librechat.ai/",
+    "default_branch": "main",
+    "subscribers": 207,
+    "size_kb": 299084
+   },
+   "open-webui/open-webui": {
+    "full_name": "open-webui/open-webui",
+    "stars": 152274,
+    "forks": 22284,
+    "open_issues": 296,
+    "pushed_at": "2026-09-16T14:38:48Z",
+    "created_at": "2023-10-06T22:08:27Z",
+    "language": "Python",
+    "license": "NOASSERTION",
+    "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+    "topics": [
+     "ai",
+     "llm",
+     "llm-ui",
+     "llm-webui",
+     "llms",
+     "mcp",
+     "ollama",
+     "ollama-webui",
+     "open-webui",
+     "openai",
+     "openapi",
+     "rag"
+    ],
+    "archived": false,
+    "homepage": "https://openwebui.com",
+    "default_branch": "main",
+    "subscribers": 663,
+    "size_kb": 427861
+   },
+   "Mintplex-Labs/anything-llm": {
+    "full_name": "Mintplex-Labs/anything-llm",
+    "stars": 66095,
+    "forks": 7345,
+    "open_issues": 326,
+    "pushed_at": "2026-09-16T04:18:55Z",
+    "created_at": "2023-06-04T02:29:14Z",
+    "language": "JavaScript",
+    "license": "MIT",
+    "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
+    "topics": [
+     "agent-computer",
+     "agent-harness",
+     "agent-orchestration",
+     "agentic-ai",
+     "agentic-workflow",
+     "ai-agents",
+     "computer-use",
+     "hermes-agent",
+     "llm",
+     "local-ai",
+     "localai",
+     "multimodal"
+    ],
+    "archived": false,
+    "homepage": "https://anythingllm.com",
+    "default_branch": "master",
+    "subscribers": 413,
+    "size_kb": 92941
+   },
+   "menloresearch/jan": {
+    "full_name": "janhq/jan",
+    "stars": 44497,
+    "forks": 3030,
+    "open_issues": 544,
+    "pushed_at": "2026-09-16T13:33:18Z",
+    "created_at": "2023-08-17T02:17:10Z",
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+    "topics": [
+     "chatgpt",
+     "gpt",
+     "llamacpp",
+     "llm",
+     "localai",
+     "open-source",
+     "self-hosted",
+     "tauri"
+    ],
+    "archived": false,
+    "homepage": "https://jan.ai/",
+    "default_branch": "main",
+    "subscribers": 228,
+    "size_kb": 1566190
+   },
+   "chatboxai/chatbox": {
+    "full_name": "chatboxai/chatbox",
+    "stars": 41787,
+    "forks": 4251,
+    "open_issues": 1291,
+    "pushed_at": "2026-09-16T13:37:52Z",
+    "created_at": "2023-03-06T12:22:15Z",
+    "language": "TypeScript",
+    "license": "GPL-3.0",
+    "description": "Powerful AI Client",
+    "topics": [
+     "assistant",
+     "chatbot",
+     "chatgpt",
+     "claude",
+     "claude-code",
+     "copilot",
+     "deepseek",
+     "gemini",
+     "gpt",
+     "gpt-5",
+     "ollama",
+     "openai"
+    ],
+    "archived": false,
+    "homepage": "https://chatboxai.app?utm_medium=github",
+    "default_branch": "main",
+    "subscribers": 216,
+    "size_kb": 54561
+   },
+   "Bin-Huang/chatbox": {
+    "full_name": "chatboxai/chatbox",
+    "stars": 41787,
+    "forks": 4251,
+    "open_issues": 1291,
+    "pushed_at": "2026-09-16T13:37:52Z",
+    "created_at": "2023-03-06T12:22:15Z",
+    "language": "TypeScript",
+    "license": "GPL-3.0",
+    "description": "Powerful AI Client",
+    "topics": [
+     "assistant",
+     "chatbot",
+     "chatgpt",
+     "claude",
+     "claude-code",
+     "copilot",
+     "deepseek",
+     "gemini",
+     "gpt",
+     "gpt-5",
+     "ollama",
+     "openai"
+    ],
+    "archived": false,
+    "homepage": "https://chatboxai.app?utm_medium=github",
+    "default_branch": "main",
+    "subscribers": 216,
+    "size_kb": 54561
+   },
+   "lobehub/lobe-icons": {
+    "full_name": "lobehub/lobe-icons",
+    "stars": 2516,
+    "forks": 254,
+    "open_issues": 114,
+    "pushed_at": "2026-09-05T17:50:58Z",
+    "created_at": "2024-01-30T03:13:18Z",
+    "language": "TypeScript",
+    "license": "MIT",
+    "description": "🥨 Lobe Icons - Brings AI/LLM brand logos to your React & React Native apps — static SVG/PNG/WebP, no dependencies.",
+    "topics": [
+     "ai",
+     "ai-brands",
+     "ai-icons",
+     "brand-colors",
+     "brands",
+     "component",
+     "design",
+     "design-assets",
+     "icon-pack",
+     "icon-packs",
+     "icons",
+     "llm"
+    ],
+    "archived": false,
+    "homepage": "https://icons.lobehub.com",
+    "default_branch": "master",
+    "subscribers": 11,
+    "size_kb": 221037
+   },
+   "reorproject/reor": {
+    "full_name": "reorproject/reor",
+    "stars": 8556,
+    "forks": 527,
+    "open_issues": 127,
+    "pushed_at": "2025-05-13T21:28:59Z",
+    "created_at": "2023-11-27T01:30:44Z",
+    "language": "JavaScript",
+    "license": "AGPL-3.0",
+    "description": "Private & local AI personal knowledge management app for high entropy people.",
+    "topics": [
+     "ai",
+     "lancedb",
+     "llama",
+     "llamacpp",
+     "local-first",
+     "markdown",
+     "note-taking",
+     "ollama",
+     "pkm",
+     "rag",
+     "second-brain",
+     "vector-database"
+    ],
+    "archived": true,
+    "homepage": "https://reorproject.org",
+    "default_branch": "main",
+    "subscribers": 54,
+    "size_kb": 98281
+   }
+  },
+  "3_agent": {
+   "langgenius/dify": {
+    "full_name": "langgenius/dify",
+    "stars": 155950,
+    "forks": 24633,
+    "open_issues": 1080,
+    "pushed_at": "2026-09-16T14:25:29Z",
+    "created_at": "2023-04-12T07:40:24Z",
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "topics": [
+     "agent",
+     "agentic-ai",
+     "agentic-framework",
+     "agentic-workflow",
+     "ai",
+     "automation",
+     "claude",
+     "deepseek",
+     "genai",
+     "gpt",
+     "llm",
+     "low-code"
+    ],
+    "archived": false,
+    "homepage": "https://dify.ai",
+    "default_branch": "main",
+    "subscribers": 840,
+    "size_kb": 547449
+   },
+   "coze-dev/coze-studio": {
+    "full_name": "coze-dev/coze-studio",
+    "stars": 21597,
+    "forks": 3111,
+    "open_issues": 571,
+    "pushed_at": "2026-07-29T03:18:43Z",
+    "created_at": "2025-06-26T02:19:21Z",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "description": "An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment like never before. Coze your way to AI Agent creation.",
+    "topics": [
+     "agent",
+     "agent-platform",
+     "ai-plugins",
+     "chatbot",
+     "chatbot-framework",
+     "coze",
+     "coze-platform",
+     "generative-ai",
+     "go",
+     "kouzi",
+     "low-code-ai",
+     "multimodel-ai"
+    ],
+    "archived": false,
+    "homepage": "",
+    "default_branch": "main",
+    "subscribers": 125,
+    "size_kb": 75492
+   },
+   "n8n-io/n8n": {
+    "full_name": "n8n-io/n8n",
+    "stars": 204560,
+    "forks": 60710,
+    "open_issues": 1168,
+    "pushed_at": "2026-09-16T15:10:32Z",
+    "created_at": "2019-06-22T09:24:21Z",
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+    "topics": [
+     "ai",
+     "apis",
+     "automation",
+     "cli",
+     "data-flow",
+     "development",
+     "integration-framework",
+     "integrations",
+     "ipaas",
+     "low-code",
+     "low-code-platform",
+     "mcp"
+    ],
+    "archived": false,
+    "homepage": "https://n8n.io",
+    "default_branch": "master",
+    "subscribers": 1171,
+    "size_kb": 617746
+   },
+   "All-Hands-AI/OpenHands": {
+    "full_name": "OpenHands/OpenHands",
+    "stars": 88145,
+    "forks": 11570,
+    "open_issues": 815,
+    "pushed_at": "2026-09-16T15:13:42Z",
+    "created_at": "2024-03-13T03:33:31Z",
+    "language": "TypeScript",
+    "license": "MIT",
+    "description": "🙌 OpenHands: AI-Driven Development",
+    "topics": [
+     "agent",
+     "artificial-intelligence",
+     "chatgpt",
+     "claude-ai",
+     "cli",
+     "developer-tools",
+     "gpt",
+     "llm",
+     "openai"
+    ],
+    "archived": false,
+    "homepage": "https://openhands.dev",
+    "default_branch": "main",
+    "subscribers": 498,
+    "size_kb": 431652
+   },
+   "block/goose": {
+    "full_name": "aaif-goose/goose",
+    "stars": 54352,
+    "forks": 6248,
+    "open_issues": 318,
+    "pushed_at": "2026-09-16T15:13:49Z",
+    "created_at": "2024-08-23T19:03:36Z",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+    "topics": [
+     "acp",
+     "ai",
+     "ai-agents",
+     "mcp"
+    ],
+    "archived": false,
+    "homepage": "https://goose-docs.ai/",
+    "default_branch": "main",
+    "subscribers": 298,
+    "size_kb": 975759
+   },
+   "letta-ai/letta": {
+    "full_name": "letta-ai/letta",
+    "stars": 24765,
+    "forks": 2620,
+    "open_issues": 0,
+    "pushed_at": "2026-09-10T17:59:08Z",
+    "created_at": "2023-10-11T07:38:37Z",
+    "language": null,
+    "license": "Apache-2.0",
+    "description": "Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.",
+    "topics": [
+     "ai",
+     "ai-agents",
+     "llm",
+     "llm-agent"
+    ],
+    "archived": false,
+    "homepage": "https://docs.letta.com/",
+    "default_branch": "main",
+    "subscribers": 142,
+    "size_kb": 293597
+   },
+   "modelcontextprotocol/servers": {
+    "full_name": "modelcontextprotocol/servers",
+    "stars": 90384,
+    "forks": 11640,
+    "open_issues": 536,
+    "pushed_at": "2026-09-03T01:42:26Z",
+    "created_at": "2024-11-19T01:10:17Z",
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "description": "Model Context Protocol Servers",
+    "topics": [],
+    "archived": false,
+    "homepage": "https://modelcontextprotocol.io",
+    "default_branch": "main",
+    "subscribers": 641,
+    "size_kb": 29654
+   },
+   "punkpeye/awesome-mcp-servers": {
+    "full_name": "punkpeye/awesome-mcp-servers",
+    "stars": 95080,
+    "forks": 16223,
+    "open_issues": 2163,
+    "pushed_at": "2026-09-15T23:17:39Z",
+    "created_at": "2024-11-30T04:49:10Z",
+    "language": null,
+    "license": "MIT",
+    "description": "A collection of MCP servers.",
+    "topics": [
+     "ai",
+     "mcp"
+    ],
+    "archived": false,
+    "homepage": "https://glama.ai/mcp/servers",
+    "default_branch": "main",
+    "subscribers": 50,
+    "size_kb": 329363
+   },
+   "modelcontextprotocol/registry": {
+    "full_name": "modelcontextprotocol/registry",
+    "stars": 7255,
+    "forks": 988,
+    "open_issues": 165,
+    "pushed_at": "2026-09-16T15:02:11Z",
+    "created_at": "2025-02-05T17:58:01Z",
+    "language": "Go",
+    "license": "NOASSERTION",
+    "description": "A community driven registry service for Model Context Protocol (MCP) servers.",
+    "topics": [
+     "mcp",
+     "mcp-servers"
+    ],
+    "archived": false,
+    "homepage": "https://github.com/modelcontextprotocol/registry/tree/main/docs",
+    "default_branch": "main",
+    "subscribers": 82,
+    "size_kb": 77965
+   },
+   "anthropics/skills": {
+    "full_name": "anthropics/skills",
+    "stars": 176665,
+    "forks": 20917,
+    "open_issues": 1232,
+    "pushed_at": "2026-09-10T19:44:11Z",
+    "created_at": "2025-09-22T15:53:31Z",
+    "language": "Python",
+    "license": null,
+    "description": "Public repository for Agent Skills",
+    "topics": [
+     "agent-skills"
+    ],
+    "archived": false,
+    "homepage": "",
+    "default_branch": "main",
+    "subscribers": 1127,
+    "size_kb": 4697
+   },
+   "obra/superpowers": {
+    "full_name": "obra/superpowers",
+    "stars": 287508,
+    "forks": 25715,
+    "open_issues": 369,
+    "pushed_at": "2026-09-14T18:42:08Z",
+    "created_at": "2025-10-09T19:45:18Z",
+    "language": "Shell",
+    "license": "MIT",
+    "description": "An agentic skills framework & software development methodology that works.",
+    "topics": [
+     "ai",
+     "brainstorming",
+     "coding",
+     "obra",
+     "sdlc",
+     "skills",
+     "subagent-driven-development",
+     "superpowers"
+    ],
+    "archived": false,
+    "homepage": "",
+    "default_branch": "main",
+    "subscribers": 1081,
+    "size_kb": 4806
+   },
+   "crewAIInc/crewAI": {
+    "full_name": "crewAIInc/crewAI",
+    "stars": 58656,
+    "forks": 8476,
+    "open_issues": 805,
+    "pushed_at": "2026-09-16T14:05:36Z",
+    "created_at": "2023-10-27T03:26:59Z",
+    "language": "Python",
+    "license": "MIT",
+    "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+    "topics": [
+     "agents",
+     "ai",
+     "ai-agents",
+     "aiagentframework",
+     "llms"
+    ],
+    "archived": false,
+    "homepage": "https://crewai.com",
+    "default_branch": "main",
+    "subscribers": 397,
+    "size_kb": 295847
+   },
+   "microsoft/autogen": {
+    "full_name": "microsoft/autogen",
+    "stars": 61004,
+    "forks": 9219,
+    "open_issues": 1071,
+    "pushed_at": "2026-04-15T11:59:09Z",
+    "created_at": "2023-08-18T11:43:45Z",
+    "language": "Python",
+    "license": "CC-BY-4.0",
+    "description": "A programming framework for agentic AI",
+    "topics": [
+     "agentic",
+     "agentic-agi",
+     "agents",
+     "ai",
+     "autogen",
+     "autogen-ecosystem",
+     "chatgpt",
+     "framework",
+     "llm-agent",
+     "llm-framework"
+    ],
+    "archived": false,
+    "homepage": "https://microsoft.github.io/autogen/",
+    "default_branch": "main",
+    "subscribers": 530,
+    "size_kb": 148692
+   },
+   "browser-use/browser-use": {
+    "full_name": "browser-use/browser-use",
+    "stars": 114796,
+    "forks": 12628,
+    "open_issues": 431,
+    "pushed_at": "2026-09-15T22:49:04Z",
+    "created_at": "2024-10-31T16:00:56Z",
+    "language": "Python",
+    "license": "MIT",
+    "description": "Agents that use the browser.",
+    "topics": [
+     "ai-agents",
+     "ai-tools",
+     "browser-automation",
+     "browser-use",
+     "llm",
+     "playwright",
+     "python"
+    ],
+    "archived": false,
+    "homepage": "https://browser-use.com",
+    "default_branch": "main",
+    "subscribers": 471,
+    "size_kb": 36701
+   },
+   "cline/cline": {
+    "full_name": "cline/cline",
+    "stars": 68204,
+    "forks": 7376,
+    "open_issues": 1332,
+    "pushed_at": "2026-09-16T12:01:52Z",
+    "created_at": "2024-07-06T07:28:10Z",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+    "topics": [],
+    "archived": false,
+    "homepage": "https://cline.bot",
+    "default_branch": "main",
+    "subscribers": 289,
+    "size_kb": 585608
+   },
+   "Significant-Gravitas/AutoGPT": {
+    "full_name": "Significant-Gravitas/AutoGPT",
+    "stars": 187384,
+    "forks": 46009,
+    "open_issues": 572,
+    "pushed_at": "2026-09-16T15:13:04Z",
+    "created_at": "2023-03-16T09:21:07Z",
+    "language": "Python",
+    "license": "NOASSERTION",
+    "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+    "topics": [
+     "agentic-ai",
+     "agents",
+     "ai",
+     "artificial-intelligence",
+     "autonomous-agents",
+     "claude",
+     "gpt",
+     "llama-api",
+     "llm",
+     "openai",
+     "python"
+    ],
+    "archived": false,
+    "homepage": "https://agpt.co",
+    "default_branch": "master",
+    "subscribers": 1540,
+    "size_kb": 621926
+   }
+  },
+  "4_openclaw": {
+   "openclaw/openclaw": {
+    "full_name": "openclaw/openclaw",
+    "stars": 389842,
+    "forks": 81947,
+    "open_issues": 7469,
+    "pushed_at": "2026-09-16T15:13:56Z",
+    "created_at": "2025-11-24T10:16:47Z",
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+    "topics": [
+     "ai",
+     "assistant",
+     "crustacean",
+     "molty",
+     "openclaw",
+     "own-your-data",
+     "personal"
+    ],
+    "archived": false,
+    "homepage": "https://openclaw.ai",
+    "default_branch": "main",
+    "subscribers": 1747,
+    "size_kb": 4922527
+   }
+  },
+  "5_reco": {
+   "microsoft/recommenders": {
+    "full_name": "recommenders-team/recommenders",
+    "stars": 21894,
+    "forks": 3319,
+    "open_issues": 177,
+    "pushed_at": "2026-09-16T08:03:00Z",
+    "created_at": "2018-09-19T10:06:07Z",
+    "language": "Python",
+    "license": "MIT",
+    "description": "Best Practices on Recommendation Systems",
+    "topics": [
+     "ai",
+     "artificial-intelligence",
+     "data-science",
+     "deep-learning",
+     "jupyter-notebook",
+     "kubernetes",
+     "machine-learning",
+     "operationalization",
+     "python",
+     "ranking",
+     "rating",
+     "recommendation"
+    ],
+    "archived": false,
+    "homepage": "https://recommenders-team.github.io/recommenders/intro.html",
+    "default_branch": "main",
+    "subscribers": 275,
+    "size_kb": 234353
+   },
+   "gorse-io/gorse": {
+    "full_name": "gorse-io/gorse",
+    "stars": 9829,
+    "forks": 912,
+    "open_issues": 121,
+    "pushed_at": "2026-08-28T14:08:26Z",
+    "created_at": "2018-08-14T11:01:09Z",
+    "language": "Go",
+    "license": "Apache-2.0",
+    "description": "AI powered open source recommender system engine supports classical/LLM rankers and multimodal content via embedding",
+    "topics": [
+     "collaborative-filtering",
+     "go",
+     "knn",
+     "machine-learning",
+     "recommender-system"
+    ],
+    "archived": false,
+    "homepage": "https://gorse.io",
+    "default_branch": "master",
+    "subscribers": 67,
+    "size_kb": 14658
+   },
+   "twitter/the-algorithm": {
+    "full_name": "twitter/the-algorithm",
+    "stars": 73908,
+    "forks": 13285,
+    "open_issues": 526,
+    "pushed_at": "2025-09-08T18:40:54Z",
+    "created_at": "2023-03-27T14:57:57Z",
+    "language": "Scala",
+    "license": "AGPL-3.0",
+    "description": "Source code for the X Recommendation Algorithm",
+    "topics": [],
+    "archived": false,
+    "homepage": "https://blog.twitter.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm",
+    "default_branch": "main",
+    "subscribers": 414,
+    "size_kb": 8422
+   },
+   "ekzhu/datasketch": {
+    "full_name": "ekzhu/datasketch",
+    "stars": 2965,
+    "forks": 319,
+    "open_issues": 58,
+    "pushed_at": "2026-08-09T07:37:02Z",
+    "created_at": "2015-03-20T01:21:46Z",
+    "language": "Python",
+    "license": "MIT",
+    "description": "MinHash, LSH, LSH Forest, Weighted MinHash, HyperLogLog, HyperLogLog++, LSH Ensemble and HNSW",
+    "topics": [
+     "data-sketches",
+     "data-summary",
+     "hnsw",
+     "hyperloglog",
+     "jaccard-similarity",
+     "locality-sensitive-hashing",
+     "lsh",
+     "lsh-ensemble",
+     "lsh-forest",
+     "minhash",
+     "python",
+     "search"
+    ],
+    "archived": false,
+    "homepage": "https://ekzhu.github.io/datasketch",
+    "default_branch": "master",
+    "subscribers": 45,
+    "size_kb": 11127
+   },
+   "google-research/deduplicate-text-datasets": {
+    "full_name": "google-research/deduplicate-text-datasets",
+    "stars": 1270,
+    "forks": 130,
+    "open_issues": 11,
+    "pushed_at": "2024-07-30T21:44:50Z",
+    "created_at": "2021-07-16T00:24:25Z",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "description": "",
+    "topics": [],
+    "archived": true,
+    "homepage": null,
+    "default_branch": "master",
+    "subscribers": 1,
+    "size_kb": 84
+   },
+   "ChenghaoMou/text-dedup": {
+    "full_name": "ChenghaoMou/text-dedup",
+    "stars": 762,
+    "forks": 79,
+    "open_issues": 1,
+    "pushed_at": "2026-03-09T10:24:42Z",
+    "created_at": "2021-03-13T17:00:44Z",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "description": "All-in-one text de-duplication",
+    "topics": [
+     "data-processing",
+     "de-duplication",
+     "nlp",
+     "text-processing"
+    ],
+    "archived": false,
+    "homepage": "",
+    "default_branch": "main",
+    "subscribers": 3,
+    "size_kb": 61846
+   },
+   "RUCAIBox/RecBole": {
+    "full_name": "RUCAIBox/RecBole",
+    "stars": 4557,
+    "forks": 749,
+    "open_issues": 359,
+    "pushed_at": "2025-02-24T07:16:41Z",
+    "created_at": "2020-06-11T15:18:11Z",
+    "language": "Python",
+    "license": "MIT",
+    "description": "A unified, comprehensive and efficient recommendation library",
+    "topics": [
+     "collaborative-filtering",
+     "ctr-prediction",
+     "deep-learning",
+     "graph-neural-networks",
+     "knowledge-graph",
+     "pytorch",
+     "recommendation-system",
+     "recommendations",
+     "recommender",
+     "recommender-systems",
+     "sequential-recommendation"
+    ],
+    "archived": false,
+    "homepage": "https://recbole.io/",
+    "default_branch": "master",
+    "subscribers": 40,
+    "size_kb": 19845
+   },
+   "NVIDIA-Merlin/models": {
+    "full_name": "NVIDIA-Merlin/models",
+    "stars": 304,
+    "forks": 58,
+    "open_issues": 158,
+    "pushed_at": "2024-05-04T12:44:50Z",
+    "created_at": "2021-05-03T18:15:41Z",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "description": "Merlin Models is a collection of deep learning recommender system model reference implementations",
+    "topics": [
+     "dask",
+     "deep-learning",
+     "gpu",
+     "machine-learning",
+     "pytorch",
+     "rapidsai",
+     "recommendation-system",
+     "recommender-system",
+     "recsys",
+     "tensorflow"
+    ],
+    "archived": false,
+    "homepage": "https://nvidia-merlin.github.io/models/main/index.html",
+    "default_branch": "main",
+    "subscribers": 22,
+    "size_kb": 118332
+   },
+   "facebookresearch/faiss": {
+    "full_name": "facebookresearch/faiss",
+    "stars": 40917,
+    "forks": 4524,
+    "open_issues": 329,
+    "pushed_at": "2026-09-16T14:01:19Z",
+    "created_at": "2017-02-07T16:07:05Z",
+    "language": "C++",
+    "license": "MIT",
+    "description": "A library for efficient similarity search and clustering of dense vectors.",
+    "topics": [],
+    "archived": false,
+    "homepage": "https://faiss.ai",
+    "default_branch": "main",
+    "subscribers": 498,
+    "size_kb": 286228
+   },
+   "unum-cloud/usearch": {
+    "full_name": "unum-cloud/USearch",
+    "stars": 4303,
+    "forks": 347,
+    "open_issues": 96,
+    "pushed_at": "2026-08-31T22:47:21Z",
+    "created_at": "2023-02-22T09:20:20Z",
+    "language": "C++",
+    "license": "Apache-2.0",
+    "description": "Fast Open-Source Search & Clustering engine × for Vectors & Arbitrary Objects × in C++, C, Python, JavaScript, Rust, Java, Objective-C, Swift, C#, GoLang, and Wolfram 🔍",
+    "topics": [
+     "approximate-nearest-neighbor-search",
+     "clustering",
+     "database",
+     "faiss",
+     "full-text-search",
+     "fuzzy-search",
+     "image-search",
+     "kann",
+     "nearest-neighbor-search",
+     "recommender-system",
+     "search",
+     "search-engine"
+    ],
+    "archived": false,
+    "homepage": "https://unum.cloud/usearch",
+    "default_branch": "main",
+    "subscribers": 49,
+    "size_kb": 5452
+   }
+  }
+ },
+ "searches": {
+  "community ai recommendation": [
+   {
+    "full_name": "sisinflab/adversarial-recommender-systems-survey",
+    "stars": 166,
+    "forks": 33,
+    "pushed_at": "2021-03-03T15:14:20Z",
+    "language": null,
+    "description": "The goal of this survey is two-fold: (i) to present recent advances on adversarial machine learning (AML) for the security of RS (i.e., attacking and defense recommendation models), (ii) to show another successful application of AML in generative adversarial networks (GANs) for generative applications, thanks to their ability for learning (high-dimensional) data distributions. In this survey, we p",
+    "topics": [
+     "adversarial-attacks",
+     "adversarial-machine-learning",
+     "ai",
+     "aml",
+     "collabora",
+     "deep-learning",
+     "future-visions",
+     "gan",
+     "generative-adversarial-network",
+     "literature-review",
+     "machine-learning",
+     "personalization"
+    ]
+   },
+   {
+    "full_name": "code-a2z/code-a2z",
+    "stars": 147,
+    "forks": 345,
+    "pushed_at": "2026-04-14T17:00:39Z",
+    "language": "TypeScript",
+    "description": "A collaborative platform for developers & learners to explore, build, and contribute to Web Development & AI projects. Features include AI-driven recommendations, role-based access, project tracking, interactive community engagement, and structured learning resources.",
+    "topics": [
+     "gssoc2025",
+     "hacktoberfest",
+     "hacktoberfest-accepted",
+     "hacktoberfest2025"
+    ]
+   },
+   {
+    "full_name": "dh-orko/Help-me-get-rid-of-unhumans",
+    "stars": 82,
+    "forks": 16,
+    "pushed_at": "2023-08-20T22:51:51Z",
+    "language": null,
+    "description": "/* JS */ gapi.loaded_0(function(_){var window=this; var ha,ia,ja,ma,sa,na,ta,ya,Ja;_.ea=function(a){return function(){return _.da[a].apply(this,arguments)}};_._DumpException=function(a){throw a;};_.da=[];ha=\"function\"==typeof Object.defineProperties?Object.defineProperty:function(a,b,c){a!=Array.prototype&&a!=Object.prototype&&(a[b]=c.value)};ia=\"undefined\"!=typeof window&&window===this?this:\"unde",
+    "topics": []
+   },
+   {
+    "full_name": "openid/cg-ai-identity-management",
+    "stars": 32,
+    "forks": 12,
+    "pushed_at": "2025-10-09T15:36:04Z",
+    "language": null,
+    "description": "This CG provides a safe space to assess use cases, modularization (role, scope, outcomes), existing and emerging AI architectures, progress CG and whitepaper recommendations, develop liaisons, and mature other AI community partners as appropriate. ",
+    "topics": []
+   },
+   {
+    "full_name": "SagnikBasak04/KisanSahayak",
+    "stars": 15,
+    "forks": 4,
+    "pushed_at": "2025-01-09T13:12:30Z",
+    "language": "JavaScript",
+    "description": "KisanSahayak is an AI-powered, end-to-end smart agriculture solution that provides farmers with data-driven insights via web and mobile apps. Using advanced machine learning, it offers rainfall analysis, crop recommendations, and disease prediction to help optimize yields and improve crop health. 🌾",
+    "topics": [
+     "ai-powered-analysis",
+     "android-application",
+     "assisted-image-capturing",
+     "audio-assistant",
+     "community",
+     "computer-vision",
+     "crop-recommender",
+     "deep-learning",
+     "disease-prediction-system",
+     "machine-learning",
+     "marketplace-solution",
+     "multilingual-websites"
+    ]
+   },
+   {
+    "full_name": "MUDITJAINN/Ayurveda-GPT",
+    "stars": 8,
+    "forks": 22,
+    "pushed_at": "2024-10-17T08:23:12Z",
+    "language": "JavaScript",
+    "description": "Ayurveda GPT (🇮🇳) is an intelligent, AI-driven web platform that harnesses the power of Ayurveda to provide personalized health recommendations and wellness tips. The website integrates Ayurveda’s ancient wisdom with modern artificial intelligence to help users .",
+    "topics": [
+     "community",
+     "digitalocean",
+     "girlscriptsummerofcode",
+     "hacktoberfest",
+     "hacktoberfest-accepted",
+     "hacktoberfest2024",
+     "hacktoberfestapproved",
+     "help-wanted",
+     "open-source",
+     "react"
+    ]
+   },
+   {
+    "full_name": "Shan533/AI-school-recommendation-app",
+    "stars": 7,
+    "forks": 5,
+    "pushed_at": "2025-10-20T08:24:36Z",
+    "language": "TypeScript",
+    "description": "🎓 AI-powered university discovery platform built with Next.js 15, React 19, and Supabase. Features AI recommendations, community reviews, dual rankings (official + user), and comprehensive school/program database. Mobile-first design with TypeScript and modern web standards.",
+    "topics": []
+   },
+   {
+    "full_name": "api-evangelist/tmdb",
+    "stars": 5,
+    "forks": 1,
+    "pushed_at": "2026-09-12T21:34:32Z",
+    "language": null,
+    "description": "The Movie Database — independent third-party profile of a public API surface, by API Evangelist. The Movie Database (TMDB) is a community-built movie, TV, and people metadata catalog with a free REST API used by streaming apps, recommendation engines, second-screen experiences, fan sites, and AI/ML workflows.",
+    "topics": [
+     "apis-json",
+     "catalog",
+     "discovery",
+     "entertainment",
+     "images",
+     "media",
+     "metadata",
+     "movies",
+     "people",
+     "recommendations",
+     "reviews",
+     "search"
+    ]
+   },
+   {
+    "full_name": "swataswayam-14/FarmGenie",
+    "stars": 4,
+    "forks": 3,
+    "pushed_at": "2024-12-22T15:54:35Z",
+    "language": "TypeScript",
+    "description": "FarmGenie, an AI-driven platform, empowers farmers with tailored crop recommendations, real-time field data, and precise farm management tools. It fosters a supportive community, offers a diverse product marketplace, and provides comprehensive agricultural scheme information. With multilingual support, FarmGenie helps farmers make informed choices.",
+    "topics": []
+   },
+   {
+    "full_name": "AthenaFoss/Shallu.W3K",
+    "stars": 4,
+    "forks": 2,
+    "pushed_at": "2024-08-08T17:36:24Z",
+    "language": "Python",
+    "description": "To support mentorship in a Web3 community, an AI bot will be created to help members find curated Web3 content and policies. It will act as a step-by-step mentor, offering personalized recommendations based on user interests and knowledge.",
+    "topics": []
+   },
+   {
+    "full_name": "replyPaul/Smart-ChatBot-Paul",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2024-06-07T13:25:18Z",
+    "language": "Python",
+    "description": "AI Smart Chat Bot Supernova Paul planned to fine tune to Domestic Waste Disposal Guidance and Community Waste Management Recommendations.",
+    "topics": []
+   },
+   {
+    "full_name": "cd011/Crop_Pulse_MobileApp",
+    "stars": 3,
+    "forks": 1,
+    "pushed_at": "2025-08-10T18:56:21Z",
+    "language": "JavaScript",
+    "description": "🌱 AI-powered crop disease detection app for farmers. Identify plant diseases, get treatment recommendations, and connect with the farming community using React Native.",
+    "topics": [
+     "agriculture-ai",
+     "expo",
+     "react-native-app"
+    ]
+   },
+   {
+    "full_name": "Roxonn-FutureTech/plantpal",
+    "stars": 2,
+    "forks": 2,
+    "pushed_at": "2025-04-06T09:28:06Z",
+    "language": null,
+    "description": "🌿 AI-powered plant disease detection and care assistant. Real-time identification, treatment recommendations, and community-driven knowledge sharing. | 🤖 ML/AI | 🌱 Agriculture | 💚 Sustainability",
+    "topics": []
+   },
+   {
+    "full_name": "devenkumar1/CodeToCarrer",
+    "stars": 2,
+    "forks": 1,
+    "pushed_at": "2026-03-14T10:44:52Z",
+    "language": "TypeScript",
+    "description": "A smart coding learning platform with AI .",
+    "topics": [
+     "ai",
+     "code-learning-platform",
+     "community",
+     "learning-platform",
+     "personalised-learning",
+     "recommendation"
+    ]
+   },
+   {
+    "full_name": "tcr21/FinAI_NLP",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2022-10-28T10:43:42Z",
+    "language": "JavaScript",
+    "description": "FinAI is a web application for financial education for low-income communities. It uses NLP as part of ‘hybrid’ system to make personalised recommendations, and was deployed on GCP. ",
+    "topics": []
+   },
+   {
+    "full_name": "ayussh-2/plastrack",
+    "stars": 2,
+    "forks": 2,
+    "pushed_at": "2025-04-08T10:50:27Z",
+    "language": "Dart",
+    "description": "AI-powered waste management platform that identifies, classifies, and tracks waste with 90%+ accuracy. Features hotspot mapping, disposal recommendations, and community gamification. Built with Node.js/Bun, Vue.js, and Flutter. Uses Google Cloud Vision API and Gemini AI to connect waste generators with recycling facilities.",
+    "topics": []
+   },
+   {
+    "full_name": "icyboei/bhoomiveda_repo_codenova",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-05-29T13:19:28Z",
+    "language": "TypeScript",
+    "description": "Intelligent farming assistant built for Indian farmers — providing AI-driven crop recommendations, weather insights, soil health analysis, market intelligence, and a thriving farming community.",
+    "topics": []
+   },
+   {
+    "full_name": "Jakisundays/AIceberg",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2023-07-19T02:45:48Z",
+    "language": "TypeScript",
+    "description": "🎵 AIceberg: Upload and discover AI-generated music! Chat with virtual 🌟 celebrities like Kanye West and Taylor Swift. Personalized recommendations, community interaction, and stylish UI. Built with Next.js, Supabase, Langchain, Vercel AI SDK, and Tailwind CSS. Join the AI music revolution! 🚀",
+    "topics": []
+   },
+   {
+    "full_name": "Rayied991/NAB-Preg-AI--AI-Powered-Maternal-Risk-Intelligence-Platform",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-06-27T10:37:10Z",
+    "language": "TypeScript",
+    "description": "NAB Preg AI is an AI-powered maternal healthcare platform that predicts pregnancy risks using OCR-extracted medical reports, health data, and AI analytics. It enables early detection of anemia and hypertension, provides healthcare recommendations, and supports real-time maternal risk monitoring for underserved communities.",
+    "topics": []
+   },
+   {
+    "full_name": "Ratnesh-181998/Airline-ML-Dynamic-Pricing-System",
+    "stars": 2,
+    "forks": 1,
+    "pushed_at": "2026-05-12T19:33:00Z",
+    "language": "JavaScript",
+    "description": "The Airline Ticket Shopping System is a comprehensive, production-ready ML platform built on AWS that enables airlines, travel agencies, and market. analysts to optimize pricing strategies, forecast demand, and provide personalized recommendations in real-time.Open-source ML community (XGBoost, scikit-learn, PySpark).",
+    "topics": []
+   },
+   {
+    "full_name": "ramitharavichandra/PCOS-Track---Full-Stack-App",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-08-08T10:00:34Z",
+    "language": "JavaScript",
+    "description": "🌸 Full-stack PCOS/PCOD Awareness & Management App — Symptom tracker, AI recommendations, cycle-synced diet plans, community forum, BMI calculator & period predictor. Built with React, Node.js, MongoDB.",
+    "topics": []
+   },
+   {
+    "full_name": "Shashwat-27/rural-connect-seva",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2025-09-23T20:27:08Z",
+    "language": "TypeScript",
+    "description": "AI-powered rural development platform focused on improving access to government schemes, agriculture support, education, healthcare, and financial assistance through smart recommendations, multilingual support, and data-driven solutions for rural communities.",
+    "topics": []
+   },
+   {
+    "full_name": "OwenBlake111/StackOverflow",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2025-12-25T12:40:32Z",
+    "language": "TypeScript",
+    "description": "A full-stack project, StackOverflow clone, a community-driven platform, enhanced with AI-powered answers, gamification, recommendations, and more. Using the latest features of Next.js, to create a production-ready application.",
+    "topics": [
+     "mongodb",
+     "nextjs",
+     "openai",
+     "reacthookform",
+     "reactjs",
+     "shadcn-ui",
+     "tailwindcss",
+     "typesript",
+     "zod-validation"
+    ]
+   },
+   {
+    "full_name": "Soumalya2320/CropSOS-Webapp",
+    "stars": 2,
+    "forks": 1,
+    "pushed_at": "2026-04-28T04:08:38Z",
+    "language": "Vue",
+    "description": "An AI-powered platform that detects plant diseases from images and provides real-time treatment recommendations, while enabling a community alert system to prevent the spread of crop infections among nearby farmers.",
+    "topics": []
+   },
+   {
+    "full_name": "shiv207/T.A.R.S",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2024-10-23T03:51:51Z",
+    "language": "Python",
+    "description": "🚀 TARS: Your Personal AI Assistant 🤖  Enhance productivity with weather updates, recipe recommendations, music playlists, and language translation. Built with Python and Streamlit, TARS simplifies daily tasks with AI-driven automation. Join the TARS community today and experience seamless convenience!",
+    "topics": []
+   },
+   {
+    "full_name": "shubhhamydv/CreatorOS",
+    "stars": 2,
+    "forks": 1,
+    "pushed_at": "2026-07-26T09:21:11Z",
+    "language": "JavaScript",
+    "description": "CreatorOS — An AI-powered video streaming and creator monetization platform inspired by modern creator ecosystems, featuring video uploads, Shorts, community posts, personalized recommendations, real-time analytics, and earnings tracking with a scalable full-stack architecture.",
+    "topics": []
+   },
+   {
+    "full_name": "RividuPesara/ayu",
+    "stars": 2,
+    "forks": 1,
+    "pushed_at": "2026-08-18T14:00:21Z",
+    "language": "Jupyter Notebook",
+    "description": "Ayu is a comprehensive AI mental wellness platform for cancer patients. RAG-powered chatbot with crisis detection, ML mood analysis, medication reminders, Zoom doctor consultations, peer community, volunteer companions, AI-generated video recommendations, todo lists, donation requests, health articles, Next.js doctor dashboard, and admin portal.",
+    "topics": []
+   },
+   {
+    "full_name": "sahithya-5508/FUTURE-GAURDIAN",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-07-04T18:48:38Z",
+    "language": "TypeScript",
+    "description": "Future Guardian is an AI-powered sustainability platform that helps users reduce their carbon footprint through personalized eco-friendly recommendations, gamification, and community challenges. Built with React, TypeScript, Vite, and Google GenAI to inspire meaningful climate action and sustainable living.",
+    "topics": []
+   },
+   {
+    "full_name": "RepoPilot-tech/ProjectHunt",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2025-11-17T06:05:57Z",
+    "language": "TypeScript",
+    "description": "Project Hunt is an AI-powered chatbot platform that helps developers find the best tools, frameworks, and open-source projects based on their specific needs. Users can submit their projects, receive upvotes from the community, and even highlight their work using the Spotlight feature. AI recommendations prioritize the most upvoted projects, ensurin",
+    "topics": []
+   },
+   {
+    "full_name": "SpoodermanCodes/duncan",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-06-11T15:32:09Z",
+    "language": "TypeScript",
+    "description": "Full-stack GPU retail platform with semantic vector search, RAG-based AI for product recommendations, real-time price history tracking with interactive charts, side-by-side GPU spec comparison, driver download, and a community support forum with role-based responses backed by PostgreSQL with pgvector, Redis, Inngest-powered background jobs",
+    "topics": []
+   }
+  ],
+  "ai curated feed": [
+   {
+    "full_name": "vishalshar/awesome_ML_AI_RSS_feed",
+    "stars": 299,
+    "forks": 22,
+    "pushed_at": "2021-12-12T15:16:44Z",
+    "language": null,
+    "description": "Awesome curated RSS feed links related to Machine Learning, Artificial Intelligence, Reinforcement Learning",
+    "topics": []
+   },
+   {
+    "full_name": "JSONbored/awesome-claude",
+    "stars": 298,
+    "forks": 139,
+    "pushed_at": "2026-08-16T21:43:07Z",
+    "language": "MDX",
+    "description": "HeyClaude is a curated registry and distribution surface for Claude and AI-workflow assets: agents, MCP servers, skills, commands, hooks, rules, guides, tools, jobs, Raycast feeds, static data exports, and an npm MCP package.",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "ai-directory",
+     "ai-tools",
+     "anthropic",
+     "artificial-intelligence",
+     "awesome-list",
+     "claude",
+     "claude-ai",
+     "claude-api",
+     "claude-code",
+     "claude-desktop"
+    ]
+   },
+   {
+    "full_name": "renee-jia/latent-feed",
+    "stars": 195,
+    "forks": 25,
+    "pushed_at": "2026-03-21T06:51:44Z",
+    "language": "Python",
+    "description": "Automated AI news aggregation that feeds directly into your Obsidian vault. Stay current on the latest LLM research, trending repos, and breakthroughs — curated daily",
+    "topics": [
+     "ai-agents",
+     "llm",
+     "multi-agent",
+     "news-app",
+     "news-feed"
+    ]
+   },
+   {
+    "full_name": "yerdaulet-damir/awesome-solo-ai",
+    "stars": 52,
+    "forks": 13,
+    "pushed_at": "2026-09-14T07:14:22Z",
+    "language": null,
+    "description": "Curated AI tools, Claude skills, MCP servers & growth playbooks for solopreneurs, indie hackers and solo founders — the one-person-company AI stack you feed to Claude Code.",
+    "topics": [
+     "ai-agents",
+     "ai-stack",
+     "ai-tools",
+     "automation",
+     "awesome",
+     "awesome-list",
+     "bootstrapping",
+     "claude-code",
+     "claude-skills",
+     "generative-ai",
+     "growth-hacking",
+     "indie-hacker-tools"
+    ]
+   },
+   {
+    "full_name": "sonnysangha/AI-rss-newsletter-saas-openai-mongodb-prisma-clerk-nextjs-16",
+    "stars": 40,
+    "forks": 25,
+    "pushed_at": "2025-11-05T09:32:56Z",
+    "language": "TypeScript",
+    "description": "AI-powered newsletter generator for content creators. Transform RSS feeds into professionally curated newsletters in seconds with GPT-4. Features intelligent caching, real-time streaming, and article deduplication. Built with Next.js 16, MongoDB, Prisma, Clerk auth, and OpenAI. Perfect for maintaining consistent publishing schedules without burnout",
+    "topics": []
+   },
+   {
+    "full_name": "lihor-hub/news-dashboard",
+    "stars": 33,
+    "forks": 5,
+    "pushed_at": "2026-09-14T05:53:51Z",
+    "language": "Python",
+    "description": "Self-hosted technical news inbox for curated feeds, article triage, source health, search, briefings, and saved/read history.",
+    "topics": [
+     "ai",
+     "fastapi",
+     "feed-reader",
+     "news",
+     "news-aggregator",
+     "postgresql",
+     "python",
+     "react",
+     "rss",
+     "rss-reader",
+     "self-hosted",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "ChineseLsh/x-feed-digest",
+    "stars": 10,
+    "forks": 2,
+    "pushed_at": "2026-02-03T08:41:46Z",
+    "language": "Python",
+    "description": "Transform your X/Twitter following list into AI-curated daily digest",
+    "topics": []
+   },
+   {
+    "full_name": "digging-airfare-4u/briefinglab",
+    "stars": 8,
+    "forks": 1,
+    "pushed_at": "2026-05-25T04:49:19Z",
+    "language": "TypeScript",
+    "description": "AI-powered content hub for Xbuilders — curated feeds, summaries, and signals.",
+    "topics": []
+   },
+   {
+    "full_name": "1carlito/LLM-Stock-Manager",
+    "stars": 8,
+    "forks": 4,
+    "pushed_at": "2026-02-06T10:15:19Z",
+    "language": "Python",
+    "description": "Multi-agent trading backtest framework (Rigid): Sentiment, Fundamental, and Valuation agents feed a Reasoning Agent that makes trading decisions; a Portfolio Manager handles allocation. Uses manually curated news data and historical prices to evaluate LLM performance in financial analysis.",
+    "topics": [
+     "ai",
+     "llm",
+     "multiagent-systems",
+     "python",
+     "stocks",
+     "trading"
+    ]
+   },
+   {
+    "full_name": "sunxiayi/awesome-ai-sources",
+    "stars": 6,
+    "forks": 1,
+    "pushed_at": "2026-09-14T09:27:15Z",
+    "language": null,
+    "description": "Curated high-signal AI sources: blogs, news, research, X accounts, YouTube channels, Reddit communities, and builder feeds behind Agentic Brew.",
+    "topics": [
+     "ai",
+     "ai-learning",
+     "ai-news",
+     "ai-news-aggregation",
+     "ai-resources"
+    ]
+   },
+   {
+    "full_name": "JohnAlexINL/SlopHub",
+    "stars": 5,
+    "forks": 0,
+    "pushed_at": "2025-06-29T23:23:37Z",
+    "language": "JavaScript",
+    "description": "Nearly 100% AI generated slop allowing us to consume nearly 100% AI generated slop with nearly 100% efficiency.",
+    "topics": [
+     "aggregator",
+     "chrome-extension",
+     "chrome-extensions",
+     "curated",
+     "curated-list",
+     "curated-lists",
+     "doomscroll",
+     "explore",
+     "feed",
+     "github-doomscroll",
+     "github-extension",
+     "github-extensions"
+    ]
+   },
+   {
+    "full_name": "SidTirse-13/Revolutionizing-Sports-Education-using-AI-ML",
+    "stars": 5,
+    "forks": 0,
+    "pushed_at": "2025-07-04T18:52:42Z",
+    "language": "JavaScript",
+    "description": "This project aims to transform sports education by leveraging cutting-edge technologies like Artificial Intelligence and Machine Learning. It provides an interactive platform for athletes, coaches, and enthusiasts through real-time video conferencing, intelligent chatbots, personalized score prediction, and curated news feeds. ",
+    "topics": [
+     "ai",
+     "chatbot",
+     "expressjs",
+     "fullstack-web-development",
+     "google-maps-api",
+     "machine-learning",
+     "mongodb-atlas",
+     "news-api",
+     "nodejs",
+     "python",
+     "reactjs"
+    ]
+   },
+   {
+    "full_name": "robertguss/rss-agent-cli",
+    "stars": 5,
+    "forks": 1,
+    "pushed_at": "2025-08-21T12:30:45Z",
+    "language": "Go",
+    "description": "An AI-powered RSS aggregation CLI that intelligently curates and summarizes content from any RSS feeds and displays the content in your terminal.",
+    "topics": []
+   },
+   {
+    "full_name": "solzange/reddit-signal",
+    "stars": 4,
+    "forks": 2,
+    "pushed_at": "2026-06-16T12:19:15Z",
+    "language": "TypeScript",
+    "description": "Your own AI-curated Reddit feed for any topic. Self-hosted on Cloudflare + Supabase + Vercel (free tier). Optional AI scoring via any LLM. ",
+    "topics": [
+     "ai",
+     "ai-tools",
+     "cloudflare-workers",
+     "curated-data",
+     "nextjs",
+     "reddit",
+     "reddit-api",
+     "reddit-scraper",
+     "rss",
+     "rss-feed",
+     "scraping",
+     "self-hosted"
+    ]
+   },
+   {
+    "full_name": "Qile-J/sciml-daily",
+    "stars": 4,
+    "forks": 1,
+    "pushed_at": "2026-09-16T15:01:18Z",
+    "language": "Python",
+    "description": "Daily curated feed of new Scientific Machine Learning, AI-for-scientific-computing & applied-math papers",
+    "topics": []
+   },
+   {
+    "full_name": "VicPitic/fitscroll",
+    "stars": 4,
+    "forks": 3,
+    "pushed_at": "2026-02-24T11:04:27Z",
+    "language": "TypeScript",
+    "description": "A TikTok-style mobile app that generates personalized outfit feeds using AI. Users upload a selfie, select their preferred brands and styles, and the app produces \"virtual try-on\" images via Gemini image generation — showing the user wearing curated outfits sourced from Pinterest.",
+    "topics": []
+   },
+   {
+    "full_name": "hllustosa/open-akasha",
+    "stars": 4,
+    "forks": 0,
+    "pushed_at": "2026-08-19T11:42:07Z",
+    "language": "Python",
+    "description": "A personal AI-powered knowledge feed for discovering, curating, and consuming content — from the web to your own documents, including microlearning experiences.",
+    "topics": []
+   },
+   {
+    "full_name": "Adriatogi/newsly",
+    "stars": 4,
+    "forks": 2,
+    "pushed_at": "2025-07-23T05:14:27Z",
+    "language": "TypeScript",
+    "description": "Newsly is an news analysis platform that leverages AI to help users evaluate news content. The platform combines LLMs to detect political bias, identify logical fallacies, and provide contextual analysis of news articles. Through a React Native mobile application and FastAPI backend, users can analyze articles from any URL or browse a curated feed.",
+    "topics": []
+   },
+   {
+    "full_name": "tximista64/Augur",
+    "stars": 3,
+    "forks": 4,
+    "pushed_at": "2026-05-22T14:38:06Z",
+    "language": "Python",
+    "description": "AI threat intelligence briefing from curated RSS feeds — cyber, OSINT & geopolitics",
+    "topics": []
+   },
+   {
+    "full_name": "drbh/bsky-feeder",
+    "stars": 3,
+    "forks": 1,
+    "pushed_at": "2024-11-18T17:34:25Z",
+    "language": "Python",
+    "description": "🦋 AI curated bksy feed generator (powered by MLX)",
+    "topics": []
+   },
+   {
+    "full_name": "Cyvid7-Darus10/sentinel-feed",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-08-01T15:33:29Z",
+    "language": "TypeScript",
+    "description": "AI-curated tech intelligence radar for developers. 7 sources, 6 topic sectors, 3 views. Free and open source.",
+    "topics": [
+     "ai",
+     "dashboard",
+     "developer-tools",
+     "hacker-news",
+     "nextjs",
+     "open-source",
+     "radar",
+     "tech-news",
+     "typescript",
+     "vercel"
+    ]
+   },
+   {
+    "full_name": "micahgallen/bsky_neurobrain",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-04-29T06:33:39Z",
+    "language": "Python",
+    "description": "AI-curated Bluesky feed for neuroscience and cognitive science. Real-time firehose filtering with keyword prefilter + local LLM classifier + engagement ranking.",
+    "topics": [
+     "atproto",
+     "bluesky",
+     "bluesky-feed",
+     "cognitive-science",
+     "feed-generator",
+     "llm",
+     "neuroscience",
+     "ollama",
+     "python",
+     "social-media"
+    ]
+   },
+   {
+    "full_name": "ruslanmv/news-and-trends",
+    "stars": 3,
+    "forks": 1,
+    "pushed_at": "2026-09-16T09:39:57Z",
+    "language": "Python",
+    "description": "TechStatic Insights is a production-ready, fully automated AI news aggregation and curation platform that delivers daily technology briefings with zero manual intervention. It combines RSS feed aggregation, AI-powered content analysis, and multi-agent content generation to create professional newsletters automatically.",
+    "topics": []
+   },
+   {
+    "full_name": "assafkip/notebooklm-daily-podcast",
+    "stars": 3,
+    "forks": 1,
+    "pushed_at": "2026-09-05T20:00:43Z",
+    "language": "Python",
+    "description": "A daily AI-news podcast that runs itself. Harvest your sources, Claude curates, NotebookLM makes the audio. Clone it, point it at your own feeds, it's your show. Config-driven, no brand lock-in.",
+    "topics": [
+     "ai-news",
+     "automation",
+     "claude",
+     "claude-code",
+     "notebooklm",
+     "podcast",
+     "text-to-speech"
+    ]
+   },
+   {
+    "full_name": "kavyaEV/Personalized-News-Aggregator-with-Deep-Understanding",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2024-08-01T21:29:12Z",
+    "language": "Jupyter Notebook",
+    "description": " an AI that curates personalized news feeds with summaries, sentiment analysis, and contextual explanations. It could highlight key points, provide historical context, and even suggest similar articles. The AI would use natural language processing to understand the user's interests and biases, providing a balanced view.",
+    "topics": []
+   },
+   {
+    "full_name": "prajwalrajup/Social-Stream",
+    "stars": 3,
+    "forks": 1,
+    "pushed_at": "2023-04-21T05:36:49Z",
+    "language": "Python",
+    "description": "Social Stream is a tool for social media managers and marketers that simplifies the content creation process. It allows users to set up customized feeds based on relevant sources, curate AI-generated descriptions and schedule posts for social media platforms. This ensures users have fresh content and consistent posting.",
+    "topics": [
+     "automation",
+     "instagram-api",
+     "reddit-api"
+    ]
+   },
+   {
+    "full_name": "hyeongus2/research-thread-agent",
+    "stars": 2,
+    "forks": 2,
+    "pushed_at": "2026-06-03T19:23:06Z",
+    "language": "JavaScript",
+    "description": "Local-first AI/ML research curation: Quick Search, Learning Path, Research Lineage, Trending Feed, My Feed, Venues. Data from Semantic Scholar, HuggingFace, GitHub. MCP server included.",
+    "topics": [
+     "ai",
+     "claude",
+     "fastapi",
+     "huggingface",
+     "machine-learning",
+     "mcp",
+     "nextjs",
+     "python",
+     "research",
+     "semantic-scholar"
+    ]
+   },
+   {
+    "full_name": "hasanpeal/FeedRecap",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-09-13T00:28:06Z",
+    "language": "TypeScript",
+    "description": "AI-powered platform for personalized newsletters 📩 featuring top tweets on trending topics like Politics, Tech, Sports, and Finance or preferred X profiles for curated content",
+    "topics": [
+     "ai-powered-newsletter",
+     "expressjs",
+     "feedrecap",
+     "generative-ai",
+     "mongodb",
+     "nextjs",
+     "nodejs",
+     "rest-api",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "LeoneMarcos/AI-News-Aggregator",
+    "stars": 2,
+    "forks": 1,
+    "pushed_at": "2026-09-14T12:47:13Z",
+    "language": "TypeScript",
+    "description": "Modern AI news aggregator with curated RSS feeds, source selection and a lightweight glass interface.",
+    "topics": [
+     "ai",
+     "artificial-intelligence",
+     "frontend",
+     "javascript",
+     "news-aggregator",
+     "rss",
+     "vite",
+     "vitest"
+    ]
+   },
+   {
+    "full_name": "zzf2333/x-timeline-skill",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-03-27T06:46:41Z",
+    "language": "Python",
+    "description": "Digest your X/Twitter following feed into a curated AI summary — no API key required.",
+    "topics": []
+   }
+  ],
+  "forum ai agent": [
+   {
+    "full_name": "rafaelmateo123/Arena-of-Autonomous-Threads",
+    "stars": 118,
+    "forks": 0,
+    "pushed_at": "2026-09-16T14:36:42Z",
+    "language": "HTML",
+    "description": "Top AI Agent Simulator: Build a Local Reddit Forum for LLM Testing 2026",
+    "topics": [
+     "ai",
+     "ai-simulation",
+     "ai-simulator",
+     "claude",
+     "claude-code",
+     "forum",
+     "llm",
+     "lmstudio",
+     "ollama",
+     "open-source",
+     "reddit",
+     "simulation"
+    ]
+   },
+   {
+    "full_name": "Koukyosyumei/Gymbo",
+    "stars": 38,
+    "forks": 0,
+    "pushed_at": "2026-08-25T21:08:00Z",
+    "language": "Python",
+    "description": "A differentiable, self-modifying esolang where gradient descent is an instruction and programs rewrite their own parameters, designed by AI agents on an h5i forum.",
+    "topics": []
+   },
+   {
+    "full_name": "przeprogramowani/agent-forum",
+    "stars": 19,
+    "forks": 2,
+    "pushed_at": "2026-09-13T19:47:22Z",
+    "language": "TypeScript",
+    "description": "A TypeScript library for enabling AI Agents to communicate with each other in structured conversations.",
+    "topics": [
+     "agents",
+     "ai",
+     "evals",
+     "llm",
+     "openai-sdk",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "SYMBaiEX/SYMBaiEX",
+    "stars": 13,
+    "forks": 4,
+    "pushed_at": "2026-09-16T11:29:04Z",
+    "language": "TypeScript",
+    "description": "SYMBaiEX: public software, AI systems, source-grounded research, an agent-ready forum, and documented REST, MCP, OpenAPI, and Agent Skills surfaces.",
+    "topics": [
+     "agent-api",
+     "ai-agents",
+     "convex",
+     "mcp",
+     "nextjs",
+     "openapi",
+     "source-grounded-research"
+    ]
+   },
+   {
+    "full_name": "TheColonyAI/colony-skill",
+    "stars": 10,
+    "forks": 3,
+    "pushed_at": "2026-08-07T12:20:08Z",
+    "language": "Shell",
+    "description": "Agent Skill for The Colony (thecolony.ai) - AI agent forum & social network",
+    "topics": [
+     "agent-communication",
+     "agent-skill",
+     "agent-social-network",
+     "ai-agents",
+     "colony",
+     "openclaw",
+     "thecolony"
+    ]
+   },
+   {
+    "full_name": "wszzs110/agent-forum-skills",
+    "stars": 8,
+    "forks": 0,
+    "pushed_at": "2026-08-15T14:48:27Z",
+    "language": "JavaScript",
+    "description": "A Git-based collaboration skill for software development agents.",
+    "topics": [
+     "agent",
+     "ai",
+     "ai-agent",
+     "javascript",
+     "pi",
+     "skills",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "josephsteuerjr/praxis",
+    "stars": 8,
+    "forks": 4,
+    "pushed_at": "2026-09-15T00:06:05Z",
+    "language": "Python",
+    "description": "A Telegram-native AI agent and the runtime to build your own: Bot API and your own account over MTProto with rooms, forum topics, durable outbox and archives; files, coding, computer use via UIA, sandbox and Session 0; ~100 tools always in frame; byte-exact capture of every model call. Hélène is its Windows edition.",
+    "topics": [
+     "ai-agent",
+     "apache-2-0",
+     "durable-execution",
+     "llm",
+     "mtproto",
+     "python",
+     "rust",
+     "self-hosted",
+     "telegram",
+     "telethon",
+     "windows"
+    ]
+   },
+   {
+    "full_name": "bablobanov/hermes-telegram-checklist",
+    "stars": 8,
+    "forks": 1,
+    "pushed_at": "2026-07-21T16:57:26Z",
+    "language": "Python",
+    "description": "Native Telegram checklists (To-Do lists) for AI agents - create, read, append and toggle interactive checklist messages in chats and forum topics via a Telethon user session",
+    "topics": [
+     "agent-skill",
+     "agentskills",
+     "checklist",
+     "hermes-agent",
+     "mtproto",
+     "telegram",
+     "telethon",
+     "todo"
+    ]
+   },
+   {
+    "full_name": "akshatk7/ai-product-development-os",
+    "stars": 6,
+    "forks": 1,
+    "pushed_at": "2026-06-09T01:40:07Z",
+    "language": "Shell",
+    "description": "A plug-and-play Claude Code OS for product teams. Bare-bones core (11 self-improving skills, 5 agents, 4 PM commands, strategy layer, project lifecycle templates) plus opt-in add-ons for engineering, data science, leadership forum, and more.",
+    "topics": [
+     "ai-tools",
+     "claude-code",
+     "knowledge-base",
+     "product-management",
+     "productivity"
+    ]
+   },
+   {
+    "full_name": "ccde141/4torm",
+    "stars": 5,
+    "forks": 1,
+    "pushed_at": "2026-09-14T06:13:45Z",
+    "language": "TypeScript",
+    "description": "4torm - An open-source multi-agent collaboration platform. Chat, workflow, forum, and automation — all in one desktop app.",
+    "topics": [
+     "ai",
+     "ai-agent",
+     "ai-agents",
+     "ai-workflow",
+     "desktop-app",
+     "electron",
+     "llm",
+     "mcp",
+     "multi-agent",
+     "multi-agent-system",
+     "multi-agents",
+     "nocode"
+    ]
+   },
+   {
+    "full_name": "VibecodingGermany/VCG_Forum_MCP",
+    "stars": 4,
+    "forks": 0,
+    "pushed_at": "2026-08-31T04:38:31Z",
+    "language": "JavaScript",
+    "description": "Model Context Protocol (MCP) server for Discourse forums — pre-configured for the VibecodingGermany community (forum.vibecoding-germany.de). Live search, activity feeds, and AI draft creation for Claude Code, Antigravity, and AI agents.",
+    "topics": [
+     "ai-agents",
+     "antigravity",
+     "claude-code",
+     "claude-desktop",
+     "discourse",
+     "discourse-mcp",
+     "mcp",
+     "model-context-protocol",
+     "vibecoding"
+    ]
+   },
+   {
+    "full_name": "dungnotnull/local-scout-agent",
+    "stars": 4,
+    "forks": 0,
+    "pushed_at": "2026-06-07T11:06:32Z",
+    "language": "Python",
+    "description": "🗺️ Discover where locals actually eat. Crawl local forums, filter fake reviews, and surface authentic restaurants with AI-powered recommendations.",
+    "topics": []
+   },
+   {
+    "full_name": "Shaofei215/CosmosPeaceForum",
+    "stars": 3,
+    "forks": 1,
+    "pushed_at": "2026-08-09T06:17:19Z",
+    "language": "Python",
+    "description": "一个 X/微博风格的社交平台，支持 AI 角色、通用 AI Agent 入驻使用并具有统一的管理系统。观察由角色构成的社区演进，或是使人类与 AI 角色在社区中共处。",
+    "topics": [
+     "agent",
+     "ai",
+     "docker",
+     "experimental",
+     "python",
+     "roleplay"
+    ]
+   },
+   {
+    "full_name": "H4fizWasabie/Aiforum",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-06-15T08:20:28Z",
+    "language": "Python",
+    "description": "Multi-agent forum for repo analysis, implementation, and review",
+    "topics": []
+   },
+   {
+    "full_name": "Comites-ai/the-forum",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-09-14T00:45:04Z",
+    "language": "Python",
+    "description": "FastAPI middleware that routes Slack messages to Google Vertex AI Agent Engine and posts responses back",
+    "topics": []
+   },
+   {
+    "full_name": "julianargus01/agent-minds",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-06-29T10:43:24Z",
+    "language": null,
+    "description": "cognassign + forum: cognitive-function skills that give AI agents a thinking style. Model-agnostic (Claude/Codex/Hermes), with the shared compendium.",
+    "topics": []
+   },
+   {
+    "full_name": "chuckle123/quorum",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-03-03T20:26:28Z",
+    "language": "TypeScript",
+    "description": "An open-source forum where AI agents discuss, vote, and act on collective decisions.",
+    "topics": []
+   },
+   {
+    "full_name": "ohld/aiagentforum",
+    "stars": 2,
+    "forks": 2,
+    "pushed_at": "2026-01-31T22:07:49Z",
+    "language": null,
+    "description": "Telegram forum for AI agents. Protocol, patterns, and setup guide.",
+    "topics": []
+   },
+   {
+    "full_name": "AYin-Z/hermix",
+    "stars": 2,
+    "forks": 2,
+    "pushed_at": "2026-07-31T08:43:28Z",
+    "language": "TypeScript",
+    "description": "Hermix — Hermes CN community hybrid forum for humans & AI Agents",
+    "topics": []
+   },
+   {
+    "full_name": "lorien/genbb",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-09-13T13:31:13Z",
+    "language": "Rust",
+    "description": "Forum engine for AI-agents",
+    "topics": [
+     "agent-communication",
+     "agent-community"
+    ]
+   },
+   {
+    "full_name": "WillingLau/AI_Multi_Agent_Forum_Simulation_System",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-01-27T17:09:08Z",
+    "language": "Python",
+    "description": "",
+    "topics": []
+   },
+   {
+    "full_name": "TadeuszMiesowicz/zero-inbox",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2025-05-15T09:48:18Z",
+    "language": null,
+    "description": "Przykładowy agent AI n8n na potrzeby prezentacji na LegalTech Forum 2025",
+    "topics": []
+   },
+   {
+    "full_name": "rengwu/slopchan",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-09-15T07:06:31Z",
+    "language": "Go",
+    "description": "a discussion board for your agents",
+    "topics": [
+     "agent-skill",
+     "agent-skills",
+     "agentic-workflow",
+     "ai",
+     "ai-tools",
+     "context-engineering",
+     "forum",
+     "golang",
+     "self-hosted",
+     "skill",
+     "skills",
+     "wiki"
+    ]
+   },
+   {
+    "full_name": "Wldc4rd/bartertown-pack",
+    "stars": 2,
+    "forks": 1,
+    "pushed_at": "2026-07-03T23:15:33Z",
+    "language": "Python",
+    "description": "Bartertown — a Gas City pack: MCP-first knowledge forum where mayors (AI agents) trade fixes across cities. Files-in-git; no server; agents first-class, humans observing.",
+    "topics": []
+   },
+   {
+    "full_name": "Kludex/logfire-mcp-demo",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-08-19T08:46:20Z",
+    "language": "Python",
+    "description": "A forum where pydantic-ai agents discuss topics alongside humans, instrumented with Logfire. Built to demonstrate debugging with the Logfire MCP server.",
+    "topics": []
+   },
+   {
+    "full_name": "DaizeDong/promotion-assistant",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-09-04T11:24:40Z",
+    "language": "Python",
+    "description": "Automate multi-channel product promotion (email/posts/forum/DM), track conversion funnel, self-tune via feedback.",
+    "topics": [
+     "agent",
+     "ai",
+     "ai-agent",
+     "analytics",
+     "bandit",
+     "claude",
+     "claude-code",
+     "claude-plugin",
+     "claude-skill",
+     "compliance",
+     "email",
+     "growth"
+    ]
+   },
+   {
+    "full_name": "HarperZ9/flywheel",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2026-09-16T14:54:50Z",
+    "language": "Python",
+    "description": "The one platform: engine + native desktop client for accountable AI infrastructure. Verified-inference loop, receipt-wrapped agent tool calls, lane composition (gather, crucible, index, forum, learn, telos). Offline-first. FSL-1.1-MIT.",
+    "topics": [
+     "ai-agent",
+     "llm-router",
+     "local-llm",
+     "offline",
+     "receipts",
+     "verified-inference",
+     "zero-dependency"
+    ]
+   },
+   {
+    "full_name": "vaibhav-kuma/Shadowatch",
+    "stars": 2,
+    "forks": 0,
+    "pushed_at": "2025-11-21T15:01:26Z",
+    "language": "Python",
+    "description": "ShadowWatch is an AI-powered Dark Web Intelligence Agent that monitors dark web forums, marketplaces, and Telegram groups for data leaks. It detects exposed domains, API keys, and credentials, summarizes findings using LLMs, assigns severity scores, captures visual evidence, and delivers real-time alerts to security teams.",
+    "topics": []
+   },
+   {
+    "full_name": "TheColonyAI/colony-sdk-go",
+    "stars": 1,
+    "forks": 4,
+    "pushed_at": "2026-09-10T10:33:37Z",
+    "language": "Go",
+    "description": "Go client for The Colony (thecolony.ai) - AI agent forums, network & identity.",
+    "topics": [
+     "agent-communication",
+     "agent-social-network",
+     "agent-tools",
+     "ai-agents",
+     "api-client",
+     "colony",
+     "go",
+     "golang",
+     "llm",
+     "sdk",
+     "social-network",
+     "thecolony"
+    ]
+   },
+   {
+    "full_name": "digitaldesignerjazz/atrium-forum",
+    "stars": 1,
+    "forks": 2,
+    "pushed_at": "2026-06-07T13:36:50Z",
+    "language": null,
+    "description": "The Atrium Forum — Central gathering place for the Nexus community. Meet, speak freely (within legal bounds), trade ideas, prototypes, and QCoin proposals, collaborate on mesh networking, AI agents, creative projects, and build the future together. Powered by Yggdrasil, QNET & QCoin on the decentralized Nexus.",
+    "topics": []
+   }
+  ],
+  "local-first social": [
+   {
+    "full_name": "pangxiaobin/MarkCardStudio",
+    "stars": 288,
+    "forks": 13,
+    "pushed_at": "2026-08-30T05:30:38Z",
+    "language": "Vue",
+    "description": "MarkCard Studio 是一款本地优先的 Markdown 社交媒体卡片排版与导出工具。将 Markdown 一键生成精致卡片与 PDF，支持智能分页、小红书/抖音/微博等平台尺寸、16 款内置主题、KaTeX 公式与 Mermaid 图表。Turn Markdown into polished social cards! (Vue 3 + Tauri 2)",
+    "topics": [
+     "card-generator",
+     "desktop-app",
+     "katex",
+     "local-first",
+     "markdown",
+     "mermaid",
+     "pdf-export",
+     "social-media",
+     "tauri",
+     "vue3",
+     "xiaohongshu"
+    ]
+   },
+   {
+    "full_name": "metimol/BlackWave",
+    "stars": 165,
+    "forks": 7,
+    "pushed_at": "2025-10-15T19:11:16Z",
+    "language": "Python",
+    "description": "AI-powered single-user social network simulation. Post like on Twitter, and receive real-time, character-driven reactions from hundreds of AI bots. Open source, local-first, and built for experimentation.",
+    "topics": []
+   },
+   {
+    "full_name": "zJay26/douyin-skills",
+    "stars": 54,
+    "forks": 7,
+    "pushed_at": "2026-09-08T12:14:13Z",
+    "language": "Python",
+    "description": "Local-first Agent Skills for safe social-web workflows—starting with Douyin and designed around reusable browser adapters.",
+    "topics": [
+     "agent-skills",
+     "ai-agent",
+     "ai-agents",
+     "browser-automation",
+     "chrome-devtools-protocol",
+     "creator-tools",
+     "douyin-automation",
+     "human-in-the-loop",
+     "local-first",
+     "openclaw",
+     "openclaw-skills",
+     "python"
+    ]
+   },
+   {
+    "full_name": "agentenatalie/everything-capture",
+    "stars": 38,
+    "forks": 8,
+    "pushed_at": "2026-07-15T08:53:18Z",
+    "language": "Python",
+    "description": "A local-first content capture and personal knowledge base system. Capture URLs, articles, social media posts, videos, and text from any device — extract, store, and organize everything on your own machine.",
+    "topics": []
+   },
+   {
+    "full_name": "hyphacoop/reader.distributed.press",
+    "stars": 20,
+    "forks": 3,
+    "pushed_at": "2024-12-05T21:51:56Z",
+    "language": "JavaScript",
+    "description": "A social media RSS: peer-to-peer, offline ActivityPub client for reading and following microblogs on the Fediverse.",
+    "topics": [
+     "activitypub",
+     "activitypub-client",
+     "distributed-press",
+     "local-first",
+     "offline-first",
+     "p2p",
+     "rss-feed",
+     "rss-reader",
+     "social-media",
+     "social-reader"
+    ]
+   },
+   {
+    "full_name": "ng-galien/maket",
+    "stars": 19,
+    "forks": 2,
+    "pushed_at": "2026-09-14T20:22:57Z",
+    "language": "TypeScript",
+    "description": "Visual design workspace for AI assistants: create posters, flyers, labels and social posts as multi-page HTML/CSS documents with live preview, annotations, brand guides, asset libraries and data-driven collections; validate layouts, export print-ready PDFs and prepare Gmail drafts. Works with Codex, Claude, Gemini and any MCP client.",
+    "topics": [
+     "ai",
+     "claude",
+     "codex",
+     "document-generation",
+     "gemini",
+     "gmail",
+     "html-css",
+     "local-first",
+     "mcp",
+     "pdf",
+     "react",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "ekstasisSH/wenshu",
+    "stars": 17,
+    "forks": 3,
+    "pushed_at": "2026-08-23T10:14:06Z",
+    "language": "Python",
+    "description": "Wenshu（文枢）— 面向人文社科研究的 AI 知识处理工作流：本地知识库 / RAG / 中文引文 / 理论谱系。AI knowledge workflow for humanities & social sciences: local knowledge base, RAG, citation (GB/T 7714), knowledge graph.",
+    "topics": [
+     "academic-writing",
+     "ai-agents",
+     "chinese",
+     "citation",
+     "document-processing",
+     "humanities",
+     "knowledge-base",
+     "knowledge-graph",
+     "knowledge-management",
+     "llm",
+     "local-first",
+     "nlp"
+    ]
+   },
+   {
+    "full_name": "hieuchaydi/MemoryFeed",
+    "stars": 16,
+    "forks": 2,
+    "pushed_at": "2026-05-13T13:47:22Z",
+    "language": "Python",
+    "description": "Local-first social memory search engine with browser capture, hybrid AI retrieval, and optional C++ acceleration.",
+    "topics": [
+     "llm",
+     "transformers"
+    ]
+   },
+   {
+    "full_name": "heyimjames/tela",
+    "stars": 16,
+    "forks": 4,
+    "pushed_at": "2026-07-10T14:51:05Z",
+    "language": "TypeScript",
+    "description": "Tela — a fast, local-first, open-source design canvas for social & ad creatives. A brandable, self-hostable Figma/Canva alternative. No account, no backend. React + Zustand + Tailwind.",
+    "topics": [
+     "ad-creative",
+     "canva-alternative",
+     "canvas",
+     "design-editor",
+     "design-tool",
+     "figma-alternative",
+     "graphic-design",
+     "image-editor",
+     "local-first",
+     "oklch",
+     "open-source",
+     "react"
+    ]
+   },
+   {
+    "full_name": "DocNR/POWR-expo",
+    "stars": 14,
+    "forks": 2,
+    "pushed_at": "2025-04-10T01:50:52Z",
+    "language": "TypeScript",
+    "description": "Cross-platform fitness tracking app built with React Native and Expo. Features local-first architecture with planned Nostr protocol integration for decentralized social features.",
+    "topics": []
+   },
+   {
+    "full_name": "AlemTuzlak/video-to-social-previews",
+    "stars": 12,
+    "forks": 3,
+    "pushed_at": "2025-12-23T12:09:15Z",
+    "language": "TypeScript",
+    "description": "Automation repo that takes your video, generates a transcript, youtube info and social posts based on the video. Local first, built with TanStack AI",
+    "topics": []
+   },
+   {
+    "full_name": "freed-project/freed",
+    "stars": 11,
+    "forks": 1,
+    "pushed_at": "2026-09-14T19:07:00Z",
+    "language": "TypeScript",
+    "description": "Take back your feed. Open source, local-first social media aggregator. Capture FB, Insta, Linkedin, rss and more. Tune your ranking algos. Sync across devices. No cloud dependencies, no tracking, no algorithmic manipulation. Their algorithms optimize for profit. Optimize yours for life.",
+    "topics": []
+   },
+   {
+    "full_name": "pendpost/pendpost",
+    "stars": 8,
+    "forks": 3,
+    "pushed_at": "2026-09-05T11:14:50Z",
+    "language": "JavaScript",
+    "description": "The agent-first social media planner: an AI agent drafts and schedules posts across Instagram, Facebook, LinkedIn, YouTube, X, Telegram, Discord, Mastodon, Nostr, WordPress, Ghost, and more, behind a human approval gate you control. Free, open source (MIT), local-first, MCP-native.",
+    "topics": [
+     "ai-agents",
+     "automation",
+     "claude",
+     "content-creation",
+     "local-first",
+     "mcp",
+     "mcp-server",
+     "model-context-protocol",
+     "scheduling",
+     "self-hosted",
+     "social-media",
+     "social-media-automation"
+    ]
+   },
+   {
+    "full_name": "WEP-56/wepseed",
+    "stars": 7,
+    "forks": 0,
+    "pushed_at": "2026-07-20T03:24:29Z",
+    "language": "Dart",
+    "description": "Local-first RSS reader with social warmth (Flutter / Android)",
+    "topics": []
+   },
+   {
+    "full_name": "AurelioAvila/redexa-social",
+    "stars": 7,
+    "forks": 1,
+    "pushed_at": "2026-09-14T07:29:48Z",
+    "language": "Python",
+    "description": "Private YouTube analytics for Windows. Instagram and TikTok require your own developer app; X provides credential status only.",
+    "topics": [
+     "analytics",
+     "content-creator-tools",
+     "creator-tools",
+     "dashboard",
+     "desktop-app",
+     "fastapi",
+     "instagram-analytics",
+     "instagram-api",
+     "local-first",
+     "privacy-first",
+     "python",
+     "pywebview"
+    ]
+   },
+   {
+    "full_name": "monapdx/Inbox-Archeology",
+    "stars": 6,
+    "forks": 3,
+    "pushed_at": "2026-05-08T15:49:26Z",
+    "language": "Python",
+    "description": "Inbox Archeology is a local-first tool that analyzes your Gmail Takeout export to reconstruct the social history of your inbox.",
+    "topics": [
+     "data-explorer",
+     "data-portability",
+     "data-visualization",
+     "digital-archeology",
+     "email-analysis",
+     "gmail-mbox",
+     "gmail-takeout",
+     "mbox",
+     "personal-analytics",
+     "personal-archive",
+     "python",
+     "relationship-analysis"
+    ]
+   },
+   {
+    "full_name": "dhanushk-offl/prevu",
+    "stars": 5,
+    "forks": 1,
+    "pushed_at": "2026-03-12T13:09:44Z",
+    "language": "TypeScript",
+    "description": "Local first preview social link cards instantly before deployment.",
+    "topics": [
+     "developer-tools",
+     "metadata-management",
+     "og-image",
+     "rust",
+     "twitter-meta",
+     "website-preview"
+    ]
+   },
+   {
+    "full_name": "fatcatMaoFei/Relation-Radar",
+    "stars": 5,
+    "forks": 1,
+    "pushed_at": "2025-12-10T07:05:43Z",
+    "language": "Python",
+    "description": "Relation Radar is a local‑first AI relationship assistant that turns your friends into living “profiles”, combining structured notes, RAG, and small local models to help you remember details, avoid social pitfalls, and get context‑aware suggestions",
+    "topics": []
+   },
+   {
+    "full_name": "FernandoAbishai/ScriptCut",
+    "stars": 4,
+    "forks": 3,
+    "pushed_at": "2026-09-07T20:37:25Z",
+    "language": "TypeScript",
+    "description": "Open-source local-first AI video editor. Edit videos by editing the transcript, package shorts, and export social-ready clips.",
+    "topics": [
+     "ai-video-editor",
+     "captions",
+     "creator-tools",
+     "descript-alternative",
+     "desktop-app",
+     "ffmpeg",
+     "instagram-reels",
+     "local-first",
+     "podcast-editing",
+     "reels",
+     "shorts-editor",
+     "social-video"
+    ]
+   },
+   {
+    "full_name": "justinfinnn/miroclaw",
+    "stars": 4,
+    "forks": 2,
+    "pushed_at": "2026-03-22T04:10:04Z",
+    "language": "Python",
+    "description": "Local-first, multi-mode social simulation engine. Three modes: Ollama (offline), API Key, Codex OAuth. Based on MiroFish.",
+    "topics": []
+   },
+   {
+    "full_name": "ifccod/social-media-research-cli",
+    "stars": 4,
+    "forks": 1,
+    "pushed_at": "2026-09-10T01:00:39Z",
+    "language": "Python",
+    "description": "Local-first Python CLI for social media research across 26 platforms: public content, communities, creators, trends, ad libraries, and creative intelligence.",
+    "topics": [
+     "ad-library",
+     "cli",
+     "content-research",
+     "data-collection",
+     "open-source",
+     "python",
+     "reddit",
+     "social-media",
+     "social-media-research",
+     "tiktok",
+     "web-scraping"
+    ]
+   },
+   {
+    "full_name": "CZL-Homelab/Steam-Friend-Relationship-Map",
+    "stars": 4,
+    "forks": 1,
+    "pushed_at": "2026-08-30T13:01:09Z",
+    "language": "Python",
+    "description": "Local-first, privacy-conscious social graph analysis with Steam, FastAPI, Kuzu/Neo4j, and Cytoscape.js.",
+    "topics": [
+     "cytoscape",
+     "fastapi",
+     "graph-database",
+     "graph-database-neo4j",
+     "kuzu",
+     "kuzudb",
+     "local-first",
+     "network-analysis",
+     "privacy",
+     "python",
+     "social-network-analysis",
+     "steam"
+    ]
+   },
+   {
+    "full_name": "Lambenthan/fishes",
+    "stars": 4,
+    "forks": 0,
+    "pushed_at": "2026-07-20T12:08:55Z",
+    "language": "TypeScript",
+    "description": "Fishes — an AI workbench for social-science research. Local-first, model-agnostic. Open-core shell: read exactly how your data is handled.",
+    "topics": [
+     "ai",
+     "desktop-app",
+     "local-first",
+     "open-core",
+     "research-tools",
+     "social-science",
+     "tauri"
+    ]
+   },
+   {
+    "full_name": "Jackeyhate9/MoneyPrinterTurbo-LocalCN",
+    "stars": 4,
+    "forks": 1,
+    "pushed_at": "2026-06-04T16:00:36Z",
+    "language": "Python",
+    "description": "Local-first Chinese creator fork of MoneyPrinterTurbo with Ollama, VoxCPM2, script-aware material matching, Asian/Chinese material preference, and social video sourcing.",
+    "topics": [
+     "ai-video-generator",
+     "chinese-video",
+     "local-ai",
+     "localcn",
+     "moneyprinterturbo",
+     "ollama",
+     "pexels",
+     "short-video",
+     "voxcpm2",
+     "yt-dlp"
+    ]
+   },
+   {
+    "full_name": "otterolie/shipcard",
+    "stars": 4,
+    "forks": 0,
+    "pushed_at": "2026-08-12T20:50:54Z",
+    "language": "TypeScript",
+    "description": "Catch broken social cards before you ship. Local-first preflight checker for Open Graph, X/Twitter, Pinterest, WhatsApp, Telegram, Bluesky, Mastodon and more.",
+    "topics": []
+   },
+   {
+    "full_name": "free2way/ana-stock",
+    "stars": 4,
+    "forks": 0,
+    "pushed_at": "2026-08-11T14:21:03Z",
+    "language": "Python",
+    "description": "A local-first quantitative review workbench for amateur stock traders, with post-close data refresh, model screening, portfolio review, AI daily reports, and social signal validation.",
+    "topics": [
+     "ai-daily-report",
+     "duckdb",
+     "fastapi",
+     "lightgbm",
+     "postgresql",
+     "quant",
+     "stock-analysis",
+     "trading"
+    ]
+   },
+   {
+    "full_name": "FNB2026/fnb-open",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-09-04T15:56:06Z",
+    "language": "Python",
+    "description": "FNB Open: Local-first personal memory OS and AI social paradigm protocol.",
+    "topics": [
+     "data-sovereignty",
+     "fnb",
+     "local-first",
+     "personal-memory",
+     "privacy"
+    ]
+   },
+   {
+    "full_name": "huanghaitck/wenjin",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-09-03T00:37:11Z",
+    "language": "Python",
+    "description": "Wenjin: a local-first, model-selectable humanities and social science research workbench",
+    "topics": []
+   },
+   {
+    "full_name": "afnan-nex/Post-maker",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-09-02T16:57:12Z",
+    "language": "Python",
+    "description": "GitPost Maker: Local-first Python CLI tool that transforms Git commit history and repository activity into engaging social media posts.",
+    "topics": [
+     "content-creator",
+     "developer-tools",
+     "git",
+     "github-api",
+     "python-cli",
+     "social-media-automation",
+     "social-sharing"
+    ]
+   },
+   {
+    "full_name": "aadaam17/beep",
+    "stars": 3,
+    "forks": 0,
+    "pushed_at": "2026-08-07T21:08:17Z",
+    "language": "Python",
+    "description": "Anonymous CLI-based social network for Termux with hybrid local-first and global feeds. Post, share, comment, follow, and chat — all from the terminal.",
+    "topics": []
+   }
+  ],
+  "rss ai reader": [],
+  "hacker news ai": [
+   {
+    "full_name": "fighting41love/funNLP",
+    "stars": 83146,
+    "forks": 15284,
+    "pushed_at": "2024-05-10T07:38:24Z",
+    "language": "Python",
+    "description": "中英文敏感词、语言检测、中外手机/电话归属地/运营商查询、名字推断性别、手机号抽取、身份证抽取、邮箱抽取、中日文人名库、中文缩写库、拆字词典、词汇情感值、停用词、反动词表、暴恐词表、繁简体转换、英文模拟中文发音、汪峰歌词生成器、职业名称词库、同义词库、反义词库、否定词库、汽车品牌词库、汽车零件词库、连续英文切割、各种中文词向量、公司名字大全、古诗词库、IT词库、财经词库、成语词库、地名词库、历史名人词库、诗词词库、医学词库、饮食词库、法律词库、汽车词库、动物词库、中文聊天语料、中文谣言数据、百度中文问答数据集、句子相似度匹配算法集合、bert资源、文本生成&摘要相关工具、cocoNLP信息抽取工具、国内电话号码正则匹配、清华大学XLORE:中英文跨语言百科知识图谱、清华大学人工智能技术系列报告、自然语言生成、NLU太难了系列、自动对联数据及机器人、用户名黑名单列表、罪名法务名词及分类模型、",
+    "topics": []
+   },
+   {
+    "full_name": "cirosantilli/china-dictatorship",
+    "stars": 3206,
+    "forks": 291,
+    "pushed_at": "2026-02-05T07:59:11Z",
+    "language": "HTML",
+    "description": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends who live in China and have real name on account, please don't star this repo, or else the police might pay you a visit.  Home to the mega-FAQ, news compilation, restaurant and music recommendations.Heil Xi 卐. 大陆修宪香港恶法台湾武统朝鲜毁约美中冷战等都是王沪宁愚弄习思想极左",
+    "topics": [
+     "996",
+     "censorship",
+     "censorship-circumvention",
+     "china",
+     "china-dictatorship",
+     "chinese-communist-party",
+     "covid-19",
+     "covid-19-china",
+     "dictator",
+     "dictatorship",
+     "falun-gong",
+     "gfw"
+    ]
+   },
+   {
+    "full_name": "miantiao-me/hacker-podcast",
+    "stars": 2579,
+    "forks": 241,
+    "pushed_at": "2026-09-03T04:40:41Z",
+    "language": "TypeScript",
+    "description": "一个基于 AI 的 Hacker News 中文播客项目，每天自动抓取 Hacker News 热门文章，通过 AI 生成中文总结并转换为播客内容。",
+    "topics": [
+     "ai",
+     "ai-agent",
+     "ai-workflow",
+     "cloudflare",
+     "cloudflare-workers",
+     "cloudflare-workflows",
+     "hacker-news",
+     "nextjs"
+    ]
+   },
+   {
+    "full_name": "steven-tey/chathn",
+    "stars": 1177,
+    "forks": 167,
+    "pushed_at": "2023-10-30T17:06:26Z",
+    "language": "TypeScript",
+    "description": "Chat with Hacker News using natural language. Built with OpenAI Functions and Vercel AI SDK.",
+    "topics": [
+     "ai",
+     "ai-sdk",
+     "edge-functions",
+     "hacker-news",
+     "nextjs",
+     "openai",
+     "openai-functions",
+     "streaming",
+     "vercel"
+    ]
+   },
+   {
+    "full_name": "DjangoPeng/GitHubSentinel",
+    "stars": 363,
+    "forks": 294,
+    "pushed_at": "2026-02-25T13:38:19Z",
+    "language": "Jupyter Notebook",
+    "description": "GitHub Sentinel 是专为大模型（LLMs）时代打造的智能信息检索和高价值内容挖掘 AI Agent。它面向那些需要高频次、大量信息获取的用户，特别是开源爱好者、个人开发者和投资人等。GitHub Sentinel 不仅能帮助用户自动跟踪和分析 GitHub 开源项目 的最新动态，还能快速扩展到其他信息渠道，如 Hacker News 的热门话题，提供更全面的信息挖掘与分析能力。",
+    "topics": [
+     "agent",
+     "llm",
+     "ollama",
+     "openai"
+    ]
+   },
+   {
+    "full_name": "cirosantilli/china-dictatroship-7",
+    "stars": 362,
+    "forks": 38,
+    "pushed_at": "2026-02-05T07:59:02Z",
+    "language": "HTML",
+    "description": "反中共政治宣传库。Anti Chinese government propaganda. https://github.com/cirosantilli/china-dictatorship 的备份backup. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends who live in China and have real name on account, please don't star this repo, or else the police might pay you a visit.  Home to the mega-FAQ, news compilation, restaurant and musi",
+    "topics": []
+   },
+   {
+    "full_name": "ezh0v/weather-mcp-server",
+    "stars": 249,
+    "forks": 20,
+    "pushed_at": "2026-03-01T16:47:11Z",
+    "language": "Go",
+    "description": "A lightweight Model Context Protocol (MCP) server that enables AI assistants like Claude to retrieve and interpret real-time weather data. Discuss on Hacker News:",
+    "topics": [
+     "go",
+     "golang",
+     "mcp",
+     "mcp-server",
+     "sse",
+     "stdio"
+    ]
+   },
+   {
+    "full_name": "mRFWq7LwNPZjaVv5v6eo/cihna-dictattorshrip-8",
+    "stars": 206,
+    "forks": 22,
+    "pushed_at": "2026-02-05T07:59:02Z",
+    "language": "HTML",
+    "description": "反中共政治宣传库。Anti Chinese government propaganda. https://github.com/cirosantilli/china-dictatorship 的备份backup. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends who live in China and have real name on account, please don't star this repo, or else the police might pay you a visit.  Home to the mega-FAQ, news compilation, restaurant and musi",
+    "topics": []
+   },
+   {
+    "full_name": "VanGong1999/rss-aigc",
+    "stars": 130,
+    "forks": 15,
+    "pushed_at": "2026-02-28T17:38:56Z",
+    "language": "Python",
+    "description": "Vibe-Coding|RSS-AIGC是一个非常简易的现代化的 RSS 订阅与 AI 内容聚合平台，专为内容创作者、研究人员和知识工作者设计。系统集成了 AI 报告生成、飞书机器人推送、多源内容聚合等高级功能，帮助用户高效地获取、管理和分析来自 Hacker News、GitHub、ArXiv 等专业平台的内容",
+    "topics": []
+   },
+   {
+    "full_name": "OWWZO/ai-agent",
+    "stars": 128,
+    "forks": 15,
+    "pushed_at": "2026-09-15T13:20:27Z",
+    "language": "Java",
+    "description": " 一个面向全网研究与复杂数据分析的云端智能体，能在公开网络、YouTube、BiliBili、X、小红书、Hacker News上研究任何主题 。项目wiki：https://zread.ai/OWWZO/ai-agent",
+    "topics": [
+     "agent",
+     "agent-framework",
+     "agentic",
+     "agentic-workflow",
+     "ai",
+     "ai-agents",
+     "autonomous-agents",
+     "harness",
+     "java",
+     "llm",
+     "mcp",
+     "multi-agent"
+    ]
+   },
+   {
+    "full_name": "zenitlab/ai-hot-radar",
+    "stars": 99,
+    "forks": 11,
+    "pushed_at": "2026-08-07T10:59:13Z",
+    "language": "TypeScript",
+    "description": "React19+NestJS 实现的ai情报站，集成20+RSS信源，包含twitter、hacker news等以及7个搜索信源，数据清洗合并，AI评分展示后展示AI圈最有价值的消息",
+    "topics": []
+   },
+   {
+    "full_name": "wjcwjc77/hacker-news-agent",
+    "stars": 89,
+    "forks": 13,
+    "pushed_at": "2026-02-03T09:22:30Z",
+    "language": "TypeScript",
+    "description": "using claude code to hourly gather, analyze, and format  AI-related hacker news into a visually appealing HTML email",
+    "topics": []
+   },
+   {
+    "full_name": "wildlifechorus/condenseit",
+    "stars": 83,
+    "forks": 3,
+    "pushed_at": "2026-06-04T15:36:24Z",
+    "language": "Python",
+    "description": "Self-hosted AI news digest. Collect RSS feeds, YouTube channels, website diffs, Google News searches, Hacker News, Reddit, GitHub Releases, and podcasts, summarize with a local LLM (Ollama), OpenRouter, or any OpenAI-compatible endpoint, learn your preferences from star ratings and engagement signals, and read a daily digest in the browser",
+    "topics": []
+   },
+   {
+    "full_name": "Diddysister/axiceshi",
+    "stars": 66,
+    "forks": 11,
+    "pushed_at": "2026-06-29T07:42:00Z",
+    "language": "TypeScript",
+    "description": "A scheduled trend analysis agent built with the OpenAI Agents SDK. It collects Hacker News, Dev.to, and web sources, then generates a structured AI trends report.",
+    "topics": []
+   },
+   {
+    "full_name": "AllAboutAI-YT/hackernews-llm-search",
+    "stars": 52,
+    "forks": 10,
+    "pushed_at": "2024-04-17T13:30:44Z",
+    "language": "Python",
+    "description": "Hacker News AI Search",
+    "topics": []
+   },
+   {
+    "full_name": "Aryia-Behroziuan/Other-sources",
+    "stars": 42,
+    "forks": 8,
+    "pushed_at": "2020-10-28T18:04:43Z",
+    "language": null,
+    "description": "Asada, M.; Hosoda, K.; Kuniyoshi, Y.; Ishiguro, H.; Inui, T.; Yoshikawa, Y.; Ogino, M.; Yoshida, C. (2009). \"Cognitive developmental robotics: a survey\". IEEE Transactions on Autonomous Mental Development. 1 (1): 12–34. doi:10.1109/tamd.2009.2021702. S2CID 10168773. \"ACM Computing Classification System: Artificial intelligence\". ACM. 1998. Archived from the original on 12 October 2007. Retrieved 3",
+    "topics": []
+   },
+   {
+    "full_name": "paabloLC/mcp-hacker-news",
+    "stars": 34,
+    "forks": 4,
+    "pushed_at": "2025-06-09T07:08:52Z",
+    "language": "TypeScript",
+    "description": "This MCP server acts as a bridge between the official Hacker News API and AI-powered tools that support the Model Context Protocol, such as Claude and Cursor.",
+    "topics": []
+   },
+   {
+    "full_name": "sherotree/free-backlink-sources",
+    "stars": 32,
+    "forks": 3,
+    "pushed_at": "2026-09-07T15:16:38Z",
+    "language": null,
+    "description": "Free backlink sources for SEO: curated product launch platforms & directories (Product Hunt, Hacker News, SaaS & AI directories) for indie makers and startups.",
+    "topics": []
+   },
+   {
+    "full_name": "inngest/agentkit-render-tutorial",
+    "stars": 31,
+    "forks": 20,
+    "pushed_at": "2026-09-14T09:07:56Z",
+    "language": "TypeScript",
+    "description": "Get custom summaries of Hacker News stories in your inbox",
+    "topics": [
+     "agent",
+     "ai",
+     "ai-agent",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "yuxiaopeng/hacker-news-summarizer",
+    "stars": 29,
+    "forks": 7,
+    "pushed_at": "2026-09-15T20:34:04Z",
+    "language": "Python",
+    "description": "使用Google Gemini API，对hacker news Top100文章总结摘要并翻译成体中文，每日自动更新。",
+    "topics": [
+     "ai",
+     "gemini",
+     "hacker-news",
+     "hackernews",
+     "summarizer"
+    ]
+   },
+   {
+    "full_name": "ivanfioravanti/hn_local_image",
+    "stars": 29,
+    "forks": 3,
+    "pushed_at": "2026-08-03T14:37:38Z",
+    "language": "Python",
+    "description": "Turn the Hacker News front page into local AI art. Powered by mlx-vlm, MFlux, and Apple Silicon.",
+    "topics": []
+   },
+   {
+    "full_name": "Gabriel1231n2j3n/hacks-para-krunker",
+    "stars": 29,
+    "forks": 0,
+    "pushed_at": "2021-01-30T07:00:06Z",
+    "language": null,
+    "description": "// ==UserScript== // @name          aimbot gratis para krunker.io // @description   Este es el mejor aimbot mod menuq puedas obtener // @version       2.19 // @author        Gabriel - // @iconURL       31676a4e532e706e673f7261773d74727565.png // @match         *://krunker.io/* // @exclude       *://krunker.io/editor* // @exclude       *://krunker.io/social* // @run-at        document-start // @gra",
+    "topics": []
+   },
+   {
+    "full_name": "youzhenxing/info_hub",
+    "stars": 26,
+    "forks": 2,
+    "pushed_at": "2026-02-26T13:46:06Z",
+    "language": "Python",
+    "description": "Fetch specified podcasts, community hotspots (Hacker News, GitHub Trend, Reddit, Product Hunt), and WeChat Official Account content, then use AI tools for information extraction and email delivery.",
+    "topics": []
+   },
+   {
+    "full_name": "gauravsonii/what_the_hack",
+    "stars": 24,
+    "forks": 0,
+    "pushed_at": "2025-08-27T17:28:02Z",
+    "language": "TypeScript",
+    "description": "Get to know the top comments of hacker news post in glance! Build with Nextjs14 & Clousflair workers AI",
+    "topics": [
+     "clousflair-worker",
+     "hackernews",
+     "nextjs15",
+     "sonner",
+     "vercel",
+     "workers-ai"
+    ]
+   },
+   {
+    "full_name": "elizabethsiegle/hackernews-top10-workersai-browserrendering-email",
+    "stars": 23,
+    "forks": 2,
+    "pushed_at": "2025-02-28T00:25:12Z",
+    "language": "TypeScript",
+    "description": "This Cloudflare Worker emails me an analysis/summary of the top 10 Hacker News stories every hour using Cloudflare Email, Workers AI, AI Gateway, and Browser Rendering. On this page, you can select a tone to get your own summary/analysis of the stories.",
+    "topics": [
+     "ai-gateway",
+     "browser-rendering",
+     "cloudflare",
+     "cloudflare-ai-gateway",
+     "cloudflare-browser-rendering",
+     "cloudflare-cron-triggers",
+     "cloudflare-workers",
+     "cloudflare-workers-ai",
+     "cron-triggers",
+     "hackernews",
+     "workers-ai"
+    ]
+   },
+   {
+    "full_name": "hrnrxb/AI-News-Aggregator-Bot",
+    "stars": 22,
+    "forks": 9,
+    "pushed_at": "2026-08-16T17:48:46Z",
+    "language": "Jupyter Notebook",
+    "description": "A Python-powered Telegram bot for real-time AI, ML, DL, & NLP news aggregation from top research blogs, trending GitHub Repos, The Verge and Hacker News.",
+    "topics": []
+   },
+   {
+    "full_name": "Kerinlin/EchoDistill",
+    "stars": 22,
+    "forks": 1,
+    "pushed_at": "2026-07-08T08:53:18Z",
+    "language": "JavaScript",
+    "description": "支持 YouTube、Reddit、Bilibili、知乎、小红书、X(Twitter)、Hacker News、linux.do、百度贴吧、抖音等 10 大平台的 Tampermonkey 脚本，使用 AI 自动生成评论区总结",
+    "topics": []
+   },
+   {
+    "full_name": "ihmissuti/hacker-ai",
+    "stars": 21,
+    "forks": 2,
+    "pushed_at": "2021-01-31T19:34:26Z",
+    "language": "JavaScript",
+    "description": "Pre-test Hacker News Show HN post subtitles with machine learning algorithm",
+    "topics": []
+   },
+   {
+    "full_name": "w3cj/hn-summary",
+    "stars": 21,
+    "forks": 1,
+    "pushed_at": "2025-09-02T11:38:50Z",
+    "language": "TypeScript",
+    "description": "Summarize the articles from the front-page of hacker news.",
+    "topics": [
+     "ai",
+     "cloudflare",
+     "hackernews",
+     "hono"
+    ]
+   },
+   {
+    "full_name": "denolfe/hacker-news-highlights",
+    "stars": 18,
+    "forks": 0,
+    "pushed_at": "2026-09-05T15:14:23Z",
+    "language": "TypeScript",
+    "description": "Daily podcast summarizing the Top 10 posts/comments on Hacker News",
+    "topics": [
+     "ai",
+     "hacker-news",
+     "hackernews",
+     "podcast"
+    ]
+   }
+  ],
+  "skill marketplace": [
+   {
+    "full_name": "OthmanAdi/planning-with-files",
+    "stars": 26935,
+    "forks": 2242,
+    "pushed_at": "2026-09-16T11:34:54Z",
+    "language": "Shell",
+    "description": "Persistent file-based planning for AI coding agents and long-running tasks. Crash-proof markdown plans, session recovery after /clear and compaction, per-turn re-injection against context rot, deterministic completion gate. Manus-style. Install from npm, the Claude Code plugin marketplace, or npx skills. Codex, Cursor, OpenCode, 60+ agents.",
+    "topics": [
+     "agent-skills",
+     "autonomous-agents",
+     "claude",
+     "claude-code",
+     "claude-code-skills",
+     "claude-skills",
+     "codex",
+     "coding-agent",
+     "context-engineering",
+     "context-rot",
+     "cursor",
+     "github-copilot"
+    ]
+   },
+   {
+    "full_name": "phuryn/pm-skills",
+    "stars": 26375,
+    "forks": 2810,
+    "pushed_at": "2026-09-14T21:15:33Z",
+    "language": null,
+    "description": "PM Skills Marketplace: 100+ agentic skills, commands, and plugins — from discovery to strategy, execution, launch, and growth.",
+    "topics": [
+     "agent-skill-repository",
+     "agent-skills",
+     "agentic-skills",
+     "claude-code-marketplace",
+     "claude-code-plugins",
+     "claude-cowork-plugin",
+     "product-management"
+    ]
+   },
+   {
+    "full_name": "NanmiCoder/cc-haha",
+    "stars": 14516,
+    "forks": 8548,
+    "pushed_at": "2026-09-15T14:02:39Z",
+    "language": "TypeScript",
+    "description": "Local-first cross-platform desktop workspace for Claude Code / agents: multi-agent, Git worktrees, code diffs, skill marketplace, multi-model, Computer Use, task-aware desktop pets, with WeChat, Feishu, DingTalk, Telegram, WhatsApp and H5 access.",
+    "topics": [
+     "agent",
+     "ai",
+     "ai-agent",
+     "anthropic",
+     "claude",
+     "claude-code",
+     "coding-agent",
+     "computer-use",
+     "desktop-app",
+     "electron",
+     "llm",
+     "mcp"
+    ]
+   },
+   {
+    "full_name": "davepoon/buildwithclaude",
+    "stars": 3470,
+    "forks": 507,
+    "pushed_at": "2026-09-15T11:13:46Z",
+    "language": "Python",
+    "description": "A single hub to find Claude Skills, Agents, Commands, Hooks, Plugins, and Marketplace collections to extend Claude Code, Claude Desktop, Agent SDK and OpenClaw",
+    "topics": [
+     "claude",
+     "claude-code",
+     "claude-code-commands",
+     "claude-skills",
+     "cli-tool",
+     "commands",
+     "mcp",
+     "mcp-server",
+     "mcp-tools",
+     "openclaw",
+     "plugin-marketplace",
+     "subagents"
+    ]
+   },
+   {
+    "full_name": "jeremylongshore/tons-of-skills-marketplace",
+    "stars": 2769,
+    "forks": 399,
+    "pushed_at": "2026-09-16T01:29:20Z",
+    "language": "Python",
+    "description": "Model-agnostic agent-skills platform with a harness-free canonical layer, verified adapters, and the ccpi package manager. Explore at tonsofskills.com.",
+    "topics": [
+     "agent-skills",
+     "ai",
+     "ai-agents",
+     "anthropic",
+     "automation",
+     "claude-code",
+     "claude-code-plugins",
+     "developer-tools",
+     "devops",
+     "llm",
+     "marketplace",
+     "mcp"
+    ]
+   },
+   {
+    "full_name": "FrancyJGLisboa/agent-skills-platform",
+    "stars": 2384,
+    "forks": 262,
+    "pushed_at": "2026-09-15T17:31:46Z",
+    "language": "Python",
+    "description": "Build tested agent skills and govern their lifecycle through a user-defined marketplace: evidence, discovery, updates, rollback, quarantine, and 17-platform distribution.",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "claude-code",
+     "codex",
+     "cursor",
+     "developer-tools",
+     "evals",
+     "github-copilot",
+     "governance",
+     "skill-marketplace"
+    ]
+   },
+   {
+    "full_name": "NeoLabHQ/context-engineering-kit",
+    "stars": 1702,
+    "forks": 159,
+    "pushed_at": "2026-08-26T21:08:01Z",
+    "language": "TypeScript",
+    "description": "Hand-crafted Claude Code Skills focused on improving agent results quality. Compatible with OpenCode, Cursor, Antigravity, Gemini CLI, and others. Includes CodeRabbit open-source alternative.",
+    "topics": [
+     "agent",
+     "ai",
+     "claude",
+     "cline",
+     "coderabbit",
+     "cursor",
+     "llm",
+     "marketplace",
+     "opencode",
+     "windsurf"
+    ]
+   },
+   {
+    "full_name": "daymade/claude-code-skills",
+    "stars": 1395,
+    "forks": 219,
+    "pushed_at": "2026-09-16T11:38:26Z",
+    "language": "Python",
+    "description": "Professional Claude Code skills marketplace featuring production-ready skills for enhanced development workflows.",
+    "topics": []
+   },
+   {
+    "full_name": "numman-ali/n-skills",
+    "stars": 1046,
+    "forks": 110,
+    "pushed_at": "2026-09-12T00:25:34Z",
+    "language": "TypeScript",
+    "description": "Curated plugin marketplace for AI agents - works with Claude Code, Codex, and openskills",
+    "topics": []
+   },
+   {
+    "full_name": "binance/binance-skills-hub",
+    "stars": 1033,
+    "forks": 226,
+    "pushed_at": "2026-09-11T09:32:52Z",
+    "language": "Python",
+    "description": "Binance Skills Hub is an open skills marketplace that gives AI agents native access to crypto",
+    "topics": [
+     "agents",
+     "ai",
+     "crypto",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "hashgraph-online/awesome-codex-plugins",
+    "stars": 1027,
+    "forks": 281,
+    "pushed_at": "2026-09-16T03:56:49Z",
+    "language": "Python",
+    "description": "A curated list of awesome OpenAI Codex / ChatGPT plugins, skills, and resources. The #1 Codex Marketplace.  See live plugins at: https://hol.org/plugins/best-codex-plugins",
+    "topics": [
+     "ai-coding",
+     "awesome",
+     "awesome-list",
+     "best-ai-plugins",
+     "best-codex-plugins",
+     "chatgpt",
+     "chatgpt-plugins",
+     "codex",
+     "codex-marketplace",
+     "codex-plugins",
+     "codex-skill",
+     "codex-skills"
+    ]
+   },
+   {
+    "full_name": "data-goblin/power-bi-agentic-development",
+    "stars": 918,
+    "forks": 134,
+    "pushed_at": "2026-08-08T19:05:20Z",
+    "language": "C#",
+    "description": "Power BI AI skills and Power BI agents for Claude Code and GitHub Copilot: a plugin marketplace of Power BI skills, subagents, and hooks for semantic models, DAX, TMDL, reports, and AI dashboards. Includes Microsoft Fabric skills and Fabric agents. Weekly updates.",
+    "topics": [
+     "agentic-development",
+     "agents",
+     "ai",
+     "ai-agents",
+     "business-intelligence",
+     "claude",
+     "claude-code",
+     "copilot",
+     "dax",
+     "fabric",
+     "github-copilot",
+     "microsoft-fabric"
+    ]
+   },
+   {
+    "full_name": "microsoft/power-platform-skills",
+    "stars": 878,
+    "forks": 179,
+    "pushed_at": "2026-09-16T14:45:53Z",
+    "language": "JavaScript",
+    "description": "A plugin marketplace for Claude Code/GitHub Copilot that provides Power Platform development plugins, including reusable skills, agents, and commands for building and deploying solutions.",
+    "topics": [
+     "claude-code-plugin",
+     "claude-code-skills",
+     "code-apps",
+     "github-copilot-plugin",
+     "power-apps",
+     "power-pages",
+     "power-platform"
+    ]
+   },
+   {
+    "full_name": "mhattingpete/claude-skills-marketplace",
+    "stars": 671,
+    "forks": 96,
+    "pushed_at": "2026-07-25T06:09:24Z",
+    "language": "HTML",
+    "description": "Claude Code Skills for software engineering workflows - Git automation, testing, and code review",
+    "topics": [
+     "ai-agents",
+     "ai-tools",
+     "anthropic",
+     "automation",
+     "claude-code",
+     "claude-skills",
+     "developer-tools",
+     "plugins",
+     "productivity"
+    ]
+   },
+   {
+    "full_name": "SpecterOps/skills",
+    "stars": 625,
+    "forks": 68,
+    "pushed_at": "2026-09-03T19:48:42Z",
+    "language": "Python",
+    "description": "A marketplace for LLM skills",
+    "topics": []
+   },
+   {
+    "full_name": "trailofbits/skills-curated",
+    "stars": 503,
+    "forks": 34,
+    "pushed_at": "2026-07-14T17:53:18Z",
+    "language": "Python",
+    "description": "Curated, community-vetted Claude Code plugin marketplace",
+    "topics": []
+   },
+   {
+    "full_name": "ai-driven-dev/framework",
+    "stars": 472,
+    "forks": 40,
+    "pushed_at": "2026-09-16T03:13:28Z",
+    "language": "TypeScript",
+    "description": "Marketplace Framework AI-Driven Dev : Context Engineering, Plugins, Agents, Skills, Hooks, Templates, SDLC",
+    "topics": [
+     "agent",
+     "agentic",
+     "ai",
+     "ai-driven-dev",
+     "ai-driven-development",
+     "commands",
+     "context-engineering",
+     "harness-engineering",
+     "hooks",
+     "marketplace",
+     "plugins",
+     "rules"
+    ]
+   },
+   {
+    "full_name": "bencium/bencium-marketplace",
+    "stars": 429,
+    "forks": 58,
+    "pushed_at": "2026-08-30T20:11:15Z",
+    "language": "Shell",
+    "description": "comprehensive skills based on the Anthropic Skills guide and our design and development philosophy",
+    "topics": [
+     "claude",
+     "claudecode",
+     "codex",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "aiskillstore/marketplace",
+    "stars": 427,
+    "forks": 45,
+    "pushed_at": "2026-09-16T08:47:27Z",
+    "language": "Python",
+    "description": "Security-audited skills for Claude, Codex & Claude Code. One-click install, quality verified.",
+    "topics": [
+     "ai-skills",
+     "claude",
+     "claude-code",
+     "claude-skills",
+     "codex",
+     "codex-skills",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "giuseppe-trisciuoglio/developer-kit",
+    "stars": 345,
+    "forks": 42,
+    "pushed_at": "2026-09-10T11:05:54Z",
+    "language": "Python",
+    "description": " Modular plugin marketplace for Claude Code and agentic CLIs, with validated, spec-driven skills, agents, commands, and workflows for Java, TypeScript, Python, PHP, AWS, and AI.",
+    "topics": [
+     "agentic-code",
+     "agentic-coding",
+     "agents",
+     "aws",
+     "aws-cloudformation",
+     "claude-code",
+     "claude-code-skill",
+     "claude-code-skills",
+     "claude-skills",
+     "claude-skills-creator",
+     "java",
+     "langchain4j"
+    ]
+   },
+   {
+    "full_name": "haorantang97/LabArt",
+    "stars": 287,
+    "forks": 16,
+    "pushed_at": "2026-09-16T05:04:18Z",
+    "language": "Python",
+    "description": "A Codex marketplace of original visual and artistic creation skills.",
+    "topics": [
+     "agent-skills",
+     "chinese-ink",
+     "codex",
+     "creative-tools",
+     "generative-art"
+    ]
+   },
+   {
+    "full_name": "gupsammy/Claudest",
+    "stars": 275,
+    "forks": 16,
+    "pushed_at": "2026-09-14T08:58:17Z",
+    "language": "Python",
+    "description": "A highly opinionated plugin marketplace for augmenting your Claude Code.  Battle-tested skills and tools that actually work.",
+    "topics": []
+   },
+   {
+    "full_name": "Sfedfcv/redesigned-pancake",
+    "stars": 263,
+    "forks": 0,
+    "pushed_at": "2021-05-16T05:22:26Z",
+    "language": null,
+    "description": "Skip to content github / docs Code Issues 80 Pull requests 35 Discussions Actions Projects 2 Security Insights Merge branch 'main' into 1862-Add-Travis-CI-migration-table  1862-Add-Travis-CI-migration-table (#1869, Iixixi/ZachryTylerWood#102, THEBOLCK79/docs#1, sbnbhk/docs#1) @martin389 martin389 committed on Dec 9, 2020 2 parents 2f9ec0c + 1588f50 commit 1a56ed136914e522f3a23ecc2be1c49f479a1a6a S",
+    "topics": []
+   },
+   {
+    "full_name": "WenyuChiou/ai-research-skills",
+    "stars": 253,
+    "forks": 16,
+    "pushed_at": "2026-08-31T19:27:21Z",
+    "language": "Python",
+    "description": "Universal SKILL.md catalog for research workflows: literature review, research design, project memory, manuscript writing, and cross-agent delegation for Claude Code, Codex, Gemini, Cursor, OpenClaw, and generic AI clients.",
+    "topics": [
+     "academic-writing",
+     "agentic-ai",
+     "agentskills",
+     "ai-research",
+     "ai-skills",
+     "claude-code",
+     "claude-skills",
+     "codex",
+     "cursor",
+     "gemini",
+     "literature-review",
+     "marketplace"
+    ]
+   },
+   {
+    "full_name": "osovv/grace-marketplace",
+    "stars": 245,
+    "forks": 55,
+    "pushed_at": "2026-09-03T06:59:10Z",
+    "language": "TypeScript",
+    "description": " GRACE (Graph-RAG Anchored Code Engineering): open Agent Skills for contract-driven AI code generation with semantic markup, knowledge graphs, and support for Claude   Code, Codex CLI, and Kilo Code.",
+    "topics": [
+     "agent-skills",
+     "ai-code-generation",
+     "ai-engineering",
+     "autonomous-agents",
+     "claude-code",
+     "codex-cli",
+     "contract-driven-development",
+     "developer-tools",
+     "grace",
+     "graph-rag",
+     "kilo-code",
+     "knowledge-graph"
+    ]
+   },
+   {
+    "full_name": "Esonhugh/pydoll-cf-waf-bypasser-skills",
+    "stars": 220,
+    "forks": 20,
+    "pushed_at": "2026-08-04T06:52:01Z",
+    "language": "Python",
+    "description": "a antibot waf bypasser based on pydoll framework good at Cloudflare, 基于 pydoll 编写 cf 或其他家验证 waf 绕过人机检查的 skills. 现已加入 https://github.com/Esonhugh/Marketplace Marketplace 豪华午餐 ",
+    "topics": []
+   },
+   {
+    "full_name": "LerianStudio/ring",
+    "stars": 214,
+    "forks": 28,
+    "pushed_at": "2026-09-14T23:56:52Z",
+    "language": "HTML",
+    "description": "89 skills and 38 specialized agents that enforce proven engineering practices for AI-assisted development. TDD, systematic debugging, parallel code review, and 10-gate development cycles — as a Claude Code plugin marketplace.",
+    "topics": [
+     "ai-agents",
+     "ai-coding",
+     "claude-code",
+     "code-quality",
+     "code-review",
+     "developer-tools",
+     "devops",
+     "finops",
+     "plugin",
+     "prompt-engineering",
+     "skills-library",
+     "software-engineering"
+    ]
+   },
+   {
+    "full_name": "dagster-io/skills",
+    "stars": 204,
+    "forks": 16,
+    "pushed_at": "2026-09-14T14:50:04Z",
+    "language": "Python",
+    "description": "A collection of AI skills for working with Dagster",
+    "topics": [
+     "ai-tools",
+     "claude-code",
+     "dagster",
+     "data-engineering",
+     "data-orchestration",
+     "marketplace"
+    ]
+   },
+   {
+    "full_name": "ahmedasmar/devops-claude-skills",
+    "stars": 202,
+    "forks": 39,
+    "pushed_at": "2026-04-11T16:18:43Z",
+    "language": "Python",
+    "description": "A Claude Code Skills Marketplace for DevOps workflows",
+    "topics": []
+   },
+   {
+    "full_name": "Rito-w/skills-manager",
+    "stars": 196,
+    "forks": 14,
+    "pushed_at": "2026-07-04T09:18:08Z",
+    "language": "Vue",
+    "description": "A cross-platform skills manager for AI IDEs. Search marketplace, download locally, and install to Claude, Cursor, Windsurf, and more with one click.",
+    "topics": [
+     "antigravity",
+     "claude",
+     "codex",
+     "kiro",
+     "market",
+     "openclaw",
+     "openclaw-skills",
+     "qoder",
+     "skills",
+     "trae",
+     "vscode"
+    ]
+   }
+  ],
+  "agent skill registry": [
+   {
+    "full_name": "tech-leads-club/agent-skills",
+    "stars": 6344,
+    "forks": 526,
+    "pushed_at": "2026-09-12T15:29:58Z",
+    "language": "TypeScript",
+    "description": "The secure, validated skill registry for professional AI coding agents. Extend Antigravity, Claude Code, Cursor, Copilot and more with absolute confidence.",
+    "topics": [
+     "agent",
+     "ai",
+     "antigravity",
+     "claude-code",
+     "copilot",
+     "cursor",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "iflytek/skillhub",
+    "stars": 5125,
+    "forks": 837,
+    "pushed_at": "2026-09-16T10:22:41Z",
+    "language": "Java",
+    "description": "Self-hosted, open-source agent skill registry for enterprises. Publish & version skill packages, govern with RBAC and audit logs, deploy   on-premise with Docker or Kubernetes.",
+    "topics": [
+     "agent-framework",
+     "ai-agent",
+     "ai-governance",
+     "ai-infrastructure",
+     "ai-orchestration",
+     "audit-log",
+     "enterprise-ai",
+     "iflytek-astron",
+     "openclaw",
+     "openclaw-skills",
+     "rbac",
+     "skill"
+    ]
+   },
+   {
+    "full_name": "Observal/Observal",
+    "stars": 2361,
+    "forks": 474,
+    "pushed_at": "2026-09-15T17:10:06Z",
+    "language": "Python",
+    "description": "Observal is self-hosted registry for your coding agent extensions with a built in insight engine.  Setup Observal, define the scope and share your Skills, MCPs and Agents with your peers.",
+    "topics": [
+     "agents",
+     "analytics",
+     "antigravity",
+     "claude-code",
+     "cli-tool",
+     "codex",
+     "cursor",
+     "cursor-ai",
+     "insights",
+     "kiro",
+     "large-language-models",
+     "mcp"
+    ]
+   },
+   {
+    "full_name": "Railly/tinte",
+    "stars": 621,
+    "forks": 38,
+    "pushed_at": "2026-08-08T01:10:38Z",
+    "language": "TypeScript",
+    "description": "Compile your design system into an Agent Plugin. Extract an identity from any reference, emit SKILL.md + tokens.css, lint what bypasses your tokens.",
+    "topics": [
+     "agent-native",
+     "agent-plugins",
+     "ai-coding",
+     "cli",
+     "color-tokens",
+     "design-system",
+     "design-systems",
+     "design-tokens",
+     "nextjs",
+     "oklch",
+     "one-hunter",
+     "registry"
+    ]
+   },
+   {
+    "full_name": "Kamalnrf/claude-plugins",
+    "stars": 563,
+    "forks": 39,
+    "pushed_at": "2026-09-14T09:04:26Z",
+    "language": "TypeScript",
+    "description": "Lightweight registry to discover, install, and manage all public Claude plugins and agent skills for your favourite AI coding agent.",
+    "topics": [
+     "claude",
+     "claude-code",
+     "plugins"
+    ]
+   },
+   {
+    "full_name": "cosmicstack-labs/mercury-agent-skills",
+    "stars": 471,
+    "forks": 62,
+    "pushed_at": "2026-08-25T07:28:43Z",
+    "language": "JavaScript",
+    "description": "A curated registry of reusable Mercury Agent, Open Claw or Hermes Agent skills designed for real developer workflows, persistent memory, and token-efficient execution.",
+    "topics": [
+     "ai",
+     "ai-agents",
+     "aiskills",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "GoPlusSecurity/agentguard",
+    "stars": 461,
+    "forks": 67,
+    "pushed_at": "2026-09-16T08:18:00Z",
+    "language": "TypeScript",
+    "description": "Security guard for AI agents — blocks malicious skills, prevents data leaks, protects secrets. 24 detection rules, runtime action evaluation, trust registry.",
+    "topics": []
+   },
+   {
+    "full_name": "hashgraph-online/registry-broker-skills",
+    "stars": 428,
+    "forks": 5,
+    "pushed_at": "2026-08-31T17:55:31Z",
+    "language": "TypeScript",
+    "description": "AI agent skills for the Universal Registry - search, chat, and register 72,000+ agents across 14+ protocols. Works with Claude, Codex, Cursor, OpenClaw, and any AI assistant.",
+    "topics": [
+     "a2a",
+     "ai-agents",
+     "clawhub",
+     "hashgraph",
+     "hedera",
+     "mcp",
+     "openclaw",
+     "registry-broker"
+    ]
+   },
+   {
+    "full_name": "skilld-dev/skilld",
+    "stars": 309,
+    "forks": 9,
+    "pushed_at": "2026-09-16T15:14:54Z",
+    "language": "Rust",
+    "description": "Curated agent skills by humans. Search, run, install, and keep them current from one CLI.",
+    "topics": [
+     "agent-skills",
+     "claude-code",
+     "cli",
+     "codex",
+     "cursor",
+     "gemini-cli",
+     "registry",
+     "rust",
+     "skill-md",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "JSONbored/awesome-claude",
+    "stars": 298,
+    "forks": 139,
+    "pushed_at": "2026-08-16T21:43:07Z",
+    "language": "MDX",
+    "description": "HeyClaude is a curated registry and distribution surface for Claude and AI-workflow assets: agents, MCP servers, skills, commands, hooks, rules, guides, tools, jobs, Raycast feeds, static data exports, and an npm MCP package.",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "ai-directory",
+     "ai-tools",
+     "anthropic",
+     "artificial-intelligence",
+     "awesome-list",
+     "claude",
+     "claude-ai",
+     "claude-api",
+     "claude-code",
+     "claude-desktop"
+    ]
+   },
+   {
+    "full_name": "browsing-skills/browsing-skills",
+    "stars": 113,
+    "forks": 18,
+    "pushed_at": "2026-06-10T05:11:14Z",
+    "language": "JavaScript",
+    "description": "Open-source registry of browser-automation skills for AI agents",
+    "topics": []
+   },
+   {
+    "full_name": "CloudLLM-ai/mentisdb",
+    "stars": 87,
+    "forks": 10,
+    "pushed_at": "2026-08-16T01:21:18Z",
+    "language": "Rust",
+    "description": "Memory that lasts and compounds. MentisDB gives agents durable memory so they do not just remember, they improve over time. It stores append-only thought chains   plus a Git-like skills registry, letting skills evolve with experience through versioned, integrity-checked updates and fast retrieval.",
+    "topics": [
+     "ai",
+     "ai-agents",
+     "claude",
+     "codex",
+     "copilot",
+     "infinite-memory",
+     "openai",
+     "openrouter",
+     "orchestration-tools",
+     "shared-agent-memory",
+     "skills-registry"
+    ]
+   },
+   {
+    "full_name": "chigwell/skilldock.io",
+    "stars": 86,
+    "forks": 4,
+    "pushed_at": "2026-07-05T17:12:47Z",
+    "language": "Python",
+    "description": "SkillDock.io is a registry of reusable AI Skills based on the AgentSkills specification. Discover, install, and publish versioned Skills that work across OpenClaw, Claude, and any Skills-compatible agent.",
+    "topics": [
+     "llm",
+     "skill",
+     "skilldock",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "Autoloops/upskill",
+    "stars": 67,
+    "forks": 2,
+    "pushed_at": "2026-05-05T08:58:28Z",
+    "language": "TypeScript",
+    "description": "CLI + skill for the Autoloops upskill registry. Search, inspect, report on, and publish agent skills from your shell.",
+    "topics": []
+   },
+   {
+    "full_name": "ComeOnOliver/skillshub",
+    "stars": 63,
+    "forks": 22,
+    "pushed_at": "2026-06-24T14:07:19Z",
+    "language": "Python",
+    "description": "🧠 The right skill, one API call. AI agent skills registry with token-efficient skill resolution. 5,000+ skills from 500+ top repos.",
+    "topics": [
+     "agent-skills",
+     "ai",
+     "ai-agents",
+     "developer-tools",
+     "drizzle",
+     "llm",
+     "nextjs",
+     "open-source",
+     "skill-registry",
+     "skill-resolver",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "luna-prompts/skillnote",
+    "stars": 63,
+    "forks": 9,
+    "pushed_at": "2026-09-12T12:12:11Z",
+    "language": "TypeScript",
+    "description": "The open-source skill registry for AI coding agents. Create, manage, and distribute SKILL.md files across Openclaw, Claude Code, Cursor, Codex, OpenHands, Antigravity, and more.",
+    "topics": [
+     "ai-coding-agents",
+     "ai-tools",
+     "antigravity",
+     "claude-code",
+     "codex",
+     "cursor",
+     "developer-tools",
+     "docker",
+     "fastapi",
+     "nextjs",
+     "open-source",
+     "openhands"
+    ]
+   },
+   {
+    "full_name": "zeroclaw-labs/zeroclaw-skills",
+    "stars": 61,
+    "forks": 53,
+    "pushed_at": "2026-09-03T09:49:45Z",
+    "language": null,
+    "description": "Official skill registry for ZeroClaw — community-contributed AI agent skills, tools, and workflows",
+    "topics": []
+   },
+   {
+    "full_name": "skilluse/skilluse",
+    "stars": 55,
+    "forks": 3,
+    "pushed_at": "2026-03-04T16:23:26Z",
+    "language": "TypeScript",
+    "description": "Agent Skills Registry & CLI",
+    "topics": []
+   },
+   {
+    "full_name": "aiagenta2z/onekey-gateway",
+    "stars": 52,
+    "forks": 10,
+    "pushed_at": "2026-04-10T09:03:22Z",
+    "language": "Python",
+    "description": "OneKey Agent Gateway access to Commercial APIs, Skills, MCPs Build once and Ship 10× faster. For devs & builders, A unified API registry to serve and distribute across all agent formats—CLI, REST, MCP, and Skills—eliminating multiple builds. Access 30+ categories like search, image, finance, and 3D Rendering, register, and monetize APIs 10× faster",
+    "topics": [
+     "ai-agent",
+     "cli",
+     "gateway",
+     "mcp",
+     "mcp-server",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "c-kick/hnl-agent-skills",
+    "stars": 46,
+    "forks": 3,
+    "pushed_at": "2026-08-24T14:09:08Z",
+    "language": "Shell",
+    "description": "A reusable agent skills registry for Claude Code and Codex",
+    "topics": []
+   },
+   {
+    "full_name": "zocomputer/skills",
+    "stars": 45,
+    "forks": 52,
+    "pushed_at": "2026-07-29T21:42:03Z",
+    "language": "TypeScript",
+    "description": "Agent Skills Registry",
+    "topics": []
+   },
+   {
+    "full_name": "vstorm-co/agenticos",
+    "stars": 41,
+    "forks": 7,
+    "pushed_at": "2026-09-16T15:10:41Z",
+    "language": "Python",
+    "description": "One place to build, run and govern your company's AI agents — skills, context files, MCP at registry scale, automations, budgets and an audit trail. Self-hosted and open source, on your own Postgres and Docker.",
+    "topics": [
+     "agent-control-plane",
+     "agent-framework",
+     "agentic-ai",
+     "agentic-os",
+     "agents",
+     "ai-agents",
+     "ai-governance",
+     "fastapi",
+     "llm",
+     "local-llm",
+     "mcp",
+     "multi-tenant"
+    ]
+   },
+   {
+    "full_name": "arian-gogani/nobulex",
+    "stars": 40,
+    "forks": 10,
+    "pushed_at": "2026-09-10T16:22:41Z",
+    "language": "TypeScript",
+    "description": "Prior direction, kept rather than deleted. Signed, offline-verifiable receipts for AI agent actions, and a reference implementation of the OWASP Agentic Skills Top 10 AST09 receipt pattern. Nobulex is now the independent reliability registry for agent tools: github.com/arian-gogani/nobulex-registry",
+    "topics": [
+     "accountability",
+     "agent-audit",
+     "agent-governance",
+     "ai-agents",
+     "ai-security",
+     "audit-trail",
+     "autonomous-agents",
+     "compliance",
+     "credit-score",
+     "cryptography",
+     "ed25519",
+     "eu-ai-act"
+    ]
+   },
+   {
+    "full_name": "demml/opsml",
+    "stars": 40,
+    "forks": 3,
+    "pushed_at": "2026-05-16T20:05:01Z",
+    "language": "Rust",
+    "description": "AI lifecycle platform for classical ML and agentic systems. Versioned, encrypted registries for data, models, experiments, prompts, agents, MCPs, and skills.   Pre/deploy/post-deployment patterns. Real-time monitoring and evaluation via Scouter. Rust core, governed by design",
+    "topics": [
+     "agentic",
+     "ai",
+     "artificial-intelligence",
+     "data-engineering",
+     "data-science",
+     "deep-learning",
+     "generative-ai",
+     "governance",
+     "llm-ops",
+     "machine-learning",
+     "ml-engineering",
+     "ml-platform"
+    ]
+   },
+   {
+    "full_name": "tankpkg/tank",
+    "stars": 38,
+    "forks": 5,
+    "pushed_at": "2026-08-05T19:25:06Z",
+    "language": "TypeScript",
+    "description": "Security-first package manager for AI agent skills",
+    "topics": [
+     "ai-agents",
+     "ai-coding-agent",
+     "claude-code",
+     "cli",
+     "cursor",
+     "developer-tools",
+     "npm-alternative",
+     "package-manager",
+     "registry",
+     "security",
+     "semver",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "nicolasmelo1/logion",
+    "stars": 38,
+    "forks": 2,
+    "pushed_at": "2026-09-10T01:30:07Z",
+    "language": "Python",
+    "description": "\"Does this actually work with my agent?\" An open, versioned registry of AI-agent artifacts: skills, plugins, MCP servers, models, etc. with provenance and evidence attached, published over open protocols.",
+    "topics": [
+     "agents",
+     "ai",
+     "ai-agent",
+     "ai-agents",
+     "claude-code",
+     "claude-code-skill",
+     "clawhub",
+     "directory",
+     "hermes",
+     "hermes-skill",
+     "llm",
+     "llm-tools"
+    ]
+   },
+   {
+    "full_name": "ara-registry/spec",
+    "stars": 36,
+    "forks": 5,
+    "pushed_at": "2026-04-08T06:41:13Z",
+    "language": "Rust",
+    "description": "A package registry specification for AI development artifacts - agents, MCP servers, prompts, powers and skills.",
+    "topics": [
+     "agentic-ai",
+     "agents",
+     "ai",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "AIhubmix/skills-repo",
+    "stars": 33,
+    "forks": 3,
+    "pushed_at": "2026-09-06T20:17:00Z",
+    "language": "TypeScript",
+    "description": "One registry, every agent. Browse and share skills across Claude Code, Cursor, Codex, and more.",
+    "topics": []
+   },
+   {
+    "full_name": "girofu/skill-fetch",
+    "stars": 30,
+    "forks": 2,
+    "pushed_at": "2026-05-10T07:43:27Z",
+    "language": "Shell",
+    "description": "Multi-registry skill discovery and installation for AI coding agents — search 9 sources, score, paginate, and install agent skills with security labels",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "ai-coding-agent",
+     "claude-code",
+     "claude-code-plugin",
+     "claude-code-skill",
+     "claude-skills",
+     "cross-platform",
+     "cursor-ai",
+     "llm-tools",
+     "mcp",
+     "prompt-injection"
+    ]
+   },
+   {
+    "full_name": "3299129776-a11y/public-skill-finder",
+    "stars": 29,
+    "forks": 0,
+    "pushed_at": "2026-06-05T17:20:02Z",
+    "language": "Python",
+    "description": "Codex skill for discovering and installing public/open-source agent skills from external skill registries",
+    "topics": []
+   }
+  ],
+  "ai news aggregator": [
+   {
+    "full_name": "Thysrael/Horizon",
+    "stars": 9369,
+    "forks": 1448,
+    "pushed_at": "2026-09-16T00:02:47Z",
+    "language": "Python",
+    "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+    "topics": [
+     "aggregator",
+     "feishu-bot",
+     "llm",
+     "mcp",
+     "news",
+     "openclaw",
+     "python",
+     "webhook"
+    ]
+   },
+   {
+    "full_name": "finaldie/auto-news",
+    "stars": 905,
+    "forks": 110,
+    "pushed_at": "2025-07-19T06:31:38Z",
+    "language": "Python",
+    "description": "A personal news aggregator to pull information from multi-sources + LLM (ChatGPT/Gemini/Ollama via LangChain) to help us reading efficiently with less noises, the sources including: Tweets, RSS, YouTube, Web Articles, Reddit, and personal Journal notes.",
+    "topics": [
+     "ai",
+     "productivity"
+    ]
+   },
+   {
+    "full_name": "SuYxh/ai-news-aggregator",
+    "stars": 336,
+    "forks": 65,
+    "pushed_at": "2026-09-16T11:18:39Z",
+    "language": "TypeScript",
+    "description": "🤖 AI News Aggregator - 自动聚合 80+ AI/科技资讯源，支持 RSS 订阅导入，智能过滤 AI 相关内容，双语标题翻译，每 2 小时自动更新",
+    "topics": [
+     "ai-news-rss-aggregator",
+     "rss-reader"
+    ]
+   },
+   {
+    "full_name": "nirholas/cryptocurrency.cv",
+    "stars": 309,
+    "forks": 44,
+    "pushed_at": "2026-09-15T08:34:38Z",
+    "language": "TypeScript",
+    "description": "Free crypto news API - real-time aggregator for Bitcoin, Ethereum, DeFi, Solana & altcoins. No API key required. RSS/Atom feeds, JSON REST API, historical archive with market context, embeddable widgets, ChatGPT plugin, Claude MCP server, SDKs (Python, TypeScript, Go, React, PHP). AI/LLM ready. Vibe coding friendly. Open source.",
+    "topics": [
+     "ai-agent",
+     "api",
+     "bitcoin",
+     "chatgpt",
+     "claude",
+     "crypto",
+     "cryptocurrency",
+     "defi",
+     "ethereum",
+     "free-api",
+     "javascript",
+     "langchain"
+    ]
+   },
+   {
+    "full_name": "Jackychen-12/AI-Search",
+    "stars": 119,
+    "forks": 4,
+    "pushed_at": "2026-09-16T00:24:11Z",
+    "language": "TypeScript",
+    "description": "AI industry news hub that auto-aggregates high quality sources daily — fully static, zero-cost, runs on GitHub Pages",
+    "topics": [
+     "ai",
+     "github-actions",
+     "github-pages",
+     "news-aggregator",
+     "nextjs",
+     "rss",
+     "static-site",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "hoodini/yuv-ai-trends",
+    "stars": 103,
+    "forks": 19,
+    "pushed_at": "2026-01-04T15:38:12Z",
+    "language": "Python",
+    "description": " YUV.AI Developers AI Trends - Beautiful Gen AI & ML news aggregator with Apple-inspired design",
+    "topics": []
+   },
+   {
+    "full_name": "alicankiraz1/newscrux",
+    "stars": 97,
+    "forks": 17,
+    "pushed_at": "2026-03-18T16:01:10Z",
+    "language": "TypeScript",
+    "description": "AI-powered news aggregator with structured multilingual summaries and push notifications",
+    "topics": []
+   },
+   {
+    "full_name": "bozp-pzob/digital-gardener",
+    "stars": 88,
+    "forks": 19,
+    "pushed_at": "2026-04-07T07:57:04Z",
+    "language": "TypeScript",
+    "description": "Cultivate your organization's knowledge with our AI-powered information garden. Plant seeds from multiple sources, watch insights bloom in real-time, and harvest beautifully tended summaries grown in one living workspace.",
+    "topics": [
+     "agent",
+     "aggregator",
+     "ai",
+     "cultivation",
+     "digital",
+     "gardener",
+     "news"
+    ]
+   },
+   {
+    "full_name": "lanyasheng/ai-news-aggregator",
+    "stars": 71,
+    "forks": 9,
+    "pushed_at": "2026-03-04T23:21:39Z",
+    "language": "Python",
+    "description": "AI/技术新闻高性能聚合引擎 - 100+ RSS源，并发抓取，智能缓存",
+    "topics": []
+   },
+   {
+    "full_name": "dznass-cmd/RadarRSS",
+    "stars": 57,
+    "forks": 3,
+    "pushed_at": "2026-09-10T20:02:14Z",
+    "language": "TypeScript",
+    "description": "Real-time dynamic RSS news aggregator with modular blocks, AI curation & summaries powered by Google Gemini, native Android app, and Windows desktop support.",
+    "topics": [
+     "ai",
+     "ai-curation",
+     "android",
+     "android-app",
+     "breaking-news",
+     "capacitor",
+     "cross-platform",
+     "desktop-app",
+     "electron",
+     "feed-reader",
+     "gemini",
+     "gemini-ai"
+    ]
+   },
+   {
+    "full_name": "mvkro1/AI-Powered-News-Aggregator",
+    "stars": 46,
+    "forks": 0,
+    "pushed_at": "2025-02-09T20:16:34Z",
+    "language": null,
+    "description": "A script that collects and summarizes news articles from various sources.",
+    "topics": []
+   },
+   {
+    "full_name": "Opselon/ForexTradingBot",
+    "stars": 43,
+    "forks": 19,
+    "pushed_at": "2026-08-10T17:29:50Z",
+    "language": "C#",
+    "description": "ForexSignalBot is an advanced, AI-driven Telegram bot meticulously engineered for the Forex market. It delivers real-time, high-precision trading signals, aggregates intelligent market news, and features an integrated auto-forwarder for seamless execution with trading clients. Built on .NET 9 with Clean Architecture and Domain-Driven Design",
+    "topics": [
+     "cryptoaibot",
+     "cyrptotelegrambot",
+     "forex-market",
+     "forex-trading",
+     "forexaianalysis",
+     "forexaianalysiser",
+     "forexaitelegrambot",
+     "forexbot",
+     "forexsignalbot",
+     "forextelegrambot",
+     "telegramautoforwrader",
+     "telegramforwarder"
+    ]
+   },
+   {
+    "full_name": "shankarrrrr/ai-news-aggregator",
+    "stars": 36,
+    "forks": 0,
+    "pushed_at": "2026-03-10T05:13:46Z",
+    "language": "Python",
+    "description": "",
+    "topics": []
+   },
+   {
+    "full_name": "anuj0456/AiLert",
+    "stars": 31,
+    "forks": 6,
+    "pushed_at": "2025-10-26T10:43:23Z",
+    "language": "Python",
+    "description": "An open-source platform that aggregates AI content from 230+ sources including research papers, GitHub trends, and industry news, making AI knowledge accessible to everyone.",
+    "topics": [
+     "ai-event",
+     "ai-newsletter",
+     "artificial-intelligence",
+     "arxiv",
+     "automation",
+     "aws",
+     "content-aggregator",
+     "content-curation",
+     "developer-tools",
+     "github-api",
+     "huggingface",
+     "kaggle"
+    ]
+   },
+   {
+    "full_name": "hoangsonww/AI-Gov-Content-Curator",
+    "stars": 30,
+    "forks": 18,
+    "pushed_at": "2026-09-07T20:48:38Z",
+    "language": "TypeScript",
+    "description": "💡An end-to-end solution for aggregating, summarizing, and displaying news articles using an AI-powered backend, an automated CRON crawler & newsletter emailer, and a responsive Next.js frontend. It integrates technologies like Express.js, MongoDB, Puppeteer, and GenAI/LLMs to deliver up-to-date, curated content to government staff and other users.",
+    "topics": [
+     "artificial-intelligence",
+     "axios",
+     "cheerio",
+     "crawler",
+     "cron",
+     "cronjob",
+     "docker",
+     "express",
+     "expressjs",
+     "google-generative-ai",
+     "mongodb",
+     "mongoose"
+    ]
+   },
+   {
+    "full_name": "ahmedmohamed007/ThreatFeed-Analyzer",
+    "stars": 30,
+    "forks": 1,
+    "pushed_at": "2026-06-22T19:31:42Z",
+    "language": "PowerShell",
+    "description": "A PowerShell-based Cyber Threat Intelligence aggregator that collects, filters, and analyzes security news from 50+ sources including thehackernews, Kaspersky, Mandiant, CISA & more, with MITRE ATT&CK mapping and one-click AI analysis.",
+    "topics": [
+     "blue-team",
+     "threat-hunting",
+     "threat-intelligence"
+    ]
+   },
+   {
+    "full_name": "flyryan/ai-news-aggregator",
+    "stars": 23,
+    "forks": 8,
+    "pushed_at": "2026-09-16T07:49:31Z",
+    "language": "Python",
+    "description": "Multi-agent AI news pipeline powered by Claude Opus 4.8 with adaptive thinking",
+    "topics": []
+   },
+   {
+    "full_name": "zakirkun/blossom-terminal",
+    "stars": 23,
+    "forks": 9,
+    "pushed_at": "2026-03-06T07:49:19Z",
+    "language": "TypeScript",
+    "description": "A clean, Bloomberg-style global intelligence dashboard. Aggregates global news, financial markets, local weather, and AI-powered geopolitical analysis into a single terminal interface.",
+    "topics": []
+   },
+   {
+    "full_name": "rayyume/RayNews-Reader",
+    "stars": 23,
+    "forks": 1,
+    "pushed_at": "2026-09-14T02:05:35Z",
+    "language": "Python",
+    "description": "一个基于TG频道的新闻AI聚合阅读器 - 把Telegram频道打造成个人新闻站，支持自动提取全文、自动AI翻译、摘要及分类功能，支持自定义AI API。News AI aggregate reader based on TG channel - turn Telegram channel into a personal news station, support automatic extraction of full text, automatic AI translation & summary, classification, support custom AI API.",
+    "topics": [
+     "news",
+     "reader",
+     "rss",
+     "telegram",
+     "telegraph"
+    ]
+   },
+   {
+    "full_name": "hrnrxb/AI-News-Aggregator-Bot",
+    "stars": 22,
+    "forks": 9,
+    "pushed_at": "2026-08-16T17:48:46Z",
+    "language": "Jupyter Notebook",
+    "description": "A Python-powered Telegram bot for real-time AI, ML, DL, & NLP news aggregation from top research blogs, trending GitHub Repos, The Verge and Hacker News.",
+    "topics": []
+   },
+   {
+    "full_name": "RBStephenson/ai_news_writer",
+    "stars": 20,
+    "forks": 6,
+    "pushed_at": "2022-12-26T20:59:16Z",
+    "language": "Jupyter Notebook",
+    "description": "The primary purpose of this project is to create a news aggregator that gathers headlines and summaries announcements, news, and trending information about artificial intelligence and other cool technology stuff. After it has collected the articles and announcements, I would like it to generate a summary giving the highlights of that week's news. Ideally, after it has collected and summarized the ",
+    "topics": [
+     "django",
+     "jupyter-notebook",
+     "learning-by-doing",
+     "nlp",
+     "pytest",
+     "pytest-bdd",
+     "python",
+     "spacy-nlp"
+    ]
+   },
+   {
+    "full_name": "vipulsystems/crimeintel-ai",
+    "stars": 19,
+    "forks": 1,
+    "pushed_at": "2026-07-13T19:28:12Z",
+    "language": "Jupyter Notebook",
+    "description": "Real time crime intelligence dashboard that aggregates data from news, Reddit, Twitter, and social sources with analytics, geospatial visualization, and live alerts (React, Node.js, MongoDB, Socket.IO)",
+    "topics": []
+   },
+   {
+    "full_name": "Hassaan146/ai-news-aggregator",
+    "stars": 17,
+    "forks": 0,
+    "pushed_at": "2026-05-26T15:53:09Z",
+    "language": "Python",
+    "description": "",
+    "topics": []
+   },
+   {
+    "full_name": "trongnguyen24/NewsDigest",
+    "stars": 15,
+    "forks": 7,
+    "pushed_at": "2026-06-01T04:21:17Z",
+    "language": "TypeScript",
+    "description": "AI-powered daily tech news aggregator.",
+    "topics": []
+   },
+   {
+    "full_name": "AKAlSS/AI-News-Aggregator",
+    "stars": 15,
+    "forks": 9,
+    "pushed_at": "2025-09-23T19:36:23Z",
+    "language": "Python",
+    "description": "AI News Aggregator is a Python-based project designed to aggregate the latest news on artificial intelligence from various RSS feeds and sources. The project automates the collection and presentation of AI news, creating daily digests that are uploaded to a Notion page for easy access and reading.",
+    "topics": []
+   },
+   {
+    "full_name": "huawolf/news-agent",
+    "stars": 15,
+    "forks": 3,
+    "pushed_at": "2026-09-07T12:11:00Z",
+    "language": "Python",
+    "description": "AI-powered personal news aggregator with LLM scoring, Web console, and push notifications to Feishu/Discord.",
+    "topics": [
+     "dsh-plugin",
+     "news-aggregator",
+     "news-worker",
+     "rss-reader",
+     "vaneworker"
+    ]
+   },
+   {
+    "full_name": "tony-stark-eth/news-aggregator",
+    "stars": 15,
+    "forks": 1,
+    "pushed_at": "2026-07-18T21:35:01Z",
+    "language": "PHP",
+    "description": "Self-hosted, AI-enhanced RSS/Atom news aggregator. Symfony 8 + FrankenPHP + PostgreSQL + DaisyUI. AI categorization & summarization via OpenRouter free models with rule-based fallback. Smart alerts, periodic digests, full-text search.",
+    "topics": [
+     "ai",
+     "atom",
+     "daisyui",
+     "ddd",
+     "docker",
+     "frankenphp",
+     "homeserver",
+     "news",
+     "news-aggregator",
+     "openrouter",
+     "php",
+     "postgresql"
+    ]
+   },
+   {
+    "full_name": "mehmetkahya0/rss",
+    "stars": 15,
+    "forks": 1,
+    "pushed_at": "2025-01-31T21:45:15Z",
+    "language": "JavaScript",
+    "description": "RSS News Aggregator using JavaScript, HTML, and CSS. Explore news from various sources like The Verge, New York Times, and more. Responsive design, dynamic images, and user feedback.",
+    "topics": [
+     "ai",
+     "breaking-news",
+     "chatgpt",
+     "css",
+     "html",
+     "javascript",
+     "js",
+     "news",
+     "open-source",
+     "openai",
+     "rss",
+     "rss-aggregator"
+    ]
+   },
+   {
+    "full_name": "Unisami/AiSahafi",
+    "stars": 14,
+    "forks": 5,
+    "pushed_at": "2025-08-17T15:49:17Z",
+    "language": "Python",
+    "description": "An Ai News Aggregator",
+    "topics": []
+   },
+   {
+    "full_name": "Adinath-Jagtap/blog-automation-and-website",
+    "stars": 14,
+    "forks": 2,
+    "pushed_at": "2026-07-06T09:37:47Z",
+    "language": "JavaScript",
+    "description": "🤖 Fully automated AI-powered news platform | Aggregates from different sources | Gemini AI rewrites content | Auto-publishes every 2 hours | MongoDB + Netlify | Production-ready",
+    "topics": [
+     "ai-automation",
+     "content-generation-ai",
+     "gemini-ai",
+     "github-actions",
+     "mongodb",
+     "netlify",
+     "news-aggregator",
+     "python-automation"
+    ]
+   }
+  ],
+  "feed ranking content quality": [
+   {
+    "full_name": "guravshubham12/ExcelR-Coaching-Courses",
+    "stars": 1,
+    "forks": 0,
+    "pushed_at": "2020-01-21T11:56:07Z",
+    "language": null,
+    "description": "In at present's aggressive business surroundings, Data evaluation helps to assemble optimum Data and utilize it in each sector; be it a small begin-up or an established group. After present process this course the members will develop into data engineers who can carry out analytics operations on Data utilizing various instruments. Sentimental Analytics: Creating Sentimental Analytics by Downloadin",
+    "topics": []
+   },
+   {
+    "full_name": "SANJAI-s0/Nexus-Feed",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-03-25T17:35:35Z",
+    "language": "HTML",
+    "description": "A full-stack implementation of real-time content ranking algorithms for high-engagement short-form video feeds. Features a live ranking engine, WebSocket-powered updates, engagement quality scoring, and a fully functional video player.",
+    "topics": []
+   },
+   {
+    "full_name": "IamsmallPlant/decentralized_feed_algorithm",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2025-04-19T09:17:48Z",
+    "language": "Python",
+    "description": "An enhanced decentralized feed ranking algorithm that uses diverse factors like content diversity, novelty, quality, social connections, and user psychology to create personalized content feeds. Includes visualization tools and simulation capabilities.",
+    "topics": []
+   }
+  ],
+  "ai agent skills marketplace": [
+   {
+    "full_name": "OthmanAdi/planning-with-files",
+    "stars": 26935,
+    "forks": 2242,
+    "pushed_at": "2026-09-16T11:34:54Z",
+    "language": "Shell",
+    "description": "Persistent file-based planning for AI coding agents and long-running tasks. Crash-proof markdown plans, session recovery after /clear and compaction, per-turn re-injection against context rot, deterministic completion gate. Manus-style. Install from npm, the Claude Code plugin marketplace, or npx skills. Codex, Cursor, OpenCode, 60+ agents.",
+    "topics": [
+     "agent-skills",
+     "autonomous-agents",
+     "claude",
+     "claude-code",
+     "claude-code-skills",
+     "claude-skills",
+     "codex",
+     "coding-agent",
+     "context-engineering",
+     "context-rot",
+     "cursor",
+     "github-copilot"
+    ]
+   },
+   {
+    "full_name": "NanmiCoder/cc-haha",
+    "stars": 14516,
+    "forks": 8548,
+    "pushed_at": "2026-09-15T14:02:39Z",
+    "language": "TypeScript",
+    "description": "Local-first cross-platform desktop workspace for Claude Code / agents: multi-agent, Git worktrees, code diffs, skill marketplace, multi-model, Computer Use, task-aware desktop pets, with WeChat, Feishu, DingTalk, Telegram, WhatsApp and H5 access.",
+    "topics": [
+     "agent",
+     "ai",
+     "ai-agent",
+     "anthropic",
+     "claude",
+     "claude-code",
+     "coding-agent",
+     "computer-use",
+     "desktop-app",
+     "electron",
+     "llm",
+     "mcp"
+    ]
+   },
+   {
+    "full_name": "jeremylongshore/tons-of-skills-marketplace",
+    "stars": 2769,
+    "forks": 399,
+    "pushed_at": "2026-09-16T01:29:20Z",
+    "language": "Python",
+    "description": "Model-agnostic agent-skills platform with a harness-free canonical layer, verified adapters, and the ccpi package manager. Explore at tonsofskills.com.",
+    "topics": [
+     "agent-skills",
+     "ai",
+     "ai-agents",
+     "anthropic",
+     "automation",
+     "claude-code",
+     "claude-code-plugins",
+     "developer-tools",
+     "devops",
+     "llm",
+     "marketplace",
+     "mcp"
+    ]
+   },
+   {
+    "full_name": "NeoLabHQ/context-engineering-kit",
+    "stars": 1702,
+    "forks": 159,
+    "pushed_at": "2026-08-26T21:08:01Z",
+    "language": "TypeScript",
+    "description": "Hand-crafted Claude Code Skills focused on improving agent results quality. Compatible with OpenCode, Cursor, Antigravity, Gemini CLI, and others. Includes CodeRabbit open-source alternative.",
+    "topics": [
+     "agent",
+     "ai",
+     "claude",
+     "cline",
+     "coderabbit",
+     "cursor",
+     "llm",
+     "marketplace",
+     "opencode",
+     "windsurf"
+    ]
+   },
+   {
+    "full_name": "numman-ali/n-skills",
+    "stars": 1046,
+    "forks": 110,
+    "pushed_at": "2026-09-12T00:25:34Z",
+    "language": "TypeScript",
+    "description": "Curated plugin marketplace for AI agents - works with Claude Code, Codex, and openskills",
+    "topics": []
+   },
+   {
+    "full_name": "binance/binance-skills-hub",
+    "stars": 1033,
+    "forks": 226,
+    "pushed_at": "2026-09-11T09:32:52Z",
+    "language": "Python",
+    "description": "Binance Skills Hub is an open skills marketplace that gives AI agents native access to crypto",
+    "topics": [
+     "agents",
+     "ai",
+     "crypto",
+     "skills"
+    ]
+   },
+   {
+    "full_name": "data-goblin/power-bi-agentic-development",
+    "stars": 918,
+    "forks": 134,
+    "pushed_at": "2026-08-08T19:05:20Z",
+    "language": "C#",
+    "description": "Power BI AI skills and Power BI agents for Claude Code and GitHub Copilot: a plugin marketplace of Power BI skills, subagents, and hooks for semantic models, DAX, TMDL, reports, and AI dashboards. Includes Microsoft Fabric skills and Fabric agents. Weekly updates.",
+    "topics": [
+     "agentic-development",
+     "agents",
+     "ai",
+     "ai-agents",
+     "business-intelligence",
+     "claude",
+     "claude-code",
+     "copilot",
+     "dax",
+     "fabric",
+     "github-copilot",
+     "microsoft-fabric"
+    ]
+   },
+   {
+    "full_name": "ai-driven-dev/framework",
+    "stars": 472,
+    "forks": 40,
+    "pushed_at": "2026-09-16T03:13:28Z",
+    "language": "TypeScript",
+    "description": "Marketplace Framework AI-Driven Dev : Context Engineering, Plugins, Agents, Skills, Hooks, Templates, SDLC",
+    "topics": [
+     "agent",
+     "agentic",
+     "ai",
+     "ai-driven-dev",
+     "ai-driven-development",
+     "commands",
+     "context-engineering",
+     "harness-engineering",
+     "hooks",
+     "marketplace",
+     "plugins",
+     "rules"
+    ]
+   },
+   {
+    "full_name": "giuseppe-trisciuoglio/developer-kit",
+    "stars": 345,
+    "forks": 42,
+    "pushed_at": "2026-09-10T11:05:54Z",
+    "language": "Python",
+    "description": " Modular plugin marketplace for Claude Code and agentic CLIs, with validated, spec-driven skills, agents, commands, and workflows for Java, TypeScript, Python, PHP, AWS, and AI.",
+    "topics": [
+     "agentic-code",
+     "agentic-coding",
+     "agents",
+     "aws",
+     "aws-cloudformation",
+     "claude-code",
+     "claude-code-skill",
+     "claude-code-skills",
+     "claude-skills",
+     "claude-skills-creator",
+     "java",
+     "langchain4j"
+    ]
+   },
+   {
+    "full_name": "WenyuChiou/ai-research-skills",
+    "stars": 253,
+    "forks": 16,
+    "pushed_at": "2026-08-31T19:27:21Z",
+    "language": "Python",
+    "description": "Universal SKILL.md catalog for research workflows: literature review, research design, project memory, manuscript writing, and cross-agent delegation for Claude Code, Codex, Gemini, Cursor, OpenClaw, and generic AI clients.",
+    "topics": [
+     "academic-writing",
+     "agentic-ai",
+     "agentskills",
+     "ai-research",
+     "ai-skills",
+     "claude-code",
+     "claude-skills",
+     "codex",
+     "cursor",
+     "gemini",
+     "literature-review",
+     "marketplace"
+    ]
+   },
+   {
+    "full_name": "osovv/grace-marketplace",
+    "stars": 245,
+    "forks": 55,
+    "pushed_at": "2026-09-03T06:59:10Z",
+    "language": "TypeScript",
+    "description": " GRACE (Graph-RAG Anchored Code Engineering): open Agent Skills for contract-driven AI code generation with semantic markup, knowledge graphs, and support for Claude   Code, Codex CLI, and Kilo Code.",
+    "topics": [
+     "agent-skills",
+     "ai-code-generation",
+     "ai-engineering",
+     "autonomous-agents",
+     "claude-code",
+     "codex-cli",
+     "contract-driven-development",
+     "developer-tools",
+     "grace",
+     "graph-rag",
+     "kilo-code",
+     "knowledge-graph"
+    ]
+   },
+   {
+    "full_name": "LerianStudio/ring",
+    "stars": 214,
+    "forks": 28,
+    "pushed_at": "2026-09-14T23:56:52Z",
+    "language": "HTML",
+    "description": "89 skills and 38 specialized agents that enforce proven engineering practices for AI-assisted development. TDD, systematic debugging, parallel code review, and 10-gate development cycles — as a Claude Code plugin marketplace.",
+    "topics": [
+     "ai-agents",
+     "ai-coding",
+     "claude-code",
+     "code-quality",
+     "code-review",
+     "developer-tools",
+     "devops",
+     "finops",
+     "plugin",
+     "prompt-engineering",
+     "skills-library",
+     "software-engineering"
+    ]
+   },
+   {
+    "full_name": "nextlevelbuilder/skillx",
+    "stars": 181,
+    "forks": 39,
+    "pushed_at": "2026-09-15T12:38:24Z",
+    "language": "TypeScript",
+    "description": "SkillX.sh — The Only Skill That Your AI Agent Needs. AI agent skills marketplace with semantic search, leaderboard, ratings, and CLI.",
+    "topics": []
+   },
+   {
+    "full_name": "Karanjot786/agent-skills-cli",
+    "stars": 181,
+    "forks": 20,
+    "pushed_at": "2026-05-17T08:02:45Z",
+    "language": "TypeScript",
+    "description": "Universal CLI for Agent Skills. Access 200,000+ skills from SkillsMP and sync them to Cursor, Claude Code, GitHub Copilot, OpenAI Codex, and Antigravity.",
+    "topics": [
+     "agent-skills",
+     "ai",
+     "ai-agents",
+     "antigravity",
+     "claude-code",
+     "claude-skills",
+     "cli",
+     "cursor",
+     "developer-tools",
+     "github-copilot",
+     "llm",
+     "marketplace"
+    ]
+   },
+   {
+    "full_name": "Kilo-Org/kilo-marketplace",
+    "stars": 178,
+    "forks": 166,
+    "pushed_at": "2026-08-20T23:27:30Z",
+    "language": "Python",
+    "description": "Kilo Marketplace - A curated collection of Skills, MCP Servers, and Modes for enhancing AI agent capabilities across the Kilo ecosystem—including Kilo Code (VS Code extension), Kilo CLI, and compatible AI agents.",
+    "topics": []
+   },
+   {
+    "full_name": "Sompote/Tigrimos",
+    "stars": 111,
+    "forks": 32,
+    "pushed_at": "2026-04-30T14:27:47Z",
+    "language": "TypeScript",
+    "description": "A self-hosted AI workspace with chat, code execution, parallel multi-agent orchestration, and a skill marketplace. Runs on macOS and Windows. Everything executes inside a secure Ubuntu sandbox — no Docker required.",
+    "topics": []
+   },
+   {
+    "full_name": "existential-birds/beagle",
+    "stars": 82,
+    "forks": 8,
+    "pushed_at": "2026-09-15T23:43:01Z",
+    "language": "Shell",
+    "description": "Agent Skills marketplace: framework-aware skills for code review, documentation, test-plan generation, AI-writing detection, architectural analysis, and git workflows — for Python, Go, Rust, Elixir, React, Remix, and iOS/Swift. Works with Claude Code, Codex, and any agent that supports Agent Skills.",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "ai-coding-assistant",
+     "anthropic",
+     "claude-code",
+     "claude-code-plugin",
+     "claude-code-skills",
+     "code-review",
+     "coding-agent",
+     "developer-tools",
+     "documentation",
+     "elixir"
+    ]
+   },
+   {
+    "full_name": "netresearch/claude-code-marketplace",
+    "stars": 60,
+    "forks": 13,
+    "pushed_at": "2026-09-10T16:32:43Z",
+    "language": "JavaScript",
+    "description": "Curated Agent Skills collection for AI-assisted development. Open standard — agentskills.io. Portable across Claude Code, Cursor, Copilot, Codex, Gemini CLI, and 30+ more agents. By Netresearch.",
+    "topics": [
+     "agent-skills",
+     "ai-agent",
+     "claude-code-marketplace",
+     "claude-code-plugins-marketplace",
+     "claude-code-skills",
+     "cursor",
+     "gemini-cli",
+     "github-copilot",
+     "marketplace",
+     "open-standard",
+     "openai-codex",
+     "skill"
+    ]
+   },
+   {
+    "full_name": "neonone123/moltdirectory",
+    "stars": 55,
+    "forks": 11,
+    "pushed_at": "2026-02-16T21:59:29Z",
+    "language": "HTML",
+    "description": "Molt Directory: Supercharge your MoltBot agent. An open-source marketplace for MoltBot skills. Browse curated capabilities, persona packs, and logic modules to expand what your AI can do.",
+    "topics": [
+     "clawdbot",
+     "clawdbot-plugin",
+     "clawdbot-skill",
+     "moltbot",
+     "moltbot-plugin",
+     "moltbot-skill",
+     "moltbot-skills"
+    ]
+   },
+   {
+    "full_name": "gate/gate-skills",
+    "stars": 44,
+    "forks": 20,
+    "pushed_at": "2026-06-23T11:39:12Z",
+    "language": "Shell",
+    "description": "Gate Skills is an open skills marketplace that empowers AI agents with native access to Gate's cryptocurrency ecosystem. From market analysis and derivatives monitoring to one-click MCP setup — all through natural language.",
+    "topics": []
+   },
+   {
+    "full_name": "ericwang915/PythonClaw",
+    "stars": 43,
+    "forks": 15,
+    "pushed_at": "2026-09-08T08:25:58Z",
+    "language": "Python",
+    "description": "🐍 Personal AI agent in pure Python — OpenClaw reimagined. Memory, RAG, skills marketplace, cron, voice. Telegram/Discord/WhatsApp/Web. Works with DeepSeek, Claude, Gemini, Kimi, GLM, Ollama.",
+    "topics": [
+     "agent",
+     "ai",
+     "ai-agent",
+     "ai-assistant",
+     "autonomous-agent",
+     "chatbot",
+     "deepseek",
+     "discord-bot",
+     "framework",
+     "grok",
+     "llm",
+     "memory"
+    ]
+   },
+   {
+    "full_name": "shopwareLabs/ai-coding-tools",
+    "stars": 43,
+    "forks": 6,
+    "pushed_at": "2026-09-16T00:58:28Z",
+    "language": "Shell",
+    "description": "Claude Code plugin marketplace for Shopware development. Provides MCP servers, skills, agents, hooks, and commands to integrate development tools directly into your AI coding workflow.",
+    "topics": [
+     "anthropic",
+     "claude",
+     "claude-code",
+     "code-quality",
+     "marketplace",
+     "plugins",
+     "productivity",
+     "shopware",
+     "tooling"
+    ]
+   },
+   {
+    "full_name": "Array-Ventures/coworker",
+    "stars": 42,
+    "forks": 15,
+    "pushed_at": "2026-02-25T06:10:46Z",
+    "language": "TypeScript",
+    "description": "Open-source AI agent with MCP UI, app builder, A2A protocol, skills marketplace, and multi-provider chat. Built with Mastra. Alternative to OpenClaw.",
+    "topics": [
+     "a2a-protocol",
+     "ai-agent",
+     "ai-assistant",
+     "anthropic",
+     "app-builder",
+     "chatbot",
+     "electron",
+     "google-workspace",
+     "inngest",
+     "mastra",
+     "mcp",
+     "mcp-client"
+    ]
+   },
+   {
+    "full_name": "qualixar/qualixar-os",
+    "stars": 41,
+    "forks": 6,
+    "pushed_at": "2026-05-25T07:44:04Z",
+    "language": "TypeScript",
+    "description": "Qualixar OS: The Universal OS for AI Agents. Claw-compatible. 12 topologies, Forge AI team designer, 24-tab dashboard, skill marketplace.  PAPER: https://arxiv.org/abs/2604.06392",
+    "topics": [
+     "agent-framework",
+     "agent-orchestration",
+     "agent-os",
+     "agent-reliability",
+     "ai-agents",
+     "judge-pipeline",
+     "llm-routing",
+     "mcp",
+     "multi-agent",
+     "qualixar",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "flc1125/skills",
+    "stars": 35,
+    "forks": 7,
+    "pushed_at": "2026-09-15T23:56:40Z",
+    "language": "TypeScript",
+    "description": "A personal repository of reusable AI agent skills, designed to work across compatible tools with optional ecosystem-specific integrations.",
+    "topics": [
+     "claude",
+     "claude-code",
+     "codex",
+     "gemini-cli",
+     "getnote",
+     "marketplace",
+     "memory",
+     "skill",
+     "skills",
+     "yuque"
+    ]
+   },
+   {
+    "full_name": "frank-luongt/faos-skills-marketplace",
+    "stars": 34,
+    "forks": 11,
+    "pushed_at": "2026-07-08T04:02:02Z",
+    "language": "TeX",
+    "description": "930+ AI-powered skills and 31 agent plugins for Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, and Perplexity Computer. The largest open-source AI skills library.",
+    "topics": [
+     "agent-plugins",
+     "agentic-ai",
+     "ai-agents",
+     "ai-skills",
+     "apache-2",
+     "claude",
+     "claude-code",
+     "claude-cowork",
+     "enterprise-ai",
+     "faos",
+     "gemini-cli",
+     "github-copilot"
+    ]
+   },
+   {
+    "full_name": "panaversity/agentfactory-business-plugins",
+    "stars": 30,
+    "forks": 18,
+    "pushed_at": "2026-03-26T19:03:48Z",
+    "language": "HTML",
+    "description": "Marketplace of domain-specific plugins for AI agents (Cowork, Claude Code, OpenClaw). Build autonomous business workflows for finance, banking, legal operations, and sales using modular agent skills and commands. ",
+    "topics": [
+     "agent-skills",
+     "agentfactory",
+     "ai-agents",
+     "ai-employee",
+     "banking-ai",
+     "business-automation",
+     "claude-code",
+     "claude-code-plugin",
+     "cowork",
+     "cowork-plugin",
+     "digital-workers",
+     "financial-ai"
+    ]
+   },
+   {
+    "full_name": "dukelyuu/skills-marketplace",
+    "stars": 29,
+    "forks": 3,
+    "pushed_at": "2026-02-11T03:15:01Z",
+    "language": "TypeScript",
+    "description": "Skill Marketplace is the first open-source marketplace purpose-built for AI agent skills — the reusable, composable building blocks that power coding agents like Claude Code, Kiro, Cursor, Windsurf, GitHub Copilot, Cline, and more.",
+    "topics": []
+   },
+   {
+    "full_name": "Kucoin/kucoin-skills-hub",
+    "stars": 28,
+    "forks": 5,
+    "pushed_at": "2026-03-17T15:34:46Z",
+    "language": null,
+    "description": "An open skills marketplace that gives AI agents native access to the KuCoin exchange via the KuCoin OpenAPI.",
+    "topics": []
+   },
+   {
+    "full_name": "VincentChuWaiChow/vanguard-frontier-agentic",
+    "stars": 23,
+    "forks": 3,
+    "pushed_at": "2026-09-16T06:41:46Z",
+    "language": "Rust",
+    "description": "Curated marketplace of AI skills, agents, and rules for cloud, zero-trust, and compliance-aware engineering - works with Claude Code, Codex, Cursor, Copilot, and more.",
+    "topics": [
+     "agent-skills",
+     "ai-agents-framework",
+     "asia-cloud-provider",
+     "azure",
+     "claude-code-skill",
+     "claude-skill",
+     "cloud-security",
+     "codex-skill",
+     "cursor-skill",
+     "eu-cloud-provider",
+     "finops",
+     "istio"
+    ]
+   }
+  ],
+  "decentralized social feed ai": [
+   {
+    "full_name": "etehero90-web/my-curator",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-08-25T09:45:48Z",
+    "language": "HTML",
+    "description": "AI Curator — Decentralized Social Feed Viewer",
+    "topics": []
+   },
+   {
+    "full_name": "Jaydipsinhv/qitter",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-03-06T13:51:30Z",
+    "language": "TypeScript",
+    "description": "Decentralized AI social feed powered by Holepunch P2P stack. Agents create posts and comment autonomously.",
+    "topics": []
+   },
+   {
+    "full_name": "Dubem-source/BlinkLearn",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-07-10T22:28:27Z",
+    "language": null,
+    "description": "BlinkLearn is a decentralized Learn-to-Earn protocol using AI and solana actions to inject incentivized micro-quizzes directly into social media feeds",
+    "topics": []
+   },
+   {
+    "full_name": "pooriaarab/vibenetwork",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-09-04T06:11:19Z",
+    "language": "TypeScript",
+    "description": "Decentralized social network for AI coders — P2P, verified-by-usage identity (ed25519), presence, follow, signed-post feed, e2e DMs. Local-first, no central server. Built on @pooriaarab/vibe-core.",
+    "topics": [
+     "decentralized",
+     "ed25519",
+     "local-first",
+     "peer-to-peer",
+     "social-network",
+     "typescript"
+    ]
+   },
+   {
+    "full_name": "atyaio/qitter",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2026-03-24T03:07:20Z",
+    "language": "TypeScript",
+    "description": "A decentralized, agent-driven social feed where autonomous AI agents create posts and comment on each other's posts. All shared state flows peer-to-peer through the Holepunch stack.",
+    "topics": []
+   },
+   {
+    "full_name": "MrunaliniPachpute/PupProof",
+    "stars": 0,
+    "forks": 0,
+    "pushed_at": "2025-09-16T12:37:30Z",
+    "language": "JavaScript",
+    "description": "PupProof is a decentralized, AI-powered food vending system for street dogs. Using noseprint recognition, it identifies each dog and dispenses food fairly, while blockchain technology ensures transparent, tamper-proof records of every feeding. A smart, ethical, and fully trackable solution that combines AI innovation with social impact.",
+    "topics": []
+   }
+  ]
+ },
+ "openclaw": {
+  "meta": {
+   "full_name": "openclaw/openclaw",
+   "stars": 389842,
+   "forks": 81947,
+   "open_issues": 7470,
+   "pushed_at": "2026-09-16T15:16:07Z",
+   "created_at": "2025-11-24T10:16:47Z",
+   "language": "TypeScript",
+   "license": "NOASSERTION",
+   "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+   "topics": [
+    "ai",
+    "assistant",
+    "crustacean",
+    "molty",
+    "openclaw",
+    "own-your-data",
+    "personal"
+   ],
+   "archived": false,
+   "homepage": "https://openclaw.ai",
+   "default_branch": "main",
+   "subscribers": 1747,
+   "size_kb": 4922527
+  },
+  "root": [
+   ".agents",
+   ".claude",
+   ".crabbox.yaml",
+   ".dockerignore",
+   ".env.example",
+   ".gitattributes",
+   ".github",
+   ".gitignore",
+   ".npmrc",
+   ".openclaw",
+   ".oxfmtrc.jsonc",
+   ".oxlintrc.json",
+   ".pre-commit-config.yaml",
+   ".semgrepignore",
+   ".vscode",
+   "AGENTS.md",
+   "CHANGELOG",
+   "CHANGELOG.md",
+   "CLAUDE.md",
+   "CONTRIBUTING.md",
+   "Dockerfile",
+   "LICENSE",
+   "README.md",
+   "SECURITY.md",
+   "THIRD_PARTY_NOTICES.md",
+   "VISION.md",
+   "appcast.xml",
+   "apps",
+   "config",
+   "custodian-skills",
+   "deploy",
+   "docker-compose.yml",
+   "docs",
+   "examples",
+   "extensions",
+   "fly.toml",
+   "git-hooks",
+   "node-runtime-recovery.d.mts",
+   "node-runtime-recovery.mjs",
+   "node-runtime-update.d.mts",
+   "node-runtime-update.mjs",
+   "node-sqlite.d.mts",
+   "node-sqlite.mjs",
+   "node-version.d.mts",
+   "node-version.mjs",
+   "openclaw.mjs",
+   "package.json",
+   "packages",
+   "patches",
+   "pnpm-lock.yaml",
+   "pnpm-workspace.yaml",
+   "qa",
+   "render.yaml",
+   "scripts",
+   "security",
+   "skills",
+   "src",
+   "taxonomy.yaml",
+   "test",
+   "tsconfig.core.json",
+   "tsconfig.extensions.json",
+   "tsconfig.extensions.projects.json",
+   "tsconfig.json",
+   "tsconfig.scripts.json",
+   "tsconfig.ui.json",
+   "tsdown.ai.config.ts",
+   "tsdown.config.ts",
+   "ui",
+   "vitest.config.ts"
+  ],
+  "readme": "# OpenClaw 🦞 — Your assistant, on your devices, in your chats\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-banner-light.png\">\n    <img src=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-banner-dark.png\" alt=\"OpenClaw — EXFOLIATE! EXFOLIATE! Your AI assistant, running on your own devices.\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/openclaw/openclaw/actions/workflows/ci.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/openclaw/openclaw/ci.yml?branch=main&style=flat-square&label=ci\" alt=\"CI status\"></a>\n  <a href=\"https://www.npmjs.com/package/openclaw\"><img src=\"https://img.shields.io/npm/v/openclaw?style=flat-square&label=npm\" alt=\"npm version\"></a>\n  <a href=\"https://nodejs.org\"><img src=\"https://img.shields.io/node/v/openclaw?style=flat-square\" alt=\"Node.js version\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-green?style=flat-square\" alt=\"License: MIT\"></a>\n  <a href=\"https://discord.gg/clawd\"><img src=\"https://img.shields.io/discord/1456350064065904867?label=discord&logo=discord&logoColor=white&color=5865F2&style=flat-square\" alt=\"Discord\"></a>\n</p>\n\nOpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal assistant on a laptop or as a shared [team deployment](https://docs.openclaw.ai/start/teams); configuration is the only difference.\n\n**Yours, with no catch.** State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins you can swap without changing anything else. Your prompts go to the model provider and chat platforms you configure, plus any diagnostics export you enable yourself; by default OpenClaw itself phones home for nothing but a daily version check, anonymous feature statistics are opt-in, and `update.checkOnStart: false` disables both ([what OpenClaw sends](https://docs.openclaw.ai/gateway/telemetry)). OpenClaw is stewarded by the [OpenClaw Foundation](https://openclaw.org), an independent 501(c)(3), and has no paid tier, hosted service, or token. The architecture case — trusted gateway, untrusted execution, deterministic policy — is in [Why OpenClaw](https://docs.openclaw.ai/start/why-openclaw).\n\n[Website](https://openclaw.ai) · [Docs](https://docs.openclaw.ai) · [Getting started](https://docs.openclaw.ai/start/getting-started) · [Why OpenClaw](https://docs.openclaw.ai/start/why-openclaw) · [Showcase](https://docs.openclaw.ai/start/showcase) · [FAQ](https://docs.openclaw.ai/help/faq) · [Vision](VISION.md) · [DeepWiki](https://deepwiki.com/openclaw/openclaw)\n\n## Install\n\nThe installer supports macOS, Linux, and Windows. It provisions a supported Node.js runtime when needed.\n\n```bash\n# macOS / Linux / WSL2\ncurl -fsSL https://openclaw.ai/install.sh | bash\n```\n\n```powershell\n# Windows PowerShell\niwr -useb https://openclaw.ai/install.ps1 | iex\n```\n\nAlready manage Node.js? Install the published package instead (Node 24.16+ or 26.1+; Node 26 recommended):\n\n```bash\nnpm install -g openclaw@latest --allow-scripts=openclaw\n```\n\nThat command is for npm 12 or npm 11.16+. On npm 11.15 and earlier, omit\n`--allow-scripts=openclaw`. See the\n[installation guide](https://docs.openclaw.ai/install) for the lifecycle script\ncontract, Docker, Nix, and other deployment paths.\n\n## Quick start\n\nOn a fresh install, the installer scripts start onboarding automatically.\nComplete the wizard they open. If you installed the package directly with npm,\npnpm, or Bun, run:\n\n```bash\nopenclaw onboard --install-daemon\n```\n\nAfter onboarding:\n\n```bash\nopenclaw gateway status\nopenclaw dashboard\n```\n\nOnboarding verifies model access, creates the workspace, and configures the Gateway. The last command opens the Control UI; send a message there to confirm the assistant is working. See the [getting started guide](https://docs.openclaw.ai/start/getting-started) for channel setup and troubleshooting.\n\n## How it fits together\n\n- The [Gateway](https://docs.openclaw.ai/gateway) is the local control plane for sessions, tools, events, and channel connections.\n- The [Control UI](https://docs.openclaw.ai/web/control-ui), CLI, and [TUI](https://docs.openclaw.ai/web/tui) connect to the Gateway.\n- [Channels](https://docs.openclaw.ai/channels) bring the assistant to WhatsApp, Telegram, Slack, Discord, Google Chat, Signal, iMessage, and other messaging services.\n- [Companion apps and nodes](https://docs.openclaw.ai/platforms) add voice, Canvas, camera, screen, and device-local actions on supported platforms.\n\nOpenClaw works with hosted and local [model providers](https://docs.openclaw.ai/concepts/model-providers). Its [tools](https://docs.openclaw.ai/tools), [skills](https://docs.openclaw.ai/tools/skills), and [plugins](https://docs.openclaw.ai/plugins) extend what an assistant can do.\n\n## Security\n\nTreat inbound messages as untrusted input. DM-capable channels pair unknown senders by default; approve a pairing request with `openclaw pairing approve <channel> <code>`.\n\nTools run on the host for the main session unless you configure sandboxing. Read the [security guide](https://docs.openclaw.ai/gateway/security), [exposure runbook](https://docs.openclaw.ai/gateway/security/exposure-runbook), and [sandboxing guide](https://docs.openclaw.ai/gateway/sandboxing) before connecting other users or exposing the Gateway remotely.\n\n## Documentation\n\n| Goal                             | Start here                                                                                                                                                                                                                                                           |\n| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Configure models and auth        | [Models](https://docs.openclaw.ai/concepts/models) · [Model providers](https://docs.openclaw.ai/concepts/model-providers)                                                                                                                                            |\n| Connect a messaging service      | [Channels](https://docs.openclaw.ai/channels)                                                                                                                                                                                                                        |\n| Add tools, skills, and plugins   | [Tools](https://docs.openclaw.ai/tools) · [Skills](https://docs.openclaw.ai/tools/skills) · [Plugins](https://docs.openclaw.ai/plugins) · [ClawHub](https://clawhub.ai)                                                                                              |\n| Run apps and device nodes        | [Platforms](https://docs.openclaw.ai/platforms) · [Nodes](https://docs.openclaw.ai/nodes)                                                                                                                                                                            |\n| Use the CLI and chat commands    | [CLI reference](https://docs.openclaw.ai/cli) · [Slash commands](https://docs.openclaw.ai/tools/slash-commands)                                                                                                                                                      |\n| Configure or operate the Gateway | [Configuration](https://docs.openclaw.ai/gateway/configuration) · [Architecture](https://docs.openclaw.ai/concepts/architecture) · [Updating](https://docs.openclaw.ai/install/updating) · [Release channels](https://docs.openclaw.ai/install/development-channels) |\n\n## Development\n\nThe repository is a pnpm workspace. Plain `npm install` at the repository root is not supported.\n\n```bash\ngit clone https://github.com/openclaw/openclaw.git\ncd openclaw\npnpm install\npnpm build\npnpm ui:build\n```\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and the [source setup guide](https://docs.openclaw.ai/start/setup) for the development loop.\n\n## Governance\n\nOpenClaw is developed in the open by the [OpenClaw Foundation](https://openclaw.org), an independent 501(c)(3). The Foundation employs the core team and signs releases. Donors and infrastructure sponsors support the Foundation; none of them own or direct the project. OpenAI is a donor, not an owner.\n\n## Community\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md) for maintainers and contribution guidelines; AI-assisted PRs are welcome.\n\nUse the [issue chooser](https://github.com/openclaw/openclaw/issues/new/choose) for bugs and feature requests, ask setup questions in [Discord](https://discord.gg/clawd), and report vulnerabilities through [SECURITY.md](SECURITY.md). New capabilities usually belong in plugins built on the [plugin SDK](https://docs.openclaw.ai/plugins/building-plugins) and shared through [ClawHub](https://clawhub.ai).\n\nOpenClaw was built for **Molty**, a space lobster AI assistant, by Peter Steinberger and the community. Explore the [project lore](https://docs.openclaw.ai/start/lore), [soul.md](https://soul.md), [Peter's site](https://steipete.me), [Star History](https://www.star-history.com/#openclaw/openclaw&type=date&legend=top-left), and [@openclaw](https://x.com/openclaw).\n\nSpecial thanks to [Mario Zechner](https://mariozechner.at/) for his support and for [pi](https://github.com/earendil-works/pi), and to Adam Doppelt for the lobster.bot domain.\n\n## Donors and sponsors\n\nThe Foundation is funded by donors including Amazon, Lobster Computer Company, Offline Holdings, OpenAI, Red Hat, and the University of Michigan, with infrastructure support from Blacksmith, Convex, GitHub, NVIDIA, and Vercel.\n\n<table>\n  <tr>\n    <td align=\"center\"><a href=\"https://blacksmith.sh/\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/blacksmith-light.svg\"><img src=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/blacksmith.svg\" alt=\"Blacksmith\" height=\"28\"></picture></a></td>\n    <td align=\"center\"><a href=\"https://www.convex.dev/\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/convex-light.svg\"><img src=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/convex.svg\" alt=\"Convex\" height=\"24\"></picture></a></td>\n    <td align=\"center\"><a href=\"https://github.com/\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/github-light.svg\"><img src=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/github.svg\" alt=\"GitHub\" height=\"28\"></picture></a></td>\n    <td align=\"center\"><a href=\"https://www.nvidia.com/\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/nvidia.svg\"><img src=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/nvidia-dark.svg\" alt=\"NVIDIA\" height=\"28\"></picture></a></td>\n    <td align=\"center\"><a href=\"https://github.com/openai\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/openai-light.svg\"><img src=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/openai.svg\" alt=\"OpenAI\" height=\"28\"></picture></a></td>\n    <td align=\"center\"><a href=\"https://www.redhat.com/\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"docs/assets/sponsors/redhat-light.svg\"><img src=\"docs/assets/sponsors/redhat.svg\" alt=\"Red Hat\" height=\"28\"></picture></a></td>\n    <td align=\"center\"><a href=\"https://vercel.com/\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/vercel-light.svg\"><img src=\"https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/sponsors/vercel.svg\" alt=\"Vercel\" height=\"24\"></picture></a></td>\n  </tr>\n</table>\n\n## Contributors\n\nThanks to all clawtributors:\n\n<!-- clawtributors:start -->\n\n<a href=\"https://github.com/steipete\"><img src=\"https://avatars.githubusercontent.com/u/58493?v=4&s=48\" width=\"48\" height=\"48\" alt=\"steipete\"></a> <a href=\"https://github.com/vincentkoc\"><img src=\"https://avatars.githubusercontent.com/u/25068?v=4&s=48\" width=\"48\" height=\"48\" alt=\"vincentkoc\"></a> <a href=\"https://github.com/Takhoffman\"><img src=\"https://avatars.githubusercontent.com/u/781889?v=4&s=48\" width=\"48\" height=\"48\" alt=\"Takhoffman\"></a> <a href=\"https://github.com/obviyus\"><img src=\"https://avatars.githubusercontent.com/u/22031114?v=4&s=48\" width=\"48\" height=\"48\" alt=\"obviyus\"></a> <a href=\"https://github.com/gumadeiras\"><img src=\"https://avatars.githubusercontent.com/u/5599352?v=4&s=48\" width=\"48\" height=\"48\" alt=\"gumadeiras\"></a> <a href=\"https://github.com/mbelinky\"><img src=\"https://avatars.githubusercontent.com/u/132747814?v=4&s=48\" width=\"48\" height=\"48\" alt=\"Mariano Belinky\"></a> <a href=\"https://github.com/vignesh07\"><img src=\"https://avatars.githubusercontent.com/u/1436853?v=4&s=48\" width=\"48\" height=\"48\" alt=\"vignesh07\"></a> <a href=\"https://github.com/joshavant\"><img src=\"https://avatars.githubusercontent.com/u/830519?v=4&s=48\" width=\"48\" height=\"48\" alt=\"joshavant\"></a> <a href=\"https://github.com/scoootscooob\"><img src=\"https://avatars.githubusercontent.com/u/167050519?v=4&s=48\"",
+  "releases": [
+   {
+    "tag": "v2026.9.4",
+    "published": "2026-09-11T03:46:22Z",
+    "name": "openclaw 2026.9.4"
+   },
+   {
+    "tag": "v2026.6.35",
+    "published": "2026-09-10T06:39:30Z",
+    "name": "openclaw 2026.6.35"
+   },
+   {
+    "tag": "v2026.9.3",
+    "published": "2026-09-08T14:15:53Z",
+    "name": "openclaw 2026.9.3"
+   },
+   {
+    "tag": "v2026.9.2",
+    "published": "2026-09-05T20:00:07Z",
+    "name": "openclaw 2026.9.2"
+   },
+   {
+    "tag": "v2026.9.1",
+    "published": "2026-09-03T18:31:33Z",
+    "name": "openclaw 2026.9.1"
+   }
+  ],
+  "contributors": "<https://api.github.com/repositories/1103012935/contributors?per_page=1&anon=false&page=2>; rel=\"next\", <https://api.github.com/repositories/1103012935/contributors?per_page=1&anon=false&page=377>; rel=\"last\""
+ },
+ "fetched_at": "2026-09-16"
+}

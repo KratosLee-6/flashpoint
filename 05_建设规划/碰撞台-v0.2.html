@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>闪光点 · 碰撞台</title>
+<style>
+  :root{
+    --ink:#1B1B19; --ink2:#4A463E; --ink3:#8E897E;
+    --paper:#F7F5F0; --paper2:#F1EEE6; --line:#E3DED3;
+    --me:#0F6B62; --other:#A2621A; --spark:#B5432B;
+    --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --cjk:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--cjk);color:var(--ink);background:var(--paper);
+    -webkit-font-smoothing:antialiased;min-width:1100px;padding-bottom:60px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#C9C4B9;border-radius:9px}
+
+  header{background:#1B1B19;color:#EFEBE2;padding:16px 30px;
+    display:flex;align-items:center;gap:24px}
+  header h1{font-size:16px;letter-spacing:.05em;font-weight:600}
+  header .sub{font-family:var(--mono);font-size:10.5px;color:#8E897E;letter-spacing:.09em}
+  header .baby{margin-left:auto;display:flex;align-items:center;gap:11px}
+  .pet{width:34px;height:34px;border-radius:9px;background:#0F6B62;position:relative;flex:none}
+  .pet::after{content:"";position:absolute;left:9px;top:12px;width:5px;height:5px;
+    border-radius:50%;background:#EFEBE2;box-shadow:11px 0 0 #EFEBE2}
+  header .baby b{display:block;font-size:13px;font-weight:600}
+  header .baby s{display:block;font-family:var(--mono);font-size:10px;
+    color:#8E897E;text-decoration:none;letter-spacing:.04em;margin-top:2px}
+
+  .lead{max-width:1180px;margin:24px auto 0;padding:0 30px;font-size:13.5px;
+    line-height:1.95;color:var(--ink2)}
+  .lead b{color:var(--ink)}
+  .lead .hl{color:var(--me);font-weight:600}
+  .lead .hl2{color:var(--other);font-weight:600}
+
+  .stage{max-width:1180px;margin:22px auto 0;padding:0 30px;
+    display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+  .picks{display:flex;flex-direction:column;gap:7px}
+  .picks h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+    color:var(--ink3);margin-bottom:4px}
+  .pick{text-align:left;padding:9px 12px;border:1px solid var(--line);
+    border-radius:3px;background:#fff;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+  .pick:hover{border-color:var(--me)}
+  .pick.on{border-color:var(--me);background:#EDF2F0;box-shadow:inset 2px 0 0 var(--me)}
+  .pick b{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:3px}
+  .pick s{font-family:var(--mono);font-size:10px;color:var(--ink3);text-decoration:none}
+
+  .board{background:#fff;border:1px solid var(--line);border-radius:4px;
+    padding:22px 24px 24px;min-height:520px}
+  .vs{display:grid;grid-template-columns:1fr 62px 1fr;gap:0;align-items:stretch;margin-bottom:20px}
+  .side{border:1px solid var(--line);border-radius:4px;padding:13px 15px;background:var(--paper)}
+  .side .who{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;margin-bottom:7px}
+  .side.me .who{color:var(--me)} .side.other .who{color:var(--other)}
+  .side h3{font-size:14.5px;font-weight:600;line-height:1.4}
+  .side p{font-size:12px;color:var(--ink2);line-height:1.65;margin-top:7px}
+  .side .tagline{font-family:var(--mono);font-size:10px;color:var(--ink3);
+    margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+  .mid{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .hit{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;display:grid;place-items:center;font-size:16px;transition:.2s}
+  .hit:hover{border-color:var(--spark);transform:scale(1.08)}
+  .hit.on{background:var(--spark);border-color:var(--spark);color:#fff}
+  .mid s{font-family:var(--mono);font-size:9px;color:var(--ink3);text-decoration:none}
+
+  .cross{margin:20px 0 18px;padding:13px 16px;background:#FBF4E8;
+    border-left:2px solid var(--other);border-radius:2px}
+  .cross h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    color:var(--other);margin-bottom:6px}
+  .cross p{font-size:12.5px;line-height:1.8;color:#6B5A3E}
+
+  .spark{opacity:0;transform:translateY(10px);transition:.45s ease}
+  .spark.show{opacity:1;transform:none}
+  .spark .head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .spark .head .mk{font-size:15px;color:var(--spark)}
+  .spark .head h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+  .spark .why{font-size:13px;line-height:1.85;color:var(--ink2);max-width:74ch}
+  .spark .why b{color:var(--ink)}
+  .spark .row{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+  .spark .row h6{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    color:var(--ink3);margin-bottom:6px}
+  .spark .row p{font-size:12.5px;line-height:1.8;color:var(--ink2)}
+  .spark .row .step{font-family:var(--mono);font-size:11.5px;color:var(--me);
+    background:#EDF2F0;padding:9px 11px;border-radius:2px;margin-top:7px;
+    word-break:break-word;line-height:1.7;white-space:pre-line}
+
+  footer{max-width:1180px;margin:34px auto 0;padding:0 30px}
+  footer h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    color:var(--ink3);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .col{background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:15px 16px}
+  .col h5{font-size:13.5px;font-weight:600;margin-bottom:8px}
+  .col p{font-size:12px;line-height:1.8;color:var(--ink2)}
+  .col p+p{margin-top:8px}
+  .col .risk{color:var(--spark);font-weight:600}
+  .note{margin-top:18px;padding:14px 16px;background:#1B1B19;color:#EFEBE2;
+    border-radius:3px;font-size:12.5px;line-height:1.9}
+  .note b{color:#E5A663}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>闪光点 · 碰撞台</h1>
+  <span class="sub">v0.2 / 用手里的真资产碰，不是示意图</span>
+  <div class="baby">
+    <div class="pet"></div>
+    <div>
+      <b>我的闪光点宝宝</b>
+      <s>1121 光点 · 285 skill · 97 项目 · 4 身份</s>
+    </div>
+  </div>
+</header>
+
+<div class="lead">
+  <p>你原来的火花池是 <b>「我的汐构 × 我的固垒」</b>——自己跟自己碰，产出的是<b>整合</b>（我早就该想到的）。</p>
+  <p>现在把 <span class="hl">我的库</span> 换成 <span class="hl2">陌生人的库</span> 去碰，产出的是<b>意外</b>（我根本不知道的）。<b>这是两个完全不同的东西。</b></p>
+  <p style="margin-top:10px;color:#8E897E;font-size:12.5px">下面 5 场碰撞，左边那半全是你机器里的真资产，右边那半用<b>真实存在的公开库</b>代表「陌生人的库」。点进去看每一场碰出了什么。</p>
+</div>
+
+<div class="stage">
+  <div class="picks" id="picks">
+    <h4>选择一场碰撞</h4>
+  </div>
+
+  <div class="board">
+    <div class="vs">
+      <div class="side me">
+        <div class="who">我的库 · 真资产</div>
+        <h3 id="aName"></h3>
+        <p id="aDesc"></p>
+        <div class="tagline" id="aMeta"></div>
+      </div>
+      <div class="mid">
+        <button class="hit" id="hit">✷</button>
+        <s>碰一碰</s>
+      </div>
+      <div class="side other">
+        <div class="who">陌生人的库 · 真实存在</div>
+        <h3 id="bName"></h3>
+        <p id="bDesc"></p>
+        <div class="tagline" id="bMeta"></div>
+      </div>
+    </div>
+
+    <div id="result">
+      <div class="cross">
+        <h5>交叉点在哪</h5>
+        <p id="crossText"></p>
+      </div>
+      <div class="spark" id="spark">
+        <div class="head"><span class="mk">✦</span><h3 id="sparkName"></h3></div>
+        <div class="why" id="sparkWhy"></div>
+        <div class="row">
+          <h6>凭什么这不是两边单独能想到的</h6>
+          <p id="sparkNovel"></p>
+        </div>
+        <div class="row">
+          <h6>落地第一步</h6>
+          <div class="step" id="sparkStep"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <h4>这个机制要成立，必须先回答三个问题</h4>
+  <div class="cols">
+    <div class="col">
+      <h5>① 隐私：碰什么、不碰什么</h5>
+      <p>知识库和 skill 库是私有资产，没人愿意把整个库交出去。</p>
+      <p><b>可行的解法</b>：交换的<b>不是原始库</b>，是「库的摘要 + 可碰撞切片」。宝宝带出去的是标签和索引，不是内容。真正交出去的是<b>碰撞结果</b>。</p>
+    </div>
+    <div class="col">
+      <h5>② 配对：不能随机碰</h5>
+      <p>随机配对的碰撞产出是噪声。你火花池能出好结果，是因为你的 4 个身份之间天然有张力。</p>
+      <p><b>可行的解法</b>：先算「张力」再碰——两个库<b>领域重叠但能力互补</b>才碰。重叠保证能对话，互补保证有产出。</p>
+    </div>
+    <div class="col">
+      <h5>③ 冷启动：这一条是它最大的优势</h5>
+      <p>社区要「没人没内容」死锁，<b>交换不要</b>——两个人就能碰一次，碰完两边都有收获。</p>
+      <p>所以它<b>不需要</b>先攒 100 个用户。你和第一个人碰成功的那一刻，产品就成立了。</p>
+      <p class="risk">但它有个反向风险：碰一次就够了吗？得让人想碰第二次。</p>
+    </div>
+  </div>
+  <div class="note">
+    <b>和我刚才做的那个「成品间」是什么关系？</b><br>
+    那个不是废的——它是<b>燃料库</b>。宝宝要出去碰，得先知道自己有什么（1121 光点 / 285 skill / 97 项目）。
+    <b>成品间管「我有什么」，碰撞台管「碰出什么」。</b>两个都要，但顺序是：先有燃料，再点火。
+  </div>
+</footer>
+
+<script>
+const DATA = [
+  {
+    key: "美育评测 × MCP 目录",
+    a: { n:"画语小精灵 · 4 维评分引擎", d:"K-12 儿童画作 AI 评测引擎，含分龄评价（教育心理学维度）。家长版 + 教师版双端已跑通。",
+         m:"来源：E:\\工作\\画语小精灵 · 光点 13 条" },
+    b: { n:"MCP 目录（官方 + 第三方）", d:"MCP 官方 Registry 条目 ≥2,700 个、唯一 server 名 ≥737 个；第三方目录站更多。是所有 AI 客户端的通用插槽。",
+         m:"来源：调研实测 2026-09-16 · registry.modelcontextprotocol.io" },
+    cross: "你有引擎但只在自家 App 里；MCP 是通用插槽，可整个目录翻下来没有一个是给儿童画作做评测的。一边有内容没渠道，一边有渠道没这块内容。",
+    s: "把画语评测引擎包成一个 MCP server",
+    why: "任何家长的任意 AI 客户端——Claude、Cursor、Cherry Studio、你自己的宝宝——装上就能评画。不用再进你家 App，评测能力变成<b>他们手里原生的一个功能</b>。",
+    n: "单人单边都想不到这个组合：你之前想的是「怎么让人来用我的 App」，MCP 那边想的是「多做几个通用 server」。交叉之后动作变了——<b>不是拉人进来，是把能力送出去</b>。",
+    step: "按 MCP 规范包 5 个 tool：\nevaluate_drawing / age_band_rubric / compare_with_history / parent_advice / archive_to_kb\n→ 挂进你自己的 Hermes 先自用，再提交官方 Registry",
+  },
+  {
+    key: "九尾狐联盟 × Agent Skills 规范",
+    a: { n:"Html九尾狐 · 5 智能体 + alliance/router", d:"多智能体协作系统，已开源 v0.4.2，含 146 个 pytest。Pixel Garden 设计系统已锁定。",
+         m:"来源：E:\\工作\\【汐构科技】\\客户跟进\\Html九尾狐\\htmlninefox（v0.4.2）" },
+    b: { n:"Anthropic Agent Skills 开放标准", d:"2025-12-18 发布，40+ 客户端支持；配 npx skills add owner/repo 一条命令安装。vercel-labs/skills ★31,778。",
+         m:"来源：官方文档 + GitHub 实测（本机核验 ★31,778）" },
+    cross: "你有 146 个测试的成熟多智能体，但分发方式是「你来部署我的服务器」；skill 是零安装分发，装完就在别人的 agent 里跑。",
+    s: "把 5 智能体联盟拆成 5 个 skill + 1 个 router skill",
+    why: "别人不再需要跑你的服务，npx skills add 一行就能把你的联盟装进他的 agent。<b>146 个测试攒出来的可靠性，直接变成 40+ 客户端的即插能力。</b>",
+    n: "开源项目的默认思路是「你来部署」，skill 的默认思路是「你来用」。这一步不只是换分发方式——<b>它把你的定位从「一个开源项目」换成「别人 agent 里的一组能力」</b>。",
+    step: "拆成 skills/architect · designer · copywriter · reviewer · publisher\n+ 一个 alliance 路由 skill\n→ 发到 GitHub，让 vercel 的 skills CLI 能直接装",
+  },
+  {
+    key: "财税内核 × 推荐引擎",
+    a: { n:"财税/发票合规引擎", d:"四重对账 + 中文品名模糊匹配归一 + 进销项税率交叉核验。L1–L4 已完成，157 个 pytest 全过。",
+         m:"来源：E:\\工作\\【汐构科技】\\客户跟进\\FDE企业服务中台（L1-L4 完成）" },
+    b: { n:"gorse 推荐引擎 ★9.8k", d:"通用开源推荐系统（另有 microsoft/recommenders ★21.9k、RecBole ★4.6k、the-algorithm ★73.9k）。",
+         m:"来源：GitHub 扫描 2026-09-16 · api.github.com" },
+    cross: "推荐系统天生是「找相似的」，对账天生是「找不同的」——但完全是同一套数学：从历史里学「正常长什么样」，然后按偏离度排序。",
+    s: "「异常推荐」——把最可能是错的那 10 条先推到人眼前",
+    why: "现行对账是<b>全量校验后报错</b>，人要从 500 条里找那 3 条真错。换成推荐式排序，先看怀疑度最高的 10 条。<b>人不用再扫全表。</b>",
+    n: "财税那边想着「规则要更全」，推荐那边跟财税毫无关系。交叉之后真正的变化是<b>交互模型换了</b>：从「校验引擎」变成「注意力分配器」。",
+    step: "拿 157 个测试用例的输入输出当正样本\n→ 训一个偏离度打分器\n→ 在对账结果上加一列「怀疑度」并默认降序",
+  },
+  {
+    key: "光点库 × Obsidian 双链",
+    a: { n:"闪光点 · 光点库", d:"今天刚建成：1121 个光点 / 97 个项目 / 126,568 条消息，时间跨度 2026-05-03 → 09-17，带 10 分制与证据链。",
+         m:"来源：E:\\工作\\...\\AI闪光点\\shanguangdian（今日实测）" },
+    b: { n:"obsidian-second-brain ★4,474", d:"Obsidian 系知识库方案（同方向还有 claudian ★15,335、claude-obsidian ★14,997）。注意：这些全是「把库喂给 agent」。",
+         m:"来源：GitHub 扫描 · 多agent观测台竞争扫描.md" },
+    cross: "光点是「事件流」（有时序、没关联），Obsidian 是「知识图谱」（有关联、没时序）。而调研里所有 Obsidian × agent 项目都是反方向的——把库喂给 agent，<b>没人做「给人看 agent」</b>。",
+    s: "每个光点落成知识库里的一个双链节点",
+    why: "「这条光点连到哪 5 条」变成一个检索入口。「我做画语的时候，三个月前那个关于分龄评价的判断」——<b>从靠记忆变成靠链接。</b>",
+    n: "光点库自己做不出图谱，知识库自己拿不到 agent 的时序。而且这个方向<b>调研里全空</b>——5 个高星项目全在做反方向，原因是「记忆对厂商是负资产」。",
+    step: "每个光点写一个 md 节点（标题 / 分数 / 证据路径 / 标签）\n→ 用标签与项目做双链\n→ 让 Obsidian 直接打开这个目录",
+  },
+  {
+    key: "霓虹灯出海 × 沙特调研（自己碰自己）",
+    a: { n:"霓虹灯 B 端出海全球调研", d:"定制霓虹灯的跨境出海市场调研，含数据采集 SOP 与报告流水线。",
+         m:"来源：E:\\工作\\霓虹灯调研" },
+    b: { n:"沙特市场调研", d:"沙特的品牌官网 / 多语言站点 / 市场框架调研（凯尔曦多语言企业品牌官网等）。",
+         m:"来源：E:\\工作\\【汐构科技】\\客户跟进\\沙特 · 光点 6 条" },
+    cross: "两边的调研都做完了，但没人把它们放在一起看过。",
+    s: "霓虹灯在沙特：一个可验证的细分切口",
+    why: "沙特的娱乐业态扩张期 + 霓虹灯定制的审美属性，两者的交叉是个具体切口——不是「中东有机会」这种废话。",
+    n: "<b>这一场我故意放的是「自己碰自己」。</b>注意它的产出是什么味道——是<b>整合</b>：「我早就该想到」。<br><br>上一场（美育 × MCP）的产出是<b>意外</b>：「我根本不知道」。<br><br>这两种完全是两种东西，而第二种只有陌生人的库才能给。",
+    step: "（这一场的价值是当对照组，不是当待办）\n→ 真要做：把霓虹灯调研的 8 国数据 × 沙特的娱乐业态数据交叉成一张表",
+  },
+];
+
+const picks = document.getElementById("picks");
+const els = {
+  aName: document.getElementById("aName"), aDesc: document.getElementById("aDesc"), aMeta: document.getElementById("aMeta"),
+  bName: document.getElementById("bName"), bDesc: document.getElementById("bDesc"), bMeta: document.getElementById("bMeta"),
+  crossText: document.getElementById("crossText"),
+  spark: document.getElementById("spark"),
+  sparkName: document.getElementById("sparkName"), sparkWhy: document.getElementById("sparkWhy"),
+  sparkNovel: document.getElementById("sparkNovel"), sparkStep: document.getElementById("sparkStep"),
+  hit: document.getElementById("hit"),
+};
+
+DATA.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.className = "pick" + (i === 0 ? " on" : "");
+  b.innerHTML = "<b>" + d.key + "</b><s>第 " + (i + 1) + " 场</s>";
+  b.addEventListener("click", () => select(i));
+  picks.appendChild(b);
+});
+
+function select(i) {
+  document.querySelectorAll(".pick").forEach((el, j) => el.classList.toggle("on", j === i));
+  const d = DATA[i];
+  els.aName.textContent = d.a.n; els.aDesc.textContent = d.a.d; els.aMeta.textContent = d.a.m;
+  els.bName.textContent = d.b.n; els.bDesc.textContent = d.b.d; els.bMeta.textContent = d.b.m;
+  els.crossText.textContent = d.cross;
+  els.spark.classList.remove("show");
+  els.hit.classList.remove("on");
+  els.sparkName.textContent = d.s;
+  els.sparkWhy.innerHTML = d.why;
+  els.sparkNovel.innerHTML = d.n;
+  els.sparkStep.textContent = d.step;
+  setTimeout(() => { els.hit.classList.add("on"); els.spark.classList.add("show"); }, 260);
+}
+
+els.hit.addEventListener("click", () => {
+  els.hit.classList.remove("on");
+  els.spark.classList.remove("show");
+  void els.spark.offsetWidth;
+  setTimeout(() => { els.hit.classList.add("on"); els.spark.classList.add("show"); }, 60);
+});
+
+select(0);
+</script>
+</body>
+</html>

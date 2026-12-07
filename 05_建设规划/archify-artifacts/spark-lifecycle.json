@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "一个闪光的一生",
+    "locale": "zh-CN",
+    "output": "spark-lifecycle.html",
+    "viewBox": [980, 660],
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "main-life", "label": "主线：从光点到种子", "focus": ["spot", "packaged", "collide", "verified", "seed"], "note": "一条闪光要走完的五步，缺一步都不算数。" },
+      { "id": "breeding", "label": "繁殖权与多代碰撞", "focus": ["verified", "seed", "collide", "stillborn"], "note": "只有被真跑通过的闪光才有繁殖权——这是防止谱系变成毛球的唯一闸门。" },
+      { "id": "recovery", "label": "返工与出局", "focus": ["packaged", "verified", "rework", "stillborn"], "note": "封装是闸门，实测是判官，返工救不回来就出局。" }
+    ]
+  },
+  "lanes": [
+    { "id": "main", "label": "主线：闪光的一生" },
+    { "id": "exceptions", "label": "返工回路" },
+    { "id": "terminal", "label": "出局" }
+  ],
+  "states": [
+    { "id": "spot", "type": "start", "label": "光点", "sublabel": "agent 干完活，被抄下来", "lane": "main", "col": 0, "step": "01", "tag": "入口" },
+    { "id": "packaged", "type": "decision", "label": "封装", "sublabel": "本体/说明/依赖/凭据/验收", "lane": "main", "col": 1, "step": "02", "tag": "闸门" },
+    { "id": "collide", "type": "active", "label": "碰撞", "sublabel": "我的 × 陌生人的", "lane": "main", "col": 2, "step": "03", "tag": "迸发" },
+    { "id": "verified", "type": "decision", "label": "实测", "sublabel": "陌生人真能跑起来吗", "lane": "main", "col": 3, "step": "04", "tag": "判官" },
+    { "id": "seed", "type": "success", "label": "新种子", "sublabel": "拿到繁殖权，可继续碰", "lane": "main", "col": 4, "step": "05", "tag": "活的" },
+    { "id": "rework", "type": "failure", "label": "返工", "sublabel": "陌生人跑不通，改一版", "lane": "exceptions", "col": 0, "yOffset": 78, "tag": "可救" },
+    { "id": "stillborn", "type": "failure", "label": "胎死", "sublabel": "从没被真跑通 → 无繁殖权", "lane": "terminal", "col": 0, "tag": "出局" }
+  ],
+  "transitions": [
+    { "id": "spot-packaged", "from": "spot", "to": "packaged", "variant": "default" },
+    { "id": "packaged-collide", "from": "packaged", "to": "collide", "variant": "emphasis" },
+    { "id": "collide-verified", "from": "collide", "to": "verified", "variant": "default" },
+    { "id": "verified-seed", "from": "verified", "to": "seed", "variant": "default" },
+    { "id": "verified-rework", "from": "verified", "to": "rework", "variant": "security", "fromSide": "bottom", "toSide": "top", "via": [[556, 300], [402, 300]] },
+    { "id": "rework-packaged", "from": "rework", "to": "packaged", "variant": "emphasis", "fromSide": "left", "toSide": "top", "via": [[20, 385], [20, 80], [248, 80]] },
+    { "id": "rework-stillborn", "from": "rework", "to": "stillborn", "variant": "security", "fromSide": "bottom", "toSide": "top", "route": "straight" },
+    { "id": "seed-collide", "from": "seed", "to": "collide", "variant": "emphasis", "fromSide": "top", "toSide": "top", "via": [[710, 40], [402, 40]] }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "主线五步",
+      "items": [
+        "光点 → 封装 → 碰撞 → 实测 → 新种子，一条横向主干",
+        "封装是闸门：本体/说明/依赖/凭据/验收缺一不可",
+        "实测不是作者自证，是陌生人真跑通"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "繁殖权：多代碰撞的唯一闸门",
+      "items": [
+        "新种子可以回到碰撞台继续碰（C 再 × D 得 E）",
+        "但**只有被真跑通过**的闪光才有这个权利",
+        "没有这道闸门，谱系会指数爆炸成毛球（熵增）",
+        "躺在台上等不到人碰的闪光，等于从未存在"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "两条不同的死法",
+      "items": [
+        "依赖写不清 / 陌生人跑不通 → 退回返工（可救）",
+        "返工救不回来 → 胎死，且不占图谱位置",
+        "关键区别：可救的死法能重走封装，出不来的直接剪枝"
+      ]
+    }
+  ]
+}

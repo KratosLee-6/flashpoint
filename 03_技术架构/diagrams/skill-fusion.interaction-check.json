@@ -1,0 +1,17 @@
+{
+  "artifact_sha256": "efa6f4d9e9db8a4b8d3542d92d85920e5c653e0df5154dec45fb50c827aaaad8",
+  "artifact_bytes": 810581,
+  "checks": {
+    "focus_passport_open_close": "pass",
+    "search_result": "pass",
+    "svg_export": "pass",
+    "no_external_requests": "pass",
+    "no_page_errors": "pass",
+    "artifact_unchanged": "pass"
+  },
+  "visual_review": {
+    "status": "passed",
+    "method": "Agent image inspection of 1440x900 light and 2048x1320 dark Archify captures"
+  },
+  "note": "Supplementary interaction evidence. Archify four-viewport automated evidence is separate. An initial test locator missed whitespace in the SVG button name; corrected without changing the artifact."
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI 闪光点 · 当前运行架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [1300, 710]
+  },
+  "components": [
+    {"id":"collision-ui","type":"frontend","label":"碰撞台","sublabel":"完整包探索 / 逐题审查","pos":[40,300],"size":[180,76]},
+    {"id":"browser-library","type":"database","label":"本机成品库","sublabel":"localStorage · 显式保存","pos":[40,520],"size":[180,76]},
+    {"id":"local-api","type":"security","label":"本机 HTTP 服务","sublabel":"同源 + 会话令牌","pos":[370,300],"size":[180,76]},
+    {"id":"material-review","type":"backend","label":"材料清点与选择","sublabel":"清单 / 分类 / 预算 / 缺口","pos":[370,90],"size":[180,76]},
+    {"id":"proposal-analysis","type":"backend","label":"规则与方案分析","sublabel":"双方贡献 / 机制 / 流程","pos":[700,90],"size":[180,76]},
+    {"id":"chosen-model","type":"external","label":"用户选定模型","sublabel":"联网 HTTPS / 本机回环","pos":[1030,90],"size":[180,76]},
+    {"id":"evidence-reader","type":"backend","label":"逐题证据审查","sublabel":"原回答 / 来源 / 独立意见","pos":[700,300],"size":[180,76]},
+    {"id":"frozen-files","type":"database","label":"本机实验文件","sublabel":"冻结原件 + 登记的 ZIP","pos":[1030,300],"size":[180,76]},
+    {"id":"checked-download","type":"backend","label":"实验包下载","sublabel":"ZIP 与独立证据 JSON","pos":[370,520],"size":[180,76]}
+  ],
+  "boundaries": [
+    {"kind":"region","label":"本机 Python 服务 · 非执行沙箱","wraps":["local-api","material-review","proposal-analysis","evidence-reader","checked-download"],"pad":24}
+  ],
+  "connections": [
+    {"id":"ui-request","from":"collision-ui","to":"local-api","label":"同源请求","variant":"emphasis"},
+    {"id":"library-save","from":"collision-ui","to":"browser-library","label":"保存方案 / 意见","labelAt":[130,390]},
+    {"id":"inventory-call","from":"local-api","to":"material-review","label":"只读材料"},
+    {"id":"context-to-analysis","from":"material-review","to":"proposal-analysis","label":"整文件上下文"},
+    {"id":"authorized-model","from":"proposal-analysis","to":"chosen-model","label":"逐次授权","variant":"security"},
+    {"id":"review-call","from":"local-api","to":"evidence-reader","label":"审查请求"},
+    {"id":"evidence-read","from":"frozen-files","to":"evidence-reader","label":"只读核对"},
+    {"id":"download-call","from":"local-api","to":"checked-download","label":"明确下载","labelAt":[460,390]},
+    {"id":"artifact-read","from":"frozen-files","to":"checked-download","label":"ZIP / 报告"}
+  ],
+  "cards": [
+    {"dot":"cyan","title":"已实现 · 本地增量","items":["2026-09-24 工作区现状，尚未发布。","模型辅助分析 Skill，不是融合模型。"]},
+    {"dot":"amber","title":"已有实验 · 收益未证明","items":["六题七组：融合 4/6，最佳非融合 5/6。","人工意见另存，不改原实验或验收状态。"]},
+    {"dot":"slate","title":"待建设 · 不是运行节点","items":["通用构建、隔离运行、持久任务与原生壳。","DSH 插件独立维护，主 App 交接待集成。"]}
+  ]
+}

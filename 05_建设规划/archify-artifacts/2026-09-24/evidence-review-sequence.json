@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "逐题证据审查 · 只读核对与独立留痕",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1040,
+      524
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "review-page",
+      "type": "frontend",
+      "label": "碰撞台审查页",
+      "sublabel": "用户显式操作"
+    },
+    {
+      "id": "review-api",
+      "type": "security",
+      "label": "本机审查接口",
+      "sublabel": "server.py / reviews.py"
+    },
+    {
+      "id": "frozen-records",
+      "type": "database",
+      "label": "冻结证据与 ZIP",
+      "sublabel": "只读本机原件"
+    },
+    {
+      "id": "opinion-library",
+      "type": "database",
+      "label": "本机成品库",
+      "sublabel": "localStorage"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 236,
+      "label": "刷新索引"
+    },
+    {
+      "from": 248,
+      "to": 330,
+      "label": "选择题目"
+    },
+    {
+      "from": 340,
+      "to": 450,
+      "label": "核对并另存"
+    }
+  ],
+  "messages": [
+    {
+      "id": "list-request",
+      "from": "review-page",
+      "to": "review-api",
+      "y": 160,
+      "label": "POST /api/reviews",
+      "variant": "security"
+    },
+    {
+      "id": "list-read",
+      "from": "review-api",
+      "to": "frozen-records",
+      "y": 178,
+      "label": "核对登记实验与 ZIP"
+    },
+    {
+      "id": "list-bytes",
+      "from": "frozen-records",
+      "to": "review-api",
+      "y": 206,
+      "label": "有效索引 / 缺失项拒绝",
+      "variant": "return"
+    },
+    {
+      "id": "list-response",
+      "from": "review-api",
+      "to": "review-page",
+      "y": 224,
+      "label": "六题索引与报告指纹",
+      "variant": "return"
+    },
+    {
+      "id": "task-request",
+      "from": "review-page",
+      "to": "review-api",
+      "y": 252,
+      "label": "POST /api/reviews/task",
+      "variant": "security"
+    },
+    {
+      "id": "task-read",
+      "from": "review-api",
+      "to": "frozen-records",
+      "y": 270,
+      "label": "重查协议、回答与来源"
+    },
+    {
+      "id": "task-bytes",
+      "from": "frozen-records",
+      "to": "review-api",
+      "y": 298,
+      "label": "只读原件与指纹",
+      "variant": "return"
+    },
+    {
+      "id": "task-response",
+      "from": "review-api",
+      "to": "review-page",
+      "y": 316,
+      "label": "单题七组回答与规则",
+      "variant": "return"
+    },
+    {
+      "id": "note-request",
+      "from": "review-page",
+      "to": "review-api",
+      "y": 344,
+      "label": "POST /api/reviews/note",
+      "variant": "security"
+    },
+    {
+      "id": "note-recheck",
+      "from": "review-api",
+      "to": "frozen-records",
+      "y": 362,
+      "label": "再次核对包与报告"
+    },
+    {
+      "id": "note-integrity",
+      "from": "frozen-records",
+      "to": "review-api",
+      "y": 390,
+      "label": "字节与来源校验结果",
+      "variant": "return"
+    },
+    {
+      "id": "note-receipt",
+      "from": "review-api",
+      "to": "review-page",
+      "y": 408,
+      "label": "引文与确认通过：独立意见",
+      "variant": "return"
+    },
+    {
+      "id": "save-opinion",
+      "from": "review-page",
+      "to": "opinion-library",
+      "y": 436,
+      "label": "用户显式保存这份意见",
+      "variant": "emphasis"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "review-api",
+      "from": 160,
+      "to": 228,
+      "type": "security"
+    },
+    {
+      "participant": "review-api",
+      "from": 252,
+      "to": 320,
+      "type": "security"
+    },
+    {
+      "participant": "review-api",
+      "from": 344,
+      "to": 412,
+      "type": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "明确操作才读取",
+      "items": [
+        "同源 + X-Spark-Token；无任意路径、模型调用或执行。"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "失配即拒绝",
+      "items": [
+        "缺文件、过期或引文不符即拒绝；须显式确认。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "记录不等于验收",
+      "items": [
+        "单题配对意见另存或导出；不改原实验，不证明身份或收益。"
+      ]
+    }
+  ]
+}

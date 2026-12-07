@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "活水环与血统股权",
+    "locale": "zh-CN",
+    "output": "spark-water-cycle.html",
+    "viewBox": [1300, 720],
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "signals", "label": "信号不是一个分量", "focus": ["heavy", "mid", "light", "aiscore", "hub"], "note": "安装并跑通最难伪造，一个人就能换繁殖权；点赞零成本，只配轻排序。" },
+      { "id": "water-cycle", "label": "活水环（真正的引擎）", "focus": ["hub", "rank", "expose", "term", "heavy"], "note": "曝光 → 装到终端 → 跑通 → 新信号 → 重新排序。没有这一环，前面所有内容全是死水。" },
+      { "id": "lineage", "label": "血统 = 股权", "focus": ["lineage", "split", "hub"], "note": "双链的每一条边就是一次股权稀释：A×B→C 各占一半，C×D→E 后 A、B 各剩 25%。" }
+    ]
+  },
+  "components": [
+    { "id": "heavy", "type": "frontend", "label": "安装并跑通", "sublabel": "★★★★★ 最难伪造", "pos": [40, 90], "size": [220, 72], "tag": "换繁殖权" },
+    { "id": "mid", "type": "frontend", "label": "转发 / 评论 / 收藏", "sublabel": "★★★★ 有成本或有新信息", "pos": [40, 200], "size": [220, 72] },
+    { "id": "light", "type": "frontend", "label": "点赞", "sublabel": "★ 零成本，可刷", "pos": [40, 310], "size": [220, 72] },
+    { "id": "aiscore", "type": "cloud", "label": "AI 评分", "sublabel": "★ 只做冷启动", "pos": [40, 420], "size": [220, 72], "tag": "会失真" },
+
+    { "id": "hub", "type": "backend", "label": "信号汇总", "sublabel": "六路投票进来的地方", "pos": [620, 240], "size": [180, 100] },
+
+    { "id": "rank", "type": "messagebus", "label": "排序", "sublabel": "谁该被看见", "pos": [880, 90], "size": [160, 64] },
+    { "id": "split", "type": "database", "label": "分账", "sublabel": "谁该分到钱", "pos": [880, 300], "size": [160, 64] },
+
+    { "id": "expose", "type": "cloud", "label": "曝光", "sublabel": "推到别人眼前", "pos": [1100, 90], "size": [140, 64] },
+    { "id": "term", "type": "external", "label": "我的终端", "sublabel": "用户真正在用的地方", "pos": [1100, 300], "size": [140, 70] },
+    { "id": "lineage", "type": "database", "label": "血统链", "sublabel": "双链：谁碰了谁", "pos": [1100, 460], "size": [140, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "用户在用行为投票 —— 但六种票的分量完全不同", "wraps": ["heavy", "mid", "light", "aiscore"] }
+  ],
+  "connections": [
+    { "id": "heavy-hub", "from": "heavy", "to": "hub", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "mid-hub", "from": "mid", "to": "hub", "variant": "default", "fromSide": "right", "toSide": "left" },
+    { "id": "light-hub", "from": "light", "to": "hub", "variant": "dashed", "fromSide": "right", "toSide": "left" },
+    { "id": "aiscore-hub", "from": "aiscore", "to": "hub", "variant": "dashed", "fromSide": "right", "toSide": "left" },
+
+    { "id": "hub-rank", "from": "hub", "to": "rank", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "hub-split", "from": "hub", "to": "split", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+
+    { "id": "rank-expose", "from": "rank", "to": "expose", "variant": "default", "fromSide": "right", "toSide": "left" },
+    { "id": "lineage-split", "from": "lineage", "to": "split", "label": "按血统占比", "variant": "emphasis", "fromSide": "left", "toSide": "right", "via": [[1070, 492], [1070, 332]], "labelAt": [1005, 492] },
+
+    { "id": "expose-term", "from": "expose", "to": "term", "label": "可推送安装", "variant": "default", "fromSide": "bottom", "toSide": "top", "labelAt": [1210, 227] },
+    { "id": "term-heavy", "from": "term", "to": "heavy", "label": "装完跑通 → 新信号", "variant": "emphasis", "fromSide": "right", "toSide": "top", "via": [[1260, 335], [1260, 40], [150, 40]], "labelAt": [700, 40] }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "活水环：这才是引擎",
+      "items": [
+        "曝光 → 装到终端 → 跑通 → 新信号 → 重新排序",
+        "**发布物料是往池子里倒水，活水是池子自己的循环**",
+        "没有这一环，采集得再多、碰撞得再妙，也全是死水"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "血统 = 股权（双链的经济含义）",
+      "items": [
+        "A × B → C：C 的血统是 A 50% · B 50%",
+        "C × D → E：E = A 25% · B 25% · D 50%",
+        "**双链的每一条边，就是一次股权稀释**",
+        "代际越远占比越小——衰减是天然的，不用额外设计"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "防刷：只有重信号算数",
+      "items": [
+        "点赞/收藏/评论都能刷，安装并跑通最难刷",
+        "所以**只有它能换繁殖权、只有它能参与分账**",
+        "AI 评分会失真（画语实测：无视觉模型编出合理分数）",
+        "→ AI 评分只配做冷启动排序，绝不能拿来发钱"
+      ]
+    }
+  ]
+}

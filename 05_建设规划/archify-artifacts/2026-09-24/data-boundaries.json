@@ -1,0 +1,36 @@
+{
+  "schema_version":1,
+  "diagram_type":"dataflow",
+  "meta":{"title":"数据去向 · 本机存储与显式发送边界","locale":"zh-CN","quality_profile":"showcase","viewBox":[1080,500]},
+  "stages":[{"label":"本机原件"},{"label":"只读处理"},{"label":"界面核对"},{"label":"显式确认"},{"label":"发送 / 留存"}],
+  "nodes":[
+    {"id":"source-packages","type":"frontend","label":"完整 Skill 材料","sublabel":"目录 / ZIP / 显式映射","stage":0,"row":0,"width":144},
+    {"id":"memory-packet","type":"backend","label":"服务内存快照","sublabel":"清点与上下文选择","stage":1,"row":0,"width":144},
+    {"id":"source-consent","type":"security","label":"正文与费用确认","sublabel":"先审查，再分别授权","stage":3,"row":0,"width":144},
+    {"id":"authorized-endpoint","type":"external","label":"所选模型端点","sublabel":"联网服务或本机模型","stage":4,"row":0,"width":144},
+    {"id":"frozen-experiment","type":"database","label":"冻结实验原件","sublabel":"任务 / 回答 / 来源 / 评审","stage":0,"row":1,"width":144},
+    {"id":"readonly-evidence","type":"backend","label":"只读证据核对","sublabel":"重新校验字节与引文","stage":1,"row":1,"width":144},
+    {"id":"task-preview","type":"frontend","label":"单题对照界面","sublabel":"不自动保存或发模型","stage":2,"row":1,"width":144},
+    {"id":"explicit-save","type":"frontend","label":"核对意见 / 另存","sublabel":"引文与确认，不改原件","stage":3,"row":1,"width":144},
+    {"id":"user-library","type":"database","label":"成品库 / JSON","sublabel":"本机存储，不云同步","stage":4,"row":1,"width":144},
+    {"id":"registered-zip","type":"database","label":"已登记实验交付","sublabel":"ZIP + 清单 + 证据报告","stage":0,"row":2,"width":144},
+    {"id":"zip-integrity","type":"security","label":"下载前完整性校验","sublabel":"ZIP 与逐文件 SHA-256","stage":1,"row":2,"width":144},
+    {"id":"downloaded-file","type":"external","label":"用户下载文件","sublabel":"实验 ZIP / 证据 JSON","stage":4,"row":2,"width":144}
+  ],
+  "flows":[
+    {"id":"input-to-memory","from":"source-packages","to":"memory-packet","label":"只读入内存","variant":"emphasis"},
+    {"id":"review-before-send","from":"memory-packet","to":"source-consent","label":"整文件选择与预算"},
+    {"id":"approved-body","from":"source-consent","to":"authorized-endpoint","label":"授权正文","variant":"security"},
+    {"id":"frozen-read","from":"frozen-experiment","to":"readonly-evidence","label":"只读原件"},
+    {"id":"task-display","from":"readonly-evidence","to":"task-preview","label":"七组回答"},
+    {"id":"save-request","from":"task-preview","to":"explicit-save","label":"人工意见"},
+    {"id":"separate-note","from":"explicit-save","to":"user-library","label":"另存导出"},
+    {"id":"check-download","from":"registered-zip","to":"zip-integrity","label":"核对原包"},
+    {"id":"deliver-bytes","from":"zip-integrity","to":"downloaded-file","label":"用户明确下载 → 校验后字节"}
+  ],
+  "cards":[
+    {"dot":"cyan","title":"不是云端数据架构","items":["主 App 成品库使用 localStorage；无云同步或 SQLite 迁移。"]},
+    {"dot":"rose","title":"授权不等于永久许可","items":["正文与费用分别确认；原件只读，ZIP 不自动安装或执行。"]},
+    {"dot":"amber","title":"内存任务仍有边界","items":["sessionStorage 仅存任务编号；服务重启不可恢复，密钥不入库。"]}
+  ]
+}

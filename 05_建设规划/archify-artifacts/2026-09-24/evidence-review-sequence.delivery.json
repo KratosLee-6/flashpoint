@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "sequence",
+  "input": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\evidence-review-sequence.json",
+  "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\evidence-review-sequence.html",
+  "specification": {
+    "sha256": "b2b5a293d91fce4de82ec755cc08ed0d086a1b19df3604d01d0dedfd4e412daf",
+    "bytes": 4370
+  },
+  "artifact": {
+    "sha256": "58186824c98813a76f3d46c441f37d7e0b43fa77bc621743cb114c8710870499",
+    "bytes": 809828
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

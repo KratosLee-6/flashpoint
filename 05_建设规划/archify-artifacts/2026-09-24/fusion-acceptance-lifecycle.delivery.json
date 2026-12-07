@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\fusion-acceptance-lifecycle.json",
+  "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\fusion-acceptance-lifecycle.html",
+  "specification": {
+    "sha256": "a30d54be0bb6d2989cd57179b18abc45cbf3bbe90213fe43e12820da2e6132c1",
+    "bytes": 2995
+  },
+  "artifact": {
+    "sha256": "28f61acfcc8770103f17c3cffabfd943430f43fdfb5fceed1989890484d29d73",
+    "bytes": 810377
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

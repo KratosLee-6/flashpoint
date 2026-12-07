@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI--boom · App 模型融合接入架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "app-workspace",
+      "type": "frontend",
+      "label": "App 模型融合",
+      "sublabel": "材料、预览、任务与审查",
+      "tag": "已接入",
+      "pos": [
+        345,
+        45
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "local-library",
+      "type": "database",
+      "label": "本机成品库",
+      "sublabel": "方案保存、备份与导出",
+      "tag": "已接入",
+      "pos": [
+        55,
+        45
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "chosen-inputs",
+      "type": "external",
+      "label": "Skill 与关联资源",
+      "sublabel": "目录、ZIP、显式挂载",
+      "tag": "输入",
+      "pos": [
+        55,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "local-api",
+      "type": "backend",
+      "label": "本机服务与快照",
+      "sublabel": "回环接口、来源与字符预算",
+      "tag": "已实现",
+      "pos": [
+        345,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "rule-prior",
+      "type": "backend",
+      "label": "方向规则层",
+      "sublabel": "五类策略、依据与缺口",
+      "tag": "已实现",
+      "pos": [
+        635,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "chosen-model",
+      "type": "external",
+      "label": "用户选择的模型",
+      "sublabel": "先预览，再调用本机或远端",
+      "tag": "接口已接入",
+      "pos": [
+        925,
+        255
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "reviewed-proposal",
+      "type": "backend",
+      "label": "方案校验与审查",
+      "sublabel": "A/B/C、来源与五基线计划",
+      "tag": "已接入",
+      "pos": [
+        925,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "candidate-package",
+      "type": "backend",
+      "label": "候选包构建",
+      "sublabel": "必要脚本、模板与测试",
+      "tag": "待建设",
+      "pos": [
+        635,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "task-evidence",
+      "type": "backend",
+      "label": "任务与贡献验证",
+      "sublabel": "同任务比较、移除双方能力",
+      "tag": "待建设",
+      "pos": [
+        345,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    },
+    {
+      "id": "usable-skill",
+      "type": "external",
+      "label": "可交付的新 Skill",
+      "sublabel": "通过限定任务验收后发布",
+      "tag": "条件性目标",
+      "pos": [
+        55,
+        475
+      ],
+      "size": [
+        210,
+        86
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "save-proposal",
+      "from": "app-workspace",
+      "to": "local-library",
+      "label": "保存方案"
+    },
+    {
+      "id": "local-request",
+      "from": "app-workspace",
+      "to": "local-api",
+      "label": "本机 API",
+      "labelDy": 60
+    },
+    {
+      "id": "read-explicit-input",
+      "from": "chosen-inputs",
+      "to": "local-api"
+    },
+    {
+      "id": "plan-directions",
+      "from": "local-api",
+      "to": "rule-prior"
+    },
+    {
+      "id": "send-reviewed-input",
+      "from": "rule-prior",
+      "to": "chosen-model",
+      "label": "确认发送"
+    },
+    {
+      "id": "validate-output",
+      "from": "chosen-model",
+      "to": "reviewed-proposal",
+      "label": "待评审方案",
+      "labelDy": 60
+    },
+    {
+      "id": "construct-candidate",
+      "from": "reviewed-proposal",
+      "to": "candidate-package",
+      "variant": "dashed"
+    },
+    {
+      "id": "measure-value",
+      "from": "candidate-package",
+      "to": "task-evidence",
+      "variant": "dashed"
+    },
+    {
+      "id": "release-tested",
+      "from": "task-evidence",
+      "to": "usable-skill",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "本轮闭环",
+      "items": [
+        "App 完成材料到方案的操作链",
+        "密钥不持久化，取消后丢弃迟到结果"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "验证边界",
+      "items": [
+        "本机模拟模型完成端到端验收",
+        "真实模型质量与融合收益尚待实测"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "下一阶段",
+      "items": [
+        "虚线表示仍待建设的能力",
+        "当前保存方案，不执行生成的 Skill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-09-24",
+  "skill": "Archify",
+  "skill_version": "2.17",
+  "scope": "Diagram delivery only; no App or plugin release, new experiment or product-value acceptance.",
+  "source_evidence": "source-evidence.json",
+  "source_evidence_sha256": "7aa63ab10b656a110bb23a0566edf7a67878489bd37d78fda160122c331703de",
+  "history_baseline": "history-baseline.json",
+  "view_state": {
+    "detail": "read",
+    "motion": "still"
+  },
+  "perceptual_scope": [
+    "All 20 final screenshots: 1440x900 and 2048x1320 in light/dark.",
+    "Node/card fit, semantic labels, crossings, default-view toolbar containment and large-screen balance."
+  ],
+  "not_claimed": [
+    "Human domain or product acceptance.",
+    "Manual exercise of every viewer menu or export format.",
+    "New App/plugin test run, commit, push or remote CI."
+  ],
+  "diagrams": [
+    {
+      "id": "runtime-architecture",
+      "diagram_type": "architecture",
+      "specification": "runtime-architecture.json",
+      "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\runtime-architecture.html",
+      "specification_sha256": "7732e1624245fa668562203153c30cff75db642adaa27818431fabfc161cdef4",
+      "specification_bytes": 3302,
+      "artifact_sha256": "4127559bb03b58dfa120317aa2204bdffc09d4c808d25f631b681b3fc7f5504c",
+      "artifact_bytes": 811327,
+      "validation": "9/9 showcase, 0 errors, 0 warnings",
+      "delivery_receipt": "runtime-architecture.delivery.json",
+      "browser_evidence": "passed",
+      "browser_receipt": "runtime-architecture.visual-check.json",
+      "browser_receipt_visual_review_unchanged": "pending",
+      "contact_sheet": "runtime-architecture.visual-check.html",
+      "automated_viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "ok": true
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "theme": "light",
+          "scrollWidth": 1600,
+          "scrollHeight": 1000,
+          "ok": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "theme": "light",
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "ok": true
+        },
+        {
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "scrollWidth": 2048,
+          "scrollHeight": 1320,
+          "ok": true
+        }
+      ],
+      "visual_review": "passed",
+      "review_method": "AI inspection through local image reader; not a human product acceptance",
+      "correction_rounds": 0,
+      "observation": "双主题下模块、信任边界及转折标签清晰；无明显大屏底部空带。",
+      "inspected_images": [
+        {
+          "file": "runtime-architecture.visual-check.1440x900.light.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "sha256": "e1033afb0f1c5b604f7f6e60058dbb0e17636f339176f85ec748f94fef57012b",
+          "bytes": 102902,
+          "inspected": true
+        },
+        {
+          "file": "runtime-architecture.visual-check.1440x900.dark.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "sha256": "97bf17e6059bd33b673ed7487b9237878d43f16138160031d713f1f04d9b6491",
+          "bytes": 103213,
+          "inspected": true
+        },
+        {
+          "file": "runtime-architecture.visual-check.2048x1320.light.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "sha256": "437d0c46280520abcb30e6eee9f423f1b03f3d79bb68aa84b6f7941aef67a2b8",
+          "bytes": 127737,
+          "inspected": true
+        },
+        {
+          "file": "runtime-architecture.visual-check.2048x1320.dark.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "dark",
+          "sha256": "23bf4fa5be7a29c502993222fdc32058262803b5c1bf29555cd7f9311f6f2f0f",
+          "bytes": 127854,
+          "inspected": true
+        }
+      ]
+    },
+    {
+      "id": "skill-collision-workflow",
+      "diagram_type": "workflow",
+      "specification": "skill-collision-workflow.json",
+      "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\skill-collision-workflow.html",
+      "specification_sha256": "628c9d03b295bd6939c035d991165bc4226b7821616d603d30f48285147c5f0e",
+      "specification_bytes": 4218,
+      "artifact_sha256": "5a0aa4a86bf775240c0cd05d994ee37360609d526f4698d64e82156603631843",
+      "artifact_bytes": 816006,
+      "validation": "9/9 showcase, 0 errors, 0 warnings",
+      "delivery_receipt": "skill-collision-workflow.delivery.json",
+      "browser_evidence": "passed",
+      "browser_receipt": "skill-collision-workflow.visual-check.json",
+      "browser_receipt_visual_review_unchanged": "pending",
+      "contact_sheet": "skill-collision-workflow.visual-check.html",
+      "automated_viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "ok": true
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "theme": "light",
+          "scrollWidth": 1600,
+          "scrollHeight": 1000,
+          "ok": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "theme": "light",
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "ok": true
+        },
+        {
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "scrollWidth": 2048,
+          "scrollHeight": 1320,
+          "ok": true
+        }
+      ],
+      "visual_review": "passed",
+      "review_method": "AI inspection through local image reader; not a human product acceptance",
+      "correction_rounds": 0,
+      "observation": "已实现和待接通泳道清楚；未把未来构建、执行、验收标为现状。",
+      "inspected_images": [
+        {
+          "file": "skill-collision-workflow.visual-check.1440x900.light.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "sha256": "8b6c5a4bf84408dd761ab564c1603e05792dde3aab85ec597f9e06f2235001a0",
+          "bytes": 128115,
+          "inspected": true
+        },
+        {
+          "file": "skill-collision-workflow.visual-check.1440x900.dark.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "sha256": "59c103b325a84c73061d0a3536903095a8ebc8f06565ff6638f004b5f22c9bc0",
+          "bytes": 130289,
+          "inspected": true
+        },
+        {
+          "file": "skill-collision-workflow.visual-check.2048x1320.light.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "sha256": "a3db8762126750372d2bf2cab686422012f9f9a9d2e944094a47c39faeeb4e45",
+          "bytes": 169021,
+          "inspected": true
+        },
+        {
+          "file": "skill-collision-workflow.visual-check.2048x1320.dark.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "dark",
+          "sha256": "e71be5cda49e4aefc49a5bf75237187b73fc1cba87f9cdbac0f50f8dda94b6f1",
+          "bytes": 171534,
+          "inspected": true
+        }
+      ]
+    },
+    {
+      "id": "evidence-review-sequence",
+      "diagram_type": "sequence",
+      "specification": "evidence-review-sequence.json",
+      "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\evidence-review-sequence.html",
+      "specification_sha256": "b2b5a293d91fce4de82ec755cc08ed0d086a1b19df3604d01d0dedfd4e412daf",
+      "specification_bytes": 4370,
+      "artifact_sha256": "58186824c98813a76f3d46c441f37d7e0b43fa77bc621743cb114c8710870499",
+      "artifact_bytes": 809828,
+      "validation": "9/9 showcase, 0 errors, 0 warnings",
+      "delivery_receipt": "evidence-review-sequence.delivery.json",
+      "browser_evidence": "passed",
+      "browser_receipt": "evidence-review-sequence.visual-check.json",
+      "browser_receipt_visual_review_unchanged": "pending",
+      "contact_sheet": "evidence-review-sequence.visual-check.html",
+      "automated_viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "ok": true
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "theme": "light",
+          "scrollWidth": 1600,
+          "scrollHeight": 1000,
+          "ok": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "theme": "light",
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "ok": true
+        },
+        {
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "scrollWidth": 2048,
+          "scrollHeight": 1320,
+          "ok": true
+        }
+      ],
+      "visual_review": "passed",
+      "review_method": "AI inspection through local image reader; not a human product acceptance",
+      "correction_rounds": 2,
+      "observation": "压缩冗余纵向间距后，调用和返回标签可区分，保存意见不等于验收。",
+      "inspected_images": [
+        {
+          "file": "evidence-review-sequence.visual-check.1440x900.light.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "sha256": "0aec7e3c809ae665113d068ccd981ef33321659f24f3d01e601653807bc6e26c",
+          "bytes": 116934,
+          "inspected": true
+        },
+        {
+          "file": "evidence-review-sequence.visual-check.1440x900.dark.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "sha256": "79aac31d098295463d1a3e51f35b534386dc3ee2e171d565e51caf70f3cf78db",
+          "bytes": 121089,
+          "inspected": true
+        },
+        {
+          "file": "evidence-review-sequence.visual-check.2048x1320.light.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "sha256": "0e8a3c672cf36c6c46d1de9198a28b3efcda75004fb0dd81e3b7203761ab4bff",
+          "bytes": 150194,
+          "inspected": true
+        },
+        {
+          "file": "evidence-review-sequence.visual-check.2048x1320.dark.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "dark",
+          "sha256": "656109eda22d3538399689b2e0cec3b5a4de1eeef293219a8cfa6d69f71de642",
+          "bytes": 153999,
+          "inspected": true
+        }
+      ]
+    },
+    {
+      "id": "data-boundaries",
+      "diagram_type": "dataflow",
+      "specification": "data-boundaries.json",
+      "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\data-boundaries.html",
+      "specification_sha256": "c357fdc5602cb34e537c7191e56b9a70d4d2136ddf860eaa7a91d7742c77eeec",
+      "specification_bytes": 3565,
+      "artifact_sha256": "aeb8f25cf92cfffb7450765ad11f26e07a732ff898055e9b7776c0619b611456",
+      "artifact_bytes": 815359,
+      "validation": "9/9 showcase, 0 errors, 0 warnings",
+      "delivery_receipt": "data-boundaries.delivery.json",
+      "browser_evidence": "passed",
+      "browser_receipt": "data-boundaries.visual-check.json",
+      "browser_receipt_visual_review_unchanged": "pending",
+      "contact_sheet": "data-boundaries.visual-check.html",
+      "automated_viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "ok": true
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "theme": "light",
+          "scrollWidth": 1600,
+          "scrollHeight": 1000,
+          "ok": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "theme": "light",
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "ok": true
+        },
+        {
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "scrollWidth": 2048,
+          "scrollHeight": 1320,
+          "ok": true
+        }
+      ],
+      "visual_review": "passed",
+      "review_method": "AI inspection through local image reader; not a human product acceptance",
+      "correction_rounds": 2,
+      "observation": "改为五个真实数据阶段；正文授权、只读证据与明确下载三条路径清楚。",
+      "inspected_images": [
+        {
+          "file": "data-boundaries.visual-check.1440x900.light.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "sha256": "33545ecd37c83b03cf70fb8ec52ac9432ac59365f1d091fb7dcde02532f17174",
+          "bytes": 124544,
+          "inspected": true
+        },
+        {
+          "file": "data-boundaries.visual-check.1440x900.dark.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "sha256": "bfda4e97082ed006b24e9b32f5b34eed3792736a6ed081cf93423eb33773a4fa",
+          "bytes": 126933,
+          "inspected": true
+        },
+        {
+          "file": "data-boundaries.visual-check.2048x1320.light.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "sha256": "f266d5cc60e9620e9d344b23d9fca9e2fda4ae18fd2cdb5d6d3c777fc8e0bb03",
+          "bytes": 175146,
+          "inspected": true
+        },
+        {
+          "file": "data-boundaries.visual-check.2048x1320.dark.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "dark",
+          "sha256": "f25e5a6912c181009c655163586b1fe043706d1e418d3e869073495de07389e5",
+          "bytes": 178660,
+          "inspected": true
+        }
+      ]
+    },
+    {
+      "id": "fusion-acceptance-lifecycle",
+      "diagram_type": "lifecycle",
+      "specification": "fusion-acceptance-lifecycle.json",
+      "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\fusion-acceptance-lifecycle.html",
+      "specification_sha256": "a30d54be0bb6d2989cd57179b18abc45cbf3bbe90213fe43e12820da2e6132c1",
+      "specification_bytes": 2995,
+      "artifact_sha256": "28f61acfcc8770103f17c3cffabfd943430f43fdfb5fceed1989890484d29d73",
+      "artifact_bytes": 810377,
+      "validation": "9/9 showcase, 0 errors, 0 warnings",
+      "delivery_receipt": "fusion-acceptance-lifecycle.delivery.json",
+      "browser_evidence": "passed",
+      "browser_receipt": "fusion-acceptance-lifecycle.visual-check.json",
+      "browser_receipt_visual_review_unchanged": "pending",
+      "contact_sheet": "fusion-acceptance-lifecycle.visual-check.html",
+      "automated_viewports": [
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "scrollWidth": 1440,
+          "scrollHeight": 900,
+          "ok": true
+        },
+        {
+          "width": 1600,
+          "height": 1000,
+          "theme": "light",
+          "scrollWidth": 1600,
+          "scrollHeight": 1000,
+          "ok": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "theme": "light",
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "ok": true
+        },
+        {
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "scrollWidth": 2048,
+          "scrollHeight": 1320,
+          "ok": true
+        }
+      ],
+      "visual_review": "passed",
+      "review_method": "AI inspection through local image reader; not a human product acceptance",
+      "correction_rounds": 2,
+      "observation": "补齐当前结论区并适配桌面比例；无假成功状态、空结论泳道或卡片裁切。",
+      "inspected_images": [
+        {
+          "file": "fusion-acceptance-lifecycle.visual-check.1440x900.light.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "sha256": "4e338d4f3a1d394ce3b0eae7967d8a7b7b7a15693cfaac7f52ae71c28a70cd89",
+          "bytes": 100585,
+          "inspected": true
+        },
+        {
+          "file": "fusion-acceptance-lifecycle.visual-check.1440x900.dark.png",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "sha256": "df53cf5fe9bfb136c9a3c35ace54980ce49fe854dfc2b7c8a49d0dcb7e4cb0f5",
+          "bytes": 100497,
+          "inspected": true
+        },
+        {
+          "file": "fusion-acceptance-lifecycle.visual-check.2048x1320.light.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "light",
+          "sha256": "85b4729fde00afd310dd4a8a1d3c9ceeae48312e673b0402be32f61eac351d87",
+          "bytes": 125914,
+          "inspected": true
+        },
+        {
+          "file": "fusion-acceptance-lifecycle.visual-check.2048x1320.dark.png",
+          "width": 2048,
+          "height": 1320,
+          "theme": "dark",
+          "sha256": "8db2e03b6f509a5a8e98fdc52bb38e46a6dacf09094a9ea80f2be0a0f8b5b87c",
+          "bytes": 126171,
+          "inspected": true
+        }
+      ]
+    }
+  ]
+}

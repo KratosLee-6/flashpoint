@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title":"Skill 碰撞 · 从完整材料到验收门槛","locale":"zh-CN","quality_profile":"showcase"},
+  "lanes": [
+    {"id":"local-preparation","label":"已实现 · 本机只读准备"},
+    {"id":"model-proposal","label":"已实现 · 明确授权后分析"},
+    {"id":"future-validation","label":"待接通 · 新包与真实验收","variant":"exception"}
+  ],
+  "mainPath": ["source-intake","inventory","context-review","consent-gates","analyze","candidate-plan"],
+  "nodes": [
+    {"id":"source-intake","lane":"local-preparation","col":0,"type":"frontend","label":"完整包 / 已选正文","sublabel":"目录 · ZIP · 显式资源","tag":"偏好选填","width":160},
+    {"id":"inventory","lane":"local-preparation","col":1,"type":"backend","label":"分类与缺口","sublabel":"全量清单，不执行脚本","width":160},
+    {"id":"context-review","lane":"local-preparation","col":2,"type":"security","label":"正文与预算审查","sublabel":"取舍有理由，超限阻断","width":160},
+    {"id":"consent-gates","lane":"model-proposal","col":2,"type":"security","label":"连接与双确认","sublabel":"连接检查 / 材料 / 费用","width":160},
+    {"id":"analyze","lane":"model-proposal","col":3,"type":"backend","label":"融合方案分析","sublabel":"双方贡献与互补冲突","width":160},
+    {"id":"candidate-plan","lane":"model-proposal","col":4,"type":"frontend","label":"待验证候选","sublabel":"方向 · 机制 · 实现流程","width":160},
+    {"id":"freeze-new-task","lane":"future-validation","col":4,"type":"security","label":"选定候选与任务","sublabel":"先冻结标准，再看结果","width":160},
+    {"id":"build-new-package","lane":"future-validation","col":3,"type":"backend","label":"独立包构建","sublabel":"通用构建器尚未实现","width":160},
+    {"id":"controlled-trials","lane":"future-validation","col":2,"type":"backend","label":"授权隔离对照","sublabel":"基线对照 + 移除 A/B","width":160},
+    {"id":"human-acceptance","lane":"future-validation","col":1,"type":"security","label":"领域与产品验收","sublabel":"待完成，也可以否决","width":160},
+    {"id":"verified-handoff","lane":"future-validation","col":0,"type":"external","label":"验收后的交付","sublabel":"不是现有实验 ZIP 标签","width":160}
+  ],
+  "edges": [
+    {"id":"read-package","from":"source-intake","to":"inventory","label":"完整读取","role":"main"},
+    {"id":"select-context","from":"inventory","to":"context-review","label":"逐项选择","role":"main"},
+    {"id":"request-consent","from":"context-review","to":"consent-gates","label":"审查后","role":"main","variant":"security"},
+    {"id":"send-approved","from":"consent-gates","to":"analyze","label":"分别确认","role":"main","variant":"security"},
+    {"id":"checked-proposal","from":"analyze","to":"candidate-plan","label":"校验引用","role":"main"},
+    {"id":"choose-next","from":"candidate-plan","to":"freeze-new-task","label":"下一阶段","role":"branch","variant":"dashed"},
+    {"id":"planned-build","from":"freeze-new-task","to":"build-new-package","label":"待构建","variant":"dashed"},
+    {"id":"planned-trials","from":"build-new-package","to":"controlled-trials","label":"待运行","variant":"dashed"},
+    {"id":"planned-review","from":"controlled-trials","to":"human-acceptance","label":"核对证据","variant":"dashed"},
+    {"id":"planned-handoff","from":"human-acceptance","to":"verified-handoff","label":"仅验收后","variant":"dashed"}
+  ],
+  "cards": [
+    {"dot":"cyan","title":"先探索，不预设答案","items":["完整包须含 SKILL.md；普通项目不能直接冒充 Skill。","不扩大预算、不静默截断；正文发送范围可审查。"]},
+    {"dot":"rose","title":"授权与执行分开","items":["连接检查另有费用确认，不授权发送源材料。","虚线仅表示未来依赖；未执行原包代码或安装依赖。"]},
+    {"dot":"amber","title":"已有实验不是自动构建器","items":["电工 × 画语 v0.1 来自独立实验，仍未证明收益。","当前候选可保存或导出 JSON，不自动变成 ZIP。"]}
+  ]
+}

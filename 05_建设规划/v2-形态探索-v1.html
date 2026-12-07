@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI闪光点 · 形态探索 v1</title>
+<style>
+  :root{
+    --mono: "Cascadia Code","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+    --cjk: "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#EDEAE4}
+  body{
+    font-family:var(--cjk);
+    color:#1B1B19;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 40px;
+    min-width:1220px;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#C9C4B9;border-radius:9px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- 顶部壳 ---------- */
+  .bar{
+    display:flex;align-items:center;gap:22px;
+    padding:14px 26px;background:#1B1B19;color:#EFEBE2;
+    position:sticky;top:0;z-index:50;
+  }
+  .mark{font-size:15px;letter-spacing:.06em;font-weight:600}
+  .mark .tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    color:#9C978C;margin-left:8px;font-weight:400;
+  }
+  .tabs{display:flex;gap:4px}
+  .tabs button{
+    padding:7px 14px;font-size:13px;color:#A8A39A;letter-spacing:.02em;
+    border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px;
+  }
+  .tabs button span{
+    font-family:var(--mono);font-size:10px;padding:1px 5px;
+    border:1px solid currentColor;border-radius:2px;opacity:.65;
+  }
+  .tabs button:hover{color:#EFEBE2}
+  .tabs button.on{color:#fff;border-bottom-color:#E5A663}
+  .bar .hint{margin-left:auto;font-size:11.5px;color:#7E7A72;letter-spacing:.02em}
+
+  /* ---------- 立场容器 ---------- */
+  .stance{display:none}
+  .stance.on{display:block}
+  .app{display:flex;height:760px;overflow:hidden}
+
+  /* =========================================================
+     A · 信息台 —— 信念：产品的价值是「帮我筛」
+     密度优先 · 无卡片边框 · 行式列表 · AI 常驻右栏
+     ========================================================= */
+  #s-a .app{background:#F7F5F0;border-bottom:1px solid #DCD7CC}
+  #s-a .rail{
+    width:196px;flex:none;border-right:1px solid #E3DED3;
+    padding:16px 0;background:#F2EFE8;
+  }
+  #s-a .rail .grp{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+    color:#8E897E;padding:14px 18px 6px;
+  }
+  #s-a .rail button{
+    display:flex;width:100%;align-items:center;gap:8px;
+    padding:6px 18px;font-size:13px;color:#3A3833;text-align:left;
+  }
+  #s-a .rail button:hover{background:#E8E4DA}
+  #s-a .rail button.on{color:#0F6B62;font-weight:600;box-shadow:inset 2px 0 0 #0F6B62}
+  #s-a .rail button i{
+    margin-left:auto;font-family:var(--mono);font-size:10.5px;color:#9A958A;font-style:normal;
+  }
+  #s-a .mid{flex:1;min-width:0;display:flex;flex-direction:column}
+  #s-a .filters{
+    display:flex;gap:7px;align-items:center;
+    padding:11px 20px;border-bottom:1px solid #E3DED3;background:#F7F5F0;
+  }
+  #s-a .filters .chip{
+    font-size:11.5px;padding:3px 9px;border:1px solid #DAD4C8;color:#5C584F;border-radius:2px;
+  }
+  #s-a .filters .chip:hover{border-color:#0F6B62;color:#0F6B62}
+  #s-a .filters .chip.on{background:#0F6B62;border-color:#0F6B62;color:#fff}
+  #s-a .filters .why{
+    margin-left:auto;font-size:11px;color:#8E897E;display:flex;align-items:center;gap:6px;
+  }
+  #s-a .filters .why b{color:#0F6B62;font-weight:600}
+  #s-a .feed{flex:1;overflow-y:auto;padding:0}
+  #s-a .row{
+    padding:13px 20px 12px;border-bottom:1px solid #EAE5DA;cursor:pointer;
+    display:grid;grid-template-columns:1fr auto;gap:0 18px;
+  }
+  #s-a .row:hover{background:#F1EEE6}
+  #s-a .row.open{background:#EDF2F0}
+  #s-a .row h3{font-size:14.5px;font-weight:600;line-height:1.45;letter-spacing:-.005em}
+  #s-a .row .meta{
+    display:flex;gap:10px;align-items:center;margin-top:5px;
+    font-family:var(--mono);font-size:10.5px;color:#918C81;letter-spacing:.02em;
+  }
+  #s-a .row .meta .src{color:#0F6B62}
+  #s-a .score{
+    font-family:var(--mono);font-size:15px;color:#4A463E;text-align:right;
+    align-self:start;padding-top:1px;min-width:44px;
+  }
+  #s-a .score s{display:block;font-size:9px;color:#A9A39A;text-decoration:none;letter-spacing:.08em}
+  #s-a .whyline{
+    grid-column:1/-1;margin-top:8px;font-size:12px;color:#5C584F;
+    padding-left:9px;border-left:2px solid #C9CFC9;
+  }
+  #s-a .whyline b{color:#0F6B62;font-weight:600}
+  #s-a .detail{grid-column:1/-1;display:none;margin-top:11px}
+  #s-a .row.open .detail{display:block}
+  #s-a .detail p{font-size:12.5px;line-height:1.75;color:#4A463E;max-width:62ch}
+  #s-a .skillchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  #s-a .sk{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11px;padding:4px 9px;
+    background:#fff;border:1px solid #D5D0C4;color:#3A3833;border-radius:2px;
+  }
+  #s-a .sk:hover{border-color:#0F6B62;color:#0F6B62}
+  #s-a .sk.done{background:#0F6B62;border-color:#0F6B62;color:#fff}
+  #s-a .sk em{font-style:normal;opacity:.55}
+  #s-a .side{
+    width:318px;flex:none;border-left:1px solid #E3DED3;
+    background:#FBF9F5;display:flex;flex-direction:column;
+  }
+  #s-a .side .hd{
+    padding:12px 16px;border-bottom:1px solid #E9E4D9;
+    display:flex;align-items:center;gap:8px;
+  }
+  #s-a .side .hd b{font-size:13px;font-weight:600}
+  #s-a .side .hd .dot{
+    width:6px;height:6px;border-radius:50%;background:#0F6B62;margin-left:auto;
+  }
+  #s-a .side .hd .dot::after{content:"在线";font-family:var(--mono);font-size:10px;color:#8E897E;margin-left:6px}
+  .chat{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+  .msg{font-size:12.5px;line-height:1.7;max-width:92%}
+  .msg.you{align-self:flex-end;background:#1B1B19;color:#F1EDE4;padding:8px 11px;border-radius:3px}
+  .msg.ai{align-self:flex-start;color:#3A3833}
+  .msg.ai .who{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#9A958A;
+    display:block;margin-bottom:3px;
+  }
+  .msg.ai .card{
+    background:#fff;border:1px solid #E5E0D5;border-left:2px solid #0F6B62;
+    padding:9px 11px;border-radius:2px;
+  }
+  .composer{
+    border-top:1px solid #E9E4D9;padding:10px 12px;display:flex;gap:8px;align-items:center;
+  }
+  .composer input{
+    flex:1;font:inherit;font-size:12.5px;padding:8px 10px;
+    border:1px solid #DAD4C8;background:#fff;border-radius:2px;outline:none;
+  }
+  .composer input:focus{border-color:#0F6B62}
+  .composer button{
+    font-size:12px;padding:8px 13px;background:#0F6B62;color:#fff;border-radius:2px;
+  }
+
+  /* =========================================================
+     B · 话题圈 —— 信念：产品的价值是「圈子」
+     留白优先 · 双列瀑布流卡片 · AI 收进抽屉
+     ========================================================= */
+  #s-b .app{background:#FCFBF8}
+  #s-b .rail{
+    width:230px;flex:none;background:#141310;color:#E8E3D7;padding:18px 0;
+  }
+  #s-b .rail .grp{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#7C776C;padding:16px 20px 7px;
+  }
+  #s-b .rail button{
+    display:block;width:100%;text-align:left;padding:9px 20px;font-size:13.5px;color:#B5AFA2;
+  }
+  #s-b .rail button:hover{color:#fff;background:#1E1C18}
+  #s-b .rail button.on{color:#FCFBF8;background:#26231D;box-shadow:inset 3px 0 0 #A2621A}
+  #s-b .rail .sub{font-size:11.5px;color:#7C776C;padding:2px 20px 10px;line-height:1.5}
+  #s-b .mid{flex:1;min-width:0;display:flex;flex-direction:column;background:#FCFBF8}
+  #s-b .midhd{
+    padding:20px 28px 14px;border-bottom:1px solid #E8E3D9;
+  }
+  #s-b .midhd h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  #s-b .midhd p{font-size:12.5px;color:#77726A;margin-top:6px;line-height:1.6;max-width:70ch}
+  #s-b .feed{
+    flex:1;overflow-y:auto;padding:22px 28px 30px;
+    columns:2;column-gap:22px;
+  }
+  #s-b .post{
+    break-inside:avoid;margin-bottom:22px;background:#fff;
+    border:1px solid #EAE5DA;border-radius:4px;padding:17px 18px 15px;
+    cursor:pointer;transition:transform .12s ease;
+  }
+  #s-b .post:hover{transform:translateY(-2px);border-color:#D8D1C2}
+  #s-b .post .top{
+    display:flex;align-items:center;gap:9px;font-family:var(--mono);
+    font-size:10.5px;color:#918B80;letter-spacing:.03em;margin-bottom:11px;
+  }
+  #s-b .post .av{
+    width:22px;height:22px;border-radius:3px;background:#A2621A;color:#fff;
+    font-size:10px;display:grid;place-items:center;letter-spacing:0;font-weight:600;
+  }
+  #s-b .post h3{font-size:16px;font-weight:600;line-height:1.42;letter-spacing:-.01em}
+  #s-b .post .lede{font-size:12.5px;line-height:1.72;color:#5E594F;margin-top:9px}
+  #s-b .post .tail{
+    display:flex;align-items:center;gap:12px;margin-top:14px;
+    padding-top:11px;border-top:1px solid #F0ECE3;
+    font-family:var(--mono);font-size:10.5px;color:#918B80;
+  }
+  #s-b .post .tail b{color:#A2621A;font-weight:600}
+  #s-b .post .why{
+    margin-top:12px;background:#FAF6EE;border:1px solid #EFE6D5;
+    padding:8px 10px;border-radius:3px;font-size:11.5px;color:#6B5A3E;line-height:1.6;
+  }
+  #s-b .post .why b{color:#A2621A}
+  #s-b .post .more{display:none;margin-top:12px;font-size:12.5px;line-height:1.75;color:#4E4A42}
+  #s-b .post.open .more{display:block}
+  #s-b .side{
+    width:300px;flex:none;border-left:1px solid #E8E3D9;background:#F6F3EC;
+    display:flex;flex-direction:column;
+  }
+  #s-b .side .hd{
+    padding:16px 18px;border-bottom:1px solid #E8E3D9;display:flex;align-items:center;gap:9px;
+  }
+  #s-b .side .hd b{font-size:14px}
+  #s-b .side .hd button{
+    margin-left:auto;font-size:11px;color:#A2621A;border:1px solid #DCCBAF;
+    padding:3px 8px;border-radius:2px;
+  }
+  #s-b .side .drawer{
+    padding:0 18px;font-size:12px;color:#77726A;line-height:1.75;overflow-y:auto;flex:1;
+  }
+  #s-b .side .drawer .blk{background:#fff;border:1px solid #EAE5DA;border-radius:3px;padding:12px;margin-top:14px}
+  #s-b .side .drawer .blk b{display:block;font-size:12.5px;color:#3A3833;margin-bottom:6px}
+
+  /* =========================================================
+     C · 工作台 —— 信念：产品的价值是「内容能跑」
+     暖炭底 · skill 块占主位 · 命令可复制 · 右侧可直接执行
+     ========================================================= */
+  #s-c .app{background:#15140F;color:#E9E4D8}
+  #s-c .rail{
+    width:212px;flex:none;background:#100F0B;border-right:1px solid #242219;padding:16px 0;
+  }
+  #s-c .rail .grp{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#6E6857;padding:14px 18px 6px;
+  }
+  #s-c .rail button{
+    display:block;width:100%;text-align:left;padding:7px 18px;font-size:12.5px;color:#9C9584;
+  }
+  #s-c .rail button:hover{color:#E9E4D8;background:#1B1A14}
+  #s-c .rail button.on{color:#F2EAD8;background:#201E17;box-shadow:inset 2px 0 0 #E5A663}
+  #s-c .mid{flex:1;min-width:0;display:flex;flex-direction:column}
+  #s-c .midhd{
+    padding:15px 22px;border-bottom:1px solid #26241B;display:flex;align-items:center;gap:12px;
+  }
+  #s-c .midhd h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  #s-c .midhd .cnt{font-family:var(--mono);font-size:11px;color:#7C7663}
+  #s-c .midhd .run{
+    margin-left:auto;font-family:var(--mono);font-size:11px;padding:4px 10px;
+    border:1px solid #3A3628;color:#B8B19C;border-radius:2px;
+  }
+  #s-c .midhd .run:hover{border-color:#E5A663;color:#E5A663}
+  #s-c .feed{flex:1;overflow-y:auto;padding:16px 22px 26px;display:flex;flex-direction:column;gap:14px}
+  #s-c .card{
+    background:#1B1A14;border:1px solid #27251C;border-radius:3px;padding:15px 17px;
+  }
+  #s-c .card:hover{border-color:#3A3628}
+  #s-c .card h3{font-size:14.5px;font-weight:600;line-height:1.45}
+  #s-c .card .meta{
+    font-family:var(--mono);font-size:10.5px;color:#7C7663;margin-top:6px;letter-spacing:.02em;
+  }
+  #s-c .card .meta b{color:#E5A663;font-weight:400}
+  #s-c .runbox{
+    margin-top:13px;background:#100F0B;border:1px solid #2C2A20;border-radius:3px;overflow:hidden;
+  }
+  #s-c .runbox .rq{
+    display:flex;align-items:center;gap:8px;padding:8px 11px;
+    border-bottom:1px solid #222015;font-family:var(--mono);font-size:11px;color:#9C9584;
+  }
+  #s-c .runbox .rq .nm{color:#E5A663}
+  #s-c .runbox .rq .install{
+    margin-left:auto;font-size:11px;padding:3px 10px;border-radius:2px;
+    background:#E5A663;color:#15140F;font-weight:600;
+  }
+  #s-c .runbox .rq .install.done{background:#2E3A24;color:#A9C98A;font-weight:400}
+  #s-c .runbox pre{
+    font-family:var(--mono);font-size:11.5px;line-height:1.7;color:#C7C0AC;
+    padding:10px 12px;overflow-x:auto;white-space:pre;
+  }
+  #s-c .runbox pre .c{color:#6E6857}
+  #s-c .runbox pre .k{color:#E5A663}
+  #s-c .side{
+    width:330px;flex:none;border-left:1px solid #26241B;background:#100F0B;
+    display:flex;flex-direction:column;
+  }
+  #s-c .side .hd{
+    padding:14px 16px;border-bottom:1px solid #2220153;
+    border-bottom:1px solid #222015;
+    display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:#B8B19C;
+  }
+  #s-c .side .hd b{color:#F2EAD8;font-weight:600;font-family:var(--cjk);font-size:13.5px}
+  #s-c .side .hd .ok{color:#8FB56A;margin-left:auto;font-size:10.5px}
+  #s-c .side .log{
+    flex:1;overflow-y:auto;padding:14px 16px;font-family:var(--mono);
+    font-size:11.5px;line-height:1.85;color:#B8B19C;
+  }
+  #s-c .side .log .ln{display:flex;gap:8px}
+  #s-c .side .log .ln s{color:#5E594A;text-decoration:none;flex:none}
+  #s-c .side .log .ln em{font-style:normal;color:#E5A663}
+  #s-c .side .log .ln .g{color:#8FB56A}
+  #s-c .side .log .out{
+    margin:11px 0;padding:10px 11px;background:#1B1A14;border-left:2px solid #E5A663;
+    font-family:var(--cjk);font-size:12px;line-height:1.7;color:#D8D1BF;
+  }
+
+  /* ---------- 底部判断 ---------- */
+  .verdict{
+    max-width:1180px;margin:26px auto 0;padding:0 26px;
+  }
+  .verdict h4{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#8A8478;margin-bottom:12px;
+  }
+  .verdict table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;
+    border:1px solid #E2DCD0}
+  .verdict th,.verdict td{
+    text-align:left;padding:10px 13px;border-bottom:1px solid #EDE8DE;vertical-align:top;
+  }
+  .verdict th{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#7C776C;
+    background:#F7F5F0;font-weight:400;
+  }
+  .verdict td:first-child{font-weight:600;white-space:nowrap}
+  .verdict tr:last-child td{border-bottom:0}
+  .verdict .pick{color:#0F6B62;font-weight:600}
+  .verdict .note{
+    margin-top:14px;font-size:12.5px;line-height:1.85;color:#4A463E;
+    background:#F7F5F0;border-left:2px solid #0F6B62;padding:13px 15px;
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="mark">AI闪光点 · 形态探索<span class="tag">V1 / 同一份内容 三种立场</span></div>
+  <nav class="tabs">
+    <button data-s="a" class="on">A 信息台<span>筛</span></button>
+    <button data-s="b">B 话题圈<span>圈</span></button>
+    <button data-s="c">C 工作台<span>跑</span></button>
+  </nav>
+  <div class="hint">点标签换立场 · 帖子可点开 · skill 可点装 · 右侧可发消息</div>
+</header>
+
+<main>
+
+<!-- ================= A · 信息台 ================= -->
+<section class="stance on" id="s-a">
+  <div class="app">
+    <div class="rail">
+      <div class="grp">我的圈</div>
+      <button class="on">全部推荐<i>28</i></button>
+      <button>AI 工程<i>9</i></button>
+      <button>本地优先<i>5</i></button>
+      <button>Skill 生态<i>6</i></button>
+      <button>平台规则<i>4</i></button>
+      <button>已收藏<i>17</i></button>
+      <div class="grp">来源</div>
+      <button>站内帖子<i>12</i></button>
+      <button>GitHub<i>7</i></button>
+      <button>外站抓取<i>9</i></button>
+    </div>
+
+    <div class="mid">
+      <div class="filters">
+        <button class="chip on" data-t="all">全部</button>
+        <button class="chip" data-t="ai">AI 工程</button>
+        <button class="chip" data-t="local">本地优先</button>
+        <button class="chip" data-t="skill">Skill 生态</button>
+        <span class="why">小灵通今日已替你筛掉 <b>214</b> 条 · 留 <b>28</b> 条</span>
+      </div>
+      <div class="feed" id="feed-a">
+        <div class="row" data-t="local">
+          <h3>把 1.8 GB 的 Hermes state.db 搬进 PGlite，顺便做了一次归档</h3>
+          <div class="score">94<s>RELEV</s></div>
+          <div class="meta"><span class="src">站内</span><span>@KX</span><span>2 小时前</span><span>12 回复</span></div>
+          <div class="whyline"><b>推给你是因为</b> 你昨天刚吐槽过"微信占内存巨物"，这条正好是你自己机器的实测。</div>
+          <div class="detail">
+            <p>WAL + FTS5 trigram 之后，同一份数据在浏览器里跑全文检索比原生 SQLite 慢 3 倍但仍可接受。真正的坑是中文分词——默认 unicode61 对中文直接失效，必须换 trigram。</p>
+            <div class="skillchips">
+              <button class="sk">sqlite-archive <em>· 归档 + 压缩</em></button>
+              <button class="sk">fts5-trigram-zh <em>· 中文检索</em></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" data-t="skill">
+          <h3>ClawHavoc：1,184 个恶意 skill 是怎么过审的</h3>
+          <div class="score">91<s>RELEV</s></div>
+          <div class="meta"><span class="src">外站</span><span>安全周报</span><span>5 小时前</span><span>34 回复</span></div>
+          <div class="whyline"><b>推给你是因为</b> 你在做"帖子即 skill"，这是唯一一条能让你这个功能上线或不上线的证据。</div>
+          <div class="detail">
+            <p>36% 含缺陷、13.4% 严重级，而且已有扫描器被绕过。结论不是"加强审读"，是"必须上子进程隔离 + 声明式权限清单 + 数据不出内核"。</p>
+            <div class="skillchips">
+              <button class="sk">skill-sandbox <em>· 子进程隔离</em></button>
+              <button class="sk">perm-manifest <em>· 权限清单</em></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" data-t="ai">
+          <h3>Loro 1.x 与 Automerge：45 ms vs 3,862 ms</h3>
+          <div class="score">87<s>RELEV</s></div>
+          <div class="meta"><span class="src">外站</span><span>benchmark</span><span>昨天</span><span>8 回复</span></div>
+          <div class="whyline"><b>推给你是因为</b> 你的多端同步方案还没定，这条能直接砍掉一个选项。</div>
+          <div class="detail">
+            <p>消息体是 append-only 不需要合并，只有会话元数据需要 CRDT——所以别为了 1% 的元数据把整个文档模型 CRDT 化。</p>
+            <div class="skillchips"><button class="sk">sync-envelope <em>· 加密信封增量同步</em></button></div>
+          </div>
+        </div>
+
+        <div class="row" data-t="local">
+          <h3>iLink Bot API 的 ret=-2 到底是什么意思</h3>
+          <div class="score">83<s>RELEV</s></div>
+          <div class="meta"><span class="src">站内</span><span>@KX</span><span>3 小时前</span><span>5 回复</span></div>
+          <div class="whyline"><b>推给你是因为</b> 你机器上的微信通道现在是坏的，这是你自己抓的原始返回。</div>
+          <div class="detail">
+            <p>带不带 context_token 都是 <code>prepare failed</code>，且适配器把 -2 当限流、熔断阈值默认 1——第一次被拒就报"rate limited"，排查时会被带偏。</p>
+            <div class="skillchips"><button class="sk">ilink-probe <em>· 直连取证</em></button></div>
+          </div>
+        </div>
+
+        <div class="row" data-t="ai">
+          <h3>Tauri v2 移动端实测：Android WebView 版本漂移有多难受</h3>
+          <div class="score">76<s>RELEV</s></div>
+          <div class="meta"><span class="src">GitHub</span><span>issue #8421</span><span>2 天前</span><span>21 回复</span></div>
+          <div class="whyline"><b>推给你是因为</b> 你选了 Tauri 做桌面首发、移动端是第二阶段。</div>
+          <div class="detail">
+            <p>厂商 WebView 版本不可控，同一份 CSS 在两端表现不一致。缓解方式是只用特性检测、监听版本变更、移动端 UI 做减法。</p>
+          </div>
+        </div>
+
+        <div class="row" data-t="skill">
+          <h3>MCP Registry 官方文档说一万条，实际只查到 2,700</h3>
+          <div class="score">71<s>RELEV</s></div>
+          <div class="meta"><span class="src">站内</span><span>@KX</span><span>昨天</span><span>3 回复</span></div>
+          <div class="whyline"><b>推给你是因为</b> 你问过"skill 生态到底有多大"。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="hd"><b>小灵通</b><span class="dot"></span></div>
+      <div class="chat" data-chat>
+        <div class="msg ai"><span class="who">小灵通 · 09:12</span>
+          <div class="card">今天替你看完了 242 条，留下 28 条。其中 3 条我认为你今天必须看——都跟你昨天问的"帖子即 skill"直接相关。</div>
+        </div>
+        <div class="msg you">Anthropic 那个新规范出了吗</div>
+        <div class="msg ai"><span class="who">小灵通 · 09:14</span>
+          <div class="card">查了官网和 GitHub，<b>没有</b>新规范发布。你大概是看到了社区里那份二手解读——我把原文和你以为的那篇都放进了「来源」分类，你自己对一下。</div>
+        </div>
+      </div>
+      <form class="composer" data-form>
+        <input placeholder="问点什么，或者让我去查…">
+        <button type="submit">发送</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B · 话题圈 ================= -->
+<section class="stance" id="s-b">
+  <div class="app">
+    <div class="rail">
+      <div class="grp">话题圈</div>
+      <button class="on">本地优先</button>
+      <div class="sub">数据留在自己机器上的一切事</div>
+      <button>Skill 生态</button>
+      <button>AI 工程</button>
+      <button>平台规则</button>
+      <button>开源与许可</button>
+      <div class="grp">与我有关</div>
+      <button>我发布的</button>
+      <button>我收藏的</button>
+      <button>小灵通草稿</button>
+    </div>
+
+    <div class="mid">
+      <div class="midhd">
+        <h2>本地优先</h2>
+        <p>数据留在自己机器上的一切事。小灵通会把这个圈里值得看的内容挑出来，但发言权在人手上——它只写草稿，不替你发。</p>
+      </div>
+      <div class="feed">
+        <div class="post">
+          <div class="top"><span class="av">KX</span>@KX · 2 小时前</div>
+          <h3>把 1.8 GB 的 state.db 搬进 PGlite 之后，我改主意了</h3>
+          <p class="lede">原本想证明"浏览器里也能跑全文检索"，跑完发现结论反了——能跑，但真正的瓶颈根本不在引擎。</p>
+          <div class="more">
+            <p>WAL + FTS5 trigram 之后，同一份数据在浏览器里比原生 SQLite 慢 3 倍。但慢 3 倍在 1.8 GB 这个量级上仍然可接受，因为用户感知的是首屏，不是全表扫描。</p>
+            <p>真正的坑是中文分词：默认 unicode61 对中文直接失效，必须换 trigram。这一条我踩了两小时。</p>
+          </div>
+          <div class="why"><b>小灵通补了一句</b> · 这条和你昨天吐槽的"微信占内存"是同一类问题，建议顺手把归档策略也写了。</div>
+          <div class="tail"><span>▲ <b>42</b></span><span>12 条回复</span><span>收藏 8</span></div>
+        </div>
+
+        <div class="post">
+          <div class="top"><span class="av" style="background:#4A5D3A">安</span>安全周报 · 5 小时前</div>
+          <h3>1,184 个恶意 skill 是怎么过审的</h3>
+          <p class="lede">审计发现 36% 的 skill 含缺陷，13.4% 是严重级；更麻烦的是已有三家主流扫描器被绕过。</p>
+          <div class="more">
+            <p>结论不是"审得更仔细"，而是"审读这条路本身不通"。要么不做一键安装，要么就得补齐子进程隔离、声明式权限清单、数据不出内核这三件。</p>
+          </div>
+          <div class="why"><b>小灵通认为</b> · 这条会决定你"帖子即 skill"这个差异点能不能成立，优先看。</div>
+          <div class="tail"><span>▲ <b>128</b></span><span>34 条回复</span><span>收藏 61</span></div>
+        </div>
+
+        <div class="post">
+          <div class="top"><span class="av" style="background:#5A6B7A">b</span>benchmark · 昨天</div>
+          <h3>Loro 1.x 与 Automerge：45 ms vs 3,862 ms</h3>
+          <p class="lede">同样的文档 apply 操作，差了将近两个数量级。</p>
+          <div class="more">
+            <p>但别急着换——如果你只需要给会话元数据做合并，消息体本身是 append-only 的，压根不需要 CRDT。</p>
+          </div>
+          <div class="tail"><span>▲ <b>96</b></span><span>8 条回复</span></div>
+        </div>
+
+        <div class="post">
+          <div class="top"><span class="av">KX</span>@KX · 3 小时前</div>
+          <h3>iLink 的 ret=-2 我抓到了原始返回</h3>
+          <p class="lede">绕开适配器直连 API，带不带 context_token 都是同一个错误。</p>
+          <div class="more">
+            <p>适配器把 -2 一律当限流，熔断阈值还是 1——第一次被拒就立刻报"rate limited; cooldown 30s"。排查时很容易被它带偏到"发太快"上去。</p>
+          </div>
+          <div class="why"><b>小灵通提醒</b> · 重新扫码之前别在代码里改逻辑，先确认是会话失效还是别的。</div>
+          <div class="tail"><span>▲ <b>17</b></span><span>5 条回复</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="hd"><b>小灵通抽屉</b><button>展开</button></div>
+      <div class="drawer">
+        <div class="blk"><b>它今天做了什么</b>扫了 6 个源、242 条内容，去重后剩 63 条，最后按要求只推了 8 条。</div>
+        <div class="blk"><b>等你确认的草稿</b>2 篇。它写好了、没发。你要发就点发，要改就直接改。</div>
+        <div class="blk"><b>它拒绝了什么</b>小红书和即刻的自动留言——无官方通道，不做。<b>这是设定，不是能力缺失。</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C · 工作台 ================= -->
+<section class="stance" id="s-c">
+  <div class="app">
+    <div class="rail">
+      <div class="grp">已装技能</div>
+      <button class="on">全部 135</button>
+      <button>最近用过的</button>
+      <button>待更新</button>
+      <div class="grp">信息流</div>
+      <button>新技能</button>
+      <button>可跑内容</button>
+      <button>我订阅的源</button>
+      <div class="grp">运行</div>
+      <button>运行记录</button>
+      <button>权限清单</button>
+    </div>
+
+    <div class="mid">
+      <div class="midhd">
+        <h2>可跑内容</h2>
+        <span class="cnt">今天 6 条 · 已装 2</span>
+        <button class="run">只跑不装</button>
+      </div>
+      <div class="feed">
+        <div class="card">
+          <h3>把 1.8 GB 的 state.db 搬进 PGlite，顺手归档</h3>
+          <div class="meta">@KX · 2 小时前 · <b>本地优先</b> · 需要 python3.11+ / 1.2 GB 空闲磁盘</div>
+          <div class="runbox">
+            <div class="rq"><span class="nm">sqlite-archive</span><span>1 个依赖 · 无网络权限</span><button class="install">装到本地</button></div>
+<pre><span class="c"># 归档并建 trigram 索引</span>
+<span class="k">$</span> sqlite-archive --db state.db --keep-files --index trigram
+<span class="c"># 校验两边一致再删原文件</span>
+<span class="k">$</span> sqlite-archive verify --sha256 state.db</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>skill-sandbox：给一键安装的 skill 补上子进程隔离</h3>
+          <div class="meta">安全周报 · 5 小时前 · <b>Skill 生态</b> · 需要 Windows 10+ / 无网络权限</div>
+          <div class="runbox">
+            <div class="rq"><span class="nm">skill-sandbox</span><span>0 依赖 · 声明式权限清单</span><button class="install done">已安装 ✓</button></div>
+<pre><span class="c"># 用权限清单跑一个 skill，越权即拒</span>
+<span class="k">$</span> skill-sandbox run ./sqlite-archive --perms perm.yaml
+<span class="c"># 装之前先看它想要什么</span>
+<span class="k">$</span> skill-sandbox inspect ./sqlite-archive</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>ilink-probe：直连 iLink 取证，绕开适配器的误报</h3>
+          <div class="meta">@KX · 3 小时前 · <b>平台规则</b> · 需要 .env 里的 WEIXIN_TOKEN</div>
+          <div class="runbox">
+            <div class="rq"><span class="nm">ilink-probe</span><span>1 个依赖 · 会读凭据</span><button class="install">装到本地</button></div>
+<pre><span class="c"># 不打印任何密钥，只打服务端原始返回</span>
+<span class="k">$</span> python ilink_probe.py
+<span class="c"># 输出：{"ret": -2, "errmsg": "prepare failed"}</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="hd"><b>执行台</b><span class="ok">沙箱：开</span></div>
+      <div class="log">
+        <div class="ln"><s>09:41</s><span>小灵通 读完 242 条源</span></div>
+        <div class="ln"><s>09:41</s><span>去重后剩 <em>63</em> 条，判定 6 条"可跑"</span></div>
+        <div class="ln"><s>09:42</s><span class="g">✓ skill-sandbox 已装（0 依赖，无网络权限）</span></div>
+        <div class="ln"><s>09:42</s><span>sqlite-archive 待你确认 <em>2 个写入路径</em></span></div>
+        <div class="out">权限清单里有一条超出默认范围：
+<b>sqlite-archive 请求写入 D:\App\hermes\state.db</b>
+这是你自己的库，我判断可以给。给不给？</div>
+        <div class="ln"><s>09:43</s><span class="g">✓ 已授权，运行完成（用时 4m12s）</span></div>
+        <div class="ln"><s>09:43</s><span>产物已落 <em>E:\工作\...\AI闪光点\</em></span></div>
+        <div class="ln"><s>09:44</s><span>下一步建议：btw 归档策略写了吗？</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="verdict">
+  <h4>三种立场 · 我的判断</h4>
+  <table>
+    <tr><th>立场</th><th>核心信念</th><th>强在</th><th>弱在</th><th>适合谁</th></tr>
+    <tr>
+      <td>A 信息台</td><td>产品的价值是「帮我筛」</td>
+      <td>扫得快、AI 推荐理由直接长在每一条上、小灵通常驻不打断</td>
+      <td>没有"归属感"，像邮件客户端多过像社区；互动弱</td>
+      <td>每天开一次、5 分钟看完就走的人</td>
+    </tr>
+    <tr>
+      <td>B 话题圈</td><td>产品的价值是「圈子」</td>
+      <td>有社群感、留白舒服、瀑布流阅读体验好</td>
+      <td>密度低，一天看不到多少东西；AI 被收进抽屉后退居二线</td>
+      <td>想找同好、愿意慢慢逛的人</td>
+    </tr>
+    <tr>
+      <td class="pick">C 工作台</td><td>产品的价值是「内容能跑」</td>
+      <td>skill 块占主位，「装→跑→看到结果」在同一个屏里闭环；执行台把 AI 的中间过程摊开</td>
+      <td>非技术用户看不懂；暗色只在技术受众里成立</td>
+      <td>来"拿走能用的东西"的人</td>
+    </tr>
+  </table>
+  <div class="note">
+    <b>我的建议：起点选 C，但把 A 的「推荐理由」搬过去，B 的话题圈留作第二阶段。</b><br>
+    理由只有一个——<b>你唯一的差异点是"帖子能跑"，不是"帖子好看"</b>。C 把"装→跑→看结果"压进一个屏，这件事别的产品做不到；而 A 的「推给你是因为…」是零成本就能叠到 C 上的高价值细节（你调研里反复出现的需求是"帮我筛"，不是"内容多"）。<br>
+    B 那些留白和归属感是产品做大之后才值得付的成本，自用阶段付了是浪费。
+  </div>
+</div>
+
+<script>
+(function(){
+  var body = document.body;
+
+  // 立场切换
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); });
+      document.querySelectorAll('.stance').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      document.getElementById('s-' + b.dataset.s).classList.add('on');
+    });
+  });
+
+  // A：帖子展开 / 收起
+  document.querySelectorAll('#s-a .row').forEach(function(r){
+    r.addEventListener('click', function(e){
+      if (e.target.closest('.sk')) return;
+      r.classList.toggle('open');
+    });
+  });
+
+  // A：话题筛选
+  var chips = document.querySelectorAll('#s-a .filters .chip');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      var t = c.dataset.t;
+      document.querySelectorAll('#s-a .row').forEach(function(r){
+        r.style.display = (t === 'all' || r.dataset.t === t) ? '' : 'none';
+      });
+    });
+  });
+
+  // B：帖子展开
+  document.querySelectorAll('#s-b .post').forEach(function(p){
+    p.addEventListener('click', function(){ p.classList.toggle('open'); });
+  });
+
+  // 侧栏导航高亮
+  document.querySelectorAll('.rail button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var sib = b.parentNode.querySelectorAll('button');
+      sib.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  // skill 安装
+  document.querySelectorAll('.sk').forEach(function(s){
+    s.addEventListener('click', function(e){
+      e.stopPropagation();
+      var em = s.querySelector('em');
+      var txt = em ? em.textContent : '';
+      if (s.classList.contains('done')) { s.classList.remove('done'); s.innerHTML = s.dataset.orig; }
+      else { s.dataset.orig = s.innerHTML; s.classList.add('done'); s.innerHTML = '✓ 已装 <em>' + txt + '</em>'; }
+    });
+  });
+  document.querySelectorAll('#s-c .install').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (b.classList.contains('done')) { b.classList.remove('done'); b.textContent = '装到本地'; }
+      else { b.classList.add('done'); b.textContent = '已安装 ✓'; }
+    });
+  });
+
+  // A：聊天
+  var form = document.querySelector('#s-a [data-form]');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = form.querySelector('input');
+      var v = (input.value || '').trim();
+      if (!v) return;
+      var box = document.querySelector('#s-a [data-chat]');
+      var you = document.createElement('div');
+      you.className = 'msg you';
+      you.textContent = v;
+      box.appendChild(you);
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+      setTimeout(function(){
+        var ai = document.createElement('div');
+        ai.className = 'msg ai';
+        ai.innerHTML = '<span class="who">小灵通 · 现在</span><div class="card">收到。这一步我先把外面能查到的源头拉回来，再决定要不要动本地的库——<b>只读采集是我的默认，写入一律等你点头</b>。</div>';
+        box.appendChild(ai);
+        box.scrollTop = box.scrollHeight;
+      }, 500);
+    });
+  }
+
+  // C：执行台追加一行
+  var run = document.querySelector('#s-c .run');
+  if (run) {
+    run.addEventListener('click', function(){
+      var log = document.querySelector('#s-c .log');
+      var t = new Date();
+      var hh = String(t.getHours()).padStart(2,'0');
+      var mm = String(t.getMinutes()).padStart(2,'0');
+      var ln = document.createElement('div');
+      ln.className = 'ln';
+      ln.innerHTML = '<s>' + hh + ':' + mm + '</s><span class="g">✓ 试跑通过（只读，未写入任何文件）</span>';
+      log.appendChild(ln);
+      log.scrollTop = log.scrollHeight;
+    });
+  }
+})();
+</script>
+</body>
+</html>

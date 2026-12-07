@@ -1,0 +1,103 @@
+# ── 已撤回 / 历史项目（不入版本）──────────────────────────────
+# huayu-mcp：画语评测 MCP 子项目（9-17 撤回，不进版本）
+#   只保留 README.md 作为历史标记
+huayu-mcp/*
+!huayu-mcp/README.md
+!huayu-mcp/.gitkeep
+
+# shanguangdian：早期同名项目（不是当前 AI 闪光点）
+#   只保留 README.md
+shanguangdian/*
+!shanguangdian/README.md
+!shanguangdian/.gitkeep
+
+# ── 运行时状态（会被跑动改写，不该进版本）──────────────────────────
+# lightpack 的平台状态：终端/任务/信号/环境指纹/快照/重测记录
+lightpack/data/
+# reset_demo.py 的自动备份（每次清理都生成一份）
+lightpack/data/_backup-*/
+huayu-mcp/data/
+
+# ── 生成物（有脚本能重建，进版本只会制造巨大无意义的 diff）────────
+# collect.py  → data/lightpoints.json + data/shanguangdian.db
+# build_page.py 读 lightpoints.json → board.html（数据内嵌进 HTML，2MB+）
+shanguangdian/data/
+shanguangdian/board.html
+
+# ── Python 常规 ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ── 凭据 / 本机私有 ──────────────────────────────────────────────
+# 设备私钥**永远不进版本**（它在 ~/.shinehub/ 里，这里兜个底）
+*.pem
+.env
+device_key.pem
+terminal.json
+consents.json
+
+# ── 杂项 ─────────────────────────────────────────────────────────
+*.log
+.DS_Store
+Thumbs.db
+
+# 注意：以下两个是**故意保留**的，别手贱加进来 ——
+#   lightpack/packs/evil-fixture/payload/tool.exe        （49 字节假 PE）
+#   lightpack/scan/testdata/evil-skill/payload/*.py      （越界检测夹具）
+# 它们是扫描器的**测试样本**：没有"看起来恶意"的包，就没法证明扫描器会拦。
+
+# SkillHub 发布产物（每次发布重新生成）
+skillhub-skill/*/flashpoint-defense-suite.zip
+
+# Main App development dependencies and synthetic test artifacts
+app/node_modules/
+app/test-results/
+app/playwright-report/
+app/.test-workspace/
+
+# Private package snapshots, request previews, and model results
+app/.fusion-runs/
+
+# Local tool state and private working folders (2026-09-25 M1-4)
+# 用户私有内容与本地工具状态不入库；确需入库时 git add -f 显式覆盖
+.mimosa/
+.zcode/
+人工测试/
+B账号稿-v2/
+push-log.txt
+app/dist/
+
+# Rust/Tauri build artifacts (M3)
+packages/shell-sample/src-tauri/target/
+
+# ===== ↑ 以上同步自 .gitignore（「从 .gitignore 同步」只重写以上部分）=====
+.git/
+.hg/
+.svn/
+node_modules/
+bower_components/
+jspm_packages/
+site-packages/
+coverage/
+htmlcov/
+lcov-report/
+cmakefiles/
+cmake-build-*/
+bazel-*/
+pods/
+deriveddata/
+storybook-static/
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+cdk.out/
+*.dist-info/
+eggs/
+pip-wheel-metadata/
+wheels/
+# ----- ↑ 以上为 ZCode 默认排除规则（自定义规则请写在本行下方，不会被同步/恢复改动）-----
+# 自定义规则写在下方（本行提示可删除）

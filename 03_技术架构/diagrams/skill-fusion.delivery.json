@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\03_技术架构\\diagrams\\skill-fusion.architecture.json",
+  "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\03_技术架构\\diagrams\\skill-fusion.html",
+  "specification": {
+    "sha256": "407c85bf7691c1446a124f439a1888a46361d8c9e3227c27bcd8db624d0e71ff",
+    "bytes": 5179
+  },
+  "artifact": {
+    "sha256": "efa6f4d9e9db8a4b8d3542d92d85920e5c653e0df5154dec45fb50c827aaaad8",
+    "bytes": 810581
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

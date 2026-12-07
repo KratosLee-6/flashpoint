@@ -1,0 +1,4 @@
+index.html -text
+index-2026-09-17.html -text
+2026-09-24/*.html -text
+2026-09-24/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

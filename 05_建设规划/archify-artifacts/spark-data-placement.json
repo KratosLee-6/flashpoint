@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "数据放哪儿：本地 / 云端 / 外部",
+    "locale": "zh-CN",
+    "output": "spark-data-placement.html",
+    "viewBox": [1000, 760],
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "private-only", "label": "隐私：只落本地", "focus": ["chat", "chatdb", "aisess", "aidb"], "note": "跟真人聊的内容、AI 会话与记忆，全部留在本机——不为它们付云存储费，也不担泄露。" },
+      { "id": "to-cloud", "label": "什么才配进公共层", "focus": ["aidb", "gene", "stamp", "spark"], "note": "只有「提炼过的谱系、实测章、自包含的闪光本体」才上云，原始库永远不上。" },
+      { "id": "external", "label": "外部平台只做出口", "focus": ["spark", "gh", "stamp", "pay"], "note": "GitHub/SkillHub 是发布出口，支付宝是账单出口，文生图/视频平台是能力出口。" }
+    ]
+  },
+  "stages": [
+    { "label": "端侧（产生与消费）" },
+    { "label": "本地存储（隐私留这里）" },
+    { "label": "云端公共层（可公开的）" },
+    { "label": "外部平台" }
+  ],
+  "nodes": [
+    { "id": "chat", "type": "frontend", "label": "真人聊天", "sublabel": "你说的话", "stage": 0, "row": 0, "tag": "隐私" },
+    { "id": "aisess", "type": "frontend", "label": "AI 会话", "sublabel": "记忆 + 上下文", "stage": 0, "row": 1 },
+    { "id": "cred", "type": "security", "label": "凭据", "sublabel": "API Key / token", "stage": 0, "row": 2, "tag": "最敏感" },
+
+    { "id": "chatdb", "type": "database", "label": "聊天库", "sublabel": "本机加密", "stage": 1, "row": 0 },
+    { "id": "aidb", "type": "database", "label": "AI 库", "sublabel": "会话 + 记忆 + 基线", "stage": 1, "row": 1 },
+    { "id": "keyvault", "type": "security", "label": "凭据库", "sublabel": "永不上云", "stage": 1, "row": 2 },
+
+    { "id": "stamp", "type": "database", "label": "实测章", "sublabel": "信誉 + 使用计数", "stage": 2, "row": 0 },
+    { "id": "gene", "type": "database", "label": "碰撞谱系", "sublabel": "双链：谁碰了谁", "stage": 2, "row": 1 },
+    { "id": "spark", "type": "cloud", "label": "闪光本体", "sublabel": "自包含资产 + 说明", "stage": 2, "row": 2 },
+
+    { "id": "pay", "type": "external", "label": "支付宝", "sublabel": "账单与分账", "stage": 3, "row": 0 },
+    { "id": "gh", "type": "external", "label": "GitHub / SkillHub", "sublabel": "发布出口", "stage": 3, "row": 1 },
+    { "id": "api", "type": "external", "label": "文生图 / 视频平台", "sublabel": "能力出口", "stage": 3, "row": 2 }
+  ],
+  "flows": [
+    { "id": "chat-to-local", "from": "chat", "to": "chatdb", "label": "只落本地", "classification": "隐私", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "aisess-to-local", "from": "aisess", "to": "aidb", "label": "只落本地", "classification": "隐私", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "cred-to-vault", "from": "cred", "to": "keyvault", "label": "永不上云", "classification": "凭据", "variant": "security", "fromSide": "right", "toSide": "left" },
+    { "id": "aidb-to-gene", "from": "aidb", "to": "gene", "label": "提炼后的谱系才上云", "classification": "可公开", "variant": "default", "fromSide": "right", "toSide": "left" },
+    { "id": "spark-to-gh", "from": "spark", "to": "gh", "label": "发布出口", "classification": "对外", "variant": "default", "fromSide": "right", "toSide": "left" },
+    { "id": "stamp-to-pay", "from": "stamp", "to": "pay", "label": "信誉结算", "classification": "对外", "variant": "dashed", "fromSide": "right", "toSide": "left" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "判据只有一条",
+      "items": [
+        "**能在本地重建的放服务器，不能在本地重建的放本地**",
+        "聊天内容、AI 记忆：本地能重建 → 但仍留本地，因为隐私优先",
+        "凭据：哪都不去，连密文都不上传"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "上云的只有三种东西",
+      "items": [
+        "碰撞谱系（谁碰了谁）——本地看不全，必须是公共图",
+        "实测章与使用计数——公共信誉，必须防篡改",
+        "闪光本体——要被别人搜到、装到、用到"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "这条设计的两个好处",
+      "items": [
+        "**云存储成本与用户聊天量脱钩**——用户聊得再多，云端也不涨",
+        "原始库不出门，碰撞双方都不必交出底牌"
+      ]
+    }
+  ]
+}

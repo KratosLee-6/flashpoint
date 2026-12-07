@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\data-boundaries.json",
+  "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\data-boundaries.html",
+  "specification": {
+    "sha256": "c357fdc5602cb34e537c7191e56b9a70d4d2136ddf860eaa7a91d7742c77eeec",
+    "bytes": 3565
+  },
+  "artifact": {
+    "sha256": "aeb8f25cf92cfffb7450765ad11f26e07a732ff898055e9b7776c0619b611456",
+    "bytes": 815359
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

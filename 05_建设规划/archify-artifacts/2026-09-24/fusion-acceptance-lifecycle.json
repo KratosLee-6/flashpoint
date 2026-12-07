@@ -1,0 +1,34 @@
+{
+  "schema_version":1,
+  "diagram_type":"lifecycle",
+  "meta":{"title":"融合验收状态 · 可下载不代表有收益","locale":"zh-CN","quality_profile":"showcase","viewBox":[1000,630]},
+  "lanes":[
+    {"id":"main","label":"验收顺序 · 不是自动流水线"},
+    {"id":"review","label":"证据审查 · 不自动晋级"},
+    {"id":"terminal","label":"当前结论 · 尚未证明融合收益"}
+  ],
+  "states":[
+    {"id":"fusion-candidate","type":"start","label":"候选方向","sublabel":"方案不等于新 Skill","lane":"main","col":0,"step":"01","tag":"已实现"},
+    {"id":"experimental-package","type":"active","label":"实验新包","sublabel":"v0.1 可下载 · 未验证","lane":"main","col":1,"step":"02","tag":"单次构建"},
+    {"id":"model-comparison","type":"decision","label":"模型对照","sublabel":"融合 4/6 · 基线 5/6","lane":"main","col":2,"step":"03","tag":"待核对"},
+    {"id":"human-acceptance","type":"waiting","label":"人工验收","sublabel":"审查工具已有 · 验收未完","lane":"main","col":3,"step":"04","tag":"未完成"},
+    {"id":"value-acceptance","type":"neutral","label":"收益确认","sublabel":"达标才可标记已验证","lane":"main","col":4,"step":"05","tag":"未达成"},
+    {"id":"failure-evidence","type":"waiting","label":"失败证据优先","sublabel":"A01 / A05 原始回答","lane":"review","col":0,"tag":"待人工核对"},
+    {"id":"independent-notes","type":"neutral","label":"独立审查意见","sublabel":"引文 + 哈希 + 明确确认","lane":"review","col":1,"tag":"已实现"},
+    {"id":"review-next","type":"neutral","label":"先核对再迭代","sublabel":"A01 / A05 为下一步","lane":"terminal","col":0},
+    {"id":"notes-not-verdict","type":"neutral","label":"意见不是验收","sublabel":"冻结评审不被修改","lane":"terminal","col":1},
+    {"id":"unverified-delivery","type":"neutral","label":"收益仍未证实","sublabel":"实验包不标已验证","lane":"terminal","col":2}
+  ],
+  "transitions":[
+    {"id":"inspect-failures","from":"model-comparison","to":"failure-evidence","label":"原件核对","variant":"security","labelDy":24},
+    {"id":"record-notes","from":"human-acceptance","to":"independent-notes","label":"另存意见","labelDy":24},
+    {"id":"failure-next","from":"failure-evidence","to":"review-next"},
+    {"id":"notes-boundary","from":"independent-notes","to":"notes-not-verdict"},
+    {"id":"value-pending","from":"value-acceptance","to":"unverified-delivery","variant":"dashed"}
+  ],
+  "cards":[
+    {"dot":"cyan","title":"实验包与通用构建器分开","items":["v0.1 为独立实验交付；碰撞台尚不自动构建任意新 ZIP。"]},
+    {"dot":"amber","title":"42 份回答不是收益证明","items":["6 任务 × 7 组；当前融合未胜过最强非融合组，需先核对失败。"]},
+    {"dot":"rose","title":"人工意见不修改原判定","items":["human_acceptance 与 value_verified 仍为 false；无自动晋级。"]}
+  ]
+}

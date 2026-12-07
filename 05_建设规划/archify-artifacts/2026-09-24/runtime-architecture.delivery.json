@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\runtime-architecture.json",
+  "output": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\2026-09-24\\runtime-architecture.html",
+  "specification": {
+    "sha256": "7732e1624245fa668562203153c30cff75db642adaa27818431fabfc161cdef4",
+    "bytes": 3302
+  },
+  "artifact": {
+    "sha256": "4127559bb03b58dfa120317aa2204bdffc09d4c808d25f631b681b3fc7f5504c",
+    "bytes": 811327
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "一次「碰」的安全时序",
+    "locale": "zh-CN",
+    "output": "spark-touch-sequence.html",
+    "viewBox": [820, 960],
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "touch-phase", "label": "第一阶段：碰只是登记", "focus": ["me", "pair", "peer"], "note": "碰这个动作本身不带走任何数据，只产生一个 120 秒后过期的待确认会话。" },
+      { "id": "confirm-phase", "label": "第二阶段：双方前台确认", "focus": ["me", "pair", "peer"], "note": "必须两台设备都亮着屏、都有人在看，通道才开。被偷碰的最坏结果止步于此。" },
+      { "id": "exchange-verify", "label": "只换摘要 + 产物实测", "focus": ["me", "peer", "mine", "verify"], "note": "原始库永不出门；产物要被陌生人在自己机器上复现才算数。" }
+    ]
+  },
+  "participants": [
+    { "id": "me", "type": "frontend", "label": "我的设备", "sublabel": "屏幕亮着，我在看" },
+    { "id": "pair", "type": "backend", "label": "配对服务", "sublabel": "只发会话，不发数据" },
+    { "id": "peer", "type": "frontend", "label": "对方设备", "sublabel": "屏幕也得亮" },
+    { "id": "verify", "type": "security", "label": "实测服务", "sublabel": "陌生人复现" },
+    { "id": "mine", "type": "database", "label": "我的本地库", "sublabel": "原始库永不出门" },
+    { "id": "theirs", "type": "database", "label": "对方本地库", "sublabel": "原始库永不出门" }
+  ],
+  "segments": [
+    { "from": 150, "to": 295, "label": "① 碰 = 只登记意图" },
+    { "from": 315, "to": 505, "label": "② 双方前台确认" },
+    { "from": 525, "to": 670, "label": "③ 只换摘要" },
+    { "from": 688, "to": 872, "label": "④ 产物实测" }
+  ],
+  "messages": [
+    { "id": "tap", "from": "me", "to": "peer", "y": 185, "label": "碰（随机数，无内容）", "variant": "emphasis" },
+    { "id": "register", "from": "me", "to": "pair", "y": 228, "label": "登记待确认会话", "variant": "default" },
+    { "id": "session-id", "from": "pair", "to": "me", "y": 270, "label": "会话 p-7f3a · 120s 过期", "variant": "return" },
+
+    { "id": "confirm-a", "from": "me", "to": "pair", "y": 354, "label": "我确认（前台可见）", "variant": "security" },
+    { "id": "notify-b", "from": "pair", "to": "peer", "y": 391, "label": "有人在等你确认", "variant": "default" },
+    { "id": "confirm-b", "from": "peer", "to": "pair", "y": 443, "label": "对方确认", "variant": "security" },
+    { "id": "channel-open", "from": "pair", "to": "me", "y": 489, "label": "双方已确认 → 开通道", "variant": "return" },
+
+    { "id": "digest-a", "from": "me", "to": "peer", "y": 536, "label": "传摘要（可碰撞切片）", "variant": "emphasis" },
+    { "id": "digest-b", "from": "peer", "to": "me", "y": 580, "label": "传摘要", "variant": "return" },
+    { "id": "local-collide", "from": "me", "to": "mine", "y": 625, "label": "本地碰撞", "variant": "dashed" },
+    { "id": "product-c", "from": "mine", "to": "me", "y": 662, "label": "产物 C（含依赖声明）", "variant": "return" },
+
+    { "id": "submit", "from": "me", "to": "verify", "y": 706, "label": "提交产物 C，请求实测", "variant": "emphasis" },
+    { "id": "ask-repro", "from": "verify", "to": "peer", "y": 752, "label": "请你复现一次", "variant": "default" },
+    { "id": "repro-result", "from": "peer", "to": "verify", "y": 796, "label": "跑通 / 跑不通", "variant": "default" },
+    { "id": "stamp", "from": "verify", "to": "me", "y": 845, "label": "实测章（或退回返工）", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "me", "from": 180, "to": 850, "type": "frontend" },
+    { "participant": "pair", "from": 220, "to": 500, "type": "backend" },
+    { "participant": "peer", "from": 385, "to": 805, "type": "frontend" },
+    { "participant": "verify", "from": 705, "to": 850, "type": "security" },
+    { "participant": "mine", "from": 620, "to": 668, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "碰不是执行，是配对",
+      "items": [
+        "「碰」这条消息只带一个随机数，**不携带任何内容**",
+        "碰完只产生一个待确认会话，120 秒自动过期",
+        "被偷碰的最坏结果 = 多了一个待确认会话，攻击者拿不到东西"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "设备常亮 = 人在回路",
+      "items": [
+        "两台设备都必须亮屏、都必须有人点确认，通道才开",
+        "单边确认无效——防止一方被冒充或被动接受",
+        "第一版用二维码 + 6 位对拼码实现，**不上硬件**",
+        "NFC 徽章是仪式感，属于增长期，不是基础"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "原始库永不出门",
+      "items": [
+        "交换的是**摘要 + 可碰撞切片**，不是原始知识库",
+        "碰撞在各自本地跑，谁都不用把家底交给对方",
+        "产物必须被陌生人复现过，才拿得到实测章与繁殖权"
+      ]
+    }
+  ]
+}

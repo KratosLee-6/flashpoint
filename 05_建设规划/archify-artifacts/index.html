@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AI 闪光点 · 当前架构与历史愿景</title>
+  <style>
+    :root{--paper:#f6f4ee;--panel:#fffefb;--ink:#202820;--muted:#5b655c;--line:#d9ded3;--green:#275e47;--amber:#79531b;--rose:#893f44}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+    a{color:var(--green);text-underline-offset:4px}
+    a:focus-visible{outline:3px solid #bd6827;outline-offset:5px;border-radius:3px}
+    .wrap{max-width:1220px;margin:auto;padding:44px 28px 56px}
+    .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--green);font-weight:700}
+    h1{font-size:clamp(30px,4.5vw,54px);line-height:1.2;letter-spacing:-.04em;margin:14px 0 18px}
+    h2{font-size:25px;line-height:1.3;margin:0}
+    h3{font-size:20px;line-height:1.45;margin:10px 0}
+    p{margin:0 0 14px}
+    .intro{max-width:780px;font-size:17px;color:var(--muted)}
+    .nav,.links,.status{display:flex;flex-wrap:wrap;gap:10px 20px}
+    .nav{margin:22px 0 30px;font-weight:650}
+    .status{padding:15px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .pill{font-size:13px;font-weight:650}
+    .ready{color:var(--green)}.review{color:var(--amber)}.planned{color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin:38px 0 18px}
+    .section-head p{color:var(--muted);font-size:13px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .preview{display:block;background:#f8fafc;border-bottom:1px solid var(--line)}
+    .preview img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
+    .body{padding:20px;display:flex;flex-direction:column;flex:1;min-width:0}
+    .number{color:var(--muted);font:12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+    .body p{color:var(--muted);font-size:14px}
+    .links{font-size:13px;gap:9px 16px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+    .main-link{display:inline-block;font-weight:700;margin-bottom:18px}
+    .conclusion{background:#f2eee3;border-color:#d9cbb0}
+    .conclusion strong{color:var(--rose)}
+    .metric{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0}
+    .metric span{display:block;font-size:12px;color:var(--muted)}
+    .metric b{font-size:30px;line-height:1.2;font-weight:650}
+    .evidence{margin-top:28px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .evidence h3{margin-top:0}.evidence p{color:var(--muted);font-size:14px}
+    code{font:12px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+    .archive{border-top:1px solid var(--line);margin-top:40px;padding-top:28px}
+    .archive p{color:var(--muted);max-width:850px}
+    .archive ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding-left:20px}
+    footer{margin-top:35px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-head p{margin-top:8px}}
+    @media(max-width:620px){.wrap{padding:28px 18px 36px}.grid,.archive ul{grid-template-columns:1fr}.intro{font-size:16px}.status{display:grid;gap:6px}.body{padding:18px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">AI FLASHPOINT / ARCHITECTURE ATLAS / 2026-09-24</div>
+    <h1>先看真实运行架构，<br>再看下一步怎么落地。</h1>
+    <p class="intro">碰撞的是两个 Skill，不是两个模型。本次图集对应本机工作区的完整材料审查、融合候选、实验包下载与逐题证据核对；把已经实现的通路、仍待审查的实验和未来建设分开表达。</p>
+    <nav class="nav" aria-label="图集导航">
+      <a href="#current">当前架构</a><a href="#evidence">来源与验收</a><a href="#history">历史愿景</a><a href="README.md">阅读说明</a>
+    </nav>
+    <div class="status" aria-label="产品状态说明">
+      <span class="pill ready">● 已实现：本机工作区能力</span>
+      <span class="pill review">● 实验待审：有产物，不等于有收益</span>
+      <span class="pill planned">○ 待建设：通用构建 / 隔离执行 / 持久任务</span>
+    </div>
+  </header>
+  <section id="current" aria-labelledby="current-title">
+    <div class="section-head"><h2 id="current-title">五个问题，五张现状图</h2><p>Archify 2.17 · 自包含 HTML · 可下载源稿与证据</p></div>
+    <div class="grid">
+      <article class="card">
+        <a class="preview" href="2026-09-24/runtime-architecture.html" aria-label="打开当前运行架构图"><img src="2026-09-24/runtime-architecture.visual-check.1440x900.light.png" alt="碰撞台、本机服务、模型端点、证据与下载模块的运行关系" width="1440" height="900"></a>
+        <div class="body"><div class="number">01 / ARCHITECTURE</div><h3>现在实际运行了什么？</h3><p>碰撞台连接本机服务；模型仅负责分析。材料、成品库、只读证据和下载各有明确边界，待建设能力不画成运行节点。</p><a class="main-link" href="2026-09-24/runtime-architecture.html">打开运行架构 →</a><div class="links"><a href="2026-09-24/runtime-architecture.html" download>下载 HTML</a><a href="2026-09-24/runtime-architecture.json" download>源 JSON</a><a href="2026-09-24/runtime-architecture.visual-check.html">截图证据</a><a href="2026-09-24/runtime-architecture.delivery.json">校验回执</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview" href="2026-09-24/skill-collision-workflow.html" aria-label="打开完整包碰撞流程图"><img src="2026-09-24/skill-collision-workflow.visual-check.1440x900.light.png" alt="完整材料、整文件选择、双确认、候选与未来验收流程" width="1440" height="900" loading="lazy"></a>
+        <div class="body"><div class="number">02 / WORKFLOW</div><h3>完整包如何走向新 Skill？</h3><p>不要求用户先猜用途；先清点完整包，再审查正文与预算。连接检查、发送范围和费用分别确认；通用构建与真实验收仍待接通。</p><a class="main-link" href="2026-09-24/skill-collision-workflow.html">打开碰撞流程 →</a><div class="links"><a href="2026-09-24/skill-collision-workflow.html" download>下载 HTML</a><a href="2026-09-24/skill-collision-workflow.json" download>源 JSON</a><a href="2026-09-24/skill-collision-workflow.visual-check.html">截图证据</a><a href="2026-09-24/skill-collision-workflow.delivery.json">校验回执</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview" href="2026-09-24/evidence-review-sequence.html" aria-label="打开逐题证据审查时序图"><img src="2026-09-24/evidence-review-sequence.visual-check.1440x900.light.png" alt="证据索引、单题读取、引文核对与独立人工意见保存的调用时序" width="1440" height="900" loading="lazy"></a>
+        <div class="body"><div class="number">03 / SEQUENCE</div><h3>怎样核对真实实验，而不改原件？</h3><p>本机审查接口只读冻结回答和来源，每次核对指纹。用户明确确认后另存意见；不自动调用模型、不修改评分或实验包。</p><a class="main-link" href="2026-09-24/evidence-review-sequence.html">打开审查时序 →</a><div class="links"><a href="2026-09-24/evidence-review-sequence.html" download>下载 HTML</a><a href="2026-09-24/evidence-review-sequence.json" download>源 JSON</a><a href="2026-09-24/evidence-review-sequence.visual-check.html">截图证据</a><a href="2026-09-24/evidence-review-sequence.delivery.json">校验回执</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview" href="2026-09-24/data-boundaries.html" aria-label="打开数据去向图"><img src="2026-09-24/data-boundaries.visual-check.1440x900.light.png" alt="原件、只读处理、界面核对、显式确认和发送留存的数据边界" width="1440" height="900" loading="lazy"></a>
+        <div class="body"><div class="number">04 / DATAFLOW</div><h3>材料和意见最终去了哪里？</h3><p>源材料经逐次授权才发模型；审查意见保存在本机成品库或导出 JSON。实验 ZIP 校验后下载，不自动安装或执行。</p><a class="main-link" href="2026-09-24/data-boundaries.html">打开数据边界 →</a><div class="links"><a href="2026-09-24/data-boundaries.html" download>下载 HTML</a><a href="2026-09-24/data-boundaries.json" download>源 JSON</a><a href="2026-09-24/data-boundaries.visual-check.html">截图证据</a><a href="2026-09-24/data-boundaries.delivery.json">校验回执</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview" href="2026-09-24/fusion-acceptance-lifecycle.html" aria-label="打开融合验收状态图"><img src="2026-09-24/fusion-acceptance-lifecycle.visual-check.1440x900.light.png" alt="候选、实验包、模型对照、人工验收与收益确认的状态区别" width="1440" height="900" loading="lazy"></a>
+        <div class="body"><div class="number">05 / LIFECYCLE</div><h3>可下载，为什么还不能叫成功？</h3><p>候选、独立新包、模型评分、人工意见与收益证明是不同状态。电工 × 画语 v0.1 可下载，但人工验收和收益确认仍未完成。</p><a class="main-link" href="2026-09-24/fusion-acceptance-lifecycle.html">打开验收状态 →</a><div class="links"><a href="2026-09-24/fusion-acceptance-lifecycle.html" download>下载 HTML</a><a href="2026-09-24/fusion-acceptance-lifecycle.json" download>源 JSON</a><a href="2026-09-24/fusion-acceptance-lifecycle.visual-check.html">截图证据</a><a href="2026-09-24/fusion-acceptance-lifecycle.delivery.json">校验回执</a></div></div>
+      </article>
+      <aside class="card conclusion" aria-label="当前实验结论">
+        <div class="body"><div class="number">CURRENT EVIDENCE / NOT A SUCCESS CLAIM</div><h3>收益尚未证明，<br>下一步先核对失败。</h3><div class="metric"><div><b>4/6</b><span>融合组模型判通过</span></div><div><b>5/6</b><span>最佳非融合组</span></div></div><p>原实验为 6 个任务 × 7 组，共 42 份回答。下一步优先核对 A01 / A05 的原始回答、来源与判据，而不是先宣布 v0.2 有效。</p><p><strong>保存人工意见 ≠ 人工验收完成 ≠ 融合有效。</strong></p><div class="links"><a href="../../app/docs/REAL-FUSION-2026-09-24.md">真实实验报告</a><a href="../../app/docs/HUMAN-REVIEW-2026-09-24.md">逐题审查交付</a><a href="../32-真实融合闭环与插件协同迭代.md">下一轮执行清单</a></div></div>
+      </aside>
+    </div>
+  </section>
+  <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+    <h3 id="evidence-title">能回查的图，不是替产品盖章的图</h3>
+    <p>5 张图分别通过 9/9 showcase 检查，0 错误、0 警告；浏览器覆盖四个桌面尺寸，20 张双主题截图均已做图像目视检查。这些只证明图表交付，不代表真实融合收益、插件集成或本轮远端 CI 通过。</p>
+    <p>来源是 2026-09-24 的本机工作区（含未提交改动），不是某个已发布版本。DSH 插件独立维护；拟对接基线为 <code>68d1d947165a865755330f2d36820f1c6647e2f9</code>，本轮未改插件。</p>
+    <div class="links"><a href="README.md">来源与边界说明</a><a href="2026-09-24/acceptance-manifest.json">产物哈希与验收汇总</a><a href="2026-09-24/source-evidence.json">工作区来源指纹</a><a href="2026-09-24/history-baseline.json">历史文件原始指纹</a></div>
+  </section>
+  <section class="archive" id="history" aria-labelledby="history-title">
+    <div class="eyebrow">ARCHIVE / 2026-09-17 / VISION, NOT CURRENT IMPLEMENTATION</div>
+    <h2 id="history-title">历史愿景保留，不覆盖过去的证据</h2>
+    <p>以下原图与源稿保持原样；终端、设备触碰、云同步、繁殖权及分账属于当时的产品愿景，不应读作今天已上线的能力。历史校验声明未在本轮重跑。</p>
+    <ul><li><a href="spark-water-cycle.html">活水环与血统股权</a></li><li><a href="spark-lifecycle.html">一个闪光的一生</a></li><li><a href="spark-touch-sequence.html">一次「碰」的安全时序</a></li><li><a href="spark-business-architecture.html">五条业务线与系统骨架</a></li><li><a href="spark-data-placement.html">数据放哪儿</a></li><li><a href="index-2026-09-17.html">查看保留的原始图集入口</a></li></ul>
+  </section>
+  <footer>本轮仅更新图集与文档，未修改 App 运行代码、未重启旧服务、未重新调用模型、未提交或推送。图表可离线打开；通过图内工具切换主题、演示及导出。</footer>
+</main>
+</body>
+</html>

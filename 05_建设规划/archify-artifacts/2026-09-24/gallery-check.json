@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "Static gallery only; vertical scrolling is intentional. Not an App test.",
+  "artifact": {
+    "path": "E:\\工作\\【汐构科技】\\客户跟进\\AI闪光点\\05_建设规划\\archify-artifacts\\index.html",
+    "sha256": "5c0e273b2b32b37afb29ebc8aae946115f248c286905fffeba356f77e718d3ab",
+    "bytes": 13279
+  },
+  "local_links_checked": 52,
+  "page_errors": [],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 2212,
+      "cards": 5,
+      "brokenImages": 0,
+      "downloadLinks": 10,
+      "screenshot": "gallery-1440x900.png"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 2713,
+      "cards": 5,
+      "brokenImages": 0,
+      "downloadLinks": 10
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 4603,
+      "cards": 5,
+      "brokenImages": 0,
+      "downloadLinks": 10,
+      "screenshot": "gallery-390x844.png"
+    }
+  ]
+}

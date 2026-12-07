@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "captured_on": "2026-09-24",
+  "scope": "Historical files before the gallery refresh; prior acceptance claims are not rerun.",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 5689,
+      "sha256": "0eca8f0b4bee890d85b6abd07581378fccda249c73b29d478c0d7a1b06db29ec"
+    },
+    {
+      "path": "spark-business-architecture.html",
+      "bytes": 726315,
+      "sha256": "68b62c79258cb67ad0d22fd8540d92964029a59c5edfb8938a71ff9f30c06d91"
+    },
+    {
+      "path": "spark-business-architecture.json",
+      "bytes": 5500,
+      "sha256": "148906d4fa9d89bdf9978ad4d877c9baffc9761d33604322b1e181993b711dab"
+    },
+    {
+      "path": "spark-data-placement.html",
+      "bytes": 725898,
+      "sha256": "60cde854af26bc783d7f20c87f48b2fd41082a88a0d0946535dd648b36ee185b"
+    },
+    {
+      "path": "spark-data-placement.json",
+      "bytes": 4723,
+      "sha256": "259e769ac4b904cfb3fd8eb4146b8afb6da3e44455bad621f08d69d37ea7f346"
+    },
+    {
+      "path": "spark-lifecycle.html",
+      "bytes": 718693,
+      "sha256": "a32ca3492efe61ab2aaca61fab482812a1344b6dd385d9ffe16106e62cd3fda7"
+    },
+    {
+      "path": "spark-lifecycle.json",
+      "bytes": 4334,
+      "sha256": "ffa1f07ac686901c05177b3517bb5304b8c28e2c18f6f6b79b7c82fad7d45d31"
+    },
+    {
+      "path": "spark-touch-sequence.html",
+      "bytes": 726450,
+      "sha256": "3d1326dbb33403290e1e75e42a609fc77868cc90dcb3a2479807f73114892d4d"
+    },
+    {
+      "path": "spark-touch-sequence.json",
+      "bytes": 5250,
+      "sha256": "674dd5f469f4987948c00452dc065f81c95af6a61e99c8845aa9c00468b2ab5a"
+    },
+    {
+      "path": "spark-water-cycle.html",
+      "bytes": 724009,
+      "sha256": "db4d1be130135dc1efc004a08fe0be6fbea30bbc76209390bbcb5f59c44b936c"
+    },
+    {
+      "path": "spark-water-cycle.json",
+      "bytes": 5237,
+      "sha256": "5e39e5fa4a2eee0a700fe362211695e6a175d10279c1c5b5d9eede22fabb2389"
+    }
+  ]
+}

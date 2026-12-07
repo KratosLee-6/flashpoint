@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>闪光点 · 闪光宝宝 v0.3</title>
+<style>
+  :root{
+    --ink:#1B1B19; --ink2:#4A463E; --ink3:#8E897E;
+    --paper:#F7F5F0; --paper2:#F1EEE6; --line:#E3DED3; --line2:#EAE5DA;
+    --me:#0F6B62; --other:#A2621A; --spark:#B5432B; --up:#7A5AA8;
+    --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --cjk:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--cjk);color:var(--ink);background:var(--paper);
+    -webkit-font-smoothing:antialiased;min-width:1200px;padding-bottom:50px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#C9C4B9;border-radius:9px}
+
+  /* ---------------- 顶栏 ---------------- */
+  header{background:#1B1B19;color:#EFEBE2;padding:14px 28px;
+    display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:60}
+  header h1{font-size:15px;letter-spacing:.05em;font-weight:600}
+  header .sub{font-family:var(--mono);font-size:10px;color:#8E897E;letter-spacing:.09em}
+  header .grow{margin-left:auto;display:flex;align-items:center;gap:18px}
+  .bar{width:190px}
+  .bar .lbl{display:flex;justify-content:space-between;font-family:var(--mono);
+    font-size:9.5px;color:#8E897E;letter-spacing:.08em;margin-bottom:5px}
+  .bar .lbl b{color:#E5A663;font-weight:500}
+  .bar .track{height:5px;background:#2C2A24;border-radius:3px;overflow:hidden}
+  .bar .fill{height:100%;width:0;background:linear-gradient(90deg,#0F6B62,#E5A663);
+    border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .snd{font-family:var(--mono);font-size:10.5px;color:#8E897E;
+    border:1px solid #3A362C;padding:4px 9px;border-radius:2px}
+  .snd.on{color:#E5A663;border-color:#5A4A2E}
+
+  /* ---------------- 三栏 ---------------- */
+  .wrap{display:grid;grid-template-columns:296px 1fr 362px;gap:0;
+    max-width:1440px;margin:0 auto;min-height:600px}
+  .col{padding:20px 20px 26px}
+  .col.mid{border-left:1px solid var(--line);border-right:1px solid var(--line);
+    background:#fff;position:relative}
+  .col h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+    color:var(--ink3);margin-bottom:11px}
+
+  /* ---------------- 宝宝 ---------------- */
+  .petbox{text-align:center;padding:14px 0 4px;position:relative}
+  .pet{width:132px;height:132px;margin:0 auto;position:relative;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
+  .pet:active{transform:scale(.94)}
+  .pet .core{position:absolute;inset:22px;border-radius:26px;background:var(--me);
+    transition:background .6s, inset .6s, border-radius .6s;
+    box-shadow:0 6px 22px rgba(15,107,98,.22)}
+  .pet .eye{position:absolute;width:15px;height:15px;border-radius:50%;
+    background:#F7F5F0;top:50px;transition:all .3s}
+  .pet .eye.l{left:48px} .pet .eye.r{left:72px}
+  .pet .eye::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;
+    background:#1B1B19;left:6px;top:4px;opacity:0;transition:opacity .3s}
+  .pet .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed transparent;
+    transition:border-color .6s, transform 12s linear}
+  .pet .orb{position:absolute;width:9px;height:9px;border-radius:50%;
+    background:var(--other);opacity:0;transition:opacity .6s}
+  .pet .o1{top:0;left:50%;margin-left:-4px}
+  .pet .o2{bottom:6px;left:2px}
+  .pet .o3{bottom:6px;right:2px}
+  .pet .link{position:absolute;inset:-16px;border-radius:34px;
+    border:1px solid transparent;transition:border-color .6s}
+  /* Lv 形态 */
+  .pet.lv2 .core{inset:18px;border-radius:24px}
+  .pet.lv2 .eye::after{opacity:1}
+  .pet.lv3 .ring{border-color:rgba(162,98,26,.45);transform:rotate(360deg)}
+  .pet.lv3 .orb{opacity:1}
+  .pet.lv3 .core{background:#0E7A6E}
+  .pet.lv4 .link{border-color:rgba(122,90,168,.4)}
+  .pet.lv4 .core{background:#6E4F9E;box-shadow:0 8px 30px rgba(110,79,158,.32)}
+  .pet.lv4 .orb{background:#7A5AA8}
+  .pet .pulse{position:absolute;inset:-10px;border-radius:50%;
+    border:2px solid var(--me);opacity:0;pointer-events:none}
+  .pet.hit .pulse{animation:pop .7s ease-out}
+  @keyframes pop{0%{opacity:.6;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+  .petbox .nm{font-size:15px;font-weight:600;margin-top:14px}
+  .petbox .lv{font-family:var(--mono);font-size:10.5px;color:var(--other);
+    letter-spacing:.1em;margin-top:5px}
+  .petbox .say{font-size:12px;color:var(--ink2);line-height:1.7;margin-top:11px;
+    min-height:42px;padding:0 6px}
+
+  .stats{display:flex;flex-direction:column;gap:0;margin-top:6px;
+    border-top:1px solid var(--line)}
+  .st{display:flex;justify-content:space-between;padding:8px 2px;
+    border-bottom:1px solid var(--line2);font-size:12.5px;color:var(--ink2)}
+  .st b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+  .st.un b{color:var(--up)}
+
+  /* ---------------- 碰撞台 ---------------- */
+  .vs{display:grid;grid-template-columns:1fr 64px 1fr;align-items:stretch;margin-bottom:16px}
+  .side{border:1px solid var(--line);border-radius:4px;padding:12px 14px;background:var(--paper)}
+  .side .who{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;margin-bottom:6px}
+  .side.me .who{color:var(--me)} .side.other .who{color:var(--other)}
+  .side h3{font-size:13.5px;font-weight:600;line-height:1.4}
+  .side p{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:6px}
+  .side .mt{font-family:var(--mono);font-size:9.5px;color:var(--ink3);
+    margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+  .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .hit{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;display:grid;place-items:center;font-size:17px;transition:.2s}
+  .hit:hover{border-color:var(--spark);transform:scale(1.08)}
+  .hit:disabled{opacity:.35;cursor:default;transform:none}
+  .mid s{font-family:var(--mono);font-size:9px;color:var(--ink3);text-decoration:none}
+
+  #fx{position:absolute;inset:0;pointer-events:none;z-index:20}
+
+  .cross{margin:14px 0 14px;padding:11px 14px;background:#FBF4E8;
+    border-left:2px solid var(--other);border-radius:2px}
+  .cross h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
+    color:var(--other);margin-bottom:5px}
+  .cross p{font-size:12px;line-height:1.75;color:#6B5A3E}
+
+  .result{opacity:0;transform:translateY(10px);transition:.4s ease}
+  .result.show{opacity:1;transform:none}
+  .result .hd{display:flex;align-items:baseline;gap:9px;margin-bottom:7px}
+  .result .hd .mk{font-size:14px;color:var(--spark)}
+  .result .hd h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .result .why{font-size:12.5px;line-height:1.8;color:var(--ink2);max-width:70ch}
+  .result .why b{color:var(--ink)}
+  .result .land{font-size:12px;line-height:1.75;color:var(--ink2);margin-top:11px;
+    padding:10px 12px;background:var(--paper2);border-radius:2px}
+  .result .land h6{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
+    color:var(--ink3);margin-bottom:5px;font-weight:400}
+  .act{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap;align-items:center}
+  .act button{font-size:12.5px;padding:8px 15px;border-radius:3px;border:1px solid var(--line)}
+  .act .pub{background:var(--me);border-color:var(--me);color:#fff;font-weight:600}
+  .act .keep{background:#fff;color:var(--ink2)}
+  .act .keep:hover{border-color:var(--ink3)}
+  .act .pub:hover{background:#0C5A52}
+  .act .done{font-family:var(--mono);font-size:11px;color:var(--up)}
+
+  /* ---------------- 谱系 ---------------- */
+  .tree{background:var(--paper2);border:1px solid var(--line);border-radius:3px;
+    padding:10px;overflow-x:auto}
+  .tree svg{display:block}
+  .tree .nd{fill:#fff;stroke:var(--line)}
+  .tree .nd.me{stroke:var(--me)} .tree .nd.other{stroke:var(--other)}
+  .tree .nd.out{stroke:var(--spark)} .tree .nd.unlocked{fill:#F0EBF7;stroke:var(--up)}
+  .tree text{font-family:var(--cjk);font-size:9px;fill:var(--ink2)}
+  .tree .ln{stroke:#CFC9BC;fill:none}
+  .tree .ln.hot{stroke:var(--spark);stroke-dasharray:3 3}
+  .lineage{margin-top:14px}
+  .sparklist{margin-top:6px}
+  .sp{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:2px;
+    font-size:12px;color:var(--ink2);border:1px solid transparent;cursor:pointer}
+  .sp:hover{background:var(--paper2)}
+  .sp .dot{width:7px;height:7px;border-radius:50%;background:var(--spark);flex:none}
+  .sp.pub .dot{background:var(--me)}
+  .sp .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sp .bd{font-family:var(--mono);font-size:9.5px;color:var(--ink3);
+    border:1px solid var(--line);padding:1px 5px;border-radius:2px;flex:none}
+  .sp.pub .bd{color:var(--me);border-color:#BED6D2}
+
+  /* ---------------- 榜单 ---------------- */
+  .board{max-width:1400px;margin:14px auto 0;padding:0 20px}
+  .board .hd{display:flex;align-items:baseline;gap:12px;margin-bottom:11px}
+  .board .hd h4{margin:0}
+  .board .hd s{font-family:var(--mono);font-size:10px;color:var(--ink3);
+    text-decoration:none;letter-spacing:.06em}
+  .wk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .wkcard{background:#fff;border:1px solid var(--line);border-radius:3px;
+    padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+  .wkcard .top{display:flex;align-items:center;gap:7px}
+  .wkcard .rank{font-family:var(--mono);font-size:10px;color:var(--ink3)}
+  .wkcard .mine{font-family:var(--mono);font-size:9px;color:var(--me);
+    border:1px solid #BED6D2;padding:1px 5px;border-radius:2px}
+  .wkcard h5{font-size:13.5px;font-weight:600;line-height:1.4}
+  .wkcard .from{font-size:11.5px;color:var(--ink2);line-height:1.6;flex:1}
+  .wkcard .foot{display:flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:9.5px;color:var(--ink3)}
+  .wkcard button{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);
+    border-radius:2px;margin-left:auto;color:var(--me);font-family:var(--cjk)}
+  .wkcard button:hover{border-color:var(--me);background:#EDF2F0}
+  .wkcard button:disabled{color:var(--ink3);border-color:var(--line2);
+    background:var(--paper2);cursor:default}
+
+  .toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,24px);
+    background:#1B1B19;color:#EFEBE2;padding:11px 20px;border-radius:3px;
+    font-size:13px;opacity:0;transition:.35s;z-index:80;pointer-events:none;
+    box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,
+    rgba(122,90,168,.30),transparent 62%);opacity:0;pointer-events:none;z-index:70}
+  .flash.go{animation:fl 1.1s ease-out}
+  @keyframes fl{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>闪光点 · 闪光宝宝</h1>
+  <span class="sub">v0.3 / 碰一次会痒，碰两次会上瘾</span>
+  <div class="grow">
+    <div class="bar">
+      <div class="lbl"><span>谱系成长</span><b id="lvTxt">Lv.1 初生体</b></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="snd on" id="snd">🔊 音效开</button>
+  </div>
+</header>
+
+<div class="col flash" id="flash"></div>
+
+<div class="wrap">
+  <!-- ================= 左：宝宝 ================= -->
+  <div class="col">
+    <h4>我的闪光宝宝</h4>
+    <div class="petbox">
+      <div class="pet lv1" id="pet">
+        <div class="ring"></div>
+        <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+        <div class="core"></div>
+        <div class="eye l"></div><div class="eye r"></div>
+        <div class="link"></div>
+        <div class="pulse"></div>
+      </div>
+      <div class="nm">小闪</div>
+      <div class="lv" id="lvTag">Lv.1 · 初生体</div>
+      <div class="say" id="say">点我一下试试。</div>
+    </div>
+
+    <div class="stats">
+      <div class="st"><span>碰撞次数</span><b id="nCollide">0</b></div>
+      <div class="st"><span>谱系节点</span><b id="nNode">1</b></div>
+      <div class="st"><span>被别人碰过</span><b id="nHit">0</b></div>
+      <div class="st un"><span>距下一形态</span><b id="nNext">还差 2 次</b></div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h4>形态图鉴 · 4 种</h4>
+      <div id="dex" style="display:flex;flex-direction:column;gap:7px"></div>
+    </div>
+  </div>
+
+  <!-- ================= 中：碰撞台 ================= -->
+  <div class="col mid">
+    <canvas id="fx"></canvas>
+    <h4>碰撞台</h4>
+    <div class="vs">
+      <div class="side me">
+        <div class="who">我的库</div>
+        <h3 id="aName"></h3>
+        <p id="aDesc"></p>
+        <div class="mt" id="aMeta"></div>
+      </div>
+      <div class="mid">
+        <button class="hit" id="hit">✷</button>
+        <s>碰一碰</s>
+      </div>
+      <div class="side other">
+        <div class="who" id="bWho">对方</div>
+        <h3 id="bName"></h3>
+        <p id="bDesc"></p>
+        <div class="mt" id="bMeta"></div>
+      </div>
+    </div>
+
+    <div class="cross">
+      <h5>交叉点在哪</h5>
+      <p id="crossText"></p>
+    </div>
+
+    <div class="result" id="result">
+      <div class="hd"><span class="mk">✦</span><h3 id="sparkName"></h3></div>
+      <div class="why" id="sparkWhy"></div>
+      <div class="land">
+        <h6>能落到哪（不是概念，是这一步）</h6>
+        <div id="sparkLand"></div>
+      </div>
+      <div class="act" id="act">
+        <button class="pub" id="btnPub">发布到一周闪光榜</button>
+        <button class="keep" id="btnKeep">先留在本地</button>
+        <span class="done" id="pubDone"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 右：谱系 ================= -->
+  <div class="col">
+    <h4>碰撞谱系 · 双链</h4>
+    <div class="tree">
+      <svg id="svg" width="326" height="96" viewBox="0 0 326 96"></svg>
+    </div>
+    <p style="font-size:11.5px;line-height:1.75;color:#8E897E;margin-top:9px">
+      每条链都能追到「它是从哪两样东西碰出来的」。<b style="color:#4A463E">谱系越深，宝宝越大。</b>
+    </p>
+
+    <div class="lineage">
+      <h4>我的闪光（<span id="nSpark">0</span>）</h4>
+      <div class="sparklist" id="sparklist">
+        <p style="font-size:11.5px;color:#8E897E;padding:6px 8px">还没有。去中间碰一次。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 一周闪光榜 ================= -->
+<div class="board">
+  <div class="hd">
+    <h4>一周闪光榜 · 别人的闪光，你也可以碰</h4>
+    <s id="wkMeta">本周 4 条 · 每周一清零重排</s>
+  </div>
+  <div class="wk" id="wk"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 音效（Web Audio，无需素材，默认不自动播） ================= */
+let actx = null, soundOn = true;
+function ac(){ if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)(); return actx; }
+function tone(f, t0, dur, type, gain, to){
+  const c = ac(), o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(f, c.currentTime + t0);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, c.currentTime + t0 + dur);
+  g.gain.setValueAtTime(0, c.currentTime + t0);
+  g.gain.linearRampToValueAtTime(gain || .06, c.currentTime + t0 + .012);
+  g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + t0 + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .02);
+}
+const sfx = {
+  collide(){ if(!soundOn) return; tone(760,0,.10,"triangle",.05,1180); tone(1520,.055,.14,"sine",.028); },
+  publish(){ if(!soundOn) return; [523,659,784].forEach((f,i)=>tone(f,i*.07,.18,"sine",.045)); },
+  keep(){ if(!soundOn) return; tone(420,0,.12,"sine",.035,300); },
+  levelup(){ if(!soundOn) return; [523,659,784,1046,1318].forEach((f,i)=>tone(f,i*.085,.30,"triangle",.05)); },
+  pet(){ if(!soundOn) return; tone(880,0,.09,"sine",.03,1320); }
+};
+
+/* ================= 数据 ================= */
+const MY_LIB = { n:"闪光点 · 光点库 + 285 skill", d:"1121 个光点 / 97 个项目 / 4 个身份。今天刚建成，带 10 分制与证据链。",
+                 m:"来源：E:\\工作\\...\\shanguangdian（今日实测）" };
+
+const ROUNDS = [
+  { // 第 1 轮：跟陌生人的库碰
+    id:"r1", bWho:"陌生人的库 · 真实存在",
+    b:{ short:"MCP 目录", n:"MCP 目录（官方 + 第三方）", d:"官方 Registry 条目 ≥2,700（下界）、第三方目录更多。所有 AI 客户端的通用插槽。",
+        m:"registry.modelcontextprotocol.io · 2026-09 实测" },
+    cross:"你有 K-12 画作评测引擎但只在自家 App 里；MCP 是通用插槽，我翻下来没找到一个是做儿童画作评测的。一边有内容没渠道，一边有渠道没这块内容。",
+    s:"把画语评测引擎包成一个 MCP server",
+    why:"任何家长的任意 AI 客户端——Claude、Cursor、Cherry Studio、你自己的宝宝——装上就能评画。不用再进你家 App，评测能力变成<b>他们手里原生的一个功能</b>。",
+    land:"包 5 个 tool：evaluate_drawing / age_band_rubric / compare_with_history / parent_advice / archive_to_kb。挂进自己的 Hermes 先自用，再提官方 Registry。一周能出东西。",
+    out:"画语评测 MCP"
+  },
+  { // 第 2 轮：碰榜单上「别人发布的闪光」
+    id:"r2", bWho:"别人发布的闪光 · 从榜上来",
+    b:{ short:"发票异常推荐器", n:"发票异常推荐器", d:"某位财税从业者从「四重对账引擎 × gorse 推荐引擎」碰出来的。已发布到榜上，本周被碰 12 次。",
+        m:"一周闪光榜 #1 · 财税从业者 · 本周" },
+    cross:"他的产出是「从历史里学正常长什么样，按偏离度排序」。你手里有 K-12 画作的<b>历史序列</b>——同一个孩子一周一张。同样是「跟自己的过去比」。",
+    s:"儿童画作异常检测：这周这张，跟他自己比哪里变了",
+    why:"不是评「好不好」，是评<b>「变了没有」</b>——颜色突然变单调、人物突然消失、太阳不再出现。这些是发展心理学里被反复记录的信号，而家长和老师都看不见，因为变化太慢。<b>机器只做一件事：跟三个月前比。</b>",
+    land:"复用你的分龄维度当基线 → 建「每个孩子的个人基线」而不是「全班平均」→ 输出一张「变化卡」给家长。⚠️ 这一条<b>必须配明确的免责与转介语</b>：它只提示变化，不做任何医学判断。",
+    out:"儿童画作变化卡"
+  },
+  { // 第 3 轮：再碰一次榜单
+    id:"r3", bWho:"别人发布的闪光 · 从榜上来",
+    b:{ short:"skill 沙箱审计器", n:"skill 沙箱审计器", d:"从「ClawHavoc 投毒调研（1,184 个恶意 skill / 36% 含缺陷）× VS Code 扩展权限模型」碰出来的。本周被碰 9 次。",
+        m:"一周闪光榜 #2 · 安全研究者 · 本周" },
+    cross:"他做出了审计器，但需要「一批真实 skill」当样本才能校准误报率。你手里有 285 个真在用的 skill——<b>这是他能拿到的最好样本</b>。",
+    s:"我的 skill 库体检报告 + 回喂给他的审计器当标定集",
+    why:"你拿到一份自己 285 个 skill 的真实风险清单；他拿到一批带真实使用痕迹的样本去降误报。<b>一次碰撞，两边都拿到对方单独拿不到的东西——这才是「交换」而不是「下载」。</b>",
+    land:"跑一遍他的审计器 → 人工复核误报 → 把复核结果（不含你的私有内容，只有 skill 名 + 判定）回给他当标定集。⚠️ 回喂前必须脱敏。",
+    out:"skill 库体检报告"
+  }
+];
+
+const BOARD = [
+  { r:1, n:"发票异常推荐器", from:"四重对账引擎 × gorse 推荐引擎", by:"财税从业者", hits:12, mine:false, round:"r2" },
+  { r:2, n:"skill 沙箱审计器", from:"ClawHavoc 调研 × VS Code 权限模型", by:"安全研究者", hits:9, mine:false, round:"r3" },
+  { r:3, n:"本地库 PGlite 归档器", from:"state.db 1.8GB 实测 × PGlite", by:"独立开发者", hits:6, mine:false, round:null },
+  { r:4, n:"周报自动归档", from:"cron 242 次实测 × Obsidian 双链", by:"—", hits:0, mine:true, round:null }
+];
+
+const FORMS = [
+  { lv:1, n:"初生体", need:0,  d:"一个方块，两只眼睛。它还不知道自己有什么。" },
+  { lv:2, n:"觉知体", need:2,  d:"眼睛亮了——它开始知道自己库里有什么。" },
+  { lv:3, n:"星环体", need:5,  d:"三个光点绕它转。它带得动自己的谱系了。" },
+  { lv:4, n:"光联体", need:9,  d:"外圈连线。它能同时挂住好几条别人碰出来的链。" }
+];
+
+/* ================= 状态 ================= */
+let st = { collide:0, node:1, hit:0, sparks:[], round:0, published:{} };
+const $ = id => document.getElementById(id);
+
+/* ================= 音效开关 ================= */
+$("snd").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("snd").classList.toggle("on", soundOn);
+  $("snd").textContent = soundOn ? "🔊 音效开" : "🔇 音效关";
+  if (soundOn) sfx.pet();
+});
+
+/* ================= 粒子特效 ================= */
+const cv = $("fx"), ctx = cv.getContext("2d");
+let parts = [], raf = null;
+function fitCanvas(){ const r = cv.parentElement.getBoundingClientRect();
+  cv.width = r.width; cv.height = r.height; }
+window.addEventListener("resize", fitCanvas);
+
+function burst(cx, cy, color, n){
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 4.2;
+    parts.push({ x:cx, y:cy, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
+                 life:1, c:color, r:1.4 + Math.random()*2.6 });
+  }
+  if (!raf) loop();
+}
+function loop(){
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts){
+    p.x += p.vx; p.y += p.vy; p.vy += .055; p.vx *= .985; p.vy *= .985; p.life -= .016;
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.284); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  if (parts.length) raf = requestAnimationFrame(loop);
+  else { raf = null; ctx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* ================= 宝宝 ================= */
+const SAYS = ["点我一下试试。", "我库里有 1121 个光点，可我不知道哪些对别人有用。",
+  "碰一次不会疼。", "我在长——你看得见的。", "谱系越深，我越大。"];
+const pet = $("pet");
+pet.addEventListener("click", () => {
+  sfx.pet();
+  pet.classList.add("hit");
+  setTimeout(() => pet.classList.remove("hit"), 720);
+  const r = pet.getBoundingClientRect(), pr = cv.parentElement.getBoundingClientRect();
+  burst(r.left - pr.left + r.width/2, r.top - pr.top + r.height/2, "#0F6B62", 16);
+  $("say").textContent = SAYS[Math.floor(Math.random()*SAYS.length)];
+});
+
+function formOf(c){ let f = FORMS[0]; for (const x of FORMS) if (c >= x.need) f = x; return f; }
+
+function renderPet(){
+  const f = formOf(st.collide);
+  pet.className = "pet lv" + f.lv;
+  $("lvTag").textContent = f.lv + " · " + f.n;
+  $("lvTxt").textContent = "Lv." + f.lv + " " + f.n;
+  const next = FORMS.find(x => x.need > st.collide);
+  const prev = f.need, span = next ? (next.need - prev) : 1;
+  $("fill").style.width = next ? Math.min(100, ((st.collide - prev) / span) * 100) + "%" : "100%";
+  $("nNext").textContent = next ? ("还差 " + (next.need - st.collide) + " 次") : "已至终形";
+  $("nCollide").textContent = st.collide;
+  $("nNode").textContent = st.node;
+  $("nHit").textContent = st.hit;
+  $("nSpark").textContent = st.sparks.length;
+
+  $("dex").innerHTML = FORMS.map(x => {
+    const on = st.collide >= x.need;
+    return '<div style="display:flex;gap:9px;align-items:flex-start;opacity:' + (on?1:.42) + '">'
+      + '<span style="font-family:var(--mono);font-size:9.5px;color:' + (on?'var(--up)':'#8E897E')
+      + ';border:1px solid ' + (on?'#C9B8DE':'var(--line)') + ';padding:1px 5px;border-radius:2px;flex:none">Lv.'
+      + x.lv + '</span><div><div style="font-size:12.5px;font-weight:600">' + x.n
+      + '</div><div style="font-size:11.5px;color:#77726A;line-height:1.6;margin-top:2px">' + x.d
+      + '</div></div></div>';
+  }).join("");
+}
+
+/* ================= 谱系 SVG ================= */
+function cut(s, n){ s = s || ""; return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+function renderTree(){
+  const W = 326, ROW = 64, H = Math.max(96, 16 + Math.max(1, st.sparks.length) * ROW + 34);
+  const s = $("svg");
+  s.setAttribute("width", W); s.setAttribute("height", H);
+  s.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+  let g = "";
+  if (!st.sparks.length){
+    g += '<rect class="nd" x="4" y="24" width="150" height="30" rx="3"/>'
+      + '<text x="12" y="43">我的库 · 等着碰第一次</text>'
+      + '<path class="ln" d="M156 39 L186 39" stroke-dasharray="3 3"/>'
+      + '<rect class="nd unlocked" x="188" y="24" width="134" height="30" rx="3"/>'
+      + '<text x="196" y="43">还没有闪光</text>';
+  } else {
+    st.sparks.forEach((sp, i) => {
+      const y = 12 + i * ROW;
+      const src = "我的库 × " + (sp.fromShort || "对方");
+      g += '<rect class="nd me" x="4" y="' + y + '" width="150" height="32" rx="3"/>'
+        + '<text x="12" y="' + (y + 20) + '">' + cut(src, 17) + '</text>'
+        + '<path class="ln hot" d="M156 ' + (y + 16) + ' L184 ' + (y + 16) + '"/>'
+        + '<path class="ln hot" d="M184 ' + (y + 16) + ' l-5 -3 v6 z" fill="#B5432B" stroke="none"/>'
+        + '<rect class="nd out" x="188" y="' + y + '" width="134" height="32" rx="3"/>'
+        + '<text x="196" y="' + (y + 20) + '">' + cut(sp.out, 13) + '</text>'
+        + (sp.pub
+            ? '<text x="196" y="' + (y + 44) + '" fill="#0F6B62" style="font-size:8.5px">已上榜单 · 别人可碰</text>'
+            : '<text x="196" y="' + (y + 44) + '" fill="#8E897E" style="font-size:8.5px">只在本地</text>');
+    });
+  }
+  const nxt = FORMS.find(x => x.need > st.collide);
+  const hy = 12 + Math.max(1, st.sparks.length) * ROW + 4;
+  g += '<rect class="nd unlocked" x="4" y="' + hy + '" width="318" height="26" rx="3" opacity=".75"/>'
+    + '<text x="12" y="' + (hy + 17) + '" fill="#7A5AA8">'
+    + (nxt ? "🔒 下一形态 · " + nxt.n + "（还差 " + (nxt.need - st.collide) + " 次碰撞）"
+           : "✦ 已达终形 · 光联体")
+    + '</text>';
+  s.innerHTML = g;
+}
+
+/* ================= 闪光清单 ================= */
+function renderSparks(){
+  const el = $("sparklist");
+  if (!st.sparks.length){
+    el.innerHTML = '<p style="font-size:11.5px;color:#8E897E;padding:6px 8px">还没有。去中间碰一次。</p>';
+    return;
+  }
+  el.innerHTML = st.sparks.map((s, i) =>
+    '<div class="sp ' + (s.pub ? "pub" : "") + '"><span class="dot"></span>'
+    + '<span class="nm">' + s.out + '</span>'
+    + '<span class="bd">' + (s.pub ? "已发布" : "本地") + '</span></div>').join("");
+}
+
+/* ================= 一周榜单 ================= */
+function renderBoard(){
+  $("wk").innerHTML = BOARD.map(b => {
+    const mine = b.mine;
+    const can = !!b.round;
+    const used = st.published[b.round];
+    let btn;
+    if (mine) btn = '<button disabled>这是我发布的</button>';
+    else if (!can) btn = '<button disabled>需要更深的谱系</button>';
+    else if (used) btn = '<button disabled>已碰过</button>';
+    else btn = '<button data-round="' + b.round + '">用我的宝宝碰它</button>';
+    return '<div class="wkcard"><div class="top"><span class="rank">#' + b.r + '</span>'
+      + (mine ? '<span class="mine">我发布的</span>' : '')
+      + '</div><h5>' + b.n + '</h5><div class="from">' + b.from
+      + '<br><span style="color:#8E897E">' + b.by + '</span></div>'
+      + '<div class="foot"><span>被碰 ' + b.hits + ' 次</span>' + btn + '</div></div>';
+  }).join("");
+  $("wk").querySelectorAll("button[data-round]").forEach(b => {
+    b.addEventListener("click", () => collide(b.dataset.round));
+  });
+}
+
+/* ================= 碰撞 ================= */
+let curRid = "r1";
+
+function loadRound(r){
+  curRid = r;
+  const d = ROUNDS.find(x => x.id === r) || ROUNDS[0];
+  $("aName").textContent = MY_LIB.n; $("aDesc").textContent = MY_LIB.d; $("aMeta").textContent = MY_LIB.m;
+  $("bWho").textContent = d.bWho;
+  $("bName").textContent = d.b.n; $("bDesc").textContent = d.b.d; $("bMeta").textContent = d.b.m;
+  $("crossText").textContent = d.cross;
+  $("sparkName").textContent = d.s;
+  $("sparkWhy").innerHTML = d.why;
+  $("sparkLand").innerHTML = d.land;
+  $("result").classList.remove("show");
+  $("pubDone").textContent = "";
+  const already = !!st.published[d.id];
+  $("btnPub").style.display = already ? "none" : "";
+  $("btnKeep").style.display = already ? "none" : "";
+  $("btnPub").disabled = false;
+  $("hit").disabled = already;
+  if (already) $("pubDone").textContent = "✓ 这一场已经碰过了";
+}
+
+function collide(r){
+  const d = ROUNDS.find(x => x.id === r) || ROUNDS[0];
+  loadRound(d.id);
+  if (st.published[d.id]) return;
+  $("hit").disabled = true;
+  sfx.collide();
+
+  const cr = $("hit").getBoundingClientRect(), pr = cv.parentElement.getBoundingClientRect();
+  const cx = cr.left - pr.left + cr.width / 2, cy = cr.top - pr.top + cr.height / 2;
+  burst(cx, cy, "#B5432B", 26);
+  setTimeout(() => burst(cx, cy, "#0F6B62", 18), 110);
+  setTimeout(() => burst(cx, cy, "#A2621A", 14), 200);
+
+  setTimeout(() => {
+    $("result").classList.add("show");
+    st.collide++; st.node++;
+    $("say").textContent = "碰出来了。要不要让它长出来？";
+    const before = formOf(st.collide - 1).lv, after = formOf(st.collide).lv;
+    renderPet(); renderTree(); renderBoard();
+    if (after > before) levelUp(FORMS.find(x => x.lv === after));
+  }, 620);
+}
+
+/* 碰一碰按钮 —— 这是主入口，之前漏绑了 */
+$("hit").addEventListener("click", () => collide(curRid));
+
+function levelUp(f){
+  sfx.levelup();
+  const fl = $("flash"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+  toast("✦ 形态解锁 · " + f.n + " —— " + f.d);
+  const r = pet.getBoundingClientRect(), pr = cv.parentElement.getBoundingClientRect();
+  for (let i = 0; i < 5; i++)
+    setTimeout(() => burst(r.left - pr.left + r.width/2, r.top - pr.top + r.height/2, "#7A5AA8", 20), i*130);
+}
+
+/* ================= 发布 / 保留 ================= */
+$("btnPub").addEventListener("click", () => {
+  const d = ROUNDS.find(x => x.id === curRound()) || ROUNDS[0];
+  if (st.published[d.id]) return;
+  st.published[d.id] = true;
+  st.sparks.push({ out:d.out, pub:true, fromShort: d.b.short || d.b.n.slice(0, 6) });
+  sfx.publish();
+  $("pubDone").textContent = "✓ 已上「一周闪光榜」· 别人可以来碰它了";
+  $("btnPub").style.display = "none"; $("btnKeep").style.display = "none";
+  $("say").textContent = "它上榜单了。会有人来碰它的。";
+  BOARD.unshift({ r:0, n:d.out, from:"我的库 × " + (d.b.short || d.b.n), by:"我", hits:0, mine:true, round:null });
+  BOARD.forEach((b, i) => b.r = i + 1);
+  renderSparks(); renderTree(); renderBoard(); renderPet();
+  toast("已发布 → 榜单第 1 位。接下来别人碰它，是你的谱系继续长。");
+});
+
+$("btnKeep").addEventListener("click", () => {
+  const d = ROUNDS.find(x => x.id === curRound()) || ROUNDS[0];
+  if (st.published[d.id]) return;
+  st.published[d.id] = true;
+  st.sparks.push({ out:d.out, pub:false, fromShort: d.b.short || d.b.n.slice(0, 6) });
+  sfx.keep();
+  $("pubDone").textContent = "✓ 已存在本地，只有你看得到";
+  $("btnPub").style.display = "none"; $("btnKeep").style.display = "none";
+  $("say").textContent = "留着也行。它会一直在你的库里。";
+  renderSparks(); renderTree(); renderBoard(); renderPet();
+});
+
+function curRound(){
+  const name = $("bName").textContent;
+  const d = ROUNDS.find(x => x.b.n === name);
+  return d ? d.id : "r1";
+}
+
+/* ================= Toast ================= */
+let tt = null;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 3400);
+}
+
+/* ================= 启动 ================= */
+fitCanvas();
+renderPet(); renderTree(); renderSparks(); renderBoard();
+loadRound("r1");
+$("say").textContent = "我是小闪。碰一次试试——你会看见我长大。";
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 闪光点 · 框架图集</title>
+<style>
+  :root{
+    --bg:#faf8f5; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+    --line:#e6e1da; --teal:#016a71; --rose:#c0392b; --amber:#b8860b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 28px 80px}
+  h1{font-size:28px;margin:0 0 6px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:32px}
+  .lead{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);
+        padding:16px 20px;border-radius:8px;margin-bottom:36px;font-size:14.5px}
+  .lead b{color:var(--teal)}
+  h2{font-size:16px;margin:36px 0 14px;color:var(--muted);font-weight:600;letter-spacing:1px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;
+         padding:18px 20px;text-decoration:none;color:inherit;transition:.16s}
+  a.card:hover{border-color:var(--teal);box-shadow:0 2px 12px rgba(1,106,113,.09);transform:translateY(-1px)}
+  .card .tag{display:inline-block;font-size:11px;color:var(--teal);border:1px solid var(--teal);
+             border-radius:20px;padding:1px 9px;margin-bottom:9px;letter-spacing:.5px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .card .q{margin-top:10px;font-size:13px;color:var(--rose)}
+  ul{padding-left:20px;margin:10px 0}
+  li{margin:5px 0;font-size:14px}
+  code{background:#f2efe9;padding:1px 6px;border-radius:4px;font-size:13px}
+  .note{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+        color:var(--muted);font-size:13px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>AI 闪光点 · 框架图集</h1>
+  <div class="sub">2026-09-17 · 由 archify v2.16 生成，5 张图全部通过 9 项几何校验（0 errors / 0 warnings）</div>
+
+  <div class="lead">
+    <b>一句话框架：</b>一个装一切的个人终端 + 一套让好东西自己浮上来的信号系统。<br>
+    <b>唯一的出厂标准：</b>一个陌生人，只看这份闪光的说明，能把它装到自己机器上跑起来。<br>
+    <b>唯一的繁殖规则：</b>只有「安装并跑通」过的闪光，才有权继续参与碰撞、才有资格分账。
+  </div>
+
+  <h2>五张图 · 对应五个必须先说清的问题</h2>
+  <div class="grid">
+
+    <a class="card" href="spark-water-cycle.html" style="border-color:var(--rose)">
+      <span class="tag" style="color:var(--rose);border-color:var(--rose)">ARCHITECTURE · 最新</span>
+      <h3>① 活水环与血统股权 <span style="color:var(--rose)">← 真正的引擎</span></h3>
+      <p>曝光 → 装到终端 → 跑通 → 新信号 → 重新排序。六个信号分量不同，
+         只有「安装并跑通」能换繁殖权与分账。血统链 = 股权结构。</p>
+      <div class="q">回答：社交最重要的隐藏部分是什么、钱怎么分</div>
+    </a>
+
+    <a class="card" href="spark-lifecycle.html">
+      <span class="tag">LIFECYCLE</span>
+      <h3>② 一个闪光的一生</h3>
+      <p>光点 → 封装 → 碰撞 → 实测 → 新种子。把「多代碰撞（C 再 × D 得 E）」和「繁殖权」画出来，
+         也画出两条不同的死法。</p>
+      <div class="q">回答：多代碰撞会有什么效果、什么条件下不死</div>
+    </a>
+
+    <a class="card" href="spark-touch-sequence.html">
+      <span class="tag">SEQUENCE</span>
+      <h3>③ 一次「碰」的安全时序</h3>
+      <p>碰 = 只登记意图（120 秒过期的会话），真交换数据要双方都在前台确认。
+         被偷碰的最坏结果是多一个待确认会话，拿不到任何东西。</p>
+      <div class="q">回答：用不用上硬件、设备常亮怎么落地</div>
+    </a>
+
+    <a class="card" href="spark-business-architecture.html">
+      <span class="tag">ARCHITECTURE</span>
+      <h3>④ 五条业务线与系统骨架</h3>
+      <p>采集 / 封装 / 碰撞 / 实测 / 流转五条线怎么串，缺口在哪两环，
+         以及繁殖权回路怎么把谱系撑起来。</p>
+      <div class="q">回答：业务线条怎么厘清、缺什么</div>
+    </a>
+
+    <a class="card" href="spark-data-placement.html">
+      <span class="tag">DATAFLOW</span>
+      <h3>⑤ 数据放哪儿</h3>
+      <p>聊天内容、AI 记忆、凭据留在本地；只有谱系、实测章、闪光本体上云。
+         云端成本因此与聊天量脱钩。</p>
+      <div class="q">回答：多端互通怎么做到本地无压力</div>
+    </a>
+
+  </div>
+
+  <h2>怎么用这几张图</h2>
+  <ul>
+    <li>每张图按 <code>F</code> 进入演示模式，按 <code>T</code> 切明暗主题，按 <code>E</code> 导出 PNG/SVG。</li>
+    <li>每张图左上角有 3 个「视角」按钮，可分别聚焦主线 / 风险 / 回路。</li>
+    <li>图是自包含 HTML，离线可开，可直接嵌飞书文档或发给别人。</li>
+  </ul>
+
+  <div class="note">
+    <b>诚实说明：</b>第五张「业务线流程」原计划用 archify 的 <code>workflow</code> 类型（带泳道与阶段），
+    但该类型在中文多列布局下列距与节点宽度持续冲突，多轮修复未通过校验，已删除。
+    同等内容由第 ③ 张架构图承担。
+  </div>
+
+</div>
+</body>
+</html>

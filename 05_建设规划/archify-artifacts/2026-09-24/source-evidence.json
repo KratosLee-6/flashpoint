@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-09-24",
+  "basis": "working-tree",
+  "repository": "AI--boom",
+  "base_commit": "a83857a77d043d30d319fd39ca827c1be606c571",
+  "base_commit_is_not_source_snapshot": true,
+  "working_tree_includes_uncommitted_changes": true,
+  "paths_relative_to": "repository-root",
+  "limitations": [
+    "No pinned-commit claim for these working-tree sources.",
+    "Hashes bind source bytes, not product acceptance or runtime deployment.",
+    "No private seed, raw Skill packages, answer bodies or credentials embedded."
+  ],
+  "plugin": {
+    "repository": "KratosLee-6/dsh-plugin-spark",
+    "proposed_integration_baseline": "68d1d947165a865755330f2d36820f1c6647e2f9",
+    "integration_status": "pending",
+    "modified_in_this_update": false
+  },
+  "sources": [
+    {
+      "path": "app/fusion/packages.py",
+      "purpose": "只读目录、ZIP、正文与上传材料",
+      "sha256": "b1282f04d69e692619913b52f67b35f2b555830b95e41dd77150e0d421cc1e98",
+      "bytes": 14592,
+      "anchors": [
+        {
+          "line": 38,
+          "pattern": "^def safe_path"
+        },
+        {
+          "line": 218,
+          "pattern": "^def uploaded_snapshot"
+        },
+        {
+          "line": 230,
+          "pattern": "^def snapshot"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/context.py",
+      "purpose": "整文件选择、分类和覆盖视图",
+      "sha256": "c81fa89161214f77ebd1efa6cb18a632f7321b97f0741960a378295248b302bc",
+      "bytes": 9379,
+      "anchors": [
+        {
+          "line": 19,
+          "pattern": "^def validate_selection"
+        },
+        {
+          "line": 79,
+          "pattern": "^def classification"
+        },
+        {
+          "line": 116,
+          "pattern": "^def coverage_report"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/directions.py",
+      "purpose": "规则辅助候选方向",
+      "sha256": "ca5e23f47a0a2d2a86dfb01e7fc20972043a596c1236a61ffacac85378c8bdd9",
+      "bytes": 11975,
+      "anchors": [
+        {
+          "line": 126,
+          "pattern": "^def directions"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/engine.py",
+      "purpose": "可选目标、预算、连接检查与模型分析",
+      "sha256": "c8be3c3b2bfdf56f819ddd5cd63667ba87a5ca27c9791b2dace9063cba9e000a",
+      "bytes": 22871,
+      "anchors": [
+        {
+          "line": 94,
+          "pattern": "^def _normalize_goal"
+        },
+        {
+          "line": 143,
+          "pattern": "^def select_context"
+        },
+        {
+          "line": 230,
+          "pattern": "^def messages"
+        },
+        {
+          "line": 313,
+          "pattern": "^def probe_model"
+        },
+        {
+          "line": 335,
+          "pattern": "^def synthesize"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/contract.py",
+      "purpose": "候选输出契约与来源校验",
+      "sha256": "87c31f1f99002702688e29b9ef8b9bed4b9e3b412f0c3123548ce13dbaaadce5",
+      "bytes": 7581,
+      "anchors": [
+        {
+          "line": 73,
+          "pattern": "^def validate_result"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/server.py",
+      "purpose": "内存任务、只读审查、同源令牌及正文费用确认",
+      "sha256": "cc2024c93553ae9a002be9d8a49f03654e0e84a97f0a04bd0242937f5d2f03f6",
+      "bytes": 13963,
+      "anchors": [
+        {
+          "line": 28,
+          "pattern": "^class Workspace"
+        },
+        {
+          "line": 157,
+          "pattern": "^def make_server"
+        },
+        {
+          "line": 192,
+          "pattern": "X-Spark-Token"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/reviews.py",
+      "purpose": "冻结证据、精确引文、独立意见和未验收状态",
+      "sha256": "10c26a68056d8dddf1bc400e00aeb01ed1d59eee831cea60f5a1a89fae7312cb",
+      "bytes": 12789,
+      "anchors": [
+        {
+          "line": 36,
+          "pattern": "^class EvidenceReviews"
+        },
+        {
+          "line": 175,
+          "pattern": "human_acceptance"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/deliverables.py",
+      "purpose": "注册实验交付与完整性检查",
+      "sha256": "70e524db6f5818f52691bed1a7f74e6f6e7e84d76602255dc0058d69ca58eb4b",
+      "bytes": 13301,
+      "anchors": [
+        {
+          "line": 108,
+          "pattern": "^def _manifest"
+        },
+        {
+          "line": 158,
+          "pattern": "^def _archive"
+        },
+        {
+          "line": 233,
+          "pattern": "^class Deliverables"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion-ui.js",
+      "purpose": "碰撞台审查、保存及只恢复任务 ID",
+      "sha256": "4f0b20778ab8bb53fbfa59332980c777abede00919d85738469f6fd62abfca5c",
+      "bytes": 72948,
+      "anchors": [
+        {
+          "line": 24,
+          "pattern": "sessionStorage.setItem"
+        },
+        {
+          "line": 192,
+          "pattern": "function reviewDraft"
+        }
+      ]
+    },
+    {
+      "path": "app/storage.js",
+      "purpose": "本机成品库读写与恢复边界",
+      "sha256": "37a803fbe752f6496475a7e93976a97fff9577a726fc49be50d5c30d8357a263",
+      "bytes": 3000,
+      "anchors": [
+        {
+          "line": 6,
+          "pattern": "function createWorkspace"
+        },
+        {
+          "line": 34,
+          "pattern": "function commit"
+        }
+      ]
+    },
+    {
+      "path": "app/app.js",
+      "purpose": "localStorage 接线与独立人工意见入库",
+      "sha256": "e2c37af2e76d861397532322d1bff1c0e4d841ad313e88c8f42f7e8b162914eb",
+      "bytes": 52943,
+      "anchors": [
+        {
+          "line": 8,
+          "pattern": "storage:\\(\\)=>localStorage"
+        },
+        {
+          "line": 67,
+          "pattern": "result.type==='fusion-review-note'"
+        }
+      ]
+    },
+    {
+      "path": "app/fusion/DIRECTION-RULES.md",
+      "purpose": "机制与计分含义，不是收益概率",
+      "sha256": "a919896adc195d8b4656c11e7f00c1c2f6d01c44d1e0080b676770352f0189a0",
+      "bytes": 9784,
+      "anchors": [
+        {
+          "line": 1,
+          "pattern": "^# "
+        }
+      ]
+    },
+    {
+      "path": "app/docs/REAL-FUSION-2026-09-24.md",
+      "purpose": "既有真实实验和可下载包的未验证结论",
+      "sha256": "ee9ddfd6821a1aa8f42d591eda67d98e6a17ee60c43df9b9a3d6ed461c421396",
+      "bytes": 9054,
+      "anchors": [
+        {
+          "line": 1,
+          "pattern": "^# "
+        }
+      ]
+    },
+    {
+      "path": "app/docs/HUMAN-REVIEW-2026-09-24.md",
+      "purpose": "已实现的人工意见工具及未跨过的产品门槛",
+      "sha256": "88b55bcd9603a9a9a2a825363dcad8b87fbc55e0c391431fc6aa1b479d03d868",
+      "bytes": 5451,
+      "anchors": [
+        {
+          "line": 22,
+          "pattern": "^## 真实材料检查"
+        },
+        {
+          "line": 60,
+          "pattern": "^## 尚未跨过"
+        }
+      ]
+    },
+    {
+      "path": "REPOSITORY-SCOPE.md",
+      "purpose": "主产品与公开插件的仓库边界",
+      "sha256": "a9b9a24823f7c383f77b6b245ec58d636c73df8aa2c18a0b98bdf6dd62a72ada",
+      "bytes": 3217,
+      "anchors": [
+        {
+          "line": 5,
+          "pattern": "^## 唯一归属"
+        }
+      ]
+    },
+    {
+      "path": "05_建设规划/26-产品总览与建设路线.md",
+      "purpose": "主线验收顺序及本次架构状态注记",
+      "sha256": "a36c79538e4a21c52aae80e857ef9b8948b34e815d20972519d81e5ca3b9f8fd",
+      "bytes": 17687,
+      "anchors": [
+        {
+          "line": 118,
+          "pattern": "^### 2026-09-24：执行顺序纠偏"
+        },
+        {
+          "line": 135,
+          "pattern": "^### 2026-09-24：当前架构图"
+        }
+      ]
+    },
+    {
+      "path": "05_建设规划/32-真实融合闭环与插件协同迭代.md",
+      "purpose": "后续迭代、插件固定基线与未接通边界",
+      "sha256": "d5e22f7ae681ba78ab53d200a298eb2b9697335f0f9a73a07c26a36e3bbb284e",
+      "bytes": 15342,
+      "anchors": [
+        {
+          "line": 28,
+          "pattern": "68d1d947165a865755330f2d36820f1c6647e2f9"
+        },
+        {
+          "line": 109,
+          "pattern": "^## 2026-09-24：架构文档"
+        }
+      ]
+    }
+  ]
+}
