@@ -12,7 +12,9 @@
 
 [![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-1658F5?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-D9A441?style=flat-square)](LICENSE)
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/KratosLee-6/flashpoint/actions)
+[![App CI](https://github.com/KratosLee-6/flashpoint/actions/workflows/app.yml/badge.svg)](https://github.com/KratosLee-6/flashpoint/actions/workflows/app.yml)
+[![Desktop Bundle](https://github.com/KratosLee-6/flashpoint/actions/workflows/bundle-desktop.yml/badge.svg)](https://github.com/KratosLee-6/flashpoint/actions/workflows/bundle-desktop.yml)
+[![Lightpack CI](https://github.com/KratosLee-6/flashpoint/actions/workflows/lightpack.yml/badge.svg)](https://github.com/KratosLee-6/flashpoint/actions/workflows/lightpack.yml)
 
 [仓库导览](#-这个仓库有什么) · [演示](#-演示) · [怎么工作的](#-它是怎么工作的) · [效果验证](#-效果验证) · [快速开始](#-快速开始) · [测试](#-测试)
 
