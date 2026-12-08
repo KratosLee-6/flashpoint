@@ -70,14 +70,20 @@ jobs:
       - name: Build fusion sidecar from source
         # sidecar 必须每次从当前源码重建：仓库里那个 exe 曾长期落后于 server.py
         # （0c3dcca 的 origin 放行没进二进制，壳内一律 403），打进安装包就成了死代码。
+        # 2026-12-08：引擎对支付宝 SDK 与 cryptography 是**函数内延迟导入**——构建环境没装时
+        # PyInstaller 不报错、只是静默不打包，打出来的安装包支付路由与 A402 模块一调用就崩
+        # （公开仓首次 CI 打出的 0.7.2 包就是这样缺件的，sidecar-smoke 测不出来）。所以依赖
+        # 必须先装齐，构建后由下一步 check-sidecar-contents 当场断言「真的进了包」。
         working-directory: packages/shell
         shell: pwsh
         run: |
-          python -m pip install pyinstaller==6.22.3
+          python -m pip install pyinstaller==6.22.3 alipay-sdk-python==3.7.1411 cryptography
           npm run sidecar
           Copy-Item src-tauri/binaries/flashpoint-fusion.exe src-tauri/binaries/flashpoint-fusion-x86_64-pc-windows-msvc.exe -Force
           (Get-FileHash src-tauri/binaries/flashpoint-fusion-x86_64-pc-windows-msvc.exe -Algorithm SHA256).Hash.ToLower() |
             Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Sidecar must bundle the engine's lazily imported dependencies (payment SDK etc.)
+        run: python tools/check-sidecar-contents.py packages/shell/src-tauri/binaries/flashpoint-fusion-x86_64-pc-windows-msvc.exe
       - name: Sidecar smoke (shell origin + CORS preflight, foreign origin refused)
         working-directory: packages/shell
         run: npm run sidecar:smoke
@@ -93,6 +99,10 @@ jobs:
           $hash = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
           $sums = Join-Path $f.DirectoryName 'SHA256SUMS.txt'
           "$hash  $($f.Name)" | Out-File -FilePath $sums -Encoding ascii
+          # 安装包内的融合服务（sidecar）单独记一行：装机后比对它，即可确认「装进去的就是这次构建的」。
+          $sidecar = 'src-tauri/binaries/flashpoint-fusion-x86_64-pc-windows-msvc.exe'
+          $sidecarHash = (Get-FileHash $sidecar -Algorithm SHA256).Hash.ToLower()
+          "$sidecarHash  $(Split-Path $sidecar -Leaf)" | Out-File -FilePath $sums -Append -Encoding ascii
           "installer=$($f.Name) sha256=$hash" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
       - name: 壳必须真的重新嵌入当前 ui-dist（少了 --release 的 cargo clean 不算数）
         # 2026-10-11 修复：此前本步被误嵌进 Upload 步骤的定义里（一个 step 同时

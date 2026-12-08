@@ -12,6 +12,7 @@
 | `check-workflows.py` | 所有 GitHub Actions 工作流必须是合法 YAML。2026-10-01 我用正则往步骤里插内容把 `app.yml` 缩进写坏，**而且提交了**，没跑真实 CI 所以没人发现；同一天在 `bundle-desktop.yml` 上又犯一次。这类错误不报错、只让 CI 莫名其妙地红，所以固化成守卫。 | ✅ app.yml |
 | `check-source-encoding.py` | 源码与文档里不得有 `U+FFFD`。2026-10-02 抓到 **14 个文件**带着坏字入库，**全程不报错、测试全绿**——因为文件仍是合法 UTF-8，坏掉的只是注释、断言消息和**直接渲染给用户的厂商目录文案**。成因是 PowerShell 写 UTF-8 的老行为。`app/.fusion-runs/` **豁免**：那里是模型原始产出，坏字属于实验证据，改它就是篡改证据。已反向验证它会红。 | ✅ app.yml |
 | `check-shell-bundle.py` | 确认构建出的壳**真的重新嵌入了当前 ui-dist**。2026-10-01 这一天踩了两次同一个坑：`cargo clean -p flashpoint-shell` 不加 `--release` 会移除 0 个文件、cargo 跳过重新嵌入，打出来的是上一次的前端代码。**它的边界要说清**：Tauri 2 把资源压缩后嵌入，所以它**不比对嵌入内容**，只能证明「资源表在位 + 壳比 ui-dist 新」。 | 手动（打包后） |
+| `check-sidecar-contents.py` | 确认打出来的 sidecar **真的带着引擎延迟导入的依赖**。2026-12-08 查出：引擎对支付宝 SDK 与 `cryptography` 全是函数内导入，构建环境没装时 PyInstaller **不报错、只是静默不打包**——公开仓首次 CI 打出的 0.7.2 安装包，支付路由一调用就 `ModuleNotFoundError`，而 `sidecar-smoke` 照样全绿。**边界**：只证明模块在包里，不证明能跑通；清单是手写的，引擎新增延迟导入的第三方依赖时要跟着加。已用「只装 PyInstaller 的干净环境」反向验证它会红。 | ✅ bundle-desktop.yml |
 | `real-model-batch.py` | **同一份材料重复采样 N 次**，把失败归类并给出「哪一类重复出现」的分布。判断某次失败是**新的契约边界**还是**偶发噪声**的唯一办法——一次样本分不清两者。key 走环境变量 `FLASHPOINT_API_KEY`；设 `FLASHPOINT_BATCH_OUT` 可把逐次结果写成 JSON 留档。 | 手动 |
 | `e3-run.py` | **E3 五臂对照实验运行器**（机主 2026-10-01 裁定方向 A）。五个臂**只有方法材料不同**——任务说明、规则清单、输出格式、调用参数逐字相同，所以评分差异只能归因于「拿到的材料不同」。各臂产出**声明式检查规则**（`rule → 正则`），由 `evaluations/e3_arms.compile_checks` 编译，**全程不执行任何模型生成的代码**。key 走 `FLASHPOINT_API_KEY`。 | 手动（E3） |
 | `e3-fusion-material.py` | 跑一次真实融合并渲染成 `fusion` 臂的「方法材料」。**会重试到成功为止**（单次生成是抽奖），但重试记录也如实留档——那些失败本身就是真实通路的样本。 | 手动（E3 前置） |
@@ -68,6 +69,19 @@ Get-CimInstance Win32_Process -Filter "Name like '%flashpoint%'" |
 ```
 
 注意：**别人的 WebView2 进程不要动**（爱奇艺等也在用），只按 `flashpoint` 名字匹配。
+
+## 重建 sidecar 前必须先装齐引擎依赖
+
+`app/fusion` 对支付宝 SDK（`alipay-sdk-python`）与 `cryptography` 是**函数内延迟导入**，
+本机没装也不会在启动时报错。但 PyInstaller 只打包构建环境里**装得出来**的模块：
+没装就不打，构建日志和装齐时长得一模一样（2026-12-08 公开仓首次 CI 打出的 0.7.2 包
+就是这样缺件的）。
+
+```powershell
+python -m pip install pyinstaller==6.22.3 alipay-sdk-python==3.7.1411 cryptography
+npm --prefix packages/shell run sidecar
+python tools/check-sidecar-contents.py packages/shell/src-tauri/binaries/flashpoint-fusion.exe
+```
 
 ## 两条会让壳内验收「验到旧东西」的坑
 
