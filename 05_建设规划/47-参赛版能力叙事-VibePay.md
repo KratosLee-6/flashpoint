@@ -96,7 +96,7 @@
 | 交付形态 | **桌面应用**（官方 Vibe Pay 三选一之一） |
 | 安装包 | `releases/flashpoint_0.5.0_x64-setup.exe`（11.4 MB） |
 | 应用本体 | 离线 Web App（`app/`）—— 纯本地，不依赖外网 |
-| 公开仓 | `github.com/KratosLee-6/AI--boom`（主）+ `KratosLee-6/dsh-plugin-spark`（插件） |
+| 公开仓 | `github.com/KratosLee-6/flashpoint`（主）+ `KratosLee-6/dsh-plugin-spark`（插件） |
 | 真截图 | `app/docs/screenshots/desktop-shell-home.png` / `desktop-shell-collision.png` |
 | CI | GitHub Actions 全绿（run 36145604005 三作业 / lightpack 36146678741） |
 
