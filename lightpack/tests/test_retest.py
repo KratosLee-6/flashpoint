@@ -38,7 +38,7 @@ def ck(cond: bool, label: str, detail: str = ""):
 FAKE_KEYS = {
     "ANTHROPIC_API_KEY": "sk-ant-api03-Xy9Qm2Lp8Vn4Kd7Tz1Rw5Jh3Gf6Bc0Nq",
     "MINIMAX_API_KEY":   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9payloadsignature",
-    # 公开仓：此值不带 AKLT 前缀——GitHub 推送保护按形状拦截「AKLT+32 位」，与真伪无关。
+    # 此值不带 AKLT 前缀——GitHub 推送保护按形状拦截「AKLT+32 位」，与真伪无关。
     # 长度（43）与形状分组（命中「40 位以上长串」）与原值一致，测试含义不变。
     "VOLC_SECRETKEY":    "VOLCFAKE0123456789abcdefghijklmnopqrstuvwxy",
     "WEIXIN_TOKEN":      "66_abcdefghijklmnopqrstuvwxyz0123456789",

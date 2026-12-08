@@ -16,6 +16,7 @@
 失败一律非零退出，CI 用它守住「安装包里的 sidecar 是当次源码打出来的」。
 """
 import http.client
+import os
 import subprocess
 import sys
 import time
@@ -60,6 +61,9 @@ def preflight(origin):
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8')
     if len(sys.argv) > 1:
         exe = Path(sys.argv[1])
     else:
@@ -102,7 +106,15 @@ def main() -> int:
         if preflight(FOREIGN_ORIGIN)[0] != 403:
             failures.append('陌生来源的预检应被 403 拒绝')
     finally:
-        process.terminate()
+        if os.name == 'nt':
+            # PyInstaller --onefile 启动后会派生子进程；单独 terminate 只杀父进程，
+            # 子进程仍会占着端口与 exe 文件句柄。用 /T 整棵进程树一起清理。
+            subprocess.run(
+                ['taskkill', '/F', '/T', '/PID', str(process.pid)],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+            )
+        else:
+            process.terminate()
         try:
             process.wait(timeout=10)
         except subprocess.TimeoutExpired:

@@ -26,6 +26,7 @@
 import unittest
 from copy import deepcopy
 from functools import lru_cache
+from pathlib import Path
 
 from app.fusion.collide import (
     DISTANCE_BAND_THRESHOLD, DISTANCE_VERSION, collide, lexical_distance, markers,
@@ -51,6 +52,17 @@ PACKAGES = {
 #: 只在这 9 个包上成立——它是一次测量，不是一条定理。
 MEASURED_CROSS = (0.0097, 0.0290)
 MEASURED_SAME = (0.1129, 0.8636)
+
+#: 独立发售的「闪光站防护体系」成品包不在公开仓范围。
+#: 仅当**唯独缺它**（其余 8 个公开包全在）时，4 条遍历 9 包全集的用例显式跳过；
+#: 完整开发仓 20 条全跑；任何公开包缺失都会照常报错，不静默放过。
+_COMMERCIAL_SUITE = 'skillhub-skill/flashpoint-defense-suite'
+_MISSING_PACKAGES = [p for p, _ in PACKAGES.values() if not Path(p).is_dir()]
+_ONLY_COMMERCIAL_SUITE_MISSING = _MISSING_PACKAGES == [_COMMERCIAL_SUITE]
+_SKIP_SUITE_REASON = (
+    '公开仓不含独立发售成品包（skillhub-skill/flashpoint-defense-suite），'
+    '此项 9 包完整语料断言仅在完整开发仓运行'
+)
 
 
 @lru_cache(maxsize=None)
@@ -127,6 +139,7 @@ class DistancePrimitiveTests(unittest.TestCase):
 class DistanceOnRealPackagesTests(unittest.TestCase):
     """**用仓库里真实的包量**——玩具输入上的距离不构成任何证据。"""
 
+    @unittest.skipIf(_ONLY_COMMERCIAL_SUITE_MISSING, _SKIP_SUITE_REASON)
     def test_cross_domain_pairs_measure_far_and_same_domain_pairs_measure_near(self):
         """这条是整个距离读数的存在理由：它必须真的分得开。
 
@@ -138,6 +151,7 @@ class DistanceOnRealPackagesTests(unittest.TestCase):
                  if (d['band'] == 'far') != cross]
         self.assertEqual(wrong, [], f'距离读数与人工标注的域归属不符：{wrong}')
 
+    @unittest.skipIf(_ONLY_COMMERCIAL_SUITE_MISSING, _SKIP_SUITE_REASON)
     def test_the_measured_separation_still_holds(self):
         """把实测区间钉住：跨域段与同域段不得交叠。
 
@@ -272,6 +286,7 @@ class UnanchoredCandidateTests(unittest.TestCase):
                         '退化路径没有回落——失效面拿不出抓手时它必须顶上')
         self.assertTrue(any(c['anchors'] for c in out['candidates']))
 
+    @unittest.skipIf(_ONLY_COMMERCIAL_SUITE_MISSING, _SKIP_SUITE_REASON)
     def test_the_real_cross_domain_pairs_never_silently_lose_information(self):
         """跨域对的零锚点比例必须被如实报出来，而不是悄悄消失。
 
@@ -317,6 +332,7 @@ class UnanchoredCandidateTests(unittest.TestCase):
         self.assertGreater(rate(cross), rate(same),
                            '实测：跨域对的零锚点比例高于同域对（19.2%% vs 7.7%%）')
 
+    @unittest.skipIf(_ONLY_COMMERCIAL_SUITE_MISSING, _SKIP_SUITE_REASON)
     def test_the_collision_ids_stay_unique_across_both_lists(self):
         """`collision_id` 是契约锚点，跨两个列表也不能重号。"""
         for a, b, _cross, _dist in distances()[:6]:

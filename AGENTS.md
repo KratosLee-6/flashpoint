@@ -11,10 +11,7 @@
 > - Website "source" links point to this repository.
 > - The "闪光站防护体系" suite package (`skillhub-skill/flashpoint-defense-suite/` and its zip) is sold separately
 >   and is not published here. The six component packs stay because the built-in library and the tests use them.
->   On a public checkout, 4 tests in `app/fusion/test_collision_distance.py` fail for that reason.
-> - One more deliberate difference from the private repository: the `VOLC_SECRETKEY` fixture in
->   `lightpack/tests/test_retest.py` carries no `AKLT` prefix here, because GitHub push protection rejects
->   that shape whether or not the value is real. Keep this difference when syncing.
+>   On a public checkout, the 4 full-corpus tests in `app/fusion/test_collision_distance.py` explicitly skip for that reason (the other 16 run as usual).
 
 - This checkout is AI--boom: the complete AI Flashpoint product, research, UI/VI, architecture, roadmap, standalone app and delivery records belong here.
 - DSH Spark plugin implementation and its companion Studio belong in https://github.com/KratosLee-6/dsh-plugin-spark. Do not treat that repository as the full product or copy its source tree here.

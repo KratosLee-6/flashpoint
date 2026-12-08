@@ -23,6 +23,10 @@ permissions:
 jobs:
   bundle:
     runs-on: windows-latest
+    env:
+      # Windows runner 的 Python stdout 默认 cp1252，sidecar-smoke 与 check-shell-bundle
+      # 打印中文会直接 UnicodeEncodeError（与 lightpack.yml 同解）。
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

@@ -265,7 +265,7 @@ npm run test:fusion-ui
 
 CI 跑的完整清单见 [app.yml](.github/workflows/app.yml)。
 
-> 在本仓库的副本上，`test_collision_distance` 有 4 条测试会失败：该模块把 9 个示例包写死在清单里，而「闪光站防护体系」成品包不在公开范围。其余测试不受影响。
+> 在本仓库的副本上，`test_collision_distance` 有 4 条遍历全部 9 包语料的测试会显式跳过（`skipped`）：「闪光站防护体系」成品包不在公开范围；其余 16 条与全仓测试照常运行。
 
 ---
 

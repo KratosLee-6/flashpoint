@@ -2,7 +2,32 @@ import json
 import unittest
 from pathlib import Path
 
-from app.fusion.evaluations.collision_gold import BASELINE, measure
+from app.fusion.evaluations.collision_gold import BASELINE, ROOT, measure
+
+#: 独立发售的「闪光站防护体系」成品包不在公开仓范围。
+_COMMERCIAL_SUITE_NAME = 'flashpoint-defense-suite'
+_COMMERCIAL_SUITE_DIR = ROOT / 'skillhub-skill' / _COMMERCIAL_SUITE_NAME
+
+
+def _project_baseline_without_suite(raw: dict) -> dict:
+    """用冻结基线里逐对明细，精确投影出不含成品包的 28 对回归基线（不改写冻结文件）。"""
+    sub = [p for p in raw.get('pairs') or []
+           if _COMMERCIAL_SUITE_NAME not in (p.get('a'), p.get('b'))]
+    total = sum(p['candidates'] + p['unanchored'] for p in sub)
+    usable = sum(p['candidates'] for p in sub)
+    degenerate = sum(p['degenerate'] for p in sub)
+    projected = dict(raw)
+    projected.update(
+        package_count=raw['package_count'] - 1,
+        pair_count=len(sub),
+        candidate_total=total,
+        usable_candidates=usable,
+        pairs_without_usable=sum(1 for p in sub if p['candidates'] == 0),
+        anchored_share=round(usable / total, 4) if total else None,
+        degenerate_share=round(degenerate / total, 4) if total else None,
+        pairs=sub,
+    )
+    return projected
 
 
 class CollisionGoldTests(unittest.TestCase):
@@ -37,7 +62,15 @@ class CollisionGoldTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = measure()
-        cls.baseline = json.loads(BASELINE.read_text(encoding='utf-8'))
+        raw = json.loads(BASELINE.read_text(encoding='utf-8'))
+        # 仅当唯独缺成品包、且其余 8 个公开包的 28 对完整在位时，按冻结逐对明细投影基线；
+        # 完整开发仓仍用 9 包 36 对全量基线，公开包缺失则不投影、照常报错。
+        if not _COMMERCIAL_SUITE_DIR.is_dir():
+            projected = _project_baseline_without_suite(raw)
+            if cls.report['pair_count'] == projected['pair_count']:
+                cls.baseline = projected
+                return
+        cls.baseline = raw
 
     def test_no_candidate_may_share_the_same_visible_identity(self):
         """**核心守卫。**
