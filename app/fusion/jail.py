@@ -40,14 +40,33 @@ MAX_OUTPUT_BYTES = 64 * 1024
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == 'win32' else 0
 
 
+def _is_reparse(info: os.stat_result) -> bool:
+    reparse_flag = getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400)
+    return stat.S_ISLNK(info.st_mode) or bool(getattr(info, 'st_file_attributes', 0) & reparse_flag)
+
+
 def check_no_reparse(path: str | Path) -> Path:
-    """拒绝符号链接/junction/reparse point 输入目录——只跑我们写出的真实目录。"""
-    resolved = Path(path).resolve()
+    """拒绝符号链接/junction/reparse point 输入目录——只跑我们写出的真实目录。
+
+    必须在 `resolve()` 之前用 `lstat` 查原始路径及各级父目录：
+    先 `resolve()` 再 `stat()` 会直接穿透链接到达目标目录，拦不住符号链接/junction。
+    """
+    raw = Path(path)
+    try:
+        lst = os.lstat(raw)
+    except OSError as exc:
+        raise FusionError('执行目录不存在：%s' % raw.name) from exc
+    if _is_reparse(lst):
+        raise FusionError('执行目录是符号链接/reparse point，拒绝执行')
+    for parent in raw.absolute().parents:
+        try:
+            if _is_reparse(os.lstat(parent)):
+                raise FusionError('执行目录路径含符号链接/reparse point，拒绝执行')
+        except OSError:
+            continue
+    resolved = raw.resolve()
     if not resolved.is_dir():
         raise FusionError('执行目录不存在：%s' % resolved.name)
-    st = os.stat(resolved)
-    if hasattr(st, 'st_file_attributes') and st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-        raise FusionError('执行目录是符号链接/reparse point，拒绝执行')
     return resolved
 
 
